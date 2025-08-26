@@ -95,7 +95,7 @@ export default function BookingWidget() {
                 <div className="grid grid-cols-1 md:grid-cols-10 gap-4 items-center">
                   <div className="md:col-span-3">
                        <Select value={selectedPark} onValueChange={setSelectedPark}>
-                        <SelectTrigger className="h-14 text-base rounded-full bg-white/20 border-white/30 text-white placeholder:text-white/80">
+                        <SelectTrigger className="h-14 text-base rounded-full bg-black/20 border-white/30 text-white placeholder:text-white/80 focus:ring-white">
                             <SelectValue placeholder="Select a park" />
                         </SelectTrigger>
                         <SelectContent>
@@ -111,7 +111,7 @@ export default function BookingWidget() {
                               <Button
                               variant={"outline"}
                               className={cn(
-                                  "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/20 border-white/30 text-white hover:text-white hover:bg-white/30",
+                                  "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-black/20 border-white/30 text-white hover:text-white hover:bg-black/30 focus:ring-white",
                                   !date && "text-white/80"
                               )}
                               >
@@ -135,7 +135,7 @@ export default function BookingWidget() {
                         <PopoverTrigger asChild>
                             <Button
                             variant={"outline"}
-                            className="w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/20 border-white/30 text-white hover:text-white hover:bg-white/30"
+                            className="w-full justify-start text-left font-normal h-14 text-base rounded-full bg-black/20 border-white/30 text-white hover:text-white hover:bg-black/30 focus:ring-white"
                             >
                             <Users className="mr-3 ml-1 h-5 w-5" />
                             <span>{totalGuests} Guest{totalGuests > 1 ? 's' : ''}</span>
