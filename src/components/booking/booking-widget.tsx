@@ -123,7 +123,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                 <div className="grid grid-cols-1 md:grid-cols-10 gap-4 items-center">
                   <div className="md:col-span-3">
                        <Select value={selectedPark} onValueChange={setSelectedPark}>
-                        <SelectTrigger className="h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground placeholder:text-foreground/80 focus:ring-primary-foreground hover:bg-white/70">
+                        <SelectTrigger className="h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground placeholder:text-foreground/80 focus:ring-primary-foreground hover:bg-white/70 hover:text-foreground">
                             <SelectValue placeholder="Select a park" />
                         </SelectTrigger>
                         <SelectContent>
@@ -139,7 +139,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                               <Button
                               variant={"outline"}
                               className={cn(
-                                  "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/70",
+                                  "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/70 hover:text-foreground",
                                   !date && "text-foreground/80"
                               )}
                               >
@@ -163,7 +163,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                         <PopoverTrigger asChild>
                             <Button
                             variant={"outline"}
-                            className="w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/70"
+                            className="w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/70 hover:text-foreground"
                             >
                             <Users className="mr-3 ml-1 h-5 w-5" />
                             <span>{totalGuests} Guest{totalGuests !== 1 ? 's' : ''}</span>
