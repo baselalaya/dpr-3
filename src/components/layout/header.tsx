@@ -34,9 +34,9 @@ export default function Header() {
         )}
         
         <div className="hidden md:flex items-center gap-4">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 bg-muted px-3 py-1.5 rounded-full">
                 <Sun className="h-5 w-5 text-yellow-500" />
-                <span className="font-semibold text-sm">Dubai 35°C</span>
+                <span className="font-semibold text-sm text-foreground">Dubai 35°C</span>
             </div>
             <Button variant="ghost" size="icon">
                 <ShoppingCart className="h-5 w-5" />
