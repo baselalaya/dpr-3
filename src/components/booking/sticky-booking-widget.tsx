@@ -48,7 +48,7 @@ export default function StickyBookingWidget({ isVisible, adults, children, senio
   const router = useRouter();
 
   const handleBooking = () => {
-    router.push("/confirmation");
+    router.push("/tickets");
   };
 
   const totalGuests = adults + children + seniors;

@@ -88,7 +88,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
   const router = useRouter();
 
   const handleBooking = () => {
-    router.push("/confirmation");
+    router.push("/tickets");
   };
 
   const totalGuests = adults + children + seniors;
