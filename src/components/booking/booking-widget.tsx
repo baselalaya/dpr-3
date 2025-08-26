@@ -210,18 +210,17 @@ export default function BookingWidget() {
                   </div>
                   <div className="md:col-span-3">
                     <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
-                        <Ticket className="mr-2 h-5 w-5" />
                         Book Now
                     </Button>
                   </div>
               </div>
                <Separator className="bg-white/20"/>
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-white">
-                <span className="font-semibold">More Options:</span>
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-black">
+                <span className="font-bold">More Options:</span>
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
                     {moreOptions.map((option, index) => (
                         <React.Fragment key={option.name}>
-                            <Link href={option.href} className="hover:underline transition-colors hover:text-white/80">
+                            <Link href={option.href} className="hover:underline transition-colors hover:text-black/80">
                                 {option.name}
                             </Link>
                             {index < moreOptions.length - 1 && <Separator orientation="vertical" className="h-4 w-px bg-white/30" />}
