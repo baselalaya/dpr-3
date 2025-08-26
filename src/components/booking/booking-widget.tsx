@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Search, Users, Plus, Minus } from "lucide-react";
+import { Calendar as CalendarIcon, Users, Plus, Minus, Ticket } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
@@ -108,7 +108,7 @@ export default function BookingWidget() {
               </div>
                 <div className="grid grid-cols-1 md:grid-cols-10 gap-4 items-center">
                   <div className="md:col-span-3">
-                       <Select value={selectedPark} onValueChange={setSelectedPark}>
+                       <Select value={selectedPark} onValuechange={setSelectedPark}>
                         <SelectTrigger className="h-14 text-base rounded-full bg-black/20 border-white/30 text-white placeholder:text-white/80 focus:ring-white">
                             <SelectValue placeholder="Select a park" />
                         </SelectTrigger>
@@ -198,8 +198,8 @@ export default function BookingWidget() {
                   </div>
                   <div className="md:col-span-3">
                     <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
-                        <Search className="mr-3 h-5 w-5" />
-                        Find Tickets
+                        <Ticket className="mr-2 h-5 w-5" />
+                        Book Now
                     </Button>
                   </div>
               </div>
