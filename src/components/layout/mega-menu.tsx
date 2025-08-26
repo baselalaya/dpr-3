@@ -75,29 +75,6 @@ const experiences = [
     },
 ]
 
-const tickets = [
-    {
-        title: "Day Tickets",
-        href: "#",
-        description: "Get access to one or more parks for a day."
-    },
-    {
-        title: "Annual Passes",
-        href: "#",
-        description: "Enjoy a whole year of fun and benefits."
-    },
-    {
-        title: "Groups (15+)",
-        href: "#",
-        description: "Special rates for large group visits."
-    },
-    {
-        title: "Birthdays",
-        href: "#",
-        description: "Celebrate your special day with us."
-    }
-]
-
 const hotels = [
   {
     title: "Lapita™, Dubai Parks and Resorts",
@@ -142,12 +119,6 @@ const planLinks = [
         icon: HelpCircle,
         description: "Got questions? We've got answers."
     },
-    {
-        title: "Download Our App",
-        href: "#",
-        icon: Smartphone,
-        description: "Get the most out of your visit."
-    }
 ]
 
 const moreLinks = [
@@ -178,22 +149,6 @@ export function MegaMenu() {
     <NavigationMenu>
       <NavigationMenuList>
         
-        {/* Tickets & Passes */}
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Buy Tickets</NavigationMenuTrigger>
-            <NavigationMenuContent>
-                <div className="container mx-auto p-6 w-[500px]">
-                    <ul className="grid w-full gap-3 grid-cols-2">
-                        {tickets.map((ticket) => (
-                             <ListItem key={ticket.title} href={ticket.href} title={ticket.title} className="hover:bg-muted/80">
-                                {ticket.description}
-                            </ListItem>
-                        ))}
-                    </ul>
-                </div>
-            </NavigationMenuContent>
-        </NavigationMenuItem>
-
         {/* Parks & Experiences */}
         <NavigationMenuItem>
           <NavigationMenuTrigger>Parks & Experiences</NavigationMenuTrigger>
