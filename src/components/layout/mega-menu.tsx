@@ -1,5 +1,4 @@
 
-
 "use client"
 
 import * as React from "react"
@@ -15,9 +14,8 @@ import {
 } from "@/components/ui/navigation-menu"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
-import { Separator } from "../ui/separator"
 import { Button } from "../ui/button"
-import { ArrowRight, Calendar, Map, ToyBrick, HelpCircle } from "lucide-react"
+import { ArrowRight, Calendar, Map, ToyBrick, HelpCircle, Download, Smartphone } from "lucide-react"
 
 const parks = [
   {
@@ -67,6 +65,33 @@ const hotels = [
   },
 ]
 
+const planLinks = [
+    {
+        title: "Park Hours & Calendar",
+        href: "#",
+        icon: Calendar,
+        description: "Check opening times before you visit."
+    },
+    {
+        title: "Park Maps",
+        href: "#",
+        icon: Map,
+        description: "Find your way around our parks."
+    },
+    {
+        title: "FAQs",
+        href: "#",
+        icon: HelpCircle,
+        description: "Got questions? We've got answers."
+    },
+    {
+        title: "Download Our App",
+        href: "#",
+        icon: Smartphone,
+        description: "Get the most out of your visit."
+    }
+]
+
 export function MegaMenu() {
   return (
     <NavigationMenu>
@@ -74,7 +99,7 @@ export function MegaMenu() {
         
         {/* Tickets & Passes */}
         <NavigationMenuItem>
-          <Link href="/tickets" legacyBehavior passHref>
+          <Link href="/tickets" legacyBehavior={false} passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Tickets & Passes
             </NavigationMenuLink>
@@ -122,33 +147,22 @@ export function MegaMenu() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Plan Your Visit</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
-              <li className="row-span-3">
-                <NavigationMenuLink asChild>
-                  <a
-                    className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
-                    href="/"
-                  >
-                    <ToyBrick className="h-6 w-6 text-primary" />
-                    <div className="mb-2 mt-4 text-lg font-medium font-headline">
-                      Dubai Parks & Resorts
-                    </div>
-                    <p className="text-sm leading-tight text-muted-foreground">
-                      The Middle East's Largest Integrated Theme Park Destination.
-                    </p>
-                  </a>
-                </NavigationMenuLink>
-              </li>
-              <ListItem href="#" title="Park Hours & Calendar" icon={Calendar}>
-                Check opening times before you visit.
-              </ListItem>
-              <ListItem href="#" title="Park Maps" icon={Map}>
-                Find your way around our parks.
-              </ListItem>
-              <ListItem href="#" title="FAQs" icon={HelpCircle}>
-                Got questions? We've got answers.
-              </ListItem>
-            </ul>
+            <div className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+              <div className="row-span-4 flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md">
+                <ToyBrick className="h-8 w-8 text-primary" />
+                <div className="mb-2 mt-4 text-lg font-medium font-headline">
+                  Dubai Parks & Resorts
+                </div>
+                <p className="text-sm leading-tight text-muted-foreground">
+                  The Middle East's Largest Integrated Theme Park Destination.
+                </p>
+              </div>
+              {planLinks.map((link) => (
+                <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon}>
+                    {link.description}
+                </ListItem>
+              ))}
+            </div>
           </NavigationMenuContent>
         </NavigationMenuItem>
 
@@ -178,9 +192,9 @@ const ListItem = React.forwardRef<
                     <Image src={image} alt={title!} fill className="object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint={aiHint} />
                 </div>
             )}
-            <div className={cn("flex items-start gap-3", image && "p-2")}>
+            <div className={cn("flex items-start gap-3", !image && "p-2")}>
                 {Icon && <Icon className="h-6 w-6 text-muted-foreground mt-0.5 group-hover:text-accent-foreground" />}
-                <div>
+                <div className="space-y-1">
                     <div className="text-sm font-medium leading-none">{title}</div>
                     <p className="line-clamp-2 text-sm leading-snug text-muted-foreground group-hover:text-accent-foreground/80">
                         {children}
