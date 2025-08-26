@@ -103,11 +103,11 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                         key={park.id}
                         className={cn(
                           "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group",
-                          selectedPark === park.id ? "bg-white/70" : "hover:bg-white/20"
+                          selectedPark === park.id ? "bg-white/80" : "hover:bg-white/40"
                         )}
                         onClick={() => setSelectedPark(park.id)}
                       >
-                          <div className={cn("h-16 w-full flex items-center justify-center rounded-md p-2 group-hover:bg-white/20 transition-colors", selectedPark === park.id ? 'bg-white/40' : 'bg-black/10')}>
+                          <div className={cn("h-16 w-full flex items-center justify-center rounded-md p-2 group-hover:bg-white/20 transition-colors", selectedPark === park.id ? 'bg-white/50' : 'bg-black/10')}>
                             <Image
                               src={park.logo}
                               alt={park.name}
@@ -123,7 +123,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                 <div className="grid grid-cols-1 md:grid-cols-10 gap-4 items-center">
                   <div className="md:col-span-3">
                        <Select value={selectedPark} onValueChange={setSelectedPark}>
-                        <SelectTrigger className="h-14 text-base rounded-full bg-white/50 border-white/60 text-foreground placeholder:text-foreground/80 focus:ring-primary-foreground">
+                        <SelectTrigger className="h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground placeholder:text-foreground/80 focus:ring-primary-foreground hover:bg-white/70">
                             <SelectValue placeholder="Select a park" />
                         </SelectTrigger>
                         <SelectContent>
@@ -139,7 +139,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                               <Button
                               variant={"outline"}
                               className={cn(
-                                  "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/50 border-white/60 text-foreground hover:bg-white/70 focus:ring-primary-foreground",
+                                  "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/70",
                                   !date && "text-foreground/80"
                               )}
                               >
@@ -163,7 +163,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                         <PopoverTrigger asChild>
                             <Button
                             variant={"outline"}
-                            className="w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/50 border-white/60 text-foreground hover:bg-white/70 focus:ring-primary-foreground"
+                            className="w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/70"
                             >
                             <Users className="mr-3 ml-1 h-5 w-5" />
                             <span>{totalGuests} Guest{totalGuests !== 1 ? 's' : ''}</span>
