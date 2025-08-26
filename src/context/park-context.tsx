@@ -8,17 +8,17 @@ const PARKS_DATA = [
    {
     id: "dpr",
     name: "Dubai Parks and Resorts",
-    logo: "/images/dpr_logo_white.svg",
+    logo: "/images/main-logo-white.svg",
   },
   {
     id: "all",
     name: "All Parks",
-    logo: "/images/dpr_logo_white.svg",
+    logo: "/images/main-logo-white.svg",
   },
   {
     id: "motiongate",
     name: "Motiongate™ Dubai",
-    logo: "/images/motiongate_logo_white.svg",
+    logo: "/images/motion-gate-white.svg",
   },
   {
     id: "realmadrid",
@@ -28,22 +28,22 @@ const PARKS_DATA = [
   {
     id: "legoland",
     name: "LEGOLAND® Dubai",
-    logo: "/images/legoland_logo_white.svg",
+    logo: "/images/legoland-white.svg",
   },
   {
     id: "legoland_water",
     name: "LEGOLAND® Water Park",
-    logo: "/images/legoland_waterpark_logo_white.svg",
+    logo: "/images/legoland-water-white.svg",
   },
     {
     id: "neongalaxy",
     name: "Neon Galaxy",
-    logo: "/images/neongalaxy_logo_white.svg",
+    logo: "/images/galaxy-white.svg",
   },
     {
     id: "riverland",
     name: "Riverland™ Dubai",
-    logo: "/images/riverland_logo_white.svg",
+    logo: "/images/riverland-white.svg",
   },
 ];
 
