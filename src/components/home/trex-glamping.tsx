@@ -17,10 +17,10 @@ export default function TrexGlamping() {
 
   const imageScale = useTransform(scrollYProgress, [0, 0.45], [1.1, 1.3]);
   const cardScale = useTransform(scrollYProgress, [0.5, 1], [1, 0.8]);
-  const borderRadius = useTransform(scrollYProgress, [0.15, 0.25], [24, 0]);
+  const borderRadius = useTransform(scrollYProgress, [0.18, 0.28], [24, 0]);
   const opacity = useTransform(scrollYProgress, [0.9, 1], [1, 0]);
-  const contentOpacity = useTransform(scrollYProgress, [0.25, 0.4], [0, 1]);
-  const contentY = useTransform(scrollYProgress, [0.25, 0.4], ['30px', '0px']);
+  const contentOpacity = useTransform(scrollYProgress, [0.28, 0.4], [0, 1]);
+  const contentY = useTransform(scrollYProgress, [0.28, 0.4], ['30px', '0px']);
 
   return (
     <motion.div 
@@ -29,7 +29,7 @@ export default function TrexGlamping() {
         className="h-[100vh] sticky top-0"
     >
       <motion.div
-        className="relative h-full w-full overflow-hidden"
+        className="relative h-full w-full overflow-hidden bg-background"
         style={{ borderRadius }}
       >
         <motion.div
