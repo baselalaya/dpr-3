@@ -6,6 +6,7 @@ import { format } from "date-fns";
 import { Calendar as CalendarIcon, Users, Plus, Minus, Ticket } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -63,6 +64,17 @@ const parks = [
   },
 ];
 
+const moreOptions = [
+    { name: "Annual Pass", href: "#" },
+    { name: "Groups", href: "#" },
+    { name: "School Trips", href: "#" },
+    { name: "Birthdays", href: "#" },
+    { name: "Hotel Booking", href: "#" },
+    { name: "Book A Venue", href: "#" },
+    { name: "Sponsorships", href: "#" },
+];
+
+
 export default function BookingWidget() {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [selectedPark, setSelectedPark] = useState("all");
@@ -93,14 +105,14 @@ export default function BookingWidget() {
                         )}
                         onClick={() => setSelectedPark(park.id)}
                       >
-                          <div className="h-16 w-full flex items-center justify-center bg-white/5 rounded-md p-2 group-hover:bg-white/10 transition-colors">
+                          <div className="h-16 w-full flex items-center justify-center bg-white/10 rounded-md p-2 group-hover:bg-white/15 transition-colors">
                             <Image 
                               src={park.logo} 
                               alt={park.name} 
                               width={100} 
                               height={50} 
                               className="h-10 w-auto object-contain"
-                              style={{filter: selectedPark !== park.id ? 'brightness(0) invert(1)' : 'none'}}
+                              style={{filter: selectedPark !== park.id && park.id !== 'all' ? 'brightness(0) invert(1)' : 'none'}}
                              />
                           </div>
                       </div>
@@ -202,6 +214,20 @@ export default function BookingWidget() {
                         Book Now
                     </Button>
                   </div>
+              </div>
+               <Separator className="bg-white/20"/>
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-white text-sm">
+                <span className="font-semibold">More Options:</span>
+                <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+                    {moreOptions.map((option, index) => (
+                        <React.Fragment key={option.name}>
+                            <Link href={option.href} className="hover:underline transition-colors hover:text-white/80">
+                                {option.name}
+                            </Link>
+                            {index < moreOptions.length - 1 && <Separator orientation="vertical" className="h-4 w-px bg-white/30" />}
+                        </React.Fragment>
+                    ))}
+                </div>
               </div>
           </div>
         </CardContent>
