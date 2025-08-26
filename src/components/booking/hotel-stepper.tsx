@@ -9,7 +9,7 @@ import Link from 'next/link';
 const steps = [
   { name: 'Select Dates & Guests', href: '/hotels', icon: Calendar },
   { name: 'Choose Hotel', href: '/hotels/search', icon: BedDouble },
-  { name: 'Select Room', href: '#', dynamic: true, pattern: /^\/hotels\/(?!search|guest-details)[^/]+$/ },
+  { name: 'Select Room', href: '#', dynamic: true, pattern: /^\/hotels\/(?!search|guest-details)[^/]+$/, icon: KeyRound },
   { name: 'Guest Details', href: '/hotels/guest-details', icon: User },
 ];
 
