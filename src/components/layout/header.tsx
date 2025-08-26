@@ -28,34 +28,29 @@ export default function Header() {
                 bg: 'bg-[#FFD400]',
                 text: 'text-black',
                 border: 'border-yellow-500',
-                logoInvert: false,
             };
         case 'realmadrid':
             return {
                 bg: 'bg-white',
                 text: 'text-black',
                 border: 'border-gray-200',
-                logoInvert: false,
             };
         case 'riverland':
              return {
                 bg: 'bg-[#CB3332]',
                 text: 'text-white',
                 border: 'border-red-700',
-                logoInvert: true,
             };
         default:
             return {
                 bg: 'bg-black',
                 text: 'text-white',
                 border: 'border-gray-800',
-                logoInvert: true,
             };
     }
   }
 
-  const { bg, text, border, logoInvert } = getHeaderColors();
-  const isDprOrAll = selectedPark.id === 'dpr' || selectedPark.id === 'all';
+  const { bg, text, border } = getHeaderColors();
 
 
   return (
@@ -68,7 +63,7 @@ export default function Header() {
                     width={180}
                     height={40}
                     alt={selectedPark.name}
-                    className={cn((isDprOrAll || logoInvert) && "invert", "transition-all duration-300")}
+                    className="transition-all duration-300"
                 />
             </Link>
         </div>
