@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { format } from "date-fns";
 import { Calendar as CalendarIcon, Users, Ticket, Edit2, Plus, Minus } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -38,10 +38,14 @@ type StickyBookingWidgetProps = {
 };
 
 export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetProps) {
-  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [date, setDate] = useState<Date | undefined>(undefined);
   const [selectedPark, setSelectedPark] = useState("all");
 
   const router = useRouter();
+
+  useEffect(() => {
+    setDate(new Date());
+  }, []);
 
   const handleBooking = () => {
     router.push("/tickets");

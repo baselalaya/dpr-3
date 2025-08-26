@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { format } from "date-fns";
 import { Calendar as CalendarIcon, Ticket } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -39,11 +39,15 @@ const moreOptions = [
 ];
 
 export default function BookingWidget() {
-  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [date, setDate] = useState<Date | undefined>(undefined);
   const { parks, selectedPark, setSelectedParkById } = usePark();
   const displayParks = parks.filter(p => p.id !== 'dpr'); // Don't show the main DPR logo as an option
 
   const router = useRouter();
+
+  useEffect(() => {
+    setDate(new Date());
+  }, []);
 
   const handleBooking = () => {
     router.push("/tickets");
