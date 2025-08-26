@@ -33,7 +33,7 @@ const moreOptions = [
     { name: "Groups", href: "#" },
     { name: "School Trips", href: "#" },
     { name: "Birthdays", href: "#" },
-    { name: "Hotel Booking", href: "#" },
+    { name: "Hotel Booking", href: "/hotels" },
     { name: "Book A Venue", href: "#" },
     { name: "Sponsorships", href: "#" },
 ];
