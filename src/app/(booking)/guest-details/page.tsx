@@ -181,7 +181,7 @@ export default function GuestDetailsPage() {
                     Pay in 4 interest-free payments.
                 </div>
 
-                <Button className="w-full h-12 text-lg" onClick={form.handleSubmit(onSubmit)}>
+                <Button className="w-full h-12 text-lg" type="submit">
                     <CreditCard className="mr-2 h-5 w-5"/>
                     Pay Now
                 </Button>
