@@ -1,23 +1,56 @@
 
+"use client";
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
 
 export default function TrexGlamping() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const scale = useTransform(scrollYProgress, [0, 0.4], [1, 1.25]);
+  const cardScale = useTransform(scrollYProgress, [0.5, 1], [1, 0.8]);
+  const borderRadius = useTransform(scrollYProgress, [0, 0.2], [24, 0]);
+  const opacity = useTransform(scrollYProgress, [0.8, 1], [1, 0]);
+  const contentOpacity = useTransform(scrollYProgress, [0.1, 0.3], [0, 1]);
+  const contentY = useTransform(scrollYProgress, [0.1, 0.3], ['20px', '0px']);
+
   return (
-    <section>
-      <Card className="overflow-hidden border-none shadow-xl group">
-        <CardContent className="p-0 relative h-[500px]">
+    <motion.div 
+        ref={containerRef}
+        style={{ scale: cardScale, opacity }}
+        className="h-[100vh] sticky top-0"
+    >
+      <motion.div
+        className="relative h-full w-full overflow-hidden"
+        style={{ borderRadius }}
+      >
+        <motion.div
+          className="absolute inset-0"
+          style={{ scale }}
+        >
           <Image
             src="https://dpruat.prod.acquia-sites.com/sites/default/files/banner_2.jpg"
             alt="T-REX Glamping"
             fill
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-full object-cover"
             data-ai-hint="dinosaur glamping tent"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
-          <div className="absolute top-0 left-0 p-8 md:p-12 flex flex-col justify-center h-full text-white w-full lg:w-1/2">
+        </motion.div>
+        
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+        
+        <motion.div 
+            className="absolute top-0 left-0 p-8 md:p-12 flex flex-col justify-center h-full text-white w-full lg:w-1/2"
+            style={{ opacity: contentOpacity, y: contentY }}
+        >
             <Image
               src="https://dpruat.prod.acquia-sites.com/sites/default/files/trex-img.png"
               alt="T-REX Glamping Logo"
@@ -34,9 +67,8 @@ export default function TrexGlamping() {
             <Button variant="secondary" size="lg" className="w-fit">
                 Learn More <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </section>
+        </motion.div>
+      </motion.div>
+    </motion.div>
   );
 }
