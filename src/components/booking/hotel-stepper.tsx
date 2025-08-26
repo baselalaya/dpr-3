@@ -17,8 +17,6 @@ export default function HotelStepper() {
   const pathname = usePathname();
 
   const getActiveStepIndex = () => {
-    // Find the current step by checking patterns and exact matches.
-    // The `find` method is used to find the first step that matches the current path.
     const activeIndex = steps.findIndex(step => {
       if (step.exact) {
         return pathname === step.href;
@@ -29,16 +27,16 @@ export default function HotelStepper() {
       return false;
     });
 
-    // If no active step is found, check if we are on a more specific page
-    // that implies completion of a previous step. This handles cases where
-    // a later step's page is loaded directly.
-    if (activeIndex === -1) {
-        if (pathname.startsWith('/hotels/guest-details')) return 3;
-        if (/^\/hotels\/(?!search)[^/]+$/.test(pathname)) return 2;
-        if (pathname.startsWith('/hotels/search')) return 1;
+    if (activeIndex !== -1) {
+      return activeIndex;
     }
     
-    return activeIndex;
+    // Fallback for more specific paths
+    if (pathname.startsWith('/hotels/guest-details')) return 3;
+    if (/^\/hotels\/(?!search|guest-details)[^/]+$/.test(pathname)) return 2;
+    if (pathname.startsWith('/hotels/search')) return 1;
+    
+    return -1;
   }
   
   const activeStepIndex = getActiveStepIndex();
@@ -52,7 +50,7 @@ export default function HotelStepper() {
 
            return (
             <li key={step.name} className="relative">
-              <div className="flex flex-col items-center gap-4">
+              <div className="flex flex-col items-center gap-4 text-center">
                 <div className="relative flex items-center justify-center">
                    {/* Connector Line */}
                   {stepIdx > 0 && (
@@ -60,28 +58,28 @@ export default function HotelStepper() {
                       className="absolute left-0 top-1/2 h-0.5 w-full -translate-x-1/2 -translate-y-1/2"
                       aria-hidden="true"
                     >
-                      <div className={cn("h-full w-full", isCompleted || isCurrent ? 'bg-primary' : 'bg-gray-200')} />
+                      <div className={cn("h-full w-full", isCompleted || isCurrent ? 'bg-primary' : 'bg-border')} />
                     </div>
                   )}
 
                   {isCompleted ? (
-                    <Link href={step.href === '#' ? pathname : step.href} className="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary hover:bg-primary/90">
-                        <CheckCircle className="h-5 w-5 text-white" aria-hidden="true" />
+                    <Link href={step.href === '#' ? pathname : step.href} className="relative flex h-10 w-10 items-center justify-center rounded-full bg-primary hover:bg-primary/90">
+                        <CheckCircle className="h-6 w-6 text-white" aria-hidden="true" />
                     </Link>
                   ) : isCurrent ? (
-                    <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary bg-background scale-110 shadow-md">
+                    <div className="relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-primary bg-background scale-110 shadow-md">
                         <step.icon className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
                   ) : (
-                    <div className="group relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-gray-300 bg-background">
-                        <step.icon className="h-5 w-5 text-gray-500" aria-hidden="true" />
+                    <div className="group relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-border bg-background">
+                        <step.icon className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
                     </div>
                   )}
                 </div>
                  <p className={cn(
-                    "text-xs sm:text-sm font-medium text-center",
-                    isCurrent ? 'font-semibold text-primary' : 'text-gray-500',
-                    isCompleted ? 'text-foreground' : 'text-gray-500'
+                    "text-xs sm:text-sm font-medium",
+                    isCurrent ? 'font-semibold text-primary' : 'text-muted-foreground',
+                    isCompleted ? 'text-foreground' : 'text-muted-foreground'
                  )}>
                     {step.name}
                 </p>
