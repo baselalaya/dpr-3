@@ -88,7 +88,7 @@ export default function BookingWidget() {
                       <div 
                         key={park.id} 
                         className={cn(
-                          "flex flex-col items-center justify-start text-center gap-2 p-3 rounded-lg transition-all duration-200 cursor-pointer",
+                          "flex flex-col items-center justify-center p-3 rounded-lg transition-all duration-200 cursor-pointer",
                           selectedPark === park.id ? "bg-white/20" : "border-transparent hover:bg-white/10"
                         )}
                         onClick={() => setSelectedPark(park.id)}
@@ -96,9 +96,6 @@ export default function BookingWidget() {
                           <div className="h-16 flex items-center">
                             <Image src={park.logo} alt={park.name} width={100} height={50} className="h-12 w-auto object-contain" />
                           </div>
-                          <span className="text-xs font-semibold text-white/80 leading-tight h-8 flex items-center">
-                            {park.id === 'all' ? 'All Parks' : park.name.replace('™ Dubai', '').replace('® Dubai', '').replace('® Water Park', ' WP')}
-                          </span>
                       </div>
                   ))}
               </div>
