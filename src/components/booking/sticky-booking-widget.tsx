@@ -64,13 +64,13 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
         isVisible ? "translate-y-0" : "translate-y-full"
       )}
     >
-      <div className="container mx-auto px-4 pb-4">
-        <div className="bg-background/80 backdrop-blur-lg border border-border rounded-xl shadow-2xl p-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+      <div className="container mx-auto px-4 pb-4 max-w-4xl">
+        <div className="bg-background/90 backdrop-blur-xl border border-border rounded-full shadow-2xl p-3">
+          <div className="flex items-center justify-between gap-4">
             
-            <div className="md:col-span-3 grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="flex-grow grid grid-cols-2 md:grid-cols-3 gap-2">
                 <Select value={selectedPark} onValueChange={setSelectedPark}>
-                    <SelectTrigger className="h-12 text-base">
+                    <SelectTrigger className="h-12 text-base rounded-full">
                         <Ticket className="mr-2 h-5 w-5 text-muted-foreground" />
                         <SelectValue placeholder="Select Park" />
                     </SelectTrigger>
@@ -85,13 +85,13 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
                     <PopoverTrigger asChild>
                         <Button
                         variant={"outline"}
-                        className="w-full justify-start text-left font-normal h-12 text-base"
+                        className="w-full justify-start text-left font-normal h-12 text-base rounded-full"
                         >
                         <CalendarIcon className="mr-2 h-5 w-5 text-muted-foreground" />
                         {date ? format(date, "MMM dd, yyyy") : <span>Pick a date</span>}
                         </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0 rounded-xl">
+                    <PopoverContent className="w-auto p-0 rounded-xl mb-2">
                         <Calendar
                         mode="single"
                         selected={date}
@@ -107,13 +107,13 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
                         <PopoverTrigger asChild>
                             <Button
                             variant={"outline"}
-                            className="w-full justify-start text-left font-normal h-12 text-base"
+                            className="w-full justify-start text-left font-normal h-12 text-base rounded-full"
                             >
                             <Users className="mr-2 h-5 w-5 text-muted-foreground" />
                             <span>{totalGuests} Guest{totalGuests > 1 ? 's' : ''}</span>
                             </Button>
                         </PopoverTrigger>
-                        <PopoverContent className="w-auto p-4">
+                        <PopoverContent className="w-auto p-4 rounded-xl mb-2">
                            <div className="flex items-center gap-4">
                             <p>Adults: {adults}</p>
                             <p>Children: {children}</p>
@@ -125,8 +125,8 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
                 </div>
             </div>
 
-            <div className="w-full">
-              <Button size="lg" className="h-12 text-base font-bold w-full" onClick={handleBooking}>
+            <div className="flex-shrink-0">
+              <Button size="lg" className="h-12 text-base font-bold rounded-full px-6" onClick={handleBooking}>
                 Book Now
               </Button>
             </div>
