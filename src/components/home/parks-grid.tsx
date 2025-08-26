@@ -27,7 +27,7 @@ const parks = [
   {
     name: 'LEGOLAND® Water Park',
     description: 'Splash into a world of LEGO® adventures',
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-water-park-homepage-thumbnail_2.webp',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/legolandwaterpark.webp',
     logo: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-water-park_5.svg',
     aiHint: 'water park kids'
   },
@@ -44,7 +44,7 @@ export default function ParksGrid() {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
         {parks.map((park) => (
-          <Card key={park.name} className="overflow-hidden group cursor-pointer border-none">
+          <Card key={park.name} className="overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
             <CardContent className="relative p-0 aspect-[3/4] flex flex-col justify-end items-center text-center text-white">
               <Image
                 src={park.image}
