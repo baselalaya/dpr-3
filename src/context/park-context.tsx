@@ -21,7 +21,7 @@ const PARKS_DATA = [
     id: "motiongate",
     name: "Motiongate™ Dubai",
     logo: "/images/motion-gate-white.svg",
-    logoColor: "/images/motion-gate-color.svg",
+    logoColor: "/images/motion-gate-white.svg",
   },
   {
     id: "realmadrid",
