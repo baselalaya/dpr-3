@@ -94,7 +94,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
   const totalGuests = adults + children + seniors;
 
   return (
-      <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/10 backdrop-blur-md">
+      <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-black/20 backdrop-blur-md">
         <CardContent className="p-6">
           <div className="space-y-4">
               <div className="grid grid-cols-7 gap-2">
@@ -103,7 +103,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                         key={park.id}
                         className={cn(
                           "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group",
-                          selectedPark === park.id ? "bg-white/40" : "hover:bg-white/10"
+                          selectedPark === park.id ? "bg-white/40" : "hover:bg-white/20"
                         )}
                         onClick={() => setSelectedPark(park.id)}
                       >
@@ -217,15 +217,15 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                   </div>
               </div>
                <Separator className="bg-white/20"/>
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-black">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-white">
                 <span className="font-bold">More Options:</span>
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
                     {moreOptions.map((option, index) => (
                         <React.Fragment key={option.name}>
-                            <Link href={option.href} className="hover:underline transition-colors hover:text-black/80">
+                            <Link href={option.href} className="hover:underline transition-colors hover:text-white/80">
                                 {option.name}
                             </Link>
-                            {index < moreOptions.length - 1 && <Separator orientation="vertical" className="h-4 w-px bg-black/30" />}
+                            {index < moreOptions.length - 1 && <Separator orientation="vertical" className="h-4 w-px bg-white/30" />}
                         </React.Fragment>
                     ))}
                 </div>
@@ -235,3 +235,5 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
       </Card>
   );
 }
+
+    
