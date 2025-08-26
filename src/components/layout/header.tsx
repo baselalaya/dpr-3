@@ -38,13 +38,13 @@ export default function Header() {
                 <Sun className="h-5 w-5 text-yellow-500" />
                 <span className="font-semibold text-sm text-foreground">Dubai 35°C</span>
             </div>
-             <Button variant="ghost" size="icon">
+             <Button variant="ghost" size="icon" className="transition-transform duration-200 hover:scale-110">
                 <Search className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" className="transition-transform duration-200 hover:scale-110">
                 <ShoppingCart className="h-5 w-5" />
             </Button>
-            <Button variant="ghost">
+            <Button variant="ghost" className="transition-transform duration-200 hover:scale-110">
                 العربية
             </Button>
         </div>
