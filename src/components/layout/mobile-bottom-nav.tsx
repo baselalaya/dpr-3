@@ -64,7 +64,7 @@ export default function MobileBottomNav() {
                   <div className="p-6">
                     <Link href="/" className="mb-8 block">
                         <Image
-                            src="https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/home/logos-v2/dpr-logo-black.svg"
+                            src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/dubaipark_0.svg"
                             width={180}
                             height={40}
                             alt="Dubai Parks and Resorts Logo"

@@ -33,11 +33,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="lg:col-span-1">
              <Image 
-                src="https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/home/logos-v2/dpr-logo-black.svg"
+                src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/dubaipark_0.svg"
                 width={200}
                 height={50}
                 alt="Dubai Parks and Resorts Logo"
-                className="mb-4"
+                className="mb-4 filter-black-to-gray"
              />
             <p className="text-sm">
                 Middle East's Largest Integrated Theme Park Destination.
@@ -75,6 +75,11 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <style jsx>{`
+        .filter-black-to-gray {
+            filter: brightness(0.4) grayscale(1);
+        }
+      `}</style>
     </footer>
   );
 }
