@@ -33,7 +33,7 @@ export default function HotelsPage() {
             <Card className="w-full max-w-4xl shadow-2xl">
                 <CardHeader className="text-center">
                     <CardTitle className="text-3xl font-headline">Find your perfect stay</CardTitle>
-                    <CardDescription>Search for deals on hotels, homes, and much more...</CardDescription>
+                    <CardDescription>Select your dates and number of guests to begin.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-3 border rounded-lg p-2 gap-px bg-border">
@@ -109,7 +109,7 @@ export default function HotelsPage() {
 
                         <Button size="lg" className="h-16 text-lg font-bold rounded-l-none" onClick={handleSearch}>
                             <Search className="mr-2 h-5 w-5" />
-                            Search
+                            Search Hotels
                         </Button>
                     </div>
                 </CardContent>
