@@ -15,18 +15,20 @@ export default function TrexGlamping() {
     offset: ['start end', 'end start'],
   });
 
-  // Morph from card to full-screen: starts later and finishes sooner for impact
-  const scale = useTransform(scrollYProgress, [0.1, 0.4], [0.85, 1]);
-  const borderRadius = useTransform(scrollYProgress, [0.1, 0.3], [24, 0]);
-  const y = useTransform(scrollYProgress, [0.1, 0.4], ["15vh", "0vh"]);
+  // Start scaling up a bit later (at 20% scroll progress) and finish at 50%
+  const scale = useTransform(scrollYProgress, [0.2, 0.5], [0.9, 1]);
+  // Start removing border radius later as well
+  const borderRadius = useTransform(scrollYProgress, [0.2, 0.4], [24, 0]);
+  // Use a negative margin to pull the section up, creating a smoother transition
+  const y = useTransform(scrollYProgress, [0.2, 0.5], ["20vh", "0vh"]);
 
 
   // Background image scaling for a parallax/zoom effect
-  const imageScale = useTransform(scrollYProgress, [0, 0.6], [1.2, 1.5]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1.2, 1.5]);
 
   // Fade in the content after the container has started its transformation
-  const contentOpacity = useTransform(scrollYProgress, [0.3, 0.45], [0, 1]);
-  const contentY = useTransform(scrollYProgress, [0.3, 0.45], ['20px', '0px']);
+  const contentOpacity = useTransform(scrollYProgress, [0.4, 0.55], [0, 1]);
+  const contentY = useTransform(scrollYProgress, [0.4, 0.55], ['20px', '0px']);
 
   return (
     <motion.div 
@@ -83,3 +85,4 @@ export default function TrexGlamping() {
     </motion.div>
   );
 }
+
