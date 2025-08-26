@@ -43,7 +43,7 @@ const PARKS_DATA = [
     {
     id: "riverland",
     name: "Riverland™ Dubai",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/riverland.svg",
+    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-02/riverland-logo.svg",
   },
 ];
 
