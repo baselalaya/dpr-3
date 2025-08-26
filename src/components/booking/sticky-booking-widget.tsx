@@ -35,14 +35,15 @@ const parks = [
 
 type StickyBookingWidgetProps = {
   isVisible: boolean;
+  adults: number;
+  children: number;
+  seniors: number;
+  onGuestsChange: (adults: number, children: number, seniors: number) => void;
 };
 
-export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetProps) {
+export default function StickyBookingWidget({ isVisible, adults, children, seniors, onGuestsChange }: StickyBookingWidgetProps) {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [selectedPark, setSelectedPark] = useState("all");
-  const [adults, setAdults] = useState(1);
-  const [children, setChildren] = useState(0);
-  const [seniors, setSeniors] = useState(0);
 
   const router = useRouter();
 
@@ -112,7 +113,7 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
                             className="w-full justify-start text-left font-normal h-12 text-base rounded-full"
                             >
                             <Users className="mr-2 h-5 w-5 text-muted-foreground" />
-                            <span>{totalGuests} Guest{totalGuests > 1 ? 's' : ''}</span>
+                            <span>{totalGuests} Guest{totalGuests !== 1 ? 's' : ''}</span>
                             </Button>
                         </PopoverTrigger>
                         <PopoverContent className="w-80 rounded-xl mb-2">
@@ -123,9 +124,9 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
                                     <p className="text-sm text-muted-foreground">Ages 12+</p>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setAdults(Math.max(1, adults - 1))}><Minus className="h-4 w-4" /></Button>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(Math.max(1, adults - 1), children, seniors)}><Minus className="h-4 w-4" /></Button>
                                     <span className="text-lg font-bold w-10 text-center">{adults}</span>
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setAdults(adults + 1)}><Plus className="h-4 w-4" /></Button>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(adults + 1, children, seniors)}><Plus className="h-4 w-4" /></Button>
                                 </div>
                             </div>
                              <Separator />
@@ -135,9 +136,9 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
                                     <p className="text-sm text-muted-foreground">Ages 3-11</p>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setChildren(Math.max(0, children - 1))}><Minus className="h-4 w-4" /></Button>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(adults, Math.max(0, children - 1), seniors)}><Minus className="h-4 w-4" /></Button>
                                     <span className="text-lg font-bold w-10 text-center">{children}</span>
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setChildren(children + 1)}><Plus className="h-4 w-4" /></Button>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(adults, children + 1, seniors)}><Plus className="h-4 w-4" /></Button>
                                 </div>
                             </div>
                              <Separator />
@@ -147,9 +148,9 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
                                     <p className="text-sm text-muted-foreground">Ages 60+</p>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setSeniors(Math.max(0, seniors - 1))}><Minus className="h-4 w-4" /></Button>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(adults, children, Math.max(0, seniors - 1))}><Minus className="h-4 w-4" /></Button>
                                     <span className="text-lg font-bold w-10 text-center">{seniors}</span>
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setSeniors(seniors + 1)}><Plus className="h-4 w-4" /></Button>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(adults, children, seniors + 1)}><Plus className="h-4 w-4" /></Button>
                                 </div>
                             </div>
                            </div>

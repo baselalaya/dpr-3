@@ -75,14 +75,14 @@ const moreOptions = [
 ];
 
 type BookingWidgetProps = {
-    adults: number;
-    children: number;
-    seniors: number;
-    onGuestsChange: (adults: number, children: number, seniors: number) => void;
+  adults: number;
+  children: number;
+  seniors: number;
+  onGuestsChange: (adults: number, children: number, seniors: number) => void;
 };
 
 export default function BookingWidget({ adults, children, seniors, onGuestsChange }: BookingWidgetProps) {
-  const [date, setDate] = useState<Date | undefined>(undefined);
+  const [date, setDate] = useState<Date | undefined>(new Date());
   const [selectedPark, setSelectedPark] = useState("all");
   
   const router = useRouter();
@@ -166,7 +166,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                             className="w-full justify-start text-left font-normal h-14 text-base rounded-full bg-black/20 border-white/30 text-white hover:text-white hover:bg-black/30 focus:ring-white"
                             >
                             <Users className="mr-3 ml-1 h-5 w-5" />
-                            <span>{totalGuests} Guest{totalGuests > 1 ? 's' : ''}</span>
+                            <span>{totalGuests} Guest{totalGuests !== 1 ? 's' : ''}</span>
                             </Button>
                         </PopoverTrigger>
                         <PopoverContent className="w-80 rounded-xl">
@@ -225,7 +225,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                             <Link href={option.href} className="hover:underline transition-colors hover:text-black/80">
                                 {option.name}
                             </Link>
-                            {index < moreOptions.length - 1 && <Separator orientation="vertical" className="h-4 w-px bg-white/30" />}
+                            {index < moreOptions.length - 1 && <Separator orientation="vertical" className="h-4 w-px bg-black/30" />}
                         </React.Fragment>
                     ))}
                 </div>
