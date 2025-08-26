@@ -6,7 +6,7 @@ export const HOTEL_DATA = [
     id: 'lapita',
     name: 'Lapita™, Dubai Parks and Resorts',
     description: 'A Polynesian-themed family resort, offering a unique and immersive experience right at the heart of the action. Perfect for families looking to stay close to the parks.',
-    image: 'https://picsum.photos/800/600?random=16',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-thumnail-homepage_0.webp',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/lapita/lapita-logo.svg',
     aiHint: 'tropical resort pool',
     rooms: [
@@ -58,7 +58,7 @@ export const HOTEL_DATA = [
     id: 'rove',
     name: 'Rove At The Park',
     description: 'A vibrant and modern hotel perfect for adventurous travelers looking for a convenient and fun place to stay.',
-    image: 'https://picsum.photos/800/600?random=15',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-thumnail-homepage_0.webp',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/rove/logo/rove-logo-w.svg',
     aiHint: 'modern hotel exterior',
     rooms: [
@@ -82,7 +82,7 @@ export const HOTEL_DATA = [
     id: 'legoland_hotel',
     name: 'LEGOLAND® Hotel',
     description: 'A fully LEGO-themed hotel for the ultimate family adventure. Choose from different themed rooms and enjoy exclusive benefits.',
-    image: 'https://picsum.photos/800/600?random=42',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-thumnail-homepage_0.webp',
     logo: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/LLH-Logo-W.svg',
     aiHint: 'lego themed hotel',
     rooms: [
