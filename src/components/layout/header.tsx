@@ -25,8 +25,13 @@ export default function Header() {
                     alt="Dubai Parks and Resorts Logo"
                 />
             </Link>
-            {!isMobile && <MegaMenu />}
         </div>
+        
+        {!isMobile && (
+          <div className="flex-1 flex justify-center">
+            <MegaMenu />
+          </div>
+        )}
         
         <div className="hidden md:flex items-center gap-4">
             <div className="flex items-center gap-2">
