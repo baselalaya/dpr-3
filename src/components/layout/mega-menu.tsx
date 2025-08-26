@@ -1,4 +1,5 @@
 
+
 "use client"
 
 import * as React from "react"
@@ -73,7 +74,7 @@ export function MegaMenu() {
         
         {/* Tickets & Passes */}
         <NavigationMenuItem>
-          <Link href="/tickets" legacyBehavior={false} passHref>
+          <Link href="/tickets" legacyBehavior passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Tickets & Passes
             </NavigationMenuLink>
@@ -192,3 +193,5 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
+
+    
