@@ -83,18 +83,25 @@ export default function BookingWidget() {
       <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/10 backdrop-blur-md">
         <CardContent className="p-6">
           <div className="space-y-4">
-              <div className="grid grid-cols-7 gap-4">
+              <div className="grid grid-cols-7 gap-2">
                   {parks.map((park) => (
                       <div 
                         key={park.id} 
                         className={cn(
-                          "flex flex-col items-center justify-center p-3 rounded-lg transition-all duration-200 cursor-pointer",
-                          selectedPark === park.id ? "bg-white/20" : "border-transparent hover:bg-white/10"
+                          "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group",
+                          selectedPark === park.id ? "bg-white/25" : "hover:bg-white/10"
                         )}
                         onClick={() => setSelectedPark(park.id)}
                       >
-                          <div className="h-16 flex items-center">
-                            <Image src={park.logo} alt={park.name} width={100} height={50} className="h-12 w-auto object-contain" />
+                          <div className="h-16 w-full flex items-center justify-center bg-white/5 rounded-md p-2 group-hover:bg-white/10 transition-colors">
+                            <Image 
+                              src={park.logo} 
+                              alt={park.name} 
+                              width={100} 
+                              height={50} 
+                              className="h-10 w-auto object-contain"
+                              style={{filter: selectedPark !== park.id ? 'brightness(0) invert(1)' : 'none'}}
+                             />
                           </div>
                       </div>
                   ))}
