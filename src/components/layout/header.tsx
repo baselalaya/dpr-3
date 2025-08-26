@@ -5,7 +5,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ShoppingCart, Sun } from 'lucide-react';
+import { ShoppingCart, Sun, Search } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { MegaMenu } from './mega-menu';
 
@@ -38,6 +38,9 @@ export default function Header() {
                 <Sun className="h-5 w-5 text-yellow-500" />
                 <span className="font-semibold text-sm text-foreground">Dubai 35°C</span>
             </div>
+             <Button variant="ghost" size="icon">
+                <Search className="h-5 w-5" />
+            </Button>
             <Button variant="ghost" size="icon">
                 <ShoppingCart className="h-5 w-5" />
             </Button>
