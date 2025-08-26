@@ -2,10 +2,10 @@ import Image from 'next/image';
 
 export default function HeroSection() {
   return (
-    <section className="relative h-[70vh] min-h-[550px] max-h-[650px] w-full flex items-center justify-center text-white">
+    <section className="relative h-[70vh] min-h-[500px] max-h-[600px] w-full flex items-center justify-center text-white">
       <div className="absolute inset-0 z-0">
         <Image
-          src="https://picsum.photos/1920/1080?random=100"
+          src="https://www.dubaiparksandresorts.com/sites/default/files/2025-08/DPR_HomeDesk_1920x680px.webp"
           alt="Dubai Parks and Resorts"
           fill
           priority
