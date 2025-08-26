@@ -80,14 +80,14 @@ const hotels = [
     title: "Lapita™, Dubai Parks and Resorts",
     href: "/hotels/lapita",
     description: "A Polynesian-themed family resort in the heart of the action.",
-    image: "https://picsum.photos/400/300?random=15",
+    image: "https://picsum.photos/400/300?random=41",
     aiHint: "tropical resort pool"
   },
   {
     title: "LEGOLAND® Hotel",
     href: "/hotels/legoland-hotel",
     description: "A fully LEGO-themed hotel for the ultimate family adventure.",
-    image: "https://picsum.photos/400/300?random=17",
+    image: "https://picsum.photos/400/300?random=42",
     aiHint: "lego hotel room"
     
   },
@@ -95,7 +95,7 @@ const hotels = [
     title: "Rove At The Park",
     href: "/hotels/rove",
     description: "A vibrant and modern hotel for adventurous travelers.",
-    image: "https://picsum.photos/400/300?random=16",
+    image: "https://picsum.photos/400/300?random=43",
     aiHint: "modern hotel exterior"
   },
 ]
