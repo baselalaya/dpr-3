@@ -17,6 +17,8 @@ export default function HotelStepper() {
   const pathname = usePathname();
 
   const getActiveStepIndex = () => {
+    // Find the current step by checking patterns and exact matches.
+    // The `find` method is used to find the first step that matches the current path.
     const activeIndex = steps.findIndex(step => {
       if (step.exact) {
         return pathname === step.href;
@@ -26,6 +28,16 @@ export default function HotelStepper() {
       }
       return false;
     });
+
+    // If no active step is found, check if we are on a more specific page
+    // that implies completion of a previous step. This handles cases where
+    // a later step's page is loaded directly.
+    if (activeIndex === -1) {
+        if (pathname.startsWith('/hotels/guest-details')) return 3;
+        if (/^\/hotels\/(?!search)[^/]+$/.test(pathname)) return 2;
+        if (pathname.startsWith('/hotels/search')) return 1;
+    }
+    
     return activeIndex;
   }
   
@@ -35,7 +47,7 @@ export default function HotelStepper() {
     <nav aria-label="Progress">
       <ol role="list" className="grid" style={{ gridTemplateColumns: `repeat(${steps.length}, 1fr)`}}>
         {steps.map((step, stepIdx) => {
-           const isCompleted = stepIdx < activeStepIndex;
+           const isCompleted = activeStepIndex > -1 && stepIdx < activeStepIndex;
            const isCurrent = stepIdx === activeStepIndex;
 
            return (
@@ -69,7 +81,7 @@ export default function HotelStepper() {
                  <p className={cn(
                     "text-xs sm:text-sm font-medium text-center",
                     isCurrent ? 'font-semibold text-primary' : 'text-gray-500',
-                    isCompleted ? 'text-foreground' : ''
+                    isCompleted ? 'text-foreground' : 'text-gray-500'
                  )}>
                     {step.name}
                 </p>
