@@ -14,17 +14,13 @@ export default function BookingLayout({
     <BookingProvider>
         <div className="container mx-auto px-4 py-8 md:py-12">
             <Stepper />
-            <div className="mt-8 md:mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-                <div className="lg:col-span-2">
+            <div className="mt-8 md:mt-12">
+                <div className="pb-24">
                     {children}
-                </div>
-                <div className="lg:col-span-1">
-                    <div className="sticky top-24">
-                       <BookingSummary />
-                    </div>
                 </div>
             </div>
         </div>
+        <BookingSummary />
     </BookingProvider>
   );
 }

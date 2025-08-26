@@ -34,10 +34,15 @@ export default function AddOnsPage() {
   return (
     <>
       <div className="space-y-6">
-        <h2 className="text-2xl font-headline font-bold">Enhance Your Visit</h2>
-        <p className="text-muted-foreground">
-            Add these optional extras to make your day even more memorable.
-        </p>
+        <div>
+            <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
+                Back to tickets
+            </Button>
+            <h2 className="text-2xl font-headline font-bold">Enhance Your Visit</h2>
+            <p className="text-muted-foreground">
+                Add these optional extras to make your day even more memorable.
+            </p>
+        </div>
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {addOns.map(addOn => (
             <Card key={addOn.id} className={cn("overflow-hidden transition-all", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
@@ -68,15 +73,6 @@ export default function AddOnsPage() {
           ))}
         </div>
       </div>
-       <div className="mt-8 flex justify-between items-center">
-            <Button variant="outline" onClick={() => router.back()}>
-                Back
-            </Button>
-            <Button size="lg" onClick={handleContinue}>
-                Continue
-                <Sparkles className="ml-2 h-4 w-4" />
-            </Button>
-        </div>
         <HotelPromptDialog isOpen={showHotelDialog} onClose={onHotelDialogClose} />
     </>
   );

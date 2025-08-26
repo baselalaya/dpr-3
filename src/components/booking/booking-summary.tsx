@@ -1,118 +1,67 @@
 
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
 import { useBooking } from "@/context/booking-context";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Button } from "../ui/button";
-import { Input } from "../ui/input";
-import { Ticket, PlusCircle } from "lucide-react";
+import { Ticket, Users, Sparkles, ChevronRight, CreditCard } from "lucide-react";
 
 export default function BookingSummary() {
-  const {
-    selectedTicket,
-    adults,
-    children,
-    selectedAddOns,
-    ticketTotal,
-    addOnsTotal,
-    vat,
-    total,
-  } = useBooking();
-
-  const hasAddOns = Object.values(selectedAddOns).some(
-    (addOn) => addOn.quantity > 0
-  );
+  const { total, adults, children } = useBooking();
+  const router = useRouter();
+  const pathname = usePathname();
 
   const totalGuests = adults + children;
 
+  const handleNextStep = () => {
+    if (pathname.includes('/tickets')) {
+      router.push('/add-ons');
+    } else if (pathname.includes('/add-ons')) {
+      router.push('/guest-details');
+    } else if (pathname.includes('/guest-details')) {
+      // This button is handled by the form, but as a fallback:
+      console.log("Submit guest details form to pay");
+    }
+  };
+
+  const getButtonText = () => {
+    if (pathname.includes('/tickets')) return "Select Add-ons";
+    if (pathname.includes('/add-ons')) return "Enter Guest Details";
+    if (pathname.includes('/guest-details')) return "Proceed to Payment";
+    return "Continue";
+  }
+  
+  const getButtonIcon = () => {
+    if (pathname.includes('/tickets')) return <Sparkles className="ml-2 h-4 w-4" />;
+    if (pathname.includes('/add-ons')) return <Users className="ml-2 h-4 w-4" />;
+    if (pathname.includes('/guest-details')) return <CreditCard className="ml-2 h-4 w-4" />;
+    return <ChevronRight className="ml-2 h-4 w-4" />;
+  }
+
+  if (total === 0) return null;
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-headline">Summary</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        {selectedTicket && totalGuests > 0 && (
-          <div className="space-y-2">
-            <h3 className="font-semibold text-muted-foreground text-sm">
-              Your Tickets
-            </h3>
-            <div className="flex items-start justify-between bg-muted/50 p-3 rounded-lg">
-              <div className="text-sm">
-                <p className="font-semibold text-foreground">
-                  {selectedTicket.title}
-                </p>
-                <p className="text-muted-foreground mt-1">
-                  {adults > 0 && `${adults} Adult${adults > 1 ? "s" : ""}`}
-                  {adults > 0 && children > 0 && ", "}
-                  {children > 0 &&
-                    `${children} Child${children > 1 ? "ren" : ""}`}
-                </p>
-              </div>
-              <p className="font-bold text-sm">
-                AED {ticketTotal.toFixed(2)}
-              </p>
-            </div>
-          </div>
-        )}
-
-        {hasAddOns && (
-          <div className="space-y-2">
-            <h3 className="font-semibold text-muted-foreground text-sm">
-              Your Add-ons
-            </h3>
-            {Object.values(selectedAddOns)
-              .filter((addOn) => addOn.quantity > 0)
-              .map((addOn) => (
-                <div
-                  key={addOn.id}
-                  className="flex items-center justify-between bg-muted/50 p-3 rounded-lg"
-                >
-                  <div className="text-sm">
-                    <p className="font-semibold text-foreground">
-                      {addOn.title}
-                    </p>
-                    <p className="text-muted-foreground mt-1">
-                      {addOn.quantity} Pass{addOn.quantity > 1 ? "es" : ""}
-                    </p>
-                  </div>
-                  <p className="font-bold text-sm">
-                    AED {(addOn.price * addOn.quantity).toFixed(2)}
-                  </p>
+    <div className="fixed bottom-0 left-0 right-0 z-50">
+        <div className="container mx-auto px-4 pb-4">
+             <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-4">
+                <div className="flex items-center justify-between gap-4">
+                    <div className="flex-grow md:flex-grow-0">
+                        <p className="text-sm text-muted-foreground">{totalGuests} Guest{totalGuests > 1 ? 's' : ''}</p>
+                        <p className="text-xl font-bold font-headline text-primary">
+                            AED {total.toFixed(2)}
+                        </p>
+                    </div>
+                     <div className="hidden md:flex flex-col text-right">
+                         <p className="text-sm font-semibold">Total Amount</p>
+                         <p className="text-xs text-muted-foreground">Incl. VAT</p>
+                     </div>
+                    <Button size="lg" className="h-12 text-base font-bold px-8" onClick={handleNextStep} disabled={pathname.includes('/guest-details')}>
+                        {getButtonText()}
+                        {getButtonIcon()}
+                    </Button>
                 </div>
-              ))}
-          </div>
-        )}
-
-        {(ticketTotal > 0 || addOnsTotal > 0) && <Separator />}
-        
-        <div className="space-y-4">
-            <h3 className="font-semibold text-muted-foreground text-sm">Your Promocode</h3>
-                <div className="flex gap-2">
-                <Input placeholder="Gift or promo code" />
-                <Button variant="secondary">Apply</Button>
             </div>
         </div>
-
-        <Separator />
-
-        <div className="space-y-1 text-sm">
-          <div className="flex justify-between">
-            <p className="text-muted-foreground">Subtotal</p>
-            <p className="font-semibold">
-              AED {(ticketTotal + addOnsTotal).toFixed(2)}
-            </p>
-          </div>
-          <div className="flex justify-between">
-            <p className="text-muted-foreground">VAT (5%)</p>
-            <p className="font-semibold">AED {vat.toFixed(2)}</p>
-          </div>
-          <div className="flex justify-between text-lg font-bold text-primary pt-2">
-            <p>Total</p>
-            <p>AED {total.toFixed(2)}</p>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+    </div>
   );
 }

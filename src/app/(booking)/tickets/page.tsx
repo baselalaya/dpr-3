@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { Check, Plus, Minus, Ticket as TicketIcon } from 'lucide-react';
+import { Check, Plus, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { useBooking } from '@/context/booking-context';
@@ -28,10 +28,6 @@ export default function SelectTicketsPage() {
       setSelectedTicket(ticket);
     }
   };
-  
-  const handleContinue = () => {
-      router.push('/add-ons');
-  }
 
   // Set a default ticket on initial load
   useEffect(() => {
@@ -117,13 +113,6 @@ export default function SelectTicketsPage() {
             </div>
         </CardContent>
       </Card>
-
-      <div className="flex justify-end">
-        <Button size="lg" onClick={handleContinue} disabled={!selectedTicket}>
-          Continue
-          <TicketIcon className="ml-2 h-4 w-4" />
-        </Button>
-      </div>
     </div>
   );
 }
