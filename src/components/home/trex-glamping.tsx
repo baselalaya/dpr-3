@@ -15,12 +15,12 @@ export default function TrexGlamping() {
     offset: ['start end', 'end start'],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 0.4], [1, 1.25]);
+  const imageScale = useTransform(scrollYProgress, [0, 0.45], [1.1, 1.3]);
   const cardScale = useTransform(scrollYProgress, [0.5, 1], [1, 0.8]);
-  const borderRadius = useTransform(scrollYProgress, [0, 0.2], [24, 0]);
-  const opacity = useTransform(scrollYProgress, [0.8, 1], [1, 0]);
-  const contentOpacity = useTransform(scrollYProgress, [0.1, 0.3], [0, 1]);
-  const contentY = useTransform(scrollYProgress, [0.1, 0.3], ['20px', '0px']);
+  const borderRadius = useTransform(scrollYProgress, [0.15, 0.25], [24, 0]);
+  const opacity = useTransform(scrollYProgress, [0.9, 1], [1, 0]);
+  const contentOpacity = useTransform(scrollYProgress, [0.25, 0.4], [0, 1]);
+  const contentY = useTransform(scrollYProgress, [0.25, 0.4], ['30px', '0px']);
 
   return (
     <motion.div 
@@ -34,7 +34,7 @@ export default function TrexGlamping() {
       >
         <motion.div
           className="absolute inset-0"
-          style={{ scale }}
+          style={{ scale: imageScale }}
         >
           <Image
             src="https://dpruat.prod.acquia-sites.com/sites/default/files/banner_2.jpg"
