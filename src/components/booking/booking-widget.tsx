@@ -34,22 +34,32 @@ const parks = [
   {
     id: "motiongate",
     name: "Motiongate™ Dubai",
-    logo: "https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/motiongate-dubai/logo/mg-logo-color-small.svg",
+    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-05/motiongate.png",
   },
   {
     id: "realmadrid",
     name: "Real Madrid World",
-    logo: "https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/real-madrid-world/logo/rmw-logo-v-small.svg",
+    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/realmadrid_0.svg",
   },
   {
     id: "legoland",
     name: "LEGOLAND® Dubai",
-    logo: "https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/legoland-dubai/logos/ll-logo-small.svg",
+    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-dubai-park_0.svg",
   },
   {
     id: "legoland_water",
     name: "LEGOLAND® Water Park",
-    logo: "https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/legoland-water-park/logos/llwp-logo-small.svg",
+    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-water-park_5.svg",
+  },
+    {
+    id: "neongalaxy",
+    name: "Neon Galaxy",
+    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-05/neon-gallaxy.svg",
+  },
+    {
+    id: "riverland",
+    name: "Riverland™ Dubai",
+    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/riverland.svg",
   },
 ];
 
@@ -73,7 +83,7 @@ export default function BookingWidget() {
       <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/10 backdrop-blur-md">
         <CardContent className="p-6">
           <div className="space-y-4">
-              <div className="grid grid-cols-5 gap-4">
+              <div className="grid grid-cols-7 gap-4">
                   {parks.map((park) => (
                       <div 
                         key={park.id} 
