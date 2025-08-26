@@ -48,10 +48,7 @@ export default function Home() {
         <ParksGrid />
       </div>
       
-      {/* Container for the parallax scroll effect */}
-      <div className="h-[150vh]">
-        <TrexGlamping />
-      </div>
+      <TrexGlamping />
 
       <div className="container mx-auto px-4 space-y-16 md:space-y-24 my-16 md:my-24">
         <StatsStrip />
