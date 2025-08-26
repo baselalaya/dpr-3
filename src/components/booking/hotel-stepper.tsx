@@ -7,18 +7,20 @@ import { Search, BedDouble, KeyRound, User, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 
 const steps = [
-  { name: 'Search', href: '/hotels', icon: Search, exact: true },
-  { name: 'Choose Hotel', href: '/hotels/search', icon: BedDouble, exact: true },
-  { name: 'Select Room', href: '/hotels/[hotelId]', icon: KeyRound, exact: false },
-  { name: 'Guest Details', href: '/hotels/guest-details', icon: User, exact: true },
+  { name: 'Search', href: '/hotels', icon: Search },
+  { name: 'Choose Hotel', href: '/hotels/search', icon: BedDouble },
+  { name: 'Select Room', href: '/hotels/[hotelId]', icon: KeyRound },
+  { name: 'Guest Details', href: '/hotels/guest-details', icon: User },
 ];
 
 export default function HotelStepper() {
   const pathname = usePathname();
 
   const getActiveStepIndex = () => {
+    // This logic needs to be precise to handle dynamic routes
     if (pathname === '/hotels') return 0;
     if (pathname === '/hotels/search') return 1;
+    // Check for hotel detail pages, avoiding other sub-routes
     if (pathname.startsWith('/hotels/') && !pathname.includes('/search') && !pathname.includes('/guest-details')) return 2;
     if (pathname === '/hotels/guest-details') return 3;
     return -1;
@@ -26,12 +28,17 @@ export default function HotelStepper() {
   
   const activeStepIndex = getActiveStepIndex();
 
+  const isStepCompleted = (stepIndex: number) => stepIndex < activeStepIndex;
+  const isCurrentStep = (stepIndex: number) => stepIndex === activeStepIndex;
+
   return (
     <nav aria-label="Progress">
       <ol role="list" className="flex items-center">
         {steps.map((step, stepIdx) => {
-           const completed = stepIdx < activeStepIndex;
-           const current = stepIdx === activeStepIndex;
+           const completed = isStepCompleted(stepIdx);
+           const current = isCurrentStep(stepIdx);
+           
+           const href = step.name === 'Select Room' ? '#' : step.href;
 
            return (
             <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'pr-8 sm:pr-20 flex-1' : '')}>
@@ -40,7 +47,7 @@ export default function HotelStepper() {
                     <div className="absolute inset-0 flex items-center" aria-hidden="true">
                     <div className="h-0.5 w-full bg-primary" />
                     </div>
-                    <Link href={step.href} className="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary hover:bg-primary/90">
+                    <Link href={href} className="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary hover:bg-primary/90">
                         <CheckCircle className="h-5 w-5 text-white" aria-hidden="true" />
                         <span className="sr-only">{step.name}</span>
                     </Link>
