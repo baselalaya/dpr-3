@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select"
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const moreOptions = [
     { name: "Annual Pass", href: "#" },
@@ -56,29 +57,41 @@ export default function BookingWidget() {
       <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
         <CardContent className="p-6">
           <div className="space-y-4">
-              <div className="grid grid-cols-7 gap-2">
-                  {displayParks.map((park) => (
-                      <div
-                        key={park.id}
-                        className={cn(
-                          "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group",
-                          selectedPark.id === park.id || (selectedPark.id === 'dpr' && park.id === 'all') ? "bg-white/80" : "hover:bg-white/40"
-                        )}
-                        onClick={() => handleParkSelection(park.id)}
-                      >
-                          <div className={cn("h-16 w-full flex items-center justify-center rounded-md p-2 group-hover:bg-white/20 transition-colors", selectedPark.id === park.id || (selectedPark.id === 'dpr' && park.id === 'all') ? 'bg-white/50' : 'bg-black/10')}>
-                            <Image
-                              src={park.logoColor}
-                              alt={park.name}
-                              width={100}
-                              height={50}
-                              className="h-10 w-auto object-contain"
-                             />
-                          </div>
-                      </div>
-                  ))}
-              </div>
-                <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+              <Carousel
+                opts={{
+                    align: "start",
+                    dragFree: true,
+                }}
+                className="w-full"
+                >
+                <CarouselContent className="-ml-2">
+                    {displayParks.map((park) => (
+                    <CarouselItem key={park.id} className="basis-1/5 md:basis-1/6 lg:basis-1/7 pl-2">
+                        <div
+                            className={cn(
+                            "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group h-full",
+                            selectedPark.id === park.id || (selectedPark.id === 'dpr' && park.id === 'all') ? "bg-white/80" : "hover:bg-white/40"
+                            )}
+                            onClick={() => handleParkSelection(park.id)}
+                        >
+                            <div className={cn("h-20 w-full flex items-center justify-center rounded-md p-2 group-hover:bg-white/20 transition-colors", selectedPark.id === park.id || (selectedPark.id === 'dpr' && park.id === 'all') ? 'bg-white/50' : 'bg-black/10')}>
+                                <Image
+                                src={park.logoColor}
+                                alt={park.name}
+                                width={120}
+                                height={60}
+                                className="h-12 w-auto object-contain"
+                                />
+                            </div>
+                        </div>
+                    </CarouselItem>
+                    ))}
+                </CarouselContent>
+                <CarouselPrevious className="hidden md:flex -left-4" />
+                <CarouselNext className="hidden md:flex -right-4" />
+                </Carousel>
+
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center pt-4">
                   <div className="md:col-span-2">
                        <Select value={selectedPark.id === 'dpr' ? 'all' : selectedPark.id} onValueChange={handleParkSelection}>
                         <SelectTrigger className="h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground placeholder:text-foreground/80 focus:ring-primary-foreground hover:bg-white/90 hover:text-foreground">
