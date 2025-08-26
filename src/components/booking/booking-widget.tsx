@@ -97,8 +97,8 @@ export default function BookingWidget() {
           <div className="space-y-4">
               <div className="grid grid-cols-7 gap-2">
                   {parks.map((park) => (
-                      <div 
-                        key={park.id} 
+                      <div
+                        key={park.id}
                         className={cn(
                           "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group",
                           selectedPark === park.id ? "bg-white/25" : "hover:bg-white/10"
@@ -106,11 +106,11 @@ export default function BookingWidget() {
                         onClick={() => setSelectedPark(park.id)}
                       >
                           <div className="h-16 w-full flex items-center justify-center bg-white/10 rounded-md p-2 group-hover:bg-white/15 transition-colors">
-                            <Image 
-                              src={park.logo} 
-                              alt={park.name} 
-                              width={100} 
-                              height={50} 
+                            <Image
+                              src={park.logo}
+                              alt={park.name}
+                              width={100}
+                              height={50}
                               className="h-10 w-auto object-contain"
                               style={{filter: selectedPark !== park.id && park.id !== 'all' ? 'brightness(0) invert(1)' : 'none'}}
                              />
@@ -120,7 +120,7 @@ export default function BookingWidget() {
               </div>
                 <div className="grid grid-cols-1 md:grid-cols-10 gap-4 items-center">
                   <div className="md:col-span-3">
-                       <Select value={selectedPark} onValuechange={setSelectedPark}>
+                       <Select value={selectedPark} onValueChange={setSelectedPark}>
                         <SelectTrigger className="h-14 text-base rounded-full bg-black/20 border-white/30 text-white placeholder:text-white/80 focus:ring-white">
                             <SelectValue placeholder="Select a park" />
                         </SelectTrigger>
