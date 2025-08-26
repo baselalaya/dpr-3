@@ -5,28 +5,28 @@ const parks = [
   {
     name: 'Motiongate™ Dubai',
     description: 'Experience Hollywood like never before',
-    image: 'https://picsum.photos/400/500?random=1',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/motiongate-homepage-thumbnail_0.webp',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/motiongate-dubai/logo/mg-logo-color-small.svg',
     aiHint: 'movie theme park'
   },
   {
     name: 'Real Madrid World',
     description: 'The world\'s first Real Madrid themed park',
-    image: 'https://picsum.photos/400/500?random=2',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2025-07/314x313%20-%20RMW-Thumbnail-HP.webp',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/real-madrid-world/logo/rmw-logo-v-small.svg',
     aiHint: 'football stadium night'
   },
   {
     name: 'LEGOLAND® Dubai',
     description: 'Build your way through non-stop interactive fun',
-    image: 'https://picsum.photos/400/500?random=3',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/legolanddubai.webp',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/legoland-dubai/logos/ll-logo-small.svg',
     aiHint: 'lego world'
   },
   {
     name: 'LEGOLAND® Water Park',
     description: 'Splash into a world of LEGO® adventures',
-    image: 'https://picsum.photos/400/500?random=4',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-water-park-homepage-thumbnail_2.webp',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/legoland-water-park/logos/llwp-logo-small.svg',
     aiHint: 'water park kids'
   },
