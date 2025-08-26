@@ -73,7 +73,7 @@ export function MegaMenu() {
         
         {/* Tickets & Passes */}
         <NavigationMenuItem>
-          <Link href="/tickets" legacyBehavior passHref>
+          <Link href="/tickets" legacyBehavior={false} passHref>
             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
               Tickets & Passes
             </NavigationMenuLink>
@@ -159,11 +159,12 @@ export function MegaMenu() {
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
   React.ComponentPropsWithoutRef<"a"> & { image?: string; aiHint?: string, icon?: React.ElementType }
->(({ className, title, children, image, aiHint, icon: Icon, ...props }, ref) => {
+>(({ className, title, children, image, aiHint, icon: Icon, href, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
-        <a
+        <Link
+          href={href || '#'}
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground group",
@@ -185,7 +186,7 @@ const ListItem = React.forwardRef<
                     </p>
                 </div>
             </div>
-        </a>
+        </Link>
       </NavigationMenuLink>
     </li>
   )
