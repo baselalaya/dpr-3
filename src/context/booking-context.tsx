@@ -96,7 +96,7 @@ interface BookingContextType {
     total: number;
 
     // Actions
-    setSelectedTicket: (ticket: Ticket) => void;
+    setSelectedTicket: (ticket: Ticket | null) => void;
     setGuests: (adults: number, children: number) => void;
     updateAddOnQuantity: (id: string, quantity: number) => void;
     resetBooking: () => void;
@@ -108,7 +108,7 @@ const BookingContext = createContext<BookingContextType | undefined>(undefined);
 
 // --- Provider ---
 
-export function BookingProvider({ children }: { children: ReactNode }) {
+export function BookingProvider({ children: providerChildren }: { children: ReactNode }) {
     const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
     const [adults, setAdults] = useState(1);
     const [children, setChildren] = useState(0);
@@ -177,7 +177,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
     return (
         <BookingContext.Provider value={value}>
-            {children}
+            {providerChildren}
         </BookingContext.Provider>
     );
 }

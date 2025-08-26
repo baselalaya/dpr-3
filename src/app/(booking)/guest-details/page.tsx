@@ -45,7 +45,7 @@ export default function GuestDetailsPage() {
   };
 
   return (
-    <div>
+    <>
         <h2 className="text-2xl font-headline font-bold mb-2">Book as a Guest</h2>
         <p className="text-muted-foreground mb-6">Almost there! Just a few more details to complete your booking.</p>
         <Card>
@@ -189,6 +189,6 @@ export default function GuestDetailsPage() {
             </Form>
             </CardContent>
         </Card>
-    </div>
+    </>
   );
 }
