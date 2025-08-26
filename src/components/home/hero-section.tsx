@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 export default function HeroSection() {
   return (
-    <section className="relative h-[80vh] min-h-[600px] max-h-[800px] w-full flex items-center justify-center text-white">
+    <section className="relative h-[70vh] min-h-[550px] max-h-[650px] w-full flex items-center justify-center text-white">
       <div className="absolute inset-0 z-0">
         <Image
           src="https://picsum.photos/1920/1080?random=100"
@@ -14,7 +14,7 @@ export default function HeroSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
       </div>
-      <div className="relative z-10 container mx-auto px-4 text-center flex flex-col items-center justify-end h-full pb-48 md:pb-52">
+      <div className="relative z-10 container mx-auto px-4 text-center flex flex-col items-center justify-end h-full pb-40 md:pb-48">
         <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold font-headline drop-shadow-[0_5px_15px_rgba(0,0,0,0.4)] leading-tight">
           Experience <span className="text-secondary">Amazing</span>
         </h1>
