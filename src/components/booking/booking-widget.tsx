@@ -144,7 +144,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                               )}
                               >
                               <CalendarIcon className="mr-3 ml-1 h-5 w-5" />
-                              {date ? format(date, "PPP") : <span>Pick a date</span>}
+                              {date ? format(date, "MMM dd, yyyy") : <span>Pick a date</span>}
                               </Button>
                           </PopoverTrigger>
                           <PopoverContent className="w-auto p-0 rounded-xl">
