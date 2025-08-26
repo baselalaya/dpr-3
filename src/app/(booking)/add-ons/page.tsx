@@ -10,42 +10,14 @@ import { Check, Plus, Minus, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import HotelPromptDialog from '@/components/booking/hotel-prompt-dialog';
-
-const addOns = [
-  {
-    id: 'qfast',
-    title: 'Q-Fast',
-    description: 'Skip the regular queues on your favorite rides!',
-    details: 'This pass is valid at MOTIONGATE™ Dubai, LEGOLAND® Dubai and Real Madrid World. Not valid at LEGOLAND® Water Park.',
-    price: 150,
-    image: 'https://picsum.photos/id/10/200/150',
-    aiHint: 'fast roller coaster',
-  },
-  {
-    id: 'meal_voucher',
-    title: 'Meal Voucher',
-    description: 'Enjoy a meal at selected restaurants.',
-    details: 'Choose from a variety of cuisines across the parks. See list of participating outlets upon arrival.',
-    price: 50,
-    image: 'https://picsum.photos/id/23/200/150',
-    aiHint: 'restaurant buffet',
-  },
-];
+import { useBooking } from '@/context/booking-context';
 
 export default function AddOnsPage() {
   const router = useRouter();
-  const [selectedAddOns, setSelectedAddOns] = useState<Record<string, number>>({
-    qfast: 0,
-    meal_voucher: 0,
-  });
+  const { addOns, selectedAddOns, updateAddOnQuantity } = useBooking();
   const [showHotelDialog, setShowHotelDialog] = useState(false);
 
-  const handleAddOnChange = (id: string, quantity: number) => {
-    setSelectedAddOns(prev => ({ ...prev, [id]: Math.max(0, quantity) }));
-  };
-
   const handleContinue = () => {
-    // In a real app, you'd save the state here
     setShowHotelDialog(true);
   };
   
@@ -66,14 +38,14 @@ export default function AddOnsPage() {
         <p className="text-muted-foreground">
             Add these optional extras to make your day even more memorable.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {addOns.map(addOn => (
-            <Card key={addOn.id} className={cn("overflow-hidden transition-all", selectedAddOns[addOn.id] > 0 ? "border-primary ring-2 ring-primary" : "")}>
-              <div className="flex flex-col md:flex-row">
-                 <div className="md:w-1/3 relative">
-                     <Image src={addOn.image} alt={addOn.title} width={200} height={150} className="w-full h-full object-cover" data-ai-hint={addOn.aiHint} />
+            <Card key={addOn.id} className={cn("overflow-hidden transition-all", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
+              <div className="flex flex-col sm:flex-row">
+                 <div className="sm:w-1/3 relative h-40 sm:h-auto">
+                     <Image src={addOn.image} alt={addOn.title} fill className="w-full h-full object-cover" data-ai-hint={addOn.aiHint} />
                  </div>
-                 <div className="md:w-2/3">
+                 <div className="sm:w-2/3">
                     <CardHeader>
                         <CardTitle className="font-headline text-xl">{addOn.title}</CardTitle>
                         <CardDescription>{addOn.description}</CardDescription>
@@ -84,9 +56,9 @@ export default function AddOnsPage() {
                         <div className="flex items-center justify-between">
                         <p className="text-lg font-bold">AED {addOn.price.toFixed(2)}</p>
                         <div className="flex items-center gap-2">
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => handleAddOnChange(addOn.id, selectedAddOns[addOn.id] - 1)}><Minus className="h-4 w-4" /></Button>
-                            <span className="text-lg font-bold w-10 text-center">{selectedAddOns[addOn.id]}</span>
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => handleAddOnChange(addOn.id, selectedAddOns[addOn.id] + 1)}><Plus className="h-4 w-4" /></Button>
+                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateAddOnQuantity(addOn.id, (selectedAddOns[addOn.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
+                            <span className="text-lg font-bold w-10 text-center">{selectedAddOns[addOn.id]?.quantity || 0}</span>
+                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateAddOnQuantity(addOn.id, (selectedAddOns[addOn.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
                         </div>
                         </div>
                     </CardContent>

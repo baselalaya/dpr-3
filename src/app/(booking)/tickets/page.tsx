@@ -1,58 +1,44 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Check, Plus, Minus, Ticket as TicketIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
-
-const tickets = [
-  {
-    id: '1_day_1_park',
-    title: '1-Day, 1-Park Pass',
-    description: 'Choose one park and enjoy a full day of fun.',
-    price: 299,
-    features: ['Access to one park of your choice', 'All rides and attractions included', 'Free for children under 3'],
-    popular: true,
-  },
-  {
-    id: '1_day_2_parks',
-    title: '1-Day, 2-Park Pass',
-    description: 'Double the fun! Visit two parks in one day.',
-    price: 399,
-    features: ['Access to two parks of your choice', 'Hop between parks on the same day', 'Best value for a full day'],
-    popular: false,
-  },
-  {
-    id: '1_day_all_parks',
-    title: '1-Day, All-Parks Pass',
-    description: 'The ultimate experience! Access all our theme parks.',
-    price: 499,
-    features: ['Access to all theme parks', 'MOTIONGATE™, Real Madrid World & LEGOLAND®', 'Excludes LEGOLAND® Water Park'],
-    popular: false,
-  },
-];
+import { useBooking } from '@/context/booking-context';
 
 export default function SelectTicketsPage() {
   const router = useRouter();
-  const [selectedTicket, setSelectedTicket] = useState<string | null>('1_day_1_park');
-  const [adults, setAdults] = useState(1);
-  const [children, setChildren] = useState(0);
+  const {
+    tickets,
+    selectedTicket,
+    setSelectedTicket,
+    adults,
+    children,
+    setGuests,
+  } = useBooking();
 
   const handleTicketSelection = (id: string) => {
-    setSelectedTicket(id);
+    const ticket = tickets.find(t => t.id === id);
+    if (ticket) {
+      setSelectedTicket(ticket);
+    }
   };
   
   const handleContinue = () => {
-      // In a real app, you'd save this state (ticket choice, guests)
-      // to a global state manager (Context, Redux, Zustand)
       router.push('/add-ons');
   }
+
+  // Set a default ticket on initial load
+  useEffect(() => {
+    if (!selectedTicket && tickets.length > 0) {
+      setSelectedTicket(tickets.find(t => t.popular) || tickets[0]);
+    }
+  }, [selectedTicket, tickets, setSelectedTicket]);
 
   return (
     <div className="space-y-8">
@@ -63,14 +49,14 @@ export default function SelectTicketsPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {tickets.map(ticket => (
           <Card
             key={ticket.id}
             onClick={() => handleTicketSelection(ticket.id)}
             className={cn(
               'flex flex-col cursor-pointer transition-all duration-200 ease-in-out hover:shadow-lg',
-              selectedTicket === ticket.id ? 'border-primary ring-2 ring-primary' : 'border-border'
+              selectedTicket?.id === ticket.id ? 'border-primary ring-2 ring-primary' : 'border-border'
             )}
           >
              {ticket.popular && <Badge className="absolute -top-3 right-4 z-10">Most Popular</Badge>}
@@ -93,15 +79,15 @@ export default function SelectTicketsPage() {
               </ul>
             </CardContent>
             <CardFooter>
-                 <Button variant={selectedTicket === ticket.id ? "default" : "outline"} className="w-full">
-                    {selectedTicket === ticket.id ? 'Selected' : 'Select'}
+                 <Button variant={selectedTicket?.id === ticket.id ? "default" : "outline"} className="w-full">
+                    {selectedTicket?.id === ticket.id ? 'Selected' : 'Select'}
                 </Button>
             </CardFooter>
           </Card>
         ))}
       </div>
       
-      <Card className="w-full max-w-2xl mx-auto">
+      <Card className="w-full">
         <CardHeader>
             <CardTitle className="font-headline">How Many Guests?</CardTitle>
         </CardHeader>
@@ -112,9 +98,9 @@ export default function SelectTicketsPage() {
                     <p className="text-sm text-muted-foreground">Ages 12+</p>
                 </div>
                 <div className="flex items-center gap-2">
-                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setAdults(Math.max(1, adults - 1))}><Minus className="h-4 w-4" /></Button>
+                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setGuests(Math.max(1, adults - 1), children)}><Minus className="h-4 w-4" /></Button>
                     <span className="text-lg font-bold w-10 text-center">{adults}</span>
-                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setAdults(adults + 1)}><Plus className="h-4 w-4" /></Button>
+                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setGuests(adults + 1, children)}><Plus className="h-4 w-4" /></Button>
                 </div>
             </div>
             <Separator />
@@ -124,9 +110,9 @@ export default function SelectTicketsPage() {
                     <p className="text-sm text-muted-foreground">Ages 3-11</p>
                 </div>
                 <div className="flex items-center gap-2">
-                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setChildren(Math.max(0, children - 1))}><Minus className="h-4 w-4" /></Button>
+                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setGuests(adults, Math.max(0, children - 1))}><Minus className="h-4 w-4" /></Button>
                     <span className="text-lg font-bold w-10 text-center">{children}</span>
-                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setChildren(children + 1)}><Plus className="h-4 w-4" /></Button>
+                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setGuests(adults, children + 1)}><Plus className="h-4 w-4" /></Button>
                 </div>
             </div>
         </CardContent>

@@ -12,8 +12,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Separator } from '@/components/ui/separator';
-import { Minus, Plus, CreditCard } from 'lucide-react';
+import { CreditCard } from 'lucide-react';
 import Image from 'next/image';
 
 const guestDetailsSchema = z.object({
@@ -41,123 +40,123 @@ export default function GuestDetailsPage() {
 
   const onSubmit = (data: GuestDetailsForm) => {
     console.log(data);
+    // Here you would typically process the payment
     router.push('/confirmation');
   };
 
   return (
-    <div className="grid md:grid-cols-3 gap-8">
-      <div className="md:col-span-2">
+    <div>
         <h2 className="text-2xl font-headline font-bold mb-2">Book as a Guest</h2>
         <p className="text-muted-foreground mb-6">Almost there! Just a few more details to complete your booking.</p>
         <Card>
-          <CardHeader>
+            <CardHeader>
             <CardTitle className="font-headline text-xl">Enter Your Details</CardTitle>
-          </CardHeader>
-          <CardContent>
+            </CardHeader>
+            <CardContent>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-6">
-                  <FormField
+                    <FormField
                     control={form.control}
                     name="firstName"
                     render={({ field }) => (
-                      <FormItem>
+                        <FormItem>
                         <FormLabel>First Name *</FormLabel>
                         <FormControl>
-                          <Input placeholder="Please enter your first name" {...field} />
+                            <Input placeholder="Please enter your first name" {...field} />
                         </FormControl>
                         <FormMessage />
-                      </FormItem>
+                        </FormItem>
                     )}
-                  />
-                  <FormField
+                    />
+                    <FormField
                     control={form.control}
                     name="lastName"
                     render={({ field }) => (
-                      <FormItem>
+                        <FormItem>
                         <FormLabel>Last Name *</FormLabel>
                         <FormControl>
-                          <Input placeholder="Please enter your last name" {...field} />
+                            <Input placeholder="Please enter your last name" {...field} />
                         </FormControl>
                         <FormMessage />
-                      </FormItem>
+                        </FormItem>
                     )}
-                  />
+                    />
                 </div>
                 <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email *</FormLabel>
-                      <FormControl>
+                        <FormLabel>Email *</FormLabel>
+                        <FormControl>
                         <Input type="email" placeholder="Enter Email" {...field} />
-                      </FormControl>
-                      <FormMessage />
+                        </FormControl>
+                        <FormMessage />
                     </FormItem>
-                  )}
+                    )}
                 />
                 <div className="grid sm:grid-cols-3 gap-6">
                     <FormField
-                      control={form.control}
-                      name="countryCode"
-                      render={({ field }) => (
+                        control={form.control}
+                        name="countryCode"
+                        render={({ field }) => (
                         <FormItem className="sm:col-span-1">
-                          <FormLabel>Country Code*</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormLabel>Country Code*</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
-                              <SelectTrigger>
+                                <SelectTrigger>
                                 <SelectValue placeholder="Select" />
-                              </SelectTrigger>
+                                </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="+971">UAE (+971)</SelectItem>
-                              <SelectItem value="+91">India (+91)</SelectItem>
-                              <SelectItem value="+44">UK (+44)</SelectItem>
+                                <SelectItem value="+971">UAE (+971)</SelectItem>
+                                <SelectItem value="+91">India (+91)</SelectItem>
+                                <SelectItem value="+44">UK (+44)</SelectItem>
                             </SelectContent>
-                          </Select>
-                          <FormMessage />
+                            </Select>
+                            <FormMessage />
                         </FormItem>
-                      )}
+                        )}
                     />
                     <FormField
-                      control={form.control}
-                      name="phoneNumber"
-                      render={({ field }) => (
+                        control={form.control}
+                        name="phoneNumber"
+                        render={({ field }) => (
                         <FormItem className="sm:col-span-2">
-                          <FormLabel>Phone Number *</FormLabel>
-                          <FormControl>
+                            <FormLabel>Phone Number *</FormLabel>
+                            <FormControl>
                             <Input placeholder="Enter your Phone Number" {...field} />
-                          </FormControl>
-                          <FormMessage />
+                            </FormControl>
+                            <FormMessage />
                         </FormItem>
-                      )}
+                        )}
                     />
                 </div>
-                 <FormField
+                    <FormField
                     control={form.control}
                     name="countryOfResidence"
                     render={({ field }) => (
-                      <FormItem>
+                        <FormItem>
                         <FormLabel>Country of Residence*</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
+                            <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder="Select" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
+                                <SelectValue placeholder="Select" />
+                            </Trigger>
+                            </FormControl>
+                            <SelectContent>
                             <SelectItem value="uae">United Arab Emirates</SelectItem>
                             <SelectItem value="in">India</SelectItem>
                             <SelectItem value="uk">United Kingdom</SelectItem>
-                             <SelectItem value="us">United States</SelectItem>
-                          </SelectContent>
+                                <SelectItem value="us">United States</SelectItem>
+                            </SelectContent>
                         </Select>
                         <FormMessage />
-                      </FormItem>
+                        </FormItem>
                     )}
-                  />
-                  <FormField
+                    />
+                    <FormField
                     control={form.control}
                     name="receiveOffers"
                     render={({ field }) => (
@@ -176,78 +175,20 @@ export default function GuestDetailsPage() {
                         </FormItem>
                     )}
                     />
-              </form>
-            </Form>
-          </CardContent>
-        </Card>
-      </div>
 
-      <div className="md:col-span-1">
-        <Card className="sticky top-24">
-            <CardHeader>
-                <CardTitle className="font-headline">Summary</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-                <div className="space-y-4">
-                    <h3 className="font-semibold text-muted-foreground">Your Tickets</h3>
-                    <div className="flex items-center justify-between bg-muted/50 p-3 rounded-lg">
-                        <div className="text-sm">
-                            <p className="text-muted-foreground">Date: 26/08/2025</p>
-                            <p className="font-semibold text-foreground">LEGOLAND® Dubai Day Pass</p>
-                        </div>
-                         <p className="font-bold">AED 299.00</p>
-                    </div>
-                </div>
-
-                <div className="space-y-4">
-                     <h3 className="font-semibold text-muted-foreground">Your Add-ons</h3>
-                    <div className="flex items-center justify-between bg-muted/50 p-3 rounded-lg">
-                        <div className="text-sm">
-                             <p className="font-semibold text-foreground">Q-Fast</p>
-                        </div>
-                         <p className="font-bold">AED 150.00</p>
-                    </div>
-                </div>
-
-                <Separator />
-
-                <div className="space-y-4">
-                    <h3 className="font-semibold text-muted-foreground">Your Promocode</h3>
-                     <div className="flex gap-2">
-                        <Input placeholder="Gift or promo code" />
-                        <Button variant="secondary">Apply</Button>
-                    </div>
-                </div>
-                
-                <Separator />
-                
-                <div className="space-y-2">
-                    <div className="flex justify-between">
-                        <p className="text-muted-foreground">Subtotal</p>
-                        <p className="font-semibold">AED 449.00</p>
-                    </div>
-                    <div className="flex justify-between">
-                        <p className="text-muted-foreground">VAT (5%)</p>
-                        <p className="font-semibold">AED 22.45</p>
-                    </div>
-                    <div className="flex justify-between text-xl font-bold text-primary">
-                        <p>Total</p>
-                        <p>AED 471.45</p>
-                    </div>
-                </div>
-                
-                 <div className="flex items-center justify-center text-sm text-muted-foreground p-3 bg-muted/50 rounded-lg">
+                <div className="flex items-center justify-center text-sm text-muted-foreground p-3 bg-muted/50 rounded-lg mt-6">
                     <Image src="https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/home/partners/tabby-logo-pr.png?rev=6b6a64f51e0843a88b56f8279177a412" alt="Tabby" width={50} height={20} className="mr-2"/>
-                    Pay 4 interest-free payments of AED 117.86
+                    Pay in 4 interest-free payments.
                 </div>
 
                 <Button className="w-full h-12 text-lg" onClick={form.handleSubmit(onSubmit)}>
                     <CreditCard className="mr-2 h-5 w-5"/>
                     Pay Now
                 </Button>
+                </form>
+            </Form>
             </CardContent>
         </Card>
-      </div>
     </div>
   );
 }
