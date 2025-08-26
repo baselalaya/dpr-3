@@ -103,11 +103,11 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                         key={park.id}
                         className={cn(
                           "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group",
-                          selectedPark === park.id ? "bg-white/25" : "hover:bg-white/10"
+                          selectedPark === park.id ? "bg-white/40" : "hover:bg-white/10"
                         )}
                         onClick={() => setSelectedPark(park.id)}
                       >
-                          <div className="h-16 w-full flex items-center justify-center bg-white/10 rounded-md p-2 group-hover:bg-white/15 transition-colors">
+                          <div className={cn("h-16 w-full flex items-center justify-center rounded-md p-2 group-hover:bg-white/20 transition-colors", selectedPark === park.id ? 'bg-white/25' : 'bg-white/10')}>
                             <Image
                               src={park.logo}
                               alt={park.name}
