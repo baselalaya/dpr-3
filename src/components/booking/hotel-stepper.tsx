@@ -16,37 +16,22 @@ const steps = [
 export default function HotelStepper() {
   const pathname = usePathname();
 
-  const isStepCompleted = (stepHref: string, isExact: boolean) => {
-    const currentStepIndex = steps.findIndex(step => 
-        step.exact ? pathname === step.href : pathname.startsWith(step.href.replace('[hotelId]', ''))
-    );
-    const stepIndex = steps.findIndex(step => step.href === stepHref);
-
-    // A special check for hotel details page, as it is a dynamic route
-    if (pathname.includes('/hotels/') && !pathname.includes('/search') && steps[stepIndex].href.includes('[hotelId]')) {
-        return stepIndex < 2; // only search and choose hotel are complete
-    }
-    
-    return stepIndex < currentStepIndex;
-  };
-  
-  const isCurrentStep = (stepHref: string, isExact: boolean) => {
-      if (isExact) {
-          return pathname === stepHref;
-      }
-      // for dynamic routes
-      return pathname.startsWith(stepHref.replace('[hotelId]', ''));
+  const getActiveStepIndex = () => {
+    if (pathname === '/hotels') return 0;
+    if (pathname === '/hotels/search') return 1;
+    if (pathname.startsWith('/hotels/') && !pathname.includes('/search') && !pathname.includes('/guest-details')) return 2;
+    if (pathname === '/hotels/guest-details') return 3;
+    return -1;
   }
-
-  // A more specific check for the dynamic route
-   const isHotelDetailsPage = pathname.match(/^\/hotels\/(?!search|guest-details)[^/]+$/);
+  
+  const activeStepIndex = getActiveStepIndex();
 
   return (
     <nav aria-label="Progress">
       <ol role="list" className="flex items-center">
         {steps.map((step, stepIdx) => {
-           const completed = isStepCompleted(step.href, step.exact);
-           const current = isHotelDetailsPage ? step.href.includes('[hotelId]') : isCurrentStep(step.href, step.exact);
+           const completed = stepIdx < activeStepIndex;
+           const current = stepIdx === activeStepIndex;
 
            return (
             <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'pr-8 sm:pr-20 flex-1' : '')}>
