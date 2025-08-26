@@ -20,11 +20,46 @@ export default function Header() {
     setSelectedParkById('dpr');
   }
 
+  const getHeaderColors = () => {
+    switch (selectedPark.id) {
+        case 'legoland':
+        case 'legoland_water':
+            return {
+                bg: 'bg-[#FFD400]',
+                text: 'text-black',
+                border: 'border-yellow-500',
+                logoInvert: false,
+            };
+        case 'realmadrid':
+            return {
+                bg: 'bg-white',
+                text: 'text-black',
+                border: 'border-gray-200',
+                logoInvert: false,
+            };
+        case 'riverland':
+             return {
+                bg: 'bg-[#CB3332]',
+                text: 'text-white',
+                border: 'border-red-700',
+                logoInvert: true,
+            };
+        default:
+            return {
+                bg: 'bg-black',
+                text: 'text-white',
+                border: 'border-gray-800',
+                logoInvert: true,
+            };
+    }
+  }
+
+  const { bg, text, border, logoInvert } = getHeaderColors();
   const isDprOrAll = selectedPark.id === 'dpr' || selectedPark.id === 'all';
 
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-800 bg-black text-white">
+    <header className={cn("sticky top-0 z-50 w-full border-b transition-colors duration-300", bg, text, border)}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <div className="flex items-center gap-6">
             <Link href="/" className="flex items-center space-x-2" onClick={handleLogoClick}>
@@ -33,7 +68,7 @@ export default function Header() {
                     width={180}
                     height={40}
                     alt={selectedPark.name}
-                    className={cn(isDprOrAll && "invert")}
+                    className={cn((isDprOrAll || logoInvert) && "invert", "transition-all duration-300")}
                 />
             </Link>
         </div>
@@ -45,17 +80,17 @@ export default function Header() {
         )}
         
         <div className="hidden md:flex items-center gap-4">
-            <div className="flex items-center gap-2 bg-gray-800/50 px-3 py-1.5 rounded-full">
-                <Sun className="h-5 w-5 text-yellow-500" />
-                <span className="font-semibold text-sm text-white">Dubai 35°C</span>
+            <div className={cn("flex items-center gap-2 px-3 py-1.5 rounded-full", selectedPark.id === 'realmadrid' ? 'bg-gray-100' : 'bg-black/20' )}>
+                <Sun className={cn("h-5 w-5", selectedPark.id === 'legoland' || selectedPark.id === 'legoland_water' ? 'text-orange-500' : 'text-yellow-500')} />
+                <span className="font-semibold text-sm">{selectedPark.id === 'realmadrid' ? <span className="text-gray-600">Dubai 35°C</span> : 'Dubai 35°C'}</span>
             </div>
-             <Button variant="ghost" size="icon" className="text-white hover:bg-gray-700/50 transition-transform duration-200 hover:scale-110">
+             <Button variant="ghost" size="icon" className={cn("hover:bg-black/10", text)}>
                 <Search className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" size="icon" className="text-white hover:bg-gray-700/50 transition-transform duration-200 hover:scale-110">
+            <Button variant="ghost" size="icon" className={cn("hover:bg-black/10", text)}>
                 <ShoppingCart className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" className="text-white hover:bg-gray-700/50 transition-transform duration-200 hover:scale-110">
+            <Button variant="ghost" className={cn("hover:bg-black/10", text)}>
                 العربية
             </Button>
         </div>
