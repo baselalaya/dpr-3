@@ -92,7 +92,7 @@ export default function BookingWidget() {
                       </div>
                   ))}
               </div>
-                <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                   <div className="space-y-2 md:col-span-2">
                       <label className="text-sm font-semibold text-muted-foreground px-1">Where do you want to play?</label>
                        <Select value={selectedPark} onValueChange={setSelectedPark}>
@@ -185,11 +185,12 @@ export default function BookingWidget() {
                         </PopoverContent>
                     </Popover>
                   </div>
-
-                  <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
-                      <Search className="mr-2 h-5 w-5" />
-                      Find Tickets
-                  </Button>
+              </div>
+              <div className="pt-4">
+                <Button size="lg" className="h-16 text-xl font-bold rounded-full w-full" onClick={handleBooking}>
+                    <Search className="mr-3 h-6 w-6" />
+                    Find Tickets
+                </Button>
               </div>
           </div>
         </CardContent>
