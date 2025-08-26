@@ -216,7 +216,7 @@ export default function BookingWidget() {
                   </div>
               </div>
                <Separator className="bg-white/20"/>
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-white text-sm">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-white">
                 <span className="font-semibold">More Options:</span>
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
                     {moreOptions.map((option, index) => (
