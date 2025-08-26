@@ -23,7 +23,7 @@ const PARKS_DATA = [
   {
     id: "realmadrid",
     name: "Real Madrid World",
-    logo: "/images/realmadrid_logo_color.svg",
+    logo: "/images/realmadrid-color.svg",
   },
   {
     id: "legoland",
