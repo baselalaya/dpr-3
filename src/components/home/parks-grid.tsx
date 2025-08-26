@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -6,7 +7,7 @@ const parks = [
     name: 'Motiongate™ Dubai',
     description: 'Experience Hollywood like never before',
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/motiongate-homepage-thumbnail_0.webp',
-    logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/motiongate-dubai/logo/mg-logo-color-small.svg',
+    logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/motiongate-dubai/logo/motiongate_logo_en.svg',
     aiHint: 'movie theme park'
   },
   {
@@ -20,14 +21,14 @@ const parks = [
     name: 'LEGOLAND® Dubai',
     description: 'Build your way through non-stop interactive fun',
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/legolanddubai.webp',
-    logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/legoland-dubai/logos/ll-logo-small.svg',
+    logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/legoland-dubai/logos/legoland_logo_en.svg',
     aiHint: 'lego world'
   },
   {
     name: 'LEGOLAND® Water Park',
     description: 'Splash into a world of LEGO® adventures',
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-water-park-homepage-thumbnail_2.webp',
-    logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/legoland-water-park/logos/llwp-logo-small.svg',
+    logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/parks/legoland-water-park/logos/llwpen.svg',
     aiHint: 'water park kids'
   },
 ];
