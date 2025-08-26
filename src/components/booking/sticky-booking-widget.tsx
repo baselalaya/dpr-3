@@ -1,0 +1,138 @@
+
+"use client";
+
+import React, { useState } from "react";
+import { format } from "date-fns";
+import { Calendar as CalendarIcon, Users, Ticket, Edit2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select"
+
+const parks = [
+   { id: "all", name: "All Parks" },
+  { id: "motiongate", name: "Motiongate™ Dubai" },
+  { id: "realmadrid", name: "Real Madrid World" },
+  { id: "legoland", name: "LEGOLAND® Dubai" },
+  { id: "legoland_water", name: "LEGOLAND® Water Park" },
+  { id: "neongalaxy", name: "Neon Galaxy" },
+  { id: "riverland", name: "Riverland™ Dubai" },
+];
+
+type StickyBookingWidgetProps = {
+  isVisible: boolean;
+};
+
+export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetProps) {
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [selectedPark, setSelectedPark] = useState("all");
+  const [adults, setAdults] = useState(1);
+  const [children, setChildren] = useState(0);
+
+  const router = useRouter();
+
+  const handleBooking = () => {
+    router.push("/confirmation");
+  };
+
+  const totalGuests = adults + children;
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
+  return (
+    <div
+      className={cn(
+        "fixed bottom-0 left-0 right-0 z-50 w-full transition-transform duration-500 ease-in-out",
+        isVisible ? "translate-y-0" : "translate-y-full"
+      )}
+    >
+      <div className="container mx-auto px-4 pb-4">
+        <div className="bg-background/80 backdrop-blur-lg border border-border rounded-xl shadow-2xl p-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+            
+            <div className="md:col-span-3 grid grid-cols-2 md:grid-cols-3 gap-4">
+                <Select value={selectedPark} onValueChange={setSelectedPark}>
+                    <SelectTrigger className="h-12 text-base">
+                        <Ticket className="mr-2 h-5 w-5 text-muted-foreground" />
+                        <SelectValue placeholder="Select Park" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {parks.map(park => (
+                            <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+
+                <Popover>
+                    <PopoverTrigger asChild>
+                        <Button
+                        variant={"outline"}
+                        className="w-full justify-start text-left font-normal h-12 text-base"
+                        >
+                        <CalendarIcon className="mr-2 h-5 w-5 text-muted-foreground" />
+                        {date ? format(date, "MMM dd, yyyy") : <span>Pick a date</span>}
+                        </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0 rounded-xl">
+                        <Calendar
+                        mode="single"
+                        selected={date}
+                        onSelect={setDate}
+                        disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
+                        initialFocus
+                        />
+                    </PopoverContent>
+                </Popover>
+
+                <div className="col-span-2 md:col-span-1">
+                    <Popover>
+                        <PopoverTrigger asChild>
+                            <Button
+                            variant={"outline"}
+                            className="w-full justify-start text-left font-normal h-12 text-base"
+                            >
+                            <Users className="mr-2 h-5 w-5 text-muted-foreground" />
+                            <span>{totalGuests} Guest{totalGuests > 1 ? 's' : ''}</span>
+                            </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-4">
+                           <div className="flex items-center gap-4">
+                            <p>Adults: {adults}</p>
+                            <p>Children: {children}</p>
+                            <Button variant="ghost" size="icon" onClick={scrollToTop}><Edit2 className="h-4 w-4"/></Button>
+                           </div>
+                           <p className="text-xs text-muted-foreground mt-2">Edit selections in the main widget.</p>
+                        </PopoverContent>
+                    </Popover>
+                </div>
+            </div>
+
+            <div className="w-full">
+              <Button size="lg" className="h-12 text-base font-bold w-full" onClick={handleBooking}>
+                Book Now
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
