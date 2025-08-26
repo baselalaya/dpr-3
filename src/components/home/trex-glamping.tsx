@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function TrexGlamping() {
   return (
-    <section className="bg-muted w-full">
+    <section className="w-full" style={{ backgroundColor: '#f0eacc' }}>
       <div className="container mx-auto px-4 py-16 md:py-24">
         <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="max-w-lg">
