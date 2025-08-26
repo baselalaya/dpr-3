@@ -3,13 +3,13 @@
 
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Search, BedDouble, KeyRound, User, Calendar, CheckCircle } from 'lucide-react';
+import { Calendar, BedDouble, KeyRound, User, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 
 const steps = [
   { name: 'Select Dates & Guests', href: '/hotels', icon: Calendar },
   { name: 'Choose Hotel', href: '/hotels/search', icon: BedDouble },
-  { name: 'Select Room', href: '/hotels/[hotelId]', icon: KeyRound },
+  { name: 'Select Room', href: '#', dynamic: true, pattern: /^\/hotels\/(?!search|guest-details)[^/]+$/ },
   { name: 'Guest Details', href: '/hotels/guest-details', icon: User },
 ];
 
@@ -17,10 +17,17 @@ export default function HotelStepper() {
   const pathname = usePathname();
 
   const getActiveStepIndex = () => {
+    // Exact matches first
     if (pathname === '/hotels') return 0;
     if (pathname === '/hotels/search') return 1;
-    if (pathname.startsWith('/hotels/') && !pathname.includes('/search') && !pathname.includes('/guest-details')) return 2;
     if (pathname === '/hotels/guest-details') return 3;
+
+    // Dynamic match for hotel details page
+    const dynamicStep = steps.find(step => step.dynamic && step.pattern?.test(pathname));
+    if (dynamicStep) {
+        return steps.indexOf(dynamicStep);
+    }
+    
     return -1;
   }
   
@@ -36,10 +43,19 @@ export default function HotelStepper() {
            const completed = isStepCompleted(stepIdx);
            const current = isCurrentStep(stepIdx);
            
-           const href = step.name === 'Select Room' ? '#' : step.href;
+           const href = step.dynamic ? '#' : step.href;
 
            return (
             <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'pr-8 sm:pr-20 flex-1' : '')}>
+                <div className="absolute top-8 text-center w-full">
+                    <span className={cn(
+                        "text-xs sm:text-sm font-medium",
+                        current ? 'font-semibold text-primary' : 'text-gray-500',
+                        completed ? 'text-foreground' : ''
+                    )}>
+                        {step.name}
+                    </span>
+                </div>
                 {completed ? (
                 <>
                     <div className="absolute inset-0 flex items-center" aria-hidden="true">
@@ -55,11 +71,8 @@ export default function HotelStepper() {
                     <div className="absolute inset-0 flex items-center" aria-hidden="true">
                     <div className="h-0.5 w-full bg-gray-200" />
                     </div>
-                    <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary bg-background">
+                    <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary bg-background scale-110">
                         <step.icon className="h-5 w-5 text-primary" aria-hidden="true" />
-                    </div>
-                    <div className="absolute -bottom-7 w-max text-center">
-                        <span className="text-sm font-semibold text-primary">{step.name}</span>
                     </div>
                 </>
                 ) : (
@@ -69,9 +82,6 @@ export default function HotelStepper() {
                     </div>
                     <div className="group relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-gray-300 bg-background hover:border-gray-400">
                         <step.icon className="h-5 w-5 text-gray-500 group-hover:text-gray-900" aria-hidden="true" />
-                    </div>
-                    <div className="absolute -bottom-7 w-max text-center">
-                        <span className="text-sm font-medium text-gray-500">{step.name}</span>
                     </div>
                 </>
                 )}

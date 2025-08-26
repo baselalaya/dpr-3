@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -15,14 +15,18 @@ import GuestRoomSelector from '@/components/booking/guest-room-selector';
 
 export default function HotelsPage() {
     const router = useRouter();
-    const [date, setDate] = useState<DateRange | undefined>({
-        from: new Date(),
-        to: addDays(new Date(), 3),
-    });
+    const [date, setDate] = useState<DateRange | undefined>(undefined);
 
     const [adults, setAdults] = useState(2);
     const [children, setChildren] = useState(0);
     const [rooms, setRooms] = useState(1);
+
+    useEffect(() => {
+        setDate({
+            from: new Date(),
+            to: addDays(new Date(), 3),
+        });
+    }, []);
 
     const handleSearch = () => {
         router.push('/hotels/search');
