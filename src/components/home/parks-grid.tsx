@@ -55,7 +55,7 @@ export default function ParksGrid() {
         <CarouselContent className="-ml-2 md:-ml-4">
           {parks.map((park) => (
             <CarouselItem key={park.name} className="basis-3/4 sm:basis-1/2 md:basis-1/3 lg:basis-1/4 pl-2 md:pl-4">
-                 <Card className="overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-1 h-full">
+                 <Card className="overflow-hidden group cursor-pointer transition-all duration-300 h-full">
                     <CardContent className="relative p-0 aspect-[3/4] flex flex-col justify-end items-center text-center text-white">
                     <Image
                         src={park.image}
@@ -64,7 +64,7 @@ export default function ParksGrid() {
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                         data-ai-hint={park.aiHint}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
                     <div className="relative z-10 p-4 flex flex-col items-center h-full justify-end text-center">
                         <h3 className="text-lg font-headline font-bold text-white drop-shadow-lg">{park.name}</h3>
                         <p className="mt-1 text-sm font-semibold text-white/90 drop-shadow-lg">{park.description}</p>
