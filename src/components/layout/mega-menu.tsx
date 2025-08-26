@@ -15,7 +15,7 @@ import {
 import { cn } from "@/lib/utils"
 import Image from "next/image"
 import { Button } from "../ui/button"
-import { ArrowRight, Calendar, Map, ToyBrick, HelpCircle, Smartphone, Building, Utensils, ShoppingBag, Gift, Users, Star, Info, Phone } from "lucide-react"
+import { ArrowRight, Calendar, Map, ToyBrick, HelpCircle, Building, Utensils, ShoppingBag, Gift, Users, Star, Info, Phone, Ticket } from "lucide-react"
 
 const parks = [
   {
@@ -157,7 +157,7 @@ export function MegaMenu() {
                 <div className="grid grid-cols-3 gap-6">
                     <div className="col-span-2">
                          <h3 className="font-headline text-sm font-semibold text-muted-foreground px-3 mb-2">THEME PARKS</h3>
-                        <ul className="grid grid-cols-2 gap-3">
+                        <ul className="grid grid-cols-2 gap-3 list-none">
                             {parks.map((park) => (
                                 <ListItem key={park.title} title={park.title} href={park.href} image={park.image} aiHint={park.aiHint}>
                                     {park.description}
@@ -167,7 +167,7 @@ export function MegaMenu() {
                     </div>
                     <div>
                         <h3 className="font-headline text-sm font-semibold text-muted-foreground px-3 mb-2">EXPERIENCES</h3>
-                        <ul className="grid grid-cols-1 gap-3">
+                        <ul className="grid grid-cols-1 gap-3 list-none">
                         {experiences.map((link) => (
                             <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/80">
                                 {link.description}
@@ -194,7 +194,7 @@ export function MegaMenu() {
                             Explore All Hotels <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                     </div>
-                    <ul className="grid grid-cols-3 gap-4 col-span-2">
+                    <ul className="grid grid-cols-3 gap-4 col-span-2 list-none">
                         {hotels.map((hotel) => (
                             <ListItem key={hotel.title} title={hotel.title} href={hotel.href} image={hotel.image} aiHint={hotel.aiHint} className="h-full">
                                 {hotel.description}
@@ -222,7 +222,7 @@ export function MegaMenu() {
                         </p>
                     </div>
                     <div className="col-span-2">
-                        <ul className="grid grid-cols-2 gap-3">
+                        <ul className="grid grid-cols-2 gap-3 list-none">
                         {planLinks.map((link) => (
                             <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/80">
                                 {link.description}
@@ -240,7 +240,7 @@ export function MegaMenu() {
           <NavigationMenuTrigger>More</NavigationMenuTrigger>
           <NavigationMenuContent>
             <div className="container mx-auto p-6 w-[400px]">
-                <ul className="grid w-full gap-3 grid-cols-2">
+                <ul className="grid w-full gap-3 grid-cols-2 list-none">
                     {moreLinks.map((link) => (
                         <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/80" />
                     ))}
@@ -290,5 +290,3 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
-
-    
