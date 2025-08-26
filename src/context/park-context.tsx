@@ -8,42 +8,42 @@ const PARKS_DATA = [
    {
     id: "dpr",
     name: "Dubai Parks and Resorts",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-02/dubaipark_0.svg",
+    logo: "/images/dpr_logo_white.svg",
   },
   {
     id: "all",
     name: "All Parks",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-02/dubaipark_0.svg",
+    logo: "/images/dpr_logo_white.svg",
   },
   {
     id: "motiongate",
     name: "Motiongate™ Dubai",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-05/motiongate.png",
+    logo: "/images/motiongate_logo_white.svg",
   },
   {
     id: "realmadrid",
     name: "Real Madrid World",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/realmadrid_0.svg",
+    logo: "/images/realmadrid_logo_color.svg",
   },
   {
     id: "legoland",
     name: "LEGOLAND® Dubai",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-dubai-park_0.svg",
+    logo: "/images/legoland_logo_white.svg",
   },
   {
     id: "legoland_water",
     name: "LEGOLAND® Water Park",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-water-park_5.svg",
+    logo: "/images/legoland_waterpark_logo_white.svg",
   },
     {
     id: "neongalaxy",
     name: "Neon Galaxy",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-05/neon-gallaxy.svg",
+    logo: "/images/neongalaxy_logo_white.svg",
   },
     {
     id: "riverland",
     name: "Riverland™ Dubai",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-02/riverland-logo.svg",
+    logo: "/images/riverland_logo_white.svg",
   },
 ];
 
