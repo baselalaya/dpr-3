@@ -70,7 +70,7 @@ export default function BookingWidget() {
   const totalGuests = adults + children + seniors;
 
   return (
-      <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative">
+      <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/10 backdrop-blur-md">
         <CardContent className="p-6">
           <div className="space-y-4">
               <div className="grid grid-cols-5 gap-4">
@@ -78,15 +78,15 @@ export default function BookingWidget() {
                       <div 
                         key={park.id} 
                         className={cn(
-                          "flex flex-col items-center justify-start text-center gap-2 p-3 rounded-lg border-2 transition-all duration-200 cursor-pointer",
-                          selectedPark === park.id ? "border-primary bg-primary/5" : "border-transparent hover:bg-muted"
+                          "flex flex-col items-center justify-start text-center gap-2 p-3 rounded-lg transition-all duration-200 cursor-pointer",
+                          selectedPark === park.id ? "bg-white/20" : "border-transparent hover:bg-white/10"
                         )}
                         onClick={() => setSelectedPark(park.id)}
                       >
                           <div className="h-16 flex items-center">
                             <Image src={park.logo} alt={park.name} width={100} height={50} className="h-12 w-auto object-contain" />
                           </div>
-                          <span className="text-xs font-semibold text-muted-foreground leading-tight h-8 flex items-center">
+                          <span className="text-xs font-semibold text-white/80 leading-tight h-8 flex items-center">
                             {park.id === 'all' ? 'All Parks' : park.name.replace('™ Dubai', '').replace('® Dubai', '').replace('® Water Park', ' WP')}
                           </span>
                       </div>
@@ -95,7 +95,7 @@ export default function BookingWidget() {
                 <div className="grid grid-cols-1 md:grid-cols-10 gap-4 items-center">
                   <div className="md:col-span-3">
                        <Select value={selectedPark} onValueChange={setSelectedPark}>
-                        <SelectTrigger className="h-14 text-base rounded-full">
+                        <SelectTrigger className="h-14 text-base rounded-full bg-white/20 border-white/30 text-white placeholder:text-white/80">
                             <SelectValue placeholder="Select a park" />
                         </SelectTrigger>
                         <SelectContent>
@@ -111,8 +111,8 @@ export default function BookingWidget() {
                               <Button
                               variant={"outline"}
                               className={cn(
-                                  "w-full justify-start text-left font-normal h-14 text-base rounded-full",
-                                  !date && "text-muted-foreground"
+                                  "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/20 border-white/30 text-white hover:text-white hover:bg-white/30",
+                                  !date && "text-white/80"
                               )}
                               >
                               <CalendarIcon className="mr-3 ml-1 h-5 w-5" />
@@ -135,7 +135,7 @@ export default function BookingWidget() {
                         <PopoverTrigger asChild>
                             <Button
                             variant={"outline"}
-                            className="w-full justify-start text-left font-normal h-14 text-base rounded-full"
+                            className="w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/20 border-white/30 text-white hover:text-white hover:bg-white/30"
                             >
                             <Users className="mr-3 ml-1 h-5 w-5" />
                             <span>{totalGuests} Guest{totalGuests > 1 ? 's' : ''}</span>
