@@ -94,7 +94,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
   const totalGuests = adults + children + seniors;
 
   return (
-      <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/20 backdrop-blur-md">
+      <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
         <CardContent className="p-6">
           <div className="space-y-4">
               <div className="grid grid-cols-7 gap-2">
@@ -103,18 +103,18 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                         key={park.id}
                         className={cn(
                           "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group",
-                          selectedPark === park.id ? "bg-white/40" : "hover:bg-white/20"
+                          selectedPark === park.id ? "bg-white/70" : "hover:bg-white/20"
                         )}
                         onClick={() => setSelectedPark(park.id)}
                       >
-                          <div className={cn("h-16 w-full flex items-center justify-center rounded-md p-2 group-hover:bg-white/20 transition-colors", selectedPark === park.id ? 'bg-white/25' : 'bg-white/10')}>
+                          <div className={cn("h-16 w-full flex items-center justify-center rounded-md p-2 group-hover:bg-white/20 transition-colors", selectedPark === park.id ? 'bg-white/40' : 'bg-black/10')}>
                             <Image
                               src={park.logo}
                               alt={park.name}
                               width={100}
                               height={50}
                               className="h-10 w-auto object-contain"
-                              style={{filter: selectedPark !== park.id && park.id !== 'all' ? 'brightness(0) invert(1)' : 'none'}}
+                              style={{filter: selectedPark !== park.id && park.id !== 'all' ? 'brightness(0) ' : 'none'}}
                              />
                           </div>
                       </div>
@@ -123,7 +123,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                 <div className="grid grid-cols-1 md:grid-cols-10 gap-4 items-center">
                   <div className="md:col-span-3">
                        <Select value={selectedPark} onValueChange={setSelectedPark}>
-                        <SelectTrigger className="h-14 text-base rounded-full bg-black/20 border-white/30 text-white placeholder:text-white/80 focus:ring-white">
+                        <SelectTrigger className="h-14 text-base rounded-full bg-white/50 border-white/60 text-foreground placeholder:text-foreground/80 focus:ring-primary-foreground">
                             <SelectValue placeholder="Select a park" />
                         </SelectTrigger>
                         <SelectContent>
@@ -139,8 +139,8 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                               <Button
                               variant={"outline"}
                               className={cn(
-                                  "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-black/20 border-white/30 text-white hover:text-white hover:bg-black/30 focus:ring-white",
-                                  !date && "text-white/80"
+                                  "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/50 border-white/60 text-foreground hover:bg-white/70 focus:ring-primary-foreground",
+                                  !date && "text-foreground/80"
                               )}
                               >
                               <CalendarIcon className="mr-3 ml-1 h-5 w-5" />
@@ -163,7 +163,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                         <PopoverTrigger asChild>
                             <Button
                             variant={"outline"}
-                            className="w-full justify-start text-left font-normal h-14 text-base rounded-full bg-black/20 border-white/30 text-white hover:text-white hover:bg-black/30 focus:ring-white"
+                            className="w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/50 border-white/60 text-foreground hover:bg-white/70 focus:ring-primary-foreground"
                             >
                             <Users className="mr-3 ml-1 h-5 w-5" />
                             <span>{totalGuests} Guest{totalGuests !== 1 ? 's' : ''}</span>
@@ -217,15 +217,15 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                   </div>
               </div>
                <Separator className="bg-white/20"/>
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-white">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-foreground">
                 <span className="font-bold">More Options:</span>
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
                     {moreOptions.map((option, index) => (
                         <React.Fragment key={option.name}>
-                            <Link href={option.href} className="hover:underline transition-colors hover:text-white/80">
+                            <Link href={option.href} className="hover:underline transition-colors hover:text-primary">
                                 {option.name}
                             </Link>
-                            {index < moreOptions.length - 1 && <Separator orientation="vertical" className="h-4 w-px bg-white/30" />}
+                            {index < moreOptions.length - 1 && <Separator orientation="vertical" className="h-4 w-px bg-foreground/30" />}
                         </React.Fragment>
                     ))}
                 </div>
@@ -235,5 +235,3 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
       </Card>
   );
 }
-
-    
