@@ -45,7 +45,7 @@ export default function HotelDetailsPage() {
         <div>
             <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to all hotels
+                Back to search results
             </Button>
             <div className="flex flex-col md:flex-row gap-8">
                 <div className="w-full md:w-1/3">
@@ -115,7 +115,7 @@ export default function HotelDetailsPage() {
                             </div>
                             <div className="col-span-1 sm:col-span-2 flex justify-end">
                                 <Button size="lg" className="h-12 text-base font-bold px-6">
-                                    Proceed to Checkout
+                                    Reserve
                                 </Button>
                             </div>
                         </div>

@@ -7,13 +7,15 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Star } from 'lucide-react';
 import StarRating from '@/components/star-rating';
 
-export default function SelectHotelPage() {
+// This is now the search results page.
+// In a real app, it would take search params and filter results.
+export default function HotelSearchResultsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-headline font-bold">Stay and Play at Dubai Parks and Resorts</h1>
+        <h1 className="text-3xl font-headline font-bold">Available Hotels</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl">
-          Choose from our unique hotels, each offering a magical experience just steps away from the theme parks.
+          Showing results for your selected dates and guest count.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -54,7 +56,7 @@ export default function SelectHotelPage() {
                 </div>
               <Button asChild size="lg" className="font-bold w-full">
                 <Link href={`/hotels/${hotel.id}`}>
-                  View Rooms <ArrowRight className="ml-2 h-5 w-5" />
+                  See Availability <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
             </CardFooter>
