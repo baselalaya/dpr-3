@@ -153,7 +153,7 @@ export function MegaMenu() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Parks & Experiences</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="container mx-auto p-6 w-[800px]">
+            <div className="container mx-auto p-6 w-[1000px]">
                 <div className="grid grid-cols-3 gap-6">
                     <div className="col-span-2">
                          <h3 className="font-headline text-sm font-semibold text-muted-foreground px-3 mb-2">THEME PARKS</h3>
