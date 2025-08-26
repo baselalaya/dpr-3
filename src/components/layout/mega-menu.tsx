@@ -23,21 +23,21 @@ const parks = [
     title: "Motiongate™ Dubai",
     href: "/parks/motiongate",
     description: "Experience Hollywood like never before.",
-    image: "https://picsum.photos/400/300?random=1",
+    image: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/motiongate-homepage-thumbnail_0.webp",
     aiHint: "movie theme park"
   },
   {
     title: "Real Madrid World",
     href: "/parks/real-madrid",
     description: "The world's first Real Madrid themed park.",
-    image: "https://picsum.photos/400/300?random=2",
+    image: "https://www.dubaiparksandresorts.com/sites/default/files/2025-07/314x313%20-%20RMW-Thumbnail-HP.webp",
     aiHint: "football stadium"
   },
   {
     title: "LEGOLAND® Dubai",
     href: "/parks/legoland",
     description: "Build your way through non-stop interactive fun.",
-    image: "https://picsum.photos/400/300?random=3",
+    image: "https://www.dubaiparksandresorts.com/sites/default/files/2024-05/legolanddubai.webp",
     aiHint: "lego world"
   },
   {
