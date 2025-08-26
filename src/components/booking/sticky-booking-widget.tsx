@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Users, Ticket, Edit2 } from "lucide-react";
+import { Calendar as CalendarIcon, Users, Ticket, Edit2, Plus, Minus } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { cn } from "@/lib/utils";
@@ -21,6 +21,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
+import { Separator } from "../ui/separator";
 
 const parks = [
    { id: "all", name: "All Parks" },
@@ -41,6 +42,7 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
   const [selectedPark, setSelectedPark] = useState("all");
   const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(0);
+  const [seniors, setSeniors] = useState(0);
 
   const router = useRouter();
 
@@ -48,7 +50,7 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
     router.push("/confirmation");
   };
 
-  const totalGuests = adults + children;
+  const totalGuests = adults + children + seniors;
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -113,13 +115,44 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
                             <span>{totalGuests} Guest{totalGuests > 1 ? 's' : ''}</span>
                             </Button>
                         </PopoverTrigger>
-                        <PopoverContent className="w-auto p-4 rounded-xl mb-2">
-                           <div className="flex items-center gap-4">
-                            <p>Adults: {adults}</p>
-                            <p>Children: {children}</p>
-                            <Button variant="ghost" size="icon" onClick={scrollToTop}><Edit2 className="h-4 w-4"/></Button>
+                        <PopoverContent className="w-80 rounded-xl mb-2">
+                           <div className="space-y-4 p-2">
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    <p className="font-semibold">Adults</p>
+                                    <p className="text-sm text-muted-foreground">Ages 12+</p>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setAdults(Math.max(1, adults - 1))}><Minus className="h-4 w-4" /></Button>
+                                    <span className="text-lg font-bold w-10 text-center">{adults}</span>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setAdults(adults + 1)}><Plus className="h-4 w-4" /></Button>
+                                </div>
+                            </div>
+                             <Separator />
+                             <div className="flex items-center justify-between">
+                                <div>
+                                    <p className="font-semibold">Children</p>
+                                    <p className="text-sm text-muted-foreground">Ages 3-11</p>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setChildren(Math.max(0, children - 1))}><Minus className="h-4 w-4" /></Button>
+                                    <span className="text-lg font-bold w-10 text-center">{children}</span>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setChildren(children + 1)}><Plus className="h-4 w-4" /></Button>
+                                </div>
+                            </div>
+                             <Separator />
+                             <div className="flex items-center justify-between">
+                                <div>
+                                    <p className="font-semibold">Seniors</p>
+                                    <p className="text-sm text-muted-foreground">Ages 60+</p>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setSeniors(Math.max(0, seniors - 1))}><Minus className="h-4 w-4" /></Button>
+                                    <span className="text-lg font-bold w-10 text-center">{seniors}</span>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setSeniors(seniors + 1)}><Plus className="h-4 w-4" /></Button>
+                                </div>
+                            </div>
                            </div>
-                           <p className="text-xs text-muted-foreground mt-2">Edit selections in the main widget.</p>
                         </PopoverContent>
                     </Popover>
                 </div>
