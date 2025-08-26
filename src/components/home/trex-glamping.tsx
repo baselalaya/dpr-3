@@ -28,13 +28,20 @@ export default function TrexGlamping() {
                     Learn More <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
             </div>
-            <div>
+            <div className="relative">
+                <Image 
+                    src="https://dpruat.prod.acquia-sites.com/sites/default/files/green-pattern_0.png"
+                    alt="Green pattern"
+                    width={600}
+                    height={600}
+                    className="absolute -top-8 -left-8 w-full h-full object-contain"
+                />
                 <Image 
                     src="https://dpruat.prod.acquia-sites.com/sites/default/files/2025-08/Gate.jpg"
                     alt="T-Rex Glamping Tent Entrance"
                     width={800}
                     height={600}
-                    className="rounded-lg object-cover shadow-xl aspect-square md:aspect-[4/3]"
+                    className="rounded-lg object-cover shadow-xl aspect-square md:aspect-[4/3] relative z-10"
                     data-ai-hint="dinosaur glamping tent"
                 />
             </div>
