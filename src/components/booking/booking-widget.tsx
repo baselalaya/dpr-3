@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Users, Plus, Minus, Ticket } from "lucide-react";
+import { Calendar as CalendarIcon, Ticket } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -74,14 +74,7 @@ const moreOptions = [
     { name: "Sponsorships", href: "#" },
 ];
 
-type BookingWidgetProps = {
-  adults: number;
-  children: number;
-  seniors: number;
-  onGuestsChange: (adults: number, children: number, seniors: number) => void;
-};
-
-export default function BookingWidget({ adults, children, seniors, onGuestsChange }: BookingWidgetProps) {
+export default function BookingWidget() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [selectedPark, setSelectedPark] = useState("all");
   
@@ -90,8 +83,6 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
   const handleBooking = () => {
     router.push("/tickets");
   };
-
-  const totalGuests = adults + children + seniors;
 
   return (
       <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
@@ -120,8 +111,8 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                       </div>
                   ))}
               </div>
-                <div className="grid grid-cols-1 md:grid-cols-10 gap-4 items-center">
-                  <div className="md:col-span-3">
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+                  <div className="md:col-span-2">
                        <Select value={selectedPark} onValueChange={setSelectedPark}>
                         <SelectTrigger className="h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground placeholder:text-foreground/80 focus:ring-primary-foreground hover:bg-white/90 hover:text-foreground">
                             <SelectValue placeholder="Select a park" />
@@ -133,7 +124,7 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                         </SelectContent>
                     </Select>
                   </div>
-                  <div className="md:col-span-2">
+                  <div className="md:col-span-1">
                       <Popover>
                           <PopoverTrigger asChild>
                               <Button
@@ -159,58 +150,6 @@ export default function BookingWidget({ adults, children, seniors, onGuestsChang
                       </Popover>
                   </div>
                   <div className="md:col-span-2">
-                    <Popover>
-                        <PopoverTrigger asChild>
-                            <Button
-                            variant={"outline"}
-                            className="w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90 hover:text-foreground"
-                            >
-                            <Users className="mr-3 ml-1 h-5 w-5" />
-                            <span>{totalGuests} Guest{totalGuests !== 1 ? 's' : ''}</span>
-                            </Button>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-80 rounded-xl">
-                           <div className="space-y-4 p-2">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="font-semibold">Adults</p>
-                                    <p className="text-sm text-muted-foreground">Ages 12+</p>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(Math.max(1, adults - 1), children, seniors)}><Minus className="h-4 w-4" /></Button>
-                                    <span className="text-lg font-bold w-10 text-center">{adults}</span>
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(adults + 1, children, seniors)}><Plus className="h-4 w-4" /></Button>
-                                </div>
-                            </div>
-                             <Separator />
-                             <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="font-semibold">Children</p>
-                                    <p className="text-sm text-muted-foreground">Ages 3-11</p>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(adults, Math.max(0, children - 1), seniors)}><Minus className="h-4 w-4" /></Button>
-                                    <span className="text-lg font-bold w-10 text-center">{children}</span>
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(adults, children + 1, seniors)}><Plus className="h-4 w-4" /></Button>
-                                </div>
-                            </div>
-                             <Separator />
-                             <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="font-semibold">Seniors</p>
-                                    <p className="text-sm text-muted-foreground">Ages 60+</p>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(adults, children, Math.max(0, seniors - 1))}><Minus className="h-4 w-4" /></Button>
-                                    <span className="text-lg font-bold w-10 text-center">{seniors}</span>
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => onGuestsChange(adults, children, seniors + 1)}><Plus className="h-4 w-4" /></Button>
-                                </div>
-                            </div>
-                           </div>
-                        </PopoverContent>
-                    </Popover>
-                  </div>
-                  <div className="md:col-span-3">
                     <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
                         Book Now
                     </Button>

@@ -17,15 +17,6 @@ import StickyBookingWidget from '@/components/booking/sticky-booking-widget';
 
 export default function Home() {
   const [showStickyWidget, setShowStickyWidget] = useState(false);
-  const [adults, setAdults] = useState(1);
-  const [children, setChildren] = useState(0);
-  const [seniors, setSeniors] = useState(0);
-
-  const handleGuestsChange = (newAdults: number, newChildren: number, newSeniors: number) => {
-    setAdults(newAdults);
-    setChildren(newChildren);
-    setSeniors(newSeniors);
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,12 +41,7 @@ export default function Home() {
     <div className="flex flex-col">
       <HeroSection />
       <div id="hero-section-end" className="container -mt-32 z-10 px-4 mx-auto">
-        <BookingWidget 
-          adults={adults}
-          children={children}
-          seniors={seniors}
-          onGuestsChange={handleGuestsChange}
-        />
+        <BookingWidget />
       </div>
       <div className="container mx-auto px-4 space-y-16 md:space-y-24 my-16 md:my-24">
         <ParksGrid />
@@ -70,10 +56,6 @@ export default function Home() {
       </div>
       <StickyBookingWidget 
         isVisible={showStickyWidget}
-        adults={adults}
-        children={children}
-        seniors={seniors}
-        onGuestsChange={handleGuestsChange} 
       />
     </div>
   );
