@@ -9,41 +9,49 @@ const PARKS_DATA = [
     id: "dpr",
     name: "Dubai Parks and Resorts",
     logo: "/images/main-logo-white.svg",
+    logoColor: "/images/main-logo-color.svg",
   },
   {
     id: "all",
     name: "All Parks",
     logo: "/images/main-logo-white.svg",
+    logoColor: "/images/main-logo-color.svg",
   },
   {
     id: "motiongate",
     name: "Motiongate™ Dubai",
     logo: "/images/motion-gate-white.svg",
+    logoColor: "/images/motion-gate-color.svg",
   },
   {
     id: "realmadrid",
     name: "Real Madrid World",
     logo: "/images/realmadrid-color.svg",
+    logoColor: "/images/realmadrid-color.svg",
   },
   {
     id: "legoland",
     name: "LEGOLAND® Dubai",
     logo: "/images/legoland-white.svg",
+    logoColor: "/images/legoland-color.svg",
   },
   {
     id: "legoland_water",
     name: "LEGOLAND® Water Park",
     logo: "/images/legoland-water-white.svg",
+    logoColor: "/images/legoland-water-color.svg",
   },
     {
     id: "neongalaxy",
     name: "Neon Galaxy",
     logo: "/images/galaxy-white.svg",
+    logoColor: "/images/galaxy-color.svg",
   },
     {
     id: "riverland",
     name: "Riverland™ Dubai",
     logo: "/images/riverland-white.svg",
+    logoColor: "/images/riverland-color.svg",
   },
 ];
 
@@ -51,6 +59,7 @@ interface Park {
     id: string;
     name: string;
     logo: string;
+    logoColor: string;
 }
 
 interface ParkContextType {

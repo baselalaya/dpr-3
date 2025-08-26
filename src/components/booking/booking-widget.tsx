@@ -68,12 +68,11 @@ export default function BookingWidget() {
                       >
                           <div className={cn("h-16 w-full flex items-center justify-center rounded-md p-2 group-hover:bg-white/20 transition-colors", selectedPark.id === park.id || (selectedPark.id === 'dpr' && park.id === 'all') ? 'bg-white/50' : 'bg-black/10')}>
                             <Image
-                              src={park.logo}
+                              src={park.logoColor}
                               alt={park.name}
                               width={100}
                               height={50}
                               className="h-10 w-auto object-contain"
-                              style={{filter: selectedPark.id !== park.id && !(selectedPark.id === 'dpr' && park.id === 'all') && park.id !== 'all' ? 'brightness(0) invert(1)' : 'none'}}
                              />
                           </div>
                       </div>
