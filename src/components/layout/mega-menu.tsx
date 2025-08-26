@@ -15,7 +15,7 @@ import {
 import { cn } from "@/lib/utils"
 import Image from "next/image"
 import { Button } from "../ui/button"
-import { ArrowRight, Calendar, Map, ToyBrick, HelpCircle, Download, Smartphone } from "lucide-react"
+import { ArrowRight, Calendar, Map, ToyBrick, HelpCircle, Smartphone } from "lucide-react"
 
 const parks = [
   {
@@ -110,12 +110,14 @@ export function MegaMenu() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Parks & Experiences</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="grid grid-cols-4 gap-4 p-6 w-[1000px] lg:w-[1200px]">
-                {parks.map((park) => (
-                    <ListItem key={park.title} title={park.title} href={park.href} image={park.image} aiHint={park.aiHint}>
-                        {park.description}
-                    </ListItem>
-                ))}
+            <div className="container mx-auto px-4">
+              <div className="grid grid-cols-4 gap-4 p-6">
+                  {parks.map((park) => (
+                      <ListItem key={park.title} title={park.title} href={park.href} image={park.image} aiHint={park.aiHint}>
+                          {park.description}
+                      </ListItem>
+                  ))}
+              </div>
             </div>
           </NavigationMenuContent>
         </NavigationMenuItem>
@@ -124,22 +126,24 @@ export function MegaMenu() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Hotel Stays</NavigationMenuTrigger>
           <NavigationMenuContent>
-             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 p-6 w-[600px] lg:w-[800px]">
-                <div className="flex flex-col justify-center">
-                    <h3 className="font-headline text-xl font-semibold text-primary mb-2">Stay and Play</h3>
-                    <p className="text-muted-foreground mb-4">Extend your adventure with a stay at one of our amazing family-friendly hotels, just steps away from the parks.</p>
-                    <Button>
-                        Explore All Hotels <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                </div>
-                 <div className="grid grid-cols-2 gap-4">
-                    {hotels.map((hotel) => (
-                        <ListItem key={hotel.title} title={hotel.title} href={hotel.href} image={hotel.image} aiHint={hotel.aiHint} className="h-full">
-                            {hotel.description}
-                        </ListItem>
-                    ))}
-                 </div>
-            </div>
+             <div className="container mx-auto px-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 p-6">
+                  <div className="flex flex-col justify-center">
+                      <h3 className="font-headline text-xl font-semibold text-primary mb-2">Stay and Play</h3>
+                      <p className="text-muted-foreground mb-4">Extend your adventure with a stay at one of our amazing family-friendly hotels, just steps away from the parks.</p>
+                      <Button>
+                          Explore All Hotels <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                      {hotels.map((hotel) => (
+                          <ListItem key={hotel.title} title={hotel.title} href={hotel.href} image={hotel.image} aiHint={hotel.aiHint} className="h-full">
+                              {hotel.description}
+                          </ListItem>
+                      ))}
+                  </div>
+              </div>
+             </div>
           </NavigationMenuContent>
         </NavigationMenuItem>
         
@@ -147,21 +151,25 @@ export function MegaMenu() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Plan Your Visit</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
-              <div className="row-span-4 flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md">
-                <ToyBrick className="h-8 w-8 text-primary" />
-                <div className="mb-2 mt-4 text-lg font-medium font-headline">
-                  Dubai Parks & Resorts
+            <div className="container mx-auto px-4">
+              <div className="grid w-full gap-3 p-6 md:grid-cols-2 lg:grid-cols-3">
+                <div className="row-span-4 flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md">
+                  <ToyBrick className="h-8 w-8 text-primary" />
+                  <div className="mb-2 mt-4 text-lg font-medium font-headline">
+                    Dubai Parks & Resorts
+                  </div>
+                  <p className="text-sm leading-tight text-muted-foreground">
+                    The Middle East's Largest Integrated Theme Park Destination.
+                  </p>
                 </div>
-                <p className="text-sm leading-tight text-muted-foreground">
-                  The Middle East's Largest Integrated Theme Park Destination.
-                </p>
+                <div className="md:col-span-1 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {planLinks.map((link) => (
+                    <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon}>
+                        {link.description}
+                    </ListItem>
+                  ))}
+                </div>
               </div>
-              {planLinks.map((link) => (
-                <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon}>
-                    {link.description}
-                </ListItem>
-              ))}
             </div>
           </NavigationMenuContent>
         </NavigationMenuItem>
@@ -207,5 +215,3 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
-
-    
