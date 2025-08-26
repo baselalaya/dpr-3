@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils"
 import Image from "next/image"
 import { Separator } from "../ui/separator"
 import { Button } from "../ui/button"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Calendar, Map, ToyBrick, HelpCircle } from "lucide-react"
 
 const parks = [
   {
@@ -121,34 +121,33 @@ export function MegaMenu() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Plan Your Visit</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="grid grid-cols-3 gap-6 p-6 w-[600px] lg:w-[800px]">
-                <div className="col-span-1">
-                    <h3 className="font-headline text-lg font-semibold mb-2">Park Information</h3>
-                    <div className="flex flex-col gap-1">
-                        <Link href="#" className="text-muted-foreground hover:text-primary text-sm py-1">Park Hours & Calendar</Link>
-                        <Link href="#" className="text-muted-foreground hover:text-primary text-sm py-1">Getting Here</Link>
-                        <Link href="#" className="text-muted-foreground hover:text-primary text-sm py-1">Guest Services</Link>
-                        <Link href="#" className="text-muted-foreground hover:text-primary text-sm py-1">Park Maps</Link>
-                        <Link href="#" className="text-muted-foreground hover:text-primary text-sm py-1">Accessibility</Link>
+            <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+              <li className="row-span-3">
+                <NavigationMenuLink asChild>
+                  <a
+                    className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
+                    href="/"
+                  >
+                    <ToyBrick className="h-6 w-6 text-primary" />
+                    <div className="mb-2 mt-4 text-lg font-medium font-headline">
+                      Dubai Parks & Resorts
                     </div>
-                </div>
-                <div className="col-span-1">
-                    <h3 className="font-headline text-lg font-semibold mb-2">Helpful Tips</h3>
-                     <div className="flex flex-col gap-1">
-                        <Link href="#" className="text-muted-foreground hover:text-primary text-sm py-1">FAQs</Link>
-                        <Link href="#" className="text-muted-foreground hover:text-primary text-sm py-1">Health & Safety</Link>
-                        <Link href="#" className="text-muted-foreground hover:text-primary text-sm py-1">Annual Pass</Link>
-                    </div>
-                </div>
-                 <div className="col-span-1 bg-muted rounded-md p-4 flex flex-col items-center text-center justify-center">
-                    <h4 className="font-headline font-semibold mb-2">Download Our App</h4>
-                    <p className="text-xs text-muted-foreground mb-3">Get the most out of your visit with our official mobile app.</p>
-                    <div className="flex gap-2">
-                        <Image src="https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/home/app-logos/google-play-logo.svg" alt="Google Play" width={100} height={30}/>
-                        <Image src="https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/home/app-logos/apple-store-logo.svg" alt="App Store" width={100} height={30}/>
-                    </div>
-                </div>
-            </div>
+                    <p className="text-sm leading-tight text-muted-foreground">
+                      The Middle East's Largest Integrated Theme Park Destination.
+                    </p>
+                  </a>
+                </NavigationMenuLink>
+              </li>
+              <ListItem href="#" title="Park Hours & Calendar" icon={Calendar}>
+                Check opening times before you visit.
+              </ListItem>
+              <ListItem href="#" title="Park Maps" icon={Map}>
+                Find your way around our parks.
+              </ListItem>
+              <ListItem href="#" title="FAQs" icon={HelpCircle}>
+                Got questions? We've got answers.
+              </ListItem>
+            </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
 
@@ -159,15 +158,15 @@ export function MegaMenu() {
 
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a"> & { image?: string; aiHint?: string }
->(({ className, title, children, image, aiHint, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<"a"> & { image?: string; aiHint?: string, icon?: React.ElementType }
+>(({ className, title, children, image, aiHint, icon: Icon, ...props }, ref) => {
   return (
-    <div>
+    <li>
       <NavigationMenuLink asChild>
         <a
           ref={ref}
           className={cn(
-            "block select-none space-y-2 rounded-md leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground group",
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground group",
             className
           )}
           {...props}
@@ -177,15 +176,18 @@ const ListItem = React.forwardRef<
                     <Image src={image} alt={title!} fill className="object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint={aiHint} />
                 </div>
             )}
-            <div className="p-2">
-                <div className="text-sm font-medium leading-none">{title}</div>
-                <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                    {children}
-                </p>
+            <div className={cn("flex items-start gap-3", image && "p-2")}>
+                {Icon && <Icon className="h-6 w-6 text-muted-foreground mt-0.5 group-hover:text-accent-foreground" />}
+                <div>
+                    <div className="text-sm font-medium leading-none">{title}</div>
+                    <p className="line-clamp-2 text-sm leading-snug text-muted-foreground group-hover:text-accent-foreground/80">
+                        {children}
+                    </p>
+                </div>
             </div>
         </a>
       </NavigationMenuLink>
-    </div>
+    </li>
   )
 })
 ListItem.displayName = "ListItem"
