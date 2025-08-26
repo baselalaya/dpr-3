@@ -1,5 +1,5 @@
 
-import { BedDouble, Wifi, Tv, Users, HandPlatter, Wind } from 'lucide-react';
+import { BedDouble, Wifi, Tv, Users, HandPlatter, Wind, MountainSnow } from 'lucide-react';
 
 export const HOTEL_DATA = [
   {
@@ -112,6 +112,30 @@ export const HOTEL_DATA = [
                 { icon: HandPlatter, text: 'Room Service' },
                 { icon: Tv, text: '2 TVs' },
                 { icon: Users, text: 'Sleeps 5' },
+            ],
+        },
+    ]
+  },
+  {
+    id: 'trex_glamping',
+    name: 'T-REX Glamping',
+    description: 'Unleash your inner explorer and spend a night with dinosaurs at the all-new T-Rex Glamping experience. A prehistoric adventure awaits!',
+    image: 'https://dpruat.prod.acquia-sites.com/sites/default/files/2025-08/Gate.jpg',
+    logo: 'https://dpruat.prod.acquia-sites.com/sites/default/files/trex-img.png',
+    aiHint: 'dinosaur glamping tent',
+    rooms: [
+        {
+            id: 'glamping_tent',
+            name: 'Dino Glamping Tent',
+            description: 'A luxury tent with all the modern comforts, set in a prehistoric landscape.',
+            price: 950,
+            image: 'https://picsum.photos/600/400?random=57',
+            aiHint: 'luxury glamping tent interior',
+            amenities: [
+                { icon: BedDouble, text: '1 King Bed' },
+                { icon: Wind, text: 'Air Conditioned' },
+                { icon: MountainSnow, text: 'Patio & Views' },
+                { icon: Users, text: 'Sleeps 2' },
             ],
         },
     ]
