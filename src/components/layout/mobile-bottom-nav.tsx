@@ -9,6 +9,7 @@ import Link from 'next/link';
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { usePark } from "@/context/park-context";
 
 const navLinks = [
   {
@@ -44,6 +45,7 @@ const navLinks = [
 
 export default function MobileBottomNav() {
   const isMobile = useIsMobile();
+  const { selectedPark } = usePark();
 
   if (!isMobile) {
     return null;
@@ -64,10 +66,10 @@ export default function MobileBottomNav() {
                   <div className="p-6">
                     <Link href="/" className="mb-8 block">
                         <Image
-                            src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/dubaipark_0.svg"
+                            src={selectedPark.logo}
                             width={180}
                             height={40}
-                            alt="Dubai Parks and Resorts Logo"
+                            alt={selectedPark.name}
                         />
                     </Link>
                     <nav className="flex flex-col gap-4">

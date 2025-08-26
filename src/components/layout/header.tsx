@@ -8,22 +8,32 @@ import { Button } from '@/components/ui/button';
 import { ShoppingCart, Sun, Search } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { MegaMenu } from './mega-menu';
+import { usePark } from '@/context/park-context';
+import { cn } from '@/lib/utils';
 
 
 export default function Header() {
   const isMobile = useIsMobile();
+  const { selectedPark, setSelectedParkById } = usePark();
+
+  const handleLogoClick = () => {
+    setSelectedParkById('dpr');
+  }
+
+  const isDprOrAll = selectedPark.id === 'dpr' || selectedPark.id === 'all';
+
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-800 bg-black text-white">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <div className="flex items-center gap-6">
-            <Link href="/" className="flex items-center space-x-2">
+            <Link href="/" className="flex items-center space-x-2" onClick={handleLogoClick}>
                 <Image
-                    src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/dubaipark_0.svg"
+                    src={selectedPark.logo}
                     width={180}
                     height={40}
-                    alt="Dubai Parks and Resorts Logo"
-                    className="invert"
+                    alt={selectedPark.name}
+                    className={cn(isDprOrAll && "invert")}
                 />
             </Link>
         </div>

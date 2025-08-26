@@ -7,6 +7,7 @@ import { Calendar as CalendarIcon, Ticket } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { usePark } from "@/context/park-context";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -26,44 +27,6 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-const parks = [
-   {
-    id: "all",
-    name: "All Parks",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-02/dubaipark_0.svg",
-  },
-  {
-    id: "motiongate",
-    name: "Motiongate™ Dubai",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-05/motiongate.png",
-  },
-  {
-    id: "realmadrid",
-    name: "Real Madrid World",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/realmadrid_0.svg",
-  },
-  {
-    id: "legoland",
-    name: "LEGOLAND® Dubai",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-dubai-park_0.svg",
-  },
-  {
-    id: "legoland_water",
-    name: "LEGOLAND® Water Park",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-water-park_5.svg",
-  },
-    {
-    id: "neongalaxy",
-    name: "Neon Galaxy",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-05/neon-gallaxy.svg",
-  },
-    {
-    id: "riverland",
-    name: "Riverland™ Dubai",
-    logo: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/riverland.svg",
-  },
-];
-
 const moreOptions = [
     { name: "Annual Pass", href: "#" },
     { name: "Groups", href: "#" },
@@ -76,36 +39,41 @@ const moreOptions = [
 
 export default function BookingWidget() {
   const [date, setDate] = useState<Date | undefined>(new Date());
-  const [selectedPark, setSelectedPark] = useState("all");
-  
+  const { parks, selectedPark, setSelectedParkById } = usePark();
+  const displayParks = parks.filter(p => p.id !== 'dpr'); // Don't show the main DPR logo as an option
+
   const router = useRouter();
 
   const handleBooking = () => {
     router.push("/tickets");
   };
 
+  const handleParkSelection = (parkId: string) => {
+    setSelectedParkById(parkId);
+  }
+
   return (
       <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
         <CardContent className="p-6">
           <div className="space-y-4">
               <div className="grid grid-cols-7 gap-2">
-                  {parks.map((park) => (
+                  {displayParks.map((park) => (
                       <div
                         key={park.id}
                         className={cn(
                           "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group",
-                          selectedPark === park.id ? "bg-white/80" : "hover:bg-white/40"
+                          selectedPark.id === park.id || (selectedPark.id === 'dpr' && park.id === 'all') ? "bg-white/80" : "hover:bg-white/40"
                         )}
-                        onClick={() => setSelectedPark(park.id)}
+                        onClick={() => handleParkSelection(park.id)}
                       >
-                          <div className={cn("h-16 w-full flex items-center justify-center rounded-md p-2 group-hover:bg-white/20 transition-colors", selectedPark === park.id ? 'bg-white/50' : 'bg-black/10')}>
+                          <div className={cn("h-16 w-full flex items-center justify-center rounded-md p-2 group-hover:bg-white/20 transition-colors", selectedPark.id === park.id || (selectedPark.id === 'dpr' && park.id === 'all') ? 'bg-white/50' : 'bg-black/10')}>
                             <Image
                               src={park.logo}
                               alt={park.name}
                               width={100}
                               height={50}
                               className="h-10 w-auto object-contain"
-                              style={{filter: selectedPark !== park.id && park.id !== 'all' ? 'brightness(0) invert(1)' : 'none'}}
+                              style={{filter: selectedPark.id !== park.id && !(selectedPark.id === 'dpr' && park.id === 'all') && park.id !== 'all' ? 'brightness(0) invert(1)' : 'none'}}
                              />
                           </div>
                       </div>
@@ -113,12 +81,12 @@ export default function BookingWidget() {
               </div>
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
                   <div className="md:col-span-2">
-                       <Select value={selectedPark} onValueChange={setSelectedPark}>
+                       <Select value={selectedPark.id === 'dpr' ? 'all' : selectedPark.id} onValueChange={handleParkSelection}>
                         <SelectTrigger className="h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground placeholder:text-foreground/80 focus:ring-primary-foreground hover:bg-white/90 hover:text-foreground">
                             <SelectValue placeholder="Select a park" />
                         </SelectTrigger>
                         <SelectContent>
-                            {parks.map(park => (
+                            {displayParks.map(park => (
                                 <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
                             ))}
                         </SelectContent>
