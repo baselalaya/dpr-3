@@ -14,6 +14,7 @@ import NewsletterSignup from '@/components/home/newsletter-signup';
 import ReviewsSection from '@/components/home/reviews-section';
 import FaqSection from '@/components/home/faq-section';
 import StickyBookingWidget from '@/components/booking/sticky-booking-widget';
+import TrexGlamping from '@/components/home/trex-glamping';
 
 export default function Home() {
   const [showStickyWidget, setShowStickyWidget] = useState(false);
@@ -45,6 +46,7 @@ export default function Home() {
       </div>
       <div className="container mx-auto px-4 space-y-16 md:space-y-24 my-16 md:my-24">
         <ParksGrid />
+        <TrexGlamping />
         <StatsStrip />
         <AttractionsHighlight />
         <HotelsTeaser />
