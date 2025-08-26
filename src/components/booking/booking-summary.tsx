@@ -7,7 +7,7 @@ import { Button } from "../ui/button";
 import { Users, Sparkles, ChevronRight, CreditCard } from "lucide-react";
 
 export default function BookingSummary() {
-  const { total } = useBooking();
+  const { total, totalGuests } = useBooking();
   const router = useRouter();
   const pathname = usePathname();
 

@@ -1,118 +1,103 @@
 
 "use client";
 
-import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { Check, Plus, Minus } from 'lucide-react';
+import { Plus, Minus, Info, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { useBooking } from '@/context/booking-context';
+import Image from 'next/image';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 
 export default function SelectTicketsPage() {
   const router = useRouter();
   const {
     tickets,
-    selectedTicket,
-    setSelectedTicket,
-    adults,
-    children,
-    setGuests,
+    selectedTickets,
+    updateTicketQuantity,
   } = useBooking();
-
-  const handleTicketSelection = (id: string) => {
-    const ticket = tickets.find(t => t.id === id);
-    if (ticket) {
-      setSelectedTicket(ticket);
-    }
-  };
-
-  // Set a default ticket on initial load
-  useEffect(() => {
-    if (!selectedTicket && tickets.length > 0) {
-      setSelectedTicket(tickets.find(t => t.popular) || tickets[0]);
-    }
-  }, [selectedTicket, tickets, setSelectedTicket]);
 
   return (
     <div className="space-y-8">
-      <div>
-        <h2 className="text-2xl font-headline font-bold">Select Your Tickets</h2>
-        <p className="text-muted-foreground">
-            Choose the perfect pass for your amazing day out. Prices are per person.
-        </p>
+      <div className="flex justify-between items-center">
+        <div>
+            <h2 className="text-2xl font-headline font-bold">Please Select Your Tickets</h2>
+            <p className="text-muted-foreground">
+                Choose Your Park Pass And Embark On An Unforgettable Journey!
+            </p>
+        </div>
+        <div className="flex items-center space-x-2">
+            <Switch id="buy-as-gift" />
+            <Label htmlFor="buy-as-gift" className="text-base">Buy as a gift</Label>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {tickets.map(ticket => (
           <Card
             key={ticket.id}
-            onClick={() => handleTicketSelection(ticket.id)}
             className={cn(
-              'flex flex-col cursor-pointer transition-all duration-200 ease-in-out hover:shadow-lg',
-              selectedTicket?.id === ticket.id ? 'border-primary ring-2 ring-primary' : 'border-border'
+              'flex flex-col transition-all duration-200 ease-in-out',
+              (selectedTickets[ticket.id]?.quantity || 0) > 0 ? 'border-primary ring-2 ring-primary' : 'border-border'
             )}
           >
              {ticket.popular && <Badge className="absolute -top-3 right-4 z-10">Most Popular</Badge>}
-            <CardHeader>
-              <CardTitle className="font-headline text-xl">{ticket.title}</CardTitle>
-              <CardDescription>{ticket.description}</CardDescription>
+             {ticket.tag && <Badge variant="secondary" className="absolute -top-3 left-4 z-10">{ticket.tag}</Badge>}
+            <CardHeader className="p-0">
+                <div className="relative h-48 w-full">
+                    <Image src={ticket.image} alt={ticket.title} fill className="object-cover rounded-t-lg" data-ai-hint={ticket.aiHint} />
+                </div>
+                <div className="p-6">
+                    <CardTitle className="font-headline text-xl">{ticket.title}</CardTitle>
+                    <CardDescription className="mt-2">{ticket.description}</CardDescription>
+                </div>
             </CardHeader>
-            <CardContent className="flex-grow">
-              <p className="text-3xl font-bold mb-4">
-                AED {ticket.price}
-                <span className="text-sm font-normal text-muted-foreground">/person</span>
-              </p>
-              <ul className="space-y-2 text-sm text-muted-foreground">
+            <CardContent className="flex-grow space-y-4">
+              <div className="flex flex-wrap gap-2">
                 {ticket.features.map((feature, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-green-500" />
-                    <span>{feature}</span>
-                  </li>
+                    <Badge key={i} variant="outline" className="font-normal">{feature}</Badge>
                 ))}
-              </ul>
+              </div>
+              <Button variant="link" className="p-0 h-auto text-muted-foreground">
+                <Info className="h-4 w-4 mr-1" />
+                Ticket T&Cs
+              </Button>
             </CardContent>
-            <CardFooter>
-                 <Button variant={selectedTicket?.id === ticket.id ? "default" : "outline"} className="w-full">
-                    {selectedTicket?.id === ticket.id ? 'Selected' : 'Select'}
-                </Button>
+            <CardFooter className="flex-col items-start space-y-4 p-6 bg-muted/50 rounded-b-lg">
+                <Separator />
+                <div className="w-full">
+                    <div className="flex items-center justify-between">
+                         <div>
+                            <p className="font-semibold text-base flex items-center gap-2"><User className="h-4 w-4 text-muted-foreground"/> No. of Guests</p>
+                            <p className="text-xs text-muted-foreground pl-6">Kids under 3 enter free (ID Required)</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
+                            <span className="text-lg font-bold w-10 text-center">{selectedTickets[ticket.id]?.quantity || 0}</span>
+                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
+                        </div>
+                    </div>
+                </div>
+                <Separator />
+                <div className="w-full flex items-end justify-between">
+                     <div>
+                        <p className="text-sm text-muted-foreground">Starting from AED</p>
+                        <p className="text-xs text-muted-foreground">including tax</p>
+                    </div>
+                    <p className="text-2xl font-bold text-primary">{ticket.price.toFixed(2)}</p>
+                </div>
+                <div className="flex items-center justify-center text-sm text-muted-foreground p-2 bg-white rounded-lg w-full">
+                    <Image src="https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/home/partners/tabby-logo-pr.png?rev=6b6a64f51e0843a88b56f8279177a412" alt="Tabby" width={50} height={20} className="mr-2"/>
+                    Pay 4 interest-free payments of AED {(ticket.price / 4).toFixed(2)}
+                </div>
             </CardFooter>
           </Card>
         ))}
       </div>
-      
-      <Card className="w-full">
-        <CardHeader>
-            <CardTitle className="font-headline">How Many Guests?</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-            <div className="flex items-center justify-between">
-                <div>
-                    <p className="font-semibold">Adults</p>
-                    <p className="text-sm text-muted-foreground">Ages 12+</p>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setGuests(Math.max(1, adults - 1), children)}><Minus className="h-4 w-4" /></Button>
-                    <span className="text-lg font-bold w-10 text-center">{adults}</span>
-                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setGuests(adults + 1, children)}><Plus className="h-4 w-4" /></Button>
-                </div>
-            </div>
-            <Separator />
-            <div className="flex items-center justify-between">
-                <div>
-                    <p className="font-semibold">Children</p>
-                    <p className="text-sm text-muted-foreground">Ages 3-11</p>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setGuests(adults, Math.max(0, children - 1))}><Minus className="h-4 w-4" /></Button>
-                    <span className="text-lg font-bold w-10 text-center">{children}</span>
-                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setGuests(adults, children + 1)}><Plus className="h-4 w-4" /></Button>
-                </div>
-            </div>
-        </CardContent>
-      </Card>
     </div>
   );
 }

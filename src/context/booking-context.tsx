@@ -1,36 +1,57 @@
 
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode } from 'react';
 
 // --- Data (In a real app, this would come from a CMS or API) ---
 
 const TICKET_DATA = [
   {
-    id: '1_day_1_park',
-    title: '1-Day, 1-Park Pass',
-    description: 'Choose one park and enjoy a full day of fun.',
-    price: 299,
-    features: ['Access to one park of your choice', 'All rides and attractions included', 'Free for children under 3'],
+    id: '2_parks_1_offer',
+    title: '2 Parks for 1 - Offer',
+    description: 'From 1 July 2025, choose any 2 parks at Dubai Parks and Resorts- (MOTIONGATE™...).',
+    price: 330.00,
+    features: ['Thrill Rides', 'Outdoor Rides'],
     popular: true,
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/motiongate-homepage-thumbnail_0.webp',
+    aiHint: 'theme park fun',
+    tag: null,
   },
   {
-    id: '1_day_2_parks',
-    title: '1-Day, 2-Park Pass',
-    description: 'Double the fun! Visit two parks in one day.',
-    price: 399,
-    features: ['Access to two parks of your choice', 'Hop between parks on the same day', 'Best value for a full day'],
+    id: 'perplex_city',
+    title: 'Perplex City - Admission Ticket',
+    description: 'Step into 8 immersive rooms filled with light, sound, and storytelling. Explore...',
+    price: 70.00,
+    features: ['Interactive Experience', 'Instagrammable'],
     popular: false,
+    image: 'https://picsum.photos/600/400?random=11',
+    aiHint: 'interactive museum',
+    tag: null,
   },
   {
-    id: '1_day_all_parks',
-    title: '1-Day, All-Parks Pass',
-    description: 'The ultimate experience! Access all our theme parks.',
-    price: 499,
-    features: ['Access to all theme parks', 'MOTIONGATE™, Real Madrid World & LEGOLAND®', 'Excludes LEGOLAND® Water Park'],
+    id: 'legoland_1_day',
+    title: 'LEGOLAND® Dubai - One Day Ticket',
+    description: 'The only LEGOLAND® theme park in the region!',
+    price: 330.00,
+    features: ['Family Rides', 'Indoor Rides'],
     popular: false,
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/legolanddubai.webp',
+    aiHint: 'lego world',
+    tag: null,
+  },
+  {
+    id: 'legoland_two_park',
+    title: 'LEGOLAND® Dubai and LEGOLAND® Water Park - One Day Access',
+    description: 'Experience a full day of fun at the only LEGOLAND® Resort in the region!',
+    price: 395.00,
+    features: ['Family Rides', 'Water Rides'],
+    popular: false,
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/legolandwaterpark.webp',
+    aiHint: 'water park kids',
+    tag: 'Two Park',
   },
 ];
+
 
 const ADDON_DATA = [
   {
@@ -63,6 +84,13 @@ interface Ticket {
     price: number;
     features: string[];
     popular: boolean;
+    image: string;
+    aiHint: string;
+    tag: string | null;
+}
+
+interface SelectedTicket extends Ticket {
+    quantity: number;
 }
 
 interface AddOn {
@@ -83,9 +111,7 @@ interface BookingContextType {
     // State
     tickets: Ticket[];
     addOns: AddOn[];
-    selectedTicket: Ticket | null;
-    adults: number;
-    children: number;
+    selectedTickets: Record<string, SelectedTicket>;
     selectedAddOns: Record<string, SelectedAddOn>;
 
     // Derived State
@@ -94,10 +120,10 @@ interface BookingContextType {
     subTotal: number;
     vat: number;
     total: number;
+    totalGuests: number;
 
     // Actions
-    setSelectedTicket: (ticket: Ticket | null) => void;
-    setGuests: (adults: number, children: number) => void;
+    updateTicketQuantity: (id: string, quantity: number) => void;
     updateAddOnQuantity: (id: string, quantity: number) => void;
     resetBooking: () => void;
 }
@@ -108,17 +134,21 @@ const BookingContext = createContext<BookingContextType | undefined>(undefined);
 
 // --- Provider ---
 
-export function BookingProvider({ children: providerChildren }: { children: ReactNode }) {
-    const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
-    const [adults, setAdults] = useState(1);
-    const [children, setChildren] = useState(0);
+export function BookingProvider({ children }: { children: ReactNode }) {
+    const [selectedTickets, setSelectedTickets] = useState<Record<string, SelectedTicket>>({});
     const [selectedAddOns, setSelectedAddOns] = useState<Record<string, SelectedAddOn>>({});
 
     // --- Derived state calculations ---
-    const ticketTotal = selectedTicket ? selectedTicket.price * (adults + children) : 0;
+    const ticketTotal = Object.values(selectedTickets).reduce((acc, ticket) => {
+        return acc + (ticket.price * ticket.quantity);
+    }, 0);
     
     const addOnsTotal = Object.values(selectedAddOns).reduce((acc, addOn) => {
         return acc + (addOn.price * addOn.quantity);
+    }, 0);
+
+    const totalGuests = Object.values(selectedTickets).reduce((acc, ticket) => {
+        return acc + ticket.quantity;
     }, 0);
 
     const subTotal = ticketTotal + addOnsTotal;
@@ -126,10 +156,21 @@ export function BookingProvider({ children: providerChildren }: { children: Reac
     const total = subTotal + vat;
 
     // --- Actions ---
+    const updateTicketQuantity = (id: string, quantity: number) => {
+        const ticket = TICKET_DATA.find(t => t.id === id);
+        if (!ticket) return;
 
-    const setGuests = (newAdults: number, newChildren: number) => {
-        setAdults(Math.max(1, newAdults));
-        setChildren(Math.max(0, newChildren));
+        const newQuantity = Math.max(0, quantity);
+
+        setSelectedTickets(prev => {
+            const newTickets = { ...prev };
+            if (newQuantity > 0) {
+                newTickets[id] = { ...ticket, quantity: newQuantity };
+            } else {
+                delete newTickets[id];
+            }
+            return newTickets;
+        });
     };
 
     const updateAddOnQuantity = (id: string, quantity: number) => {
@@ -150,9 +191,7 @@ export function BookingProvider({ children: providerChildren }: { children: Reac
     };
 
     const resetBooking = () => {
-        setSelectedTicket(null);
-        setAdults(1);
-        setChildren(0);
+        setSelectedTickets({});
         setSelectedAddOns({});
     };
 
@@ -160,24 +199,22 @@ export function BookingProvider({ children: providerChildren }: { children: Reac
     const value = {
         tickets: TICKET_DATA,
         addOns: ADDON_DATA,
-        selectedTicket,
-        adults,
-        children,
+        selectedTickets,
         selectedAddOns,
         ticketTotal,
         addOnsTotal,
         subTotal,
         vat,
         total,
-        setSelectedTicket,
-        setGuests,
+        totalGuests,
+        updateTicketQuantity,
         updateAddOnQuantity,
         resetBooking,
     };
 
     return (
         <BookingContext.Provider value={value}>
-            {providerChildren}
+            {children}
         </BookingContext.Provider>
     );
 }
