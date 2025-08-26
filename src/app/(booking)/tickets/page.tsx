@@ -91,7 +91,7 @@ export default function SelectTicketsPage() {
                     <p className="text-2xl font-bold text-primary">{ticket.price.toFixed(2)}</p>
                 </div>
                 <div className="flex items-center justify-center text-sm text-muted-foreground p-2 bg-white rounded-lg w-full">
-                    <Image src="https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/home/partners/tabby-logo-pr.png?rev=6b6a64f51e0843a88b56f8279177a412" alt="Tabby" width={50} height={20} className="mr-2"/>
+                    <Image src="https://www.dubaiparksandresorts.com/modules/custom/dpr_vgs/images/tabby.svg" alt="Tabby" width={50} height={20} className="mr-2"/>
                     Pay 4 interest-free payments of AED {(ticket.price / 4).toFixed(2)}
                 </div>
             </CardFooter>
