@@ -7,84 +7,73 @@ import { Calendar, BedDouble, KeyRound, User, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 
 const steps = [
-  { name: 'Select Dates & Guests', href: '/hotels', icon: Calendar },
-  { name: 'Choose Hotel', href: '/hotels/search', icon: BedDouble },
-  { name: 'Select Room', href: '#', dynamic: true, pattern: /^\/hotels\/(?!search|guest-details)[^/]+$/, icon: KeyRound },
-  { name: 'Guest Details', href: '/hotels/guest-details', icon: User },
+  { name: 'Select Dates & Guests', href: '/hotels', icon: Calendar, exact: true },
+  { name: 'Choose Hotel', href: '/hotels/search', icon: BedDouble, exact: true },
+  { name: 'Select Room', href: '#', icon: KeyRound, pattern: /^\/hotels\/(?!search|guest-details)[^/]+$/ },
+  { name: 'Guest Details', href: '/hotels/guest-details', icon: User, exact: true },
 ];
 
 export default function HotelStepper() {
   const pathname = usePathname();
 
   const getActiveStepIndex = () => {
-    // Exact matches first
-    if (pathname === '/hotels') return 0;
-    if (pathname === '/hotels/search') return 1;
-    if (pathname === '/hotels/guest-details') return 3;
-
-    // Dynamic match for hotel details page
-    const dynamicStep = steps.find(step => step.dynamic && step.pattern?.test(pathname));
-    if (dynamicStep) {
-        return steps.indexOf(dynamicStep);
-    }
-    
-    return -1;
+    const activeIndex = steps.findIndex(step => {
+      if (step.exact) {
+        return pathname === step.href;
+      }
+      if (step.pattern) {
+        return step.pattern.test(pathname);
+      }
+      return false;
+    });
+    return activeIndex;
   }
   
   const activeStepIndex = getActiveStepIndex();
 
-  const isStepCompleted = (stepIndex: number) => stepIndex < activeStepIndex;
-  const isCurrentStep = (stepIndex: number) => stepIndex === activeStepIndex;
-
   return (
     <nav aria-label="Progress">
-      <ol role="list" className="flex items-center">
+      <ol role="list" className="grid" style={{ gridTemplateColumns: `repeat(${steps.length}, 1fr)`}}>
         {steps.map((step, stepIdx) => {
-           const completed = isStepCompleted(stepIdx);
-           const current = isCurrentStep(stepIdx);
-           
-           const href = step.dynamic ? '#' : step.href;
+           const isCompleted = stepIdx < activeStepIndex;
+           const isCurrent = stepIdx === activeStepIndex;
 
            return (
-            <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'pr-8 sm:pr-20 flex-1' : '')}>
-                <div className="absolute top-8 text-center w-full">
-                    <span className={cn(
-                        "text-xs sm:text-sm font-medium",
-                        current ? 'font-semibold text-primary' : 'text-gray-500',
-                        completed ? 'text-foreground' : ''
-                    )}>
-                        {step.name}
-                    </span>
-                </div>
-                {completed ? (
-                <>
-                    <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                    <div className="h-0.5 w-full bg-primary" />
+            <li key={step.name} className="relative">
+              <div className="flex flex-col items-center gap-4">
+                <div className="relative flex items-center justify-center">
+                   {/* Connector Line */}
+                  {stepIdx > 0 && (
+                    <div
+                      className="absolute left-0 top-1/2 h-0.5 w-full -translate-x-1/2 -translate-y-1/2"
+                      aria-hidden="true"
+                    >
+                      <div className={cn("h-full w-full", isCompleted || isCurrent ? 'bg-primary' : 'bg-gray-200')} />
                     </div>
-                    <Link href={href} className="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary hover:bg-primary/90">
+                  )}
+
+                  {isCompleted ? (
+                    <Link href={step.href === '#' ? pathname : step.href} className="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary hover:bg-primary/90">
                         <CheckCircle className="h-5 w-5 text-white" aria-hidden="true" />
-                        <span className="sr-only">{step.name}</span>
                     </Link>
-                </>
-                ) : current ? (
-                <>
-                    <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                    <div className="h-0.5 w-full bg-gray-200" />
-                    </div>
-                    <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary bg-background scale-110">
+                  ) : isCurrent ? (
+                    <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary bg-background scale-110 shadow-md">
                         <step.icon className="h-5 w-5 text-primary" aria-hidden="true" />
                     </div>
-                </>
-                ) : (
-                <>
-                    <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                    <div className="h-0.5 w-full bg-gray-200" />
+                  ) : (
+                    <div className="group relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-gray-300 bg-background">
+                        <step.icon className="h-5 w-5 text-gray-500" aria-hidden="true" />
                     </div>
-                    <div className="group relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-gray-300 bg-background hover:border-gray-400">
-                        <step.icon className="h-5 w-5 text-gray-500 group-hover:text-gray-900" aria-hidden="true" />
-                    </div>
-                </>
-                )}
+                  )}
+                </div>
+                 <p className={cn(
+                    "text-xs sm:text-sm font-medium text-center",
+                    isCurrent ? 'font-semibold text-primary' : 'text-gray-500',
+                    isCompleted ? 'text-foreground' : ''
+                 )}>
+                    {step.name}
+                </p>
+              </div>
             </li>
            )
         })}

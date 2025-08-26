@@ -22,6 +22,7 @@ export default function HotelsPage() {
     const [rooms, setRooms] = useState(1);
 
     useEffect(() => {
+        // Set default dates only on the client to avoid hydration errors
         setDate({
             from: new Date(),
             to: addDays(new Date(), 3),
@@ -33,13 +34,13 @@ export default function HotelsPage() {
     }
 
     return (
-        <div className="min-h-[70vh] flex items-center justify-center">
+        <div className="min-h-[60vh] flex items-center justify-center">
             <Card className="w-full max-w-4xl shadow-2xl">
-                <CardHeader className="text-center">
+                <CardHeader className="text-center px-6 pt-6">
                     <CardTitle className="text-3xl font-headline">Find your perfect stay</CardTitle>
                     <CardDescription>Select your dates and number of guests to begin.</CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-4 sm:p-6">
                     <div className="grid grid-cols-1 md:grid-cols-3 border rounded-lg p-2 gap-px bg-border">
                         <Popover>
                             <PopoverTrigger asChild>
