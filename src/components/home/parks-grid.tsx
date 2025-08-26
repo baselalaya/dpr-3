@@ -1,6 +1,13 @@
 
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const parks = [
   {
@@ -38,26 +45,38 @@ export default function ParksGrid() {
           Choose your thrill! From Hollywood blockbusters and football fever to LEGO® adventures, we have a world for everyone.
         </p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-        {parks.map((park) => (
-          <Card key={park.name} className="overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-            <CardContent className="relative p-0 aspect-[3/4] flex flex-col justify-end items-center text-center text-white">
-              <Image
-                src={park.image}
-                alt={park.name}
-                fill
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-                data-ai-hint={park.aiHint}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
-              <div className="relative z-10 p-6 flex flex-col items-center h-full justify-end text-center">
-                <h3 className="text-xl font-headline font-bold text-white drop-shadow-lg">{park.name}</h3>
-                <p className="mt-2 font-semibold text-white/90 drop-shadow-lg">{park.description}</p>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+       <Carousel
+        opts={{
+          align: "start",
+          loop: true,
+        }}
+        className="w-full"
+      >
+        <CarouselContent className="-ml-2 md:-ml-4">
+          {parks.map((park) => (
+            <CarouselItem key={park.name} className="basis-3/4 sm:basis-1/2 md:basis-1/3 lg:basis-1/4 pl-2 md:pl-4">
+                 <Card className="overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full">
+                    <CardContent className="relative p-0 aspect-[3/4] flex flex-col justify-end items-center text-center text-white">
+                    <Image
+                        src={park.image}
+                        alt={park.name}
+                        fill
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        data-ai-hint={park.aiHint}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                    <div className="relative z-10 p-4 flex flex-col items-center h-full justify-end text-center">
+                        <h3 className="text-lg font-headline font-bold text-white drop-shadow-lg">{park.name}</h3>
+                        <p className="mt-1 text-sm font-semibold text-white/90 drop-shadow-lg">{park.description}</p>
+                    </div>
+                    </CardContent>
+                </Card>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="hidden lg:flex" />
+        <CarouselNext className="hidden lg:flex" />
+      </Carousel>
     </section>
   );
 }
