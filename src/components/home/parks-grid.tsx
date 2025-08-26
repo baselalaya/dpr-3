@@ -7,28 +7,24 @@ const parks = [
     name: 'Motiongate™ Dubai',
     description: 'Experience Hollywood like never before',
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/motiongate-homepage-thumbnail_0.webp',
-    logo: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/motiongate.png',
     aiHint: 'movie theme park'
   },
   {
     name: 'Real Madrid World',
     description: 'The world\'s first Real Madrid themed park',
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2025-07/314x313%20-%20RMW-Thumbnail-HP.webp',
-    logo: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/realmadrid_0.svg',
     aiHint: 'football stadium night'
   },
   {
     name: 'LEGOLAND® Dubai',
     description: 'Build your way through non-stop interactive fun',
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/legolanddubai.webp',
-    logo: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-dubai-park_0.svg',
     aiHint: 'lego world'
   },
   {
     name: 'LEGOLAND® Water Park',
     description: 'Splash into a world of LEGO® adventures',
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/legolandwaterpark.webp',
-    logo: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-water-park_5.svg',
     aiHint: 'water park kids'
   },
 ];
@@ -54,15 +50,9 @@ export default function ParksGrid() {
                 data-ai-hint={park.aiHint}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
-              <div className="relative z-10 p-6 flex flex-col items-center h-full justify-end">
-                <Image
-                    src={park.logo}
-                    alt={`${park.name} Logo`}
-                    width={200}
-                    height={100}
-                    className="h-20 w-auto object-contain drop-shadow-lg"
-                />
-                <p className="mt-4 font-semibold">{park.description}</p>
+              <div className="relative z-10 p-6 flex flex-col items-center h-full justify-end text-center">
+                <h3 className="text-2xl font-headline font-bold text-white drop-shadow-lg">{park.name}</h3>
+                <p className="mt-2 font-semibold text-white/90 drop-shadow-lg">{park.description}</p>
               </div>
             </CardContent>
           </Card>
