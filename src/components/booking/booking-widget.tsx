@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -65,11 +66,22 @@ export default function BookingWidget() {
       <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative">
         <CardContent className="p-6 md:p-8">
           <div className="space-y-6">
-              <div className="flex justify-center gap-4">
+              <div className="grid grid-cols-5 gap-4">
                   {parks.map((park) => (
-                      <div key={park.id} className="flex flex-col items-center justify-center gap-2">
-                          <Image src={park.logo} alt={park.name} width={100} height={50} className="h-12 object-contain" />
-                          <span className="text-xs font-semibold text-muted-foreground">{park.name.replace('™ Dubai', '').replace('® Dubai', '').replace('® Water Park', ' WP')}</span>
+                      <div 
+                        key={park.id} 
+                        className={cn(
+                          "flex flex-col items-center justify-start text-center gap-2 p-3 rounded-lg border-2 transition-all duration-200 cursor-pointer",
+                          selectedPark === park.id ? "border-primary bg-primary/5" : "border-transparent hover:bg-muted"
+                        )}
+                        onClick={() => setSelectedPark(park.id)}
+                      >
+                          <div className="h-16 flex items-center">
+                            <Image src={park.logo} alt={park.name} width={100} height={50} className="h-12 w-auto object-contain" />
+                          </div>
+                          <span className="text-xs font-semibold text-muted-foreground leading-tight h-8 flex items-center">
+                            {park.id === 'all' ? 'All Parks' : park.name.replace('™ Dubai', '').replace('® Dubai', '').replace('® Water Park', ' WP')}
+                          </span>
                       </div>
                   ))}
               </div>
