@@ -71,8 +71,8 @@ export default function BookingWidget() {
 
   return (
       <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative">
-        <CardContent className="p-6 md:p-8">
-          <div className="space-y-6">
+        <CardContent className="p-6">
+          <div className="space-y-4">
               <div className="grid grid-cols-5 gap-4">
                   {parks.map((park) => (
                       <div 
@@ -92,9 +92,8 @@ export default function BookingWidget() {
                       </div>
                   ))}
               </div>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-                  <div className="space-y-2 md:col-span-2">
-                      <label className="text-sm font-semibold text-muted-foreground px-1">Where do you want to play?</label>
+                <div className="grid grid-cols-1 md:grid-cols-10 gap-4 items-center">
+                  <div className="md:col-span-3">
                        <Select value={selectedPark} onValueChange={setSelectedPark}>
                         <SelectTrigger className="h-14 text-base rounded-full">
                             <SelectValue placeholder="Select a park" />
@@ -106,8 +105,7 @@ export default function BookingWidget() {
                         </SelectContent>
                     </Select>
                   </div>
-                  <div className="space-y-2">
-                      <label className="text-sm font-semibold text-muted-foreground px-1">When are you visiting?</label>
+                  <div className="md:col-span-2">
                       <Popover>
                           <PopoverTrigger asChild>
                               <Button
@@ -118,7 +116,7 @@ export default function BookingWidget() {
                               )}
                               >
                               <CalendarIcon className="mr-3 ml-1 h-5 w-5" />
-                              {date ? format(date, "PPP") : <span>Select a date</span>}
+                              {date ? format(date, "PPP") : <span>Pick a date</span>}
                               </Button>
                           </PopoverTrigger>
                           <PopoverContent className="w-auto p-0 rounded-xl">
@@ -132,8 +130,7 @@ export default function BookingWidget() {
                           </PopoverContent>
                       </Popover>
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-muted-foreground px-1">Who is coming?</label>
+                  <div className="md:col-span-2">
                     <Popover>
                         <PopoverTrigger asChild>
                             <Button
@@ -145,7 +142,7 @@ export default function BookingWidget() {
                             </Button>
                         </PopoverTrigger>
                         <PopoverContent className="w-80 rounded-xl">
-                           <div className="space-y-4">
+                           <div className="space-y-4 p-2">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="font-semibold">Adults</p>
@@ -185,12 +182,12 @@ export default function BookingWidget() {
                         </PopoverContent>
                     </Popover>
                   </div>
-              </div>
-              <div className="pt-4">
-                <Button size="lg" className="h-16 text-xl font-bold rounded-full w-full" onClick={handleBooking}>
-                    <Search className="mr-3 h-6 w-6" />
-                    Find Tickets
-                </Button>
+                  <div className="md:col-span-3">
+                    <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
+                        <Search className="mr-3 h-5 w-5" />
+                        Find Tickets
+                    </Button>
+                  </div>
               </div>
           </div>
         </CardContent>
