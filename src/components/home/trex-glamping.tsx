@@ -4,6 +4,7 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 export default function TrexGlamping() {
   return (
@@ -24,8 +25,10 @@ export default function TrexGlamping() {
                 <p className="text-lg mb-8 text-muted-foreground">
                   Unleash your inner explorer and spend a night with dinosaurs at the all-new T-Rex Glamping experience. A prehistoric adventure awaits!
                 </p>
-                <Button variant="secondary" size="lg">
-                    Book Now <ArrowRight className="ml-2 h-4 w-4" />
+                <Button asChild variant="secondary" size="lg">
+                    <Link href="/hotels">
+                        Book Now <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
                 </Button>
             </div>
             <div className="relative">
