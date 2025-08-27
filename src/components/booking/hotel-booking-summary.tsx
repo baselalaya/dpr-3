@@ -4,40 +4,50 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "../ui/button";
-import { Sparkles, FileText, CreditCard, ChevronRight } from "lucide-react";
+import { FileText, CreditCard } from "lucide-react";
 
 export default function HotelBookingSummary() {
   const { total, totalSelectedRooms } = useHotelBooking();
   const router = useRouter();
   const pathname = usePathname();
 
-  const handleNextStep = () => {
-    // Check if on a room selection page (e.g., /hotels/lapita)
-    const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel');
+  const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment');
+  const isSummaryPage = pathname.endsWith('/hotel-summary');
+  const isPaymentPage = pathname.endsWith('/payment');
 
-    if (isRoomSelectionPage) {
-      router.push('/hotels/hotel-summary');
-    } else if (pathname.includes('/hotel-summary')) {
-      // Future navigation logic can go here
-    }
+  let buttonConfig = {
+    text: "Continue",
+    icon: <CreditCard className="ml-2 h-4 w-4" />,
+    disabled: true,
+    action: () => {}
   };
 
-  const getButtonConfig = () => {
-    const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel');
-    
-    if (isRoomSelectionPage) {
-      return { text: "Review Summary", icon: <FileText className="ml-2 h-4 w-4" />, disabled: totalSelectedRooms === 0, action: handleNextStep };
-    }
-    if (pathname.includes('/hotel-summary')) {
-      return { text: "Proceed to Payment", icon: <CreditCard className="ml-2 h-4 w-4" />, disabled: false, action: handleNextStep };
-    }
-    
-    return { text: "Continue", icon: <ChevronRight className="ml-2 h-4 w-4" />, disabled: true, action: () => {} };
+  if (isRoomSelectionPage) {
+    buttonConfig = {
+      text: "Review Summary",
+      icon: <FileText className="ml-2 h-4 w-4" />,
+      disabled: totalSelectedRooms === 0,
+      action: () => router.push('/hotels/hotel-summary')
+    };
+  } else if (isSummaryPage) {
+     buttonConfig = {
+      text: "Proceed to Payment",
+      icon: <CreditCard className="ml-2 h-4 w-4" />,
+      disabled: false,
+      action: () => router.push('/hotels/payment')
+    };
+  } else if (isPaymentPage) {
+      // The button in the summary dock should be a submit button for the form on the page
+      buttonConfig = {
+          text: "Pay Now",
+          icon: <CreditCard className="ml-2 h-4 w-4" />,
+          disabled: true, // It's not the primary pay button
+          action: () => {}
+      }
   }
 
-  const buttonConfig = getButtonConfig();
 
-  if (total === 0 || pathname === '/hotels' || pathname === '/hotels/select-hotel') {
+  if (total === 0 || pathname === '/hotels' || pathname === '/hotels/select-hotel' || isPaymentPage) {
       return null;
   }
 

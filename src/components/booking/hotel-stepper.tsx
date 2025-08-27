@@ -10,7 +10,7 @@ const steps = [
   { name: 'Select Hotel', href: '/hotels/select-hotel', pathPattern: /^\/hotels\/select-hotel\/?$/, icon: Building },
   { name: 'Select Room', href: '#', icon: BedDouble, pathPattern: /^\/hotels\/[^/]+$/ },
   { name: 'Summary', href: '/hotels/hotel-summary', icon: FileText, pathPattern: /^\/hotels\/hotel-summary\/?$/ },
-  { name: 'Payment', href: '/hotels/hotel-payment', icon: CreditCard, pathPattern: /^\/hotels\/hotel-payment\/?$/ },
+  { name: 'Payment', href: '/hotels/payment', icon: CreditCard, pathPattern: /^\/hotels\/payment\/?$/ },
 ];
 
 // Patterns for specific paths that should not match the general 'Select Room' step
@@ -18,7 +18,7 @@ const exclusionPatterns = [
     /^\/hotels\/?$/,
     /^\/hotels\/select-hotel\/?$/,
     /^\/hotels\/hotel-summary\/?$/,
-    /^\/hotels\/hotel-payment\/?$/,
+    /^\/hotels\/payment\/?$/,
 ];
 
 export default function HotelStepper() {
