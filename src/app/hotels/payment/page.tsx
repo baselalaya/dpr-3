@@ -43,7 +43,7 @@ const paymentSchema = z.object({
   phoneNumber: z.string().min(1, "Phone number is required"),
   countryOfResidence: z.string().min(1, "Country of residence is required"),
   promoCode: z.string().optional(),
-  createAccount: z.boolean().optional(),
+  password: z.string().min(8, "Password must be at least 8 characters"),
   receiveOffers: z.boolean().optional(),
 });
 
@@ -56,7 +56,6 @@ export default function HotelPaymentPage() {
     resolver: zodResolver(paymentSchema),
     defaultValues: {
       countryCode: "+971",
-      createAccount: false,
       receiveOffers: false,
     },
   });
@@ -77,33 +76,21 @@ export default function HotelPaymentPage() {
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to summary
         </Button>
-        <h2 className="text-2xl font-headline font-bold">Guest & Payment Details</h2>
+        <h2 className="text-2xl font-headline font-bold">Your Details</h2>
         <p className="text-muted-foreground mb-6">
-          Almost there! Just a few more details to complete your hotel booking.
+          Create an account or log in to complete your booking.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="md:col-span-2 space-y-8">
-             <Card>
-                <CardHeader className="flex-row items-center justify-between">
-                    <div>
-                        <CardTitle className="font-headline text-lg">Already have an account?</CardTitle>
-                        <CardDescription>Log in for a faster checkout.</CardDescription>
-                    </div>
-                    <Button variant="outline"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
-                </CardHeader>
-            </Card>
-
-            <div className="relative">
-                <Separator />
-                <span className="absolute left-1/2 -translate-x-1/2 -top-3 bg-background px-2 text-muted-foreground text-sm">OR</span>
-            </div>
-
             <Card>
               <CardHeader>
                 <CardTitle className="font-headline text-xl">
-                  Book as a Guest
+                  Create an Account
                 </CardTitle>
+                <CardDescription>
+                    Create an account for a faster checkout next time.
+                </CardDescription>
               </CardHeader>
               <CardContent>
                 <Form {...form}>
@@ -160,6 +147,20 @@ export default function HotelPaymentPage() {
                         </FormItem>
                       )}
                     />
+
+                     <FormField
+                        control={form.control}
+                        name="password"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Password *</FormLabel>
+                            <FormControl>
+                              <Input type="password" placeholder="Create a password" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
 
                     <div className="grid sm:grid-cols-3 gap-6">
                       <FormField
@@ -233,27 +234,6 @@ export default function HotelPaymentPage() {
                       )}
                     />
 
-                     <FormField
-                        control={form.control}
-                        name="createAccount"
-                        render={({ field }) => (
-                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
-                            <FormControl>
-                            <Checkbox
-                                checked={field.value ?? false}
-                                onCheckedChange={field.onChange}
-                            />
-                            </FormControl>
-                            <div className="space-y-1 leading-none">
-                            <FormLabel>
-                                Create an account with these details for faster checkout next time.
-                            </FormLabel>
-                            </div>
-                        </FormItem>
-                        )}
-                    />
-
-
                     <FormField
                       control={form.control}
                       name="receiveOffers"
@@ -279,23 +259,19 @@ export default function HotelPaymentPage() {
               </CardContent>
             </Card>
 
-            <Card className="mt-8">
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl">Payment</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-muted-foreground mb-4">This is a placeholder for the payment gateway integration.</p>
-                     <div className="flex items-center justify-center text-sm text-muted-foreground p-3 bg-muted/50 rounded-lg mt-6">
-                        <Image
-                        src="https://www.dubaiparksandresorts.com/modules/custom/dpr_vgs/images/tabby.svg"
-                        alt="Tabby"
-                        width={50}
-                        height={20}
-                        className="mr-2"
-                        />
-                        Pay in 4 interest-free payments.
+            <div className="relative my-8">
+                <Separator />
+                <span className="absolute left-1/2 -translate-x-1/2 -top-3 bg-background px-2 text-muted-foreground text-sm">OR</span>
+            </div>
+
+            <Card>
+                <CardHeader className="flex-row items-center justify-between">
+                    <div>
+                        <CardTitle className="font-headline text-lg">Already have an account?</CardTitle>
+                        <CardDescription>Log in for a faster checkout.</CardDescription>
                     </div>
-                </CardContent>
+                    <Button variant="outline"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
+                </CardHeader>
             </Card>
           </div>
 
@@ -312,9 +288,27 @@ export default function HotelPaymentPage() {
                     </div>
                 </CardContent>
                 </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-xl">Payment</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground mb-4">This is a placeholder for the payment gateway integration.</p>
+                        <div className="flex items-center justify-center text-sm text-muted-foreground p-3 bg-muted/50 rounded-lg mt-6">
+                            <Image
+                            src="https://www.dubaiparksandresorts.com/modules/custom/dpr_vgs/images/tabby.svg"
+                            alt="Tabby"
+                            width={50}
+                            height={20}
+                            className="mr-2"
+                            />
+                            Pay in 4 interest-free payments.
+                        </div>
+                    </CardContent>
+                </Card>
                 <Button className="w-full h-12 text-lg" type="submit" form="hotel-payment-form">
                     <CreditCard className="mr-2 h-5 w-5" />
-                    Pay Now
+                    Confirm and Pay
                 </Button>
             </div>
           </div>
@@ -323,5 +317,3 @@ export default function HotelPaymentPage() {
     </>
   );
 }
-
-    
