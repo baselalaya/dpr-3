@@ -52,7 +52,7 @@ export default function EventsGrid() {
                 className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
                 data-ai-hint={event.aiHint}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
             <div className="relative p-6 text-white space-y-2 transform transition-transform duration-500 ease-in-out group-hover:-translate-y-4">
                 <Badge variant="secondary" className="mb-2">{event.date}</Badge>
