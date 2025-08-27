@@ -12,7 +12,6 @@ const hotels = [
     image: 'https://picsum.photos/800/600?random=15',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/rove/logo/rove-logo-w.svg',
     aiHint: 'modern hotel exterior',
-    href: '/tickets'
   },
   {
     name: 'Lapita™, Dubai Parks and Resorts',
@@ -20,7 +19,6 @@ const hotels = [
     image: 'https://picsum.photos/800/600?random=16',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/lapita/lapita-logo.svg',
     aiHint: 'tropical resort pool',
-    href: '/tickets'
   },
 ];
 
@@ -56,7 +54,7 @@ export default function HotelsTeaser() {
                 />
                 <p className="max-w-md text-lg mb-6">{hotel.description}</p>
                 <Button asChild variant="secondary">
-                    <Link href={hotel.href}>
+                    <Link href="/tickets">
                         Explore Stays <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                 </Button>
