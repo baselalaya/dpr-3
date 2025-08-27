@@ -58,24 +58,29 @@ export default function HotelStepper() {
           
           return (
             <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'flex-1' : '')}>
-               {/* Connecting line */}
-              {stepIdx > 0 && (
-                <div className="absolute inset-0 right-1/2 hidden md:block" aria-hidden="true">
-                  <div className={cn("h-0.5 w-full bg-gray-200", { 'bg-primary': status === 'current' || status === 'completed' })} />
+              {/* Connecting line - Full line underneath */}
+              {stepIdx < steps.length - 1 && (
+                <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-[calc(100%-2rem)] md:block" aria-hidden="true">
+                  <div className="h-0.5 w-full bg-gray-200" />
+                </div>
+              )}
+               {/* Connecting line - Colored line on top for completed steps */}
+              {stepIdx < steps.length - 1 && (
+                 <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-[calc(100%-2rem)] md:block" aria-hidden="true">
+                   <div className={cn("h-0.5 w-full transition-all", status === 'completed' ? 'bg-primary' : 'bg-transparent')} />
                 </div>
               )}
                
                <div className="relative flex flex-col items-center gap-2">
-                  <div className={cn("flex h-10 w-10 items-center justify-center rounded-full border-2 bg-background", {
+                  <div className={cn("flex h-10 w-10 items-center justify-center rounded-full border-2 bg-background z-10", {
                     "border-primary": status === 'completed' || status === 'current',
                     "border-gray-300": status === 'upcoming',
-                    "bg-primary": status === 'current'
                   })}>
                     {status === 'completed' ? (
                         <CheckCircle className="h-6 w-6 text-primary" aria-hidden="true" />
                     ) : (
                         <StepIcon className={cn("h-6 w-6", {
-                          "text-white": status === 'current',
+                          "text-primary": status === 'current',
                           "text-gray-400": status === 'upcoming'
                         })} aria-hidden="true" />
                     )}
@@ -87,12 +92,6 @@ export default function HotelStepper() {
                     {step.name}
                   </p>
                 </div>
-                
-               {stepIdx < steps.length - 1 && (
-                <div className="absolute inset-0 left-1/2 hidden md:block" aria-hidden="true">
-                   <div className={cn("h-0.5 w-full bg-gray-200", { 'bg-primary': status === 'completed' })} />
-                </div>
-              )}
             </li>
           )
         })}
