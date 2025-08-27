@@ -15,7 +15,7 @@ const attractions = [
     title: 'Dragon\'s Apprentice',
     description: 'A captivating roller coaster for the younger guests, with dizzying twists and turns.',
     park: 'LEGOLAND® Dubai',
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/DragonApprentice-Thumbnail-400x300.webp',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-08/Dragons%20Apprentice%20-%201%20Edited.webp',
     aiHint: "kids roller coaster"
   },
   {
