@@ -60,7 +60,7 @@ const ADDON_DATA = [
     description: 'Skip the regular queues on your favorite rides!',
     details: 'This pass is valid at MOTIONGATE™ Dubai, LEGOLAND® Dubai and Real Madrid World. Not valid at LEGOLAND® Water Park.',
     price: 150,
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-02/qfast-addon-dpr.jpg',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-qfast-addon.webp',
     aiHint: 'fast roller coaster',
   },
   {
