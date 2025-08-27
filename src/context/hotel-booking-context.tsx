@@ -14,7 +14,7 @@ const ADDON_DATA = [
     description: 'Skip the regular queues on your favorite rides at the theme parks!',
     details: 'This pass is valid at MOTIONGATE™ Dubai, LEGOLAND® Dubai and Real Madrid World. Not valid at LEGOLAND® Water Park.',
     price: 150,
-    image: 'https://picsum.photos/id/10/200/150',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-qfast-addon.webp',
     aiHint: 'fast roller coaster',
   },
   {
@@ -94,17 +94,11 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
    
     const selectHotel = useCallback((hotelId: string) => {
         const hotel = hotels.find(h => h.id === hotelId) || null;
-        
-        // This check prevents unnecessary re-renders if the same hotel is selected again.
-        setSelectedHotel(prevSelectedHotel => {
-            if (prevSelectedHotel?.id !== hotel?.id) {
-                setSelectedRooms({});
-                setSelectedAddOns({});
-                return hotel;
-            }
-            return prevSelectedHotel;
-        });
-    }, []); // No dependencies needed here, this makes the function stable.
+        setSelectedHotel(hotel);
+        // Reset rooms and add-ons when a new hotel is selected
+        setSelectedRooms({});
+        setSelectedAddOns({});
+    }, []);
 
     const updateRoomQuantity = (roomId: string, quantity: number) => {
         if (!selectedHotel) return;
