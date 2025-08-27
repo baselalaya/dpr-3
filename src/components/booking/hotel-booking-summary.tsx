@@ -5,7 +5,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "../ui/button";
 import { Sparkles, FileText, CreditCard, ChevronRight } from "lucide-react";
-import { useMemo } from "react";
 import Link from 'next/link';
 
 export default function HotelBookingSummary() {
@@ -14,13 +13,11 @@ export default function HotelBookingSummary() {
   const pathname = usePathname();
 
   const handleNextStep = () => {
-    if (pathname.startsWith('/hotels') && !pathname.includes('select-hotel') && !pathname.includes('add-ons') && !pathname.includes('summary')) {
+    if (/^\/hotels\/[^/]+$/.test(pathname)) {
       router.push('/hotels/hotel-add-ons');
     } else if (pathname.includes('/hotel-add-ons')) {
-      router.push('/hotels/hotel-summary');
-    } else if (pathname.includes('/hotel-summary')) {
-       router.push('/hotels/hotel-payment');
-    }
+      // Logic for next step from add-ons
+    } 
   };
 
   const getButtonConfig = () => {
@@ -32,12 +29,7 @@ export default function HotelBookingSummary() {
     if (pathname.includes('/hotel-add-ons')) {
       return { text: "Review Summary", icon: <FileText className="ml-2 h-4 w-4" />, disabled: false, action: handleNextStep };
     }
-    if (pathname.includes('/hotel-summary')) {
-       return { text: "Proceed to Payment", icon: <CreditCard className="ml-2 h-4 w-4" />, disabled: false, action: handleNextStep };
-    }
-    if (pathname.includes('/hotel-payment')) {
-      return { text: "Pay Now", icon: <CreditCard className="ml-2 h-4 w-4" />, disabled: true, action: () => {} };
-    }
+    
     return { text: "Continue", icon: <ChevronRight className="ml-2 h-4 w-4" />, disabled: true, action: () => {} };
   }
 

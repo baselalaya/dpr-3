@@ -15,8 +15,8 @@ import Link from 'next/link';
 
 export default function SelectRoomPage({ params }: { params: { hotelId: string } }) {
   const router = useRouter();
-  const { selectedRooms, updateRoomQuantity, selectHotel } = useHotelBooking();
   const { hotelId } = params;
+  const { selectedRooms, updateRoomQuantity, selectHotel } = useHotelBooking();
   
   const hotel = hotels.find(h => h.id === hotelId);
 
@@ -32,8 +32,8 @@ export default function SelectRoomPage({ params }: { params: { hotelId: string }
 
   return (
     <div className="max-w-6xl mx-auto">
-       <Button variant="link" asChild>
-        <Link href="/hotels/select-hotel" className="p-0 h-auto mb-4 text-muted-foreground">
+       <Button variant="link" asChild className="p-0 h-auto mb-4 text-muted-foreground">
+        <Link href="/hotels/select-hotel">
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to hotels
         </Link>
       </Button>

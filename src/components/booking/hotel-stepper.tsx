@@ -3,12 +3,12 @@
 
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Calendar, BedDouble, Sparkles, FileText, CreditCard, Check } from 'lucide-react';
+import { Calendar, BedDouble, Sparkles, FileText, CreditCard, Check, Building } from 'lucide-react';
 import Link from 'next/link';
 
 const steps = [
-  { name: 'Dates & Guests', href: '/hotels', pathPattern: /^\/hotels\/?$/, icon: Calendar },
-  { name: 'Select Hotel', href: '/hotels/select-hotel', pathPattern: /^\/hotels\/select-hotel\/?$/ },
+  { name: 'Dates & Guests', href: '/hotels', pathPattern: /^\/hotels\/?$/ },
+  { name: 'Select Hotel', href: '/hotels/select-hotel', pathPattern: /^\/hotels\/select-hotel\/?$/, icon: Building },
   { name: 'Select Room', href: '#', icon: BedDouble, pathPattern: /^\/hotels\/[^/]+(?<!select-hotel|hotel-add-ons|hotel-summary|hotel-payment)\/?$/ },
   { name: 'Add-ons', href: '/hotels/hotel-add-ons', icon: Sparkles, pathPattern: /^\/hotels\/hotel-add-ons\/?$/ },
   { name: 'Summary', href: '/hotels/hotel-summary', icon: FileText, pathPattern: /^\/hotels\/hotel-summary\/?$/ },
