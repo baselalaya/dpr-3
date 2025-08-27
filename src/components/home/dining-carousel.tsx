@@ -1,3 +1,4 @@
+
 "use client"
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,34 +12,34 @@ import {
 
 const diningOptions = [
   {
-    name: "The Paddock",
+    name: "Bocatas and Sandwiches",
     park: "Real Madrid World",
-    image: "https://picsum.photos/400/500?random=21",
-    aiHint: "sports bar interior"
+    image: "https://www.dubaiparksandresorts.com/sites/default/files/2024-07/Bocatas%20-%20Gallery%20Image%201.webp",
+    aiHint: "restaurant sandwiches"
   },
   {
-    name: "King Julien's Side Show Café",
-    park: "MOTIONGATE™ Dubai",
-    image: "https://picsum.photos/400/500?random=22",
-    aiHint: "cartoon themed cafe"
+    name: "Bravas and Spiral Potatoes",
+    park: "Real Madrid World",
+    image: "https://www.dubaiparksandresorts.com/sites/default/files/2024-07/Bravas%20-%20Gallery%20Image%204.webp",
+    aiHint: "fried potatoes"
   },
   {
-    name: "Caesar’s Pizza & Pasta Buffet",
+    name: "Snack Corner",
+    park: "Real Madrid World",
+    image: "https://www.dubaiparksandresorts.com/sites/default/files/2024-07/Snack%20Corner%20-%20Gallery%20Image%202.png",
+    aiHint: "food snack corner"
+  },
+  {
+    name: "Waffles And Churros Kiosk",
+    park: "Real Madrid World",
+    image: "https://www.dubaiparksandresorts.com/sites/default/files/2024-07/Waffles%20%26%20Churros%20-%20Gallery%20Image%204.webp",
+    aiHint: "churros and waffles"
+  },
+  {
+    name: "City Snacks",
     park: "LEGOLAND® Dubai",
-    image: "https://picsum.photos/400/500?random=23",
-    aiHint: "italian restaurant buffet"
-  },
-  {
-    name: "The Smurfs Village Café",
-    park: "MOTIONGATE™ Dubai",
-    image: "https://picsum.photos/400/500?random=24",
-    aiHint: "whimsical cafe"
-  },
-  {
-    name: "Bricks Bites",
-    park: "LEGOLAND® Dubai",
-    image: "https://picsum.photos/400/500?random=25",
-    aiHint: "fast food restaurant"
+    image: "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-restaurant-city-snacks-thumbnail.webp",
+    aiHint: "snack stand"
   },
     {
     name: "Hola Tapas Bar",
