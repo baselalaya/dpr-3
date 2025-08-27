@@ -57,6 +57,11 @@ export default function BookingWidget() {
     setSelectedParkById(parkId);
   }
 
+  const isParkSelected = (parkId: string) => {
+      if (selectedPark.id === 'dpr' && parkId === 'all') return true;
+      return selectedPark.id === parkId;
+  }
+
   return (
       <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
         <CardContent className="p-6">
@@ -67,17 +72,17 @@ export default function BookingWidget() {
                           key={park.id}
                           className={cn(
                           "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group h-full",
-                          selectedPark.id === park.id || (selectedPark.id === 'dpr' && park.id === 'all') ? "bg-white/80" : "hover:bg-white/40"
+                           isParkSelected(park.id) ? "bg-white/80" : "hover:bg-white/40"
                           )}
                           onClick={() => handleParkSelection(park.id)}
                       >
-                          <div className={cn("h-20 w-full flex items-center justify-center rounded-md p-2 transition-colors", selectedPark.id === park.id || (selectedPark.id === 'dpr' && park.id === 'all') ? 'bg-white/50' : 'bg-black/10 group-hover:bg-white/20')}>
+                          <div className={cn("h-20 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-black/10 group-hover:bg-white/20')}>
                               <Image
-                              src={park.logoColor}
-                              alt={park.name}
-                              width={120}
-                              height={60}
-                              className="h-12 w-auto object-contain"
+                                src={isParkSelected(park.id) ? park.logoColor : park.logo}
+                                alt={park.name}
+                                width={120}
+                                height={60}
+                                className={cn("h-12 w-auto object-contain", !isParkSelected(park.id) && "brightness-0 invert")}
                               />
                           </div>
                       </div>
