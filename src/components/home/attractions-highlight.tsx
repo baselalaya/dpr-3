@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 
@@ -38,28 +38,30 @@ export default function AttractionsHighlight() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {attractions.map((attraction) => (
-          <Card key={attraction.title} className="overflow-hidden flex flex-col group">
+          <Card key={attraction.title} className="overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
             <div className="relative">
               <Image
                 src={attraction.image}
                 alt={attraction.title}
                 width={600}
                 height={400}
-                className="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
+                className="w-full h-56 object-cover"
                 data-ai-hint={attraction.aiHint}
               />
             </div>
-            <CardHeader>
-              <CardTitle className="font-headline">{attraction.title}</CardTitle>
-              <CardDescription>{attraction.park}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-grow">
-              <p className="text-muted-foreground">{attraction.description}</p>
-            </CardContent>
-            <div className="p-6 pt-0">
-                <Button variant="outline" className="w-full">
-                    Learn More <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+            <div className="flex flex-col flex-grow">
+              <CardHeader>
+                <CardTitle className="font-headline">{attraction.title}</CardTitle>
+                <CardDescription>{attraction.park}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <p className="text-muted-foreground">{attraction.description}</p>
+              </CardContent>
+              <CardFooter>
+                  <Button variant="outline" className="w-full">
+                      Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+              </CardFooter>
             </div>
           </Card>
         ))}
