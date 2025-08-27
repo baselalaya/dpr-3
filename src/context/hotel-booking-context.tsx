@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode, useCallback, useMemo } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useCallback, useMemo, useEffect } from 'react';
 import { DateRange } from 'react-day-picker';
 import { hotels, Hotel, Room } from '@/lib/hotel-data';
 import { differenceInDays, isValid } from 'date-fns';
@@ -92,18 +92,16 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
     const [selectedRooms, setSelectedRooms] = useState<Record<string, SelectedRoom>>({});
     const [selectedAddOns, setSelectedAddOns] = useState<Record<string, SelectedAddOn>>({});
    
-    const selectHotelAction = useCallback((hotelId: string) => {
+    const selectHotelAction = (hotelId: string) => {
         const hotel = hotels.find(h => h.id === hotelId) || null;
-        // No need to check against previous hotel, just set it.
-        // This also resets rooms and add-ons if the hotel changes.
-        setSelectedHotel(prevHotel => {
-            if (hotel?.id !== prevHotel?.id) {
-                setSelectedRooms({}); 
-                setSelectedAddOns({});
-            }
-            return hotel;
-        });
-    }, []);
+        if (hotel && hotel.id !== selectedHotel?.id) {
+            setSelectedHotel(hotel);
+            setSelectedRooms({});
+            setSelectedAddOns({});
+        } else if (!hotel) {
+            setSelectedHotel(null)
+        }
+    };
 
     const updateRoomQuantity = (roomId: string, quantity: number) => {
         if (!selectedHotel) return;
