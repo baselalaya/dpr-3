@@ -1,6 +1,7 @@
 
 "use client";
 
+import React from 'react';
 import { notFound, useRouter } from 'next/navigation';
 import { useHotelBooking } from '@/context/hotel-booking-context';
 import { hotels } from '@/lib/hotel-data';
@@ -10,12 +11,11 @@ import { Separator } from '@/components/ui/separator';
 import { Plus, Minus, User, BedSingle, ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
-import React from 'react';
 import Link from 'next/link';
 
 export default function SelectRoomPage({ params }: { params: { hotelId: string } }) {
   const router = useRouter();
-  const { hotelId } = React.use(params);
+  const hotelId = React.use(params).hotelId;
   const { selectedRooms, updateRoomQuantity, selectHotel } = useHotelBooking();
   
   const hotel = hotels.find(h => h.id === hotelId);

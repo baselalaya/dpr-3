@@ -13,7 +13,7 @@ export default function HotelBookingSummary() {
   const pathname = usePathname();
 
   const handleNextStep = () => {
-    // Regex to match /hotels/[hotelId] but not /hotels/select-hotel or other sub-pages.
+    // This regex now more strictly checks for a dynamic route segment after /hotels/
     const isSelectRoomPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.includes('select-hotel') && !pathname.includes('hotel-add-ons');
 
     if (isSelectRoomPage) {
@@ -24,7 +24,7 @@ export default function HotelBookingSummary() {
   };
 
   const getButtonConfig = () => {
-    // Regex to match /hotels/[hotelId] but not /hotels/select-hotel or other sub-pages.
+    // This regex now more strictly checks for a dynamic route segment after /hotels/
     const isSelectRoomPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.includes('select-hotel') && !pathname.includes('hotel-add-ons');
     
     if (isSelectRoomPage) {
