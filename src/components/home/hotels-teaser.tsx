@@ -54,7 +54,7 @@ export default function HotelsTeaser() {
                 />
                 <p className="max-w-md text-lg mb-6">{hotel.description}</p>
                 <Button asChild variant="secondary">
-                    <Link href="/tickets">
+                    <Link href="/hotels">
                         Explore Stays <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                 </Button>

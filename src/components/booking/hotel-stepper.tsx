@@ -19,11 +19,15 @@ export default function HotelStepper() {
   const pathname = usePathname();
 
   const isStepCompleted = (stepHref: string) => {
-    const currentStepIndex = steps.findIndex(step => pathname.includes(step.href));
+    const currentStepIndex = steps.findIndex(step => pathname.includes(step.href) && step.href !== '/hotels');
     const stepIndex = steps.findIndex(step => step.href === stepHref);
 
+    if (pathname === '/hotels') {
+        return stepIndex < 0;
+    }
+
     if(currentStepIndex === -1) {
-        // Special handling for dynamic routes like /select-room/[hotelId]
+        // Special handling for dynamic routes like /hotels/[hotelId]
         if(pathname.startsWith('/hotels/')) return stepIndex < 2;
         return false;
     }
@@ -32,10 +36,11 @@ export default function HotelStepper() {
   };
   
   const isCurrentStep = (stepHref: string) => {
+      if (pathname === '/hotels' && stepHref === '/hotels') return true;
       if (pathname.startsWith('/hotels/') && stepHref === '/select-room') {
         return true;
       }
-      return pathname.includes(stepHref);
+      return pathname.includes(stepHref) && stepHref !== '/hotels';
   }
 
   return (
