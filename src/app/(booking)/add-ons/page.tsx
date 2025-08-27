@@ -33,8 +33,8 @@ export default function AddOnsPage() {
         </div>
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {addOns.map(addOn => (
-            <Card key={addOn.id} className={cn("overflow-hidden transition-all", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
-              <div className="flex flex-col sm:flex-row">
+            <Card key={addOn.id} className={cn("overflow-hidden transition-all flex flex-col", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
+              <div className="flex flex-col sm:flex-row flex-grow">
                  <div className="sm:w-1/3 relative h-48 sm:h-auto">
                     <Image src={addOn.image} alt={addOn.title} fill className="object-cover" data-ai-hint={addOn.aiHint} />
                  </div>
