@@ -1,9 +1,49 @@
+
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { CheckCircle, Download, Ticket, User, Calendar, PlusCircle } from "lucide-react";
+import { useBooking } from "@/context/booking-context";
+import { BookingProvider } from "@/context/booking-context";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
-export default function ConfirmationPage() {
+function ConfirmationContent() {
+  const { 
+    selectedTickets,
+    selectedAddOns, 
+    subTotal, 
+    vat, 
+    total,
+    resetBooking
+  } = useBooking();
+  const router = useRouter();
+
+  const ticketEntries = Object.values(selectedTickets);
+  const addOnEntries = Object.values(selectedAddOns);
+
+  useEffect(() => {
+    // Redirect to home if there's nothing in the cart, as there's nothing to confirm.
+    if (total === 0) {
+      router.replace('/');
+    }
+
+    // Clean up the booking context after leaving the confirmation page
+    return () => {
+      resetBooking();
+    }
+  }, [total, router, resetBooking]);
+
+  if (total === 0) {
+    return (
+        <div className="text-center py-20">
+            <p>Loading confirmation...</p>
+        </div>
+    );
+  }
+
   return (
     <div className="bg-background py-12 sm:py-16">
       <div className="container mx-auto px-4">
@@ -23,38 +63,43 @@ export default function ConfirmationPage() {
               </div>
               <Separator />
               <div className="space-y-4">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-4">
-                    <Ticket className="w-6 h-6 text-primary" />
-                    <div>
-                      <p className="font-semibold">LEGOLAND® Dubai Day Pass</p>
-                      <div className="text-sm text-muted-foreground flex items-center gap-4 mt-1">
-                        <div className="flex items-center gap-1"><Calendar className="w-4 h-4" /><span>August 15, 2024</span></div>
-                        <div className="flex items-center gap-1"><User className="w-4 h-4" /><span>2 Adults, 1 Child</span></div>
+                
+                {ticketEntries.length > 0 && ticketEntries.map(ticket => (
+                  <div key={ticket.id} className="flex items-start justify-between">
+                    <div className="flex items-center gap-4">
+                      <Ticket className="w-6 h-6 text-primary" />
+                      <div>
+                        <p className="font-semibold">{ticket.title}</p>
+                        <div className="text-sm text-muted-foreground flex items-center gap-4 mt-1">
+                          <span>Qty: {ticket.quantity}</span>
+                        </div>
                       </div>
                     </div>
+                    <p className="font-semibold text-lg">AED {(ticket.price * ticket.quantity).toFixed(2)}</p>
                   </div>
-                  <p className="font-semibold text-lg">AED 897.00</p>
-                </div>
+                ))}
+                
+                {addOnEntries.length > 0 && addOnEntries.map(addOn => (
+                   <div key={addOn.id} className="flex items-start justify-between">
+                    <div className="flex items-center gap-4">
+                      <PlusCircle className="w-6 h-6 text-accent" />
+                      <div>
+                        <p className="font-semibold">{addOn.title}</p>
+                         <div className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
+                          <span>Qty: {addOn.quantity}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <p className="font-semibold text-lg">AED {(addOn.price * addOn.quantity).toFixed(2)}</p>
+                  </div>
+                ))}
 
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-4">
-                    <PlusCircle className="w-6 h-6 text-accent" />
-                    <div>
-                      <p className="font-semibold">Q-Fast (3-Park Pass)</p>
-                       <div className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
-                        <span>3 Passes</span>
-                      </div>
-                    </div>
-                  </div>
-                  <p className="font-semibold text-lg">AED 450.00</p>
-                </div>
               </div>
               <Separator />
                <div className="space-y-2 text-right">
-                  <p className="text-muted-foreground">Subtotal: <span className="w-24 inline-block">AED 1347.00</span></p>
-                  <p className="text-muted-foreground">VAT (5%): <span className="w-24 inline-block">AED 67.35</span></p>
-                  <p className="text-xl font-bold font-headline text-primary">Total: <span className="w-24 inline-block">AED 1414.35</span></p>
+                  <p className="text-muted-foreground">Subtotal: <span className="w-24 inline-block text-right">AED {subTotal.toFixed(2)}</span></p>
+                  <p className="text-muted-foreground">VAT (5%): <span className="w-24 inline-block text-right">AED {vat.toFixed(2)}</span></p>
+                  <p className="text-xl font-bold font-headline text-primary">Total: <span className="w-24 inline-block text-right">AED {total.toFixed(2)}</span></p>
               </div>
             </div>
           </CardContent>
@@ -71,4 +116,13 @@ export default function ConfirmationPage() {
       </div>
     </div>
   );
+}
+
+
+export default function ConfirmationPage() {
+    return (
+        <BookingProvider>
+            <ConfirmationContent />
+        </BookingProvider>
+    )
 }
