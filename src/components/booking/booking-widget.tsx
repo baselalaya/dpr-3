@@ -41,6 +41,8 @@ export default function BookingWidget() {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const { parks, selectedPark, setSelectedParkById } = usePark();
   const displayParks = parks.filter(p => p.id !== 'dpr');
+  const testParks = [...displayParks, ...displayParks.slice(0, 3)];
+
 
   const router = useRouter();
 
@@ -66,10 +68,10 @@ export default function BookingWidget() {
       <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
         <CardContent className="p-6">
           <div className="space-y-4">
-              <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
-                  {displayParks.map((park) => (
+              <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
+                  {testParks.map((park, index) => (
                       <div
-                          key={park.id}
+                          key={`${park.id}-${index}`}
                           className={cn(
                           "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group h-full",
                            isParkSelected(park.id) ? "bg-white/80" : "hover:bg-white/40"
