@@ -8,21 +8,21 @@ const attractions = [
     title: 'John Wick: Open Contract',
     description: 'Based on the hit movie franchise, choose to help or hunt John Wick on this 4D free-flying coaster.',
     park: 'MOTIONGATE™ Dubai',
-    image: 'https://picsum.photos/600/400?random=11',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/JohnWick-Thumbnail-400x300.webp',
     aiHint: "action movie roller coaster"
   },
   {
     title: 'Dragon\'s Apprentice',
     description: 'A captivating roller coaster for the younger guests, with dizzying twists and turns.',
     park: 'LEGOLAND® Dubai',
-    image: 'https://picsum.photos/600/400?random=12',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/DragonApprentice-Thumbnail-400x300.webp',
     aiHint: "kids roller coaster"
   },
   {
     title: 'Hala Madrid Coaster',
     description: 'Experience the exhilarating journey of the Hala Madrid Coaster, the first of its kind in the region.',
     park: 'Real Madrid World',
-    image: 'https://picsum.photos/600/400?random=13',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/HalaMadridCoaster-Thumbnail-400x300.webp',
     aiHint: "fast roller coaster"
   },
 ];
