@@ -69,7 +69,7 @@ const ADDON_DATA = [
     description: 'Enjoy a meal at selected restaurants.',
     details: 'Choose from a variety of cuisines across the parks. See list of participating outlets upon arrival.',
     price: 50,
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-restaurant-city-snacks-thumbnail.webp',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-09/RMW24_072_AddOnMeal__366x215px-03.webp',
     aiHint: 'restaurant buffet',
   },
 ];
