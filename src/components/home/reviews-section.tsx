@@ -60,7 +60,7 @@ export default function ReviewsSection() {
   );
 
   return (
-    <section className="bg-muted/50 py-16 md:py-24">
+    <section className="py-16 md:py-24">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-headline font-bold">Loved by Adventurers Worldwide</h2>
@@ -71,7 +71,7 @@ export default function ReviewsSection() {
 
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8 mb-12">
             {ratingPlatforms.map(platform => (
-                <div key={platform.name} className="flex items-center gap-4 bg-background p-4 rounded-xl w-full md:w-auto shadow-sm">
+                <div key={platform.name} className="flex items-center gap-4 bg-background p-4 rounded-xl w-full md:w-auto shadow-sm border">
                     <Image src={platform.icon} alt={platform.name} width={40} height={40} className="w-10 h-10"/>
                     <div>
                         <p className="font-bold text-lg text-foreground">{platform.rating.toFixed(1)} <span className="font-normal text-base">out of 5</span></p>
