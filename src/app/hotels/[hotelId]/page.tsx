@@ -16,19 +16,18 @@ import { cn } from '@/lib/utils';
 
 export default function SelectRoomPage({ params }: { params: { hotelId: string } }) {
   const router = useRouter();
-  const hotelId = params.hotelId;
-  const { selectedRooms, updateRoomQuantity, selectHotel, addOns, selectedAddOns, updateAddOnQuantity } = useHotelBooking();
+  const { selectedRooms, updateRoomQuantity, selectedHotel, addOns, selectedAddOns, updateAddOnQuantity } = useHotelBooking();
   
-  React.useEffect(() => {
-    if (hotelId) {
-      selectHotel(hotelId);
-    }
-  }, [hotelId, selectHotel]);
-  
-  const hotel = hotels.find(h => h.id === hotelId);
+  const hotel = selectedHotel;
 
-  if (!hotel) {
-    notFound();
+  if (!hotel || hotel.id !== params.hotelId) {
+    // This can happen if the page is refreshed or accessed directly.
+    // Ideally, we'd redirect to the hotel selection page or show a message.
+    // For now, let's just indicate not found if the context hotel doesn't match the URL.
+     if (typeof window !== 'undefined') {
+        router.push('/hotels/select-hotel');
+     }
+     return <div>Loading...</div>; // Or a spinner
   }
 
   return (

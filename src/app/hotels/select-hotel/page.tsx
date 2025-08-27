@@ -14,9 +14,17 @@ import {
 } from '@/components/ui/card';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { useHotelBooking } from '@/context/hotel-booking-context';
 
 export default function SelectHotelPage() {
     const router = useRouter();
+    const { selectHotel } = useHotelBooking();
+
+    const handleSelectHotel = (hotelId: string) => {
+        selectHotel(hotelId);
+        router.push(`/hotels/${hotelId}`);
+    };
+
   return (
     <div className="space-y-8">
       <Button variant="link" asChild className="p-0 h-auto mb-4 text-muted-foreground">
@@ -67,10 +75,8 @@ export default function SelectHotelPage() {
                   </span>
                 </p>
               </div>
-              <Button asChild size="lg">
-                <Link href={`/hotels/${hotel.id}`}>
+              <Button onClick={() => handleSelectHotel(hotel.id)} size="lg">
                   Select Hotel <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
               </Button>
             </CardFooter>
           </Card>
