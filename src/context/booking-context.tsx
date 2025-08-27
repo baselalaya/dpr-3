@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useMemo, useCallback } from 'react';
 
 // --- Data (In a real app, this would come from a CMS or API) ---
 
@@ -159,7 +159,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     const total = subTotal + vat;
 
     // --- Actions ---
-    const updateTicketQuantity = (id: string, quantity: number) => {
+    const updateTicketQuantity = useCallback((id: string, quantity: number) => {
         const ticket = TICKET_DATA.find(t => t.id === id);
         if (!ticket) return;
 
@@ -174,9 +174,9 @@ export function BookingProvider({ children }: { children: ReactNode }) {
             }
             return newTickets;
         });
-    };
+    }, []);
 
-    const updateAddOnQuantity = (id: string, quantity: number) => {
+    const updateAddOnQuantity = useCallback((id: string, quantity: number) => {
         const addOn = ADDON_DATA.find(a => a.id === id);
         if (!addOn) return;
 
@@ -191,16 +191,16 @@ export function BookingProvider({ children }: { children: ReactNode }) {
             }
             return newAddOns;
         });
-    };
+    }, []);
 
-    const resetBooking = () => {
+    const resetBooking = useCallback(() => {
         setSelectedTickets({});
         setSelectedAddOns({});
         setShowHotelPrompt(false);
-    };
+    }, []);
 
 
-    const value = {
+    const value = useMemo(() => ({
         tickets: TICKET_DATA,
         addOns: ADDON_DATA,
         selectedTickets,
@@ -216,7 +216,20 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         updateAddOnQuantity,
         setShowHotelPrompt,
         resetBooking,
-    };
+    }), [
+        selectedTickets,
+        selectedAddOns,
+        showHotelPrompt,
+        ticketTotal,
+        addOnsTotal,
+        subTotal,
+        vat,
+        total,
+        totalGuests,
+        updateTicketQuantity,
+        updateAddOnQuantity,
+        resetBooking
+    ]);
 
     return (
         <BookingContext.Provider value={value}>
