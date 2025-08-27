@@ -8,7 +8,7 @@ const attractions = [
     title: 'John Wick: Open Contract',
     description: 'Based on the hit movie franchise, choose to help or hunt John Wick on this 4D free-flying coaster.',
     park: 'MOTIONGATE™ Dubai',
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/JohnWick-Thumbnail-400x300.webp',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/john_wick_0.webp',
     aiHint: "action movie roller coaster"
   },
   {
