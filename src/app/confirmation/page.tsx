@@ -2,7 +2,9 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle, Download, Ticket, PlusCircle } from "lucide-react";
+import { CheckCircle, Download, Ticket, PlusCircle, Home } from "lucide-react";
+import Link from 'next/link';
+
 
 export default function ConfirmationPage() {
   const ticketEntries = [
@@ -81,6 +83,12 @@ export default function ConfirmationPage() {
             <Button size="lg" className="w-full sm:w-auto flex-grow">
               <Download className="mr-2 h-4 w-4" />
               Download Tickets (PDF)
+            </Button>
+             <Button size="lg" variant="outline" className="w-full sm:w-auto flex-grow" asChild>
+                <Link href="/">
+                    <Home className="mr-2 h-4 w-4" />
+                    Back to Home
+                </Link>
             </Button>
           </CardFooter>
         </Card>
