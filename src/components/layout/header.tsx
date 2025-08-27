@@ -86,12 +86,16 @@ export default function Header() {
         )}
         
         <div className="hidden md:flex items-center gap-4">
+            <Button variant="ghost" className={cn("flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-black/10", dropdown)}>
+                <Sun className={cn("h-5 w-5", selectedPark.id === 'legoland' || selectedPark.id === 'legoland_water' ? 'text-orange-500' : 'text-yellow-500')} />
+                <span className="font-semibold text-sm">Dubai 35°C</span>
+            </Button>
+            
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className={cn("flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-black/10", dropdown)}>
-                    <Sun className={cn("h-5 w-5", selectedPark.id === 'legoland' || selectedPark.id === 'legoland_water' ? 'text-orange-500' : 'text-yellow-500')} />
-                    <span className="font-semibold text-sm">Dubai 35°C</span>
-                    <ChevronDown className="h-4 w-4" />
+                 <Button variant="ghost" className={cn("hover:bg-black/10", text)}>
+                    Parks &amp; Timings
+                    <ChevronDown className="h-4 w-4 ml-1" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className={cn("mt-2", bg, text, border)}>
