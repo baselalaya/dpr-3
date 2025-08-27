@@ -31,7 +31,7 @@ export default function HotelBookingSummary() {
     };
   } else if (isSummaryPage) {
      buttonConfig = {
-      text: "Proceed to Payment",
+      text: "Proceed to Checkout",
       icon: <CreditCard className="ml-2 h-4 w-4" />,
       disabled: false,
       action: () => router.push('/hotels/payment')
