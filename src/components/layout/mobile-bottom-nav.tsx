@@ -14,7 +14,7 @@ import { usePark } from "@/context/park-context";
 const navLinks = [
   {
     title: 'Tickets & Passes',
-    href: '#',
+    href: '/tickets',
   },
   {
     title: 'Parks & Experiences',
@@ -23,13 +23,6 @@ const navLinks = [
       { title: 'Real Madrid World', href: '#' },
       { title: 'LEGOLAND® Dubai', href: '#' },
       { title: 'LEGOLAND® Water Park', href: '#' },
-    ],
-  },
-  {
-    title: 'Hotel Stays',
-    items: [
-      { title: 'Lapita™ Hotel', href: '#' },
-      { title: 'Rove At The Park', href: '#' },
     ],
   },
   {
@@ -105,9 +98,11 @@ export default function MobileBottomNav() {
         </Sheet>
         
         <div className="inline-flex items-center justify-center">
-            <Button size="lg" className="rounded-full h-14 -translate-y-6 shadow-xl font-headline">
-                <Ticket className="w-5 h-5" />
-                Buy Tickets
+            <Button size="lg" className="rounded-full h-14 -translate-y-6 shadow-xl font-headline" asChild>
+                <Link href="/tickets">
+                    <Ticket className="w-5 h-5" />
+                    Buy Tickets
+                </Link>
             </Button>
         </div>
 
