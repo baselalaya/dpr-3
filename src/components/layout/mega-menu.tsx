@@ -75,31 +75,6 @@ const experiences = [
     },
 ]
 
-const hotels = [
-  {
-    title: "Lapita™, Dubai Parks and Resorts",
-    href: "#",
-    description: "A Polynesian-themed family resort in the heart of the action.",
-    image: "https://picsum.photos/400/300?random=41",
-    aiHint: "tropical resort pool"
-  },
-  {
-    title: "LEGOLAND® Hotel",
-    href: "#",
-    description: "A fully LEGO-themed hotel for the ultimate family adventure.",
-    image: "https://picsum.photos/400/300?random=42",
-    aiHint: "lego hotel room"
-    
-  },
-  {
-    title: "Rove At The Park",
-    href: "#",
-    description: "A vibrant and modern hotel for adventurous travelers.",
-    image: "https://picsum.photos/400/300?random=43",
-    aiHint: "modern hotel exterior"
-  },
-]
-
 const planLinks = [
     {
         title: "Park Hours & Calendar",
@@ -177,34 +152,6 @@ export function MegaMenu() {
                     </div>
                 </div>
             </div>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-
-        {/* Hotel Stays */}
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Hotel Stays</NavigationMenuTrigger>
-          <NavigationMenuContent>
-             <div className="container mx-auto p-6 w-[900px]">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6">
-                    <div className="flex flex-col justify-center col-span-1">
-                        <Building className="h-8 w-8 text-primary mb-4" />
-                        <h3 className="font-headline text-xl font-semibold text-foreground mb-2">Stay and Play</h3>
-                        <p className="text-muted-foreground mb-4 text-sm">Extend your adventure with a stay at one of our amazing family-friendly hotels, just steps away from the parks.</p>
-                        <Button asChild variant="outline">
-                            <Link href="#">
-                                Explore All Hotels <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
-                        </Button>
-                    </div>
-                    <ul className="grid grid-cols-3 gap-4 col-span-2 list-none">
-                        {hotels.map((hotel) => (
-                            <ListItem key={hotel.title} title={hotel.title} href={hotel.href} image={hotel.image} aiHint={hotel.aiHint} className="h-full">
-                                {hotel.description}
-                            </ListItem>
-                        ))}
-                    </ul>
-                </div>
-             </div>
           </NavigationMenuContent>
         </NavigationMenuItem>
         
