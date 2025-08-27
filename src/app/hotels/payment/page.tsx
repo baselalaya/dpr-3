@@ -78,11 +78,27 @@ export default function HotelPaymentPage() {
         </Button>
         <h2 className="text-2xl font-headline font-bold">Your Details</h2>
         <p className="text-muted-foreground mb-6">
-          Create an account or log in to complete your booking.
+          Log in or create an account to complete your booking.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="md:col-span-2 space-y-8">
+            
+            <Card>
+                <CardHeader className="flex-row items-center justify-between">
+                    <div>
+                        <CardTitle className="font-headline text-lg">Already have an account?</CardTitle>
+                        <CardDescription>Log in for a faster checkout.</CardDescription>
+                    </div>
+                    <Button variant="outline"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
+                </CardHeader>
+            </Card>
+
+            <div className="relative">
+                <Separator />
+                <span className="absolute left-1/2 -translate-x-1/2 -top-3 bg-background px-2 text-muted-foreground text-sm">OR</span>
+            </div>
+            
             <Card>
               <CardHeader>
                 <CardTitle className="font-headline text-xl">
@@ -259,20 +275,6 @@ export default function HotelPaymentPage() {
               </CardContent>
             </Card>
 
-            <div className="relative my-8">
-                <Separator />
-                <span className="absolute left-1/2 -translate-x-1/2 -top-3 bg-background px-2 text-muted-foreground text-sm">OR</span>
-            </div>
-
-            <Card>
-                <CardHeader className="flex-row items-center justify-between">
-                    <div>
-                        <CardTitle className="font-headline text-lg">Already have an account?</CardTitle>
-                        <CardDescription>Log in for a faster checkout.</CardDescription>
-                    </div>
-                    <Button variant="outline"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
-                </CardHeader>
-            </Card>
           </div>
 
           <div className="md:col-span-1">
