@@ -5,16 +5,23 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sun } from 'lucide-react';
+import { Sun, ChevronDown } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { MegaMenu } from './mega-menu';
 import { usePark } from '@/context/park-context';
 import { cn } from '@/lib/utils';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 
 export default function Header() {
   const isMobile = useIsMobile();
-  const { selectedPark, setSelectedParkById } = usePark();
+  const { parks, selectedPark, setSelectedParkById } = usePark();
+  const displayParks = parks.filter(p => p.id !== 'dpr');
 
   const handleLogoClick = () => {
     setSelectedParkById('dpr');
@@ -28,29 +35,33 @@ export default function Header() {
                 bg: 'bg-[#FFD400]',
                 text: 'text-black',
                 border: 'border-yellow-500',
+                dropdown: 'bg-white text-black',
             };
         case 'realmadrid':
             return {
                 bg: 'bg-white',
                 text: 'text-black',
                 border: 'border-gray-200',
+                dropdown: 'bg-gray-100 text-black',
             };
         case 'riverland':
              return {
                 bg: 'bg-[#CB3332]',
                 text: 'text-white',
                 border: 'border-red-700',
+                dropdown: 'bg-black/20 text-white',
             };
         default:
             return {
                 bg: 'bg-black',
                 text: 'text-white',
                 border: 'border-gray-800',
+                dropdown: 'bg-black/20 text-white',
             };
     }
   }
 
-  const { bg, text, border } = getHeaderColors();
+  const { bg, text, border, dropdown } = getHeaderColors();
 
 
   return (
@@ -75,10 +86,24 @@ export default function Header() {
         )}
         
         <div className="hidden md:flex items-center gap-4">
-            <div className={cn("flex items-center gap-2 px-3 py-1.5 rounded-full", selectedPark.id === 'realmadrid' ? 'bg-gray-100' : 'bg-black/20' )}>
-                <Sun className={cn("h-5 w-5", selectedPark.id === 'legoland' || selectedPark.id === 'legoland_water' ? 'text-orange-500' : 'text-yellow-500')} />
-                <span className="font-semibold text-sm">{selectedPark.id === 'realmadrid' ? <span className="text-gray-600">Dubai 35°C</span> : 'Dubai 35°C'}</span>
-            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className={cn("flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-black/10", dropdown)}>
+                    <Sun className={cn("h-5 w-5", selectedPark.id === 'legoland' || selectedPark.id === 'legoland_water' ? 'text-orange-500' : 'text-yellow-500')} />
+                    <span className="font-semibold text-sm">Dubai 35°C</span>
+                    <ChevronDown className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className={cn("mt-2", bg, text, border)}>
+                <div className='p-2 font-bold'>Choose Park</div>
+                 {displayParks.filter(p => p.id !== 'all').map((park) => (
+                    <DropdownMenuItem key={park.id} onClick={() => setSelectedParkById(park.id)} className="cursor-pointer">
+                      <span>{park.name}</span>
+                    </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <Button variant="ghost" className={cn("hover:bg-black/10", text)}>
                 العربية
             </Button>
