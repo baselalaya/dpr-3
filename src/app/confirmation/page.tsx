@@ -1,48 +1,22 @@
 
-"use client";
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle, Download, Ticket, User, Calendar, PlusCircle } from "lucide-react";
-import { useBooking } from "@/context/booking-context";
-import { BookingProvider } from "@/context/booking-context";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { CheckCircle, Download, Ticket, PlusCircle } from "lucide-react";
 
-function ConfirmationContent() {
-  const { 
-    selectedTickets,
-    selectedAddOns, 
-    subTotal, 
-    vat, 
-    total,
-    resetBooking
-  } = useBooking();
-  const router = useRouter();
+export default function ConfirmationPage() {
+  const ticketEntries = [
+    { id: '2_parks_1_offer', title: '2 Parks for 1 - Offer', quantity: 2, price: 330.00 },
+  ];
+  const addOnEntries = [
+    { id: 'qfast', title: 'Q-Fast', quantity: 2, price: 150.00 },
+  ];
 
-  const ticketEntries = Object.values(selectedTickets);
-  const addOnEntries = Object.values(selectedAddOns);
-
-  useEffect(() => {
-    // Redirect to home if there's nothing in the cart, as there's nothing to confirm.
-    if (total === 0) {
-      router.replace('/');
-    }
-
-    // Clean up the booking context after leaving the confirmation page
-    return () => {
-      resetBooking();
-    }
-  }, [total, router, resetBooking]);
-
-  if (total === 0) {
-    return (
-        <div className="text-center py-20">
-            <p>Loading confirmation...</p>
-        </div>
-    );
-  }
+  const ticketTotal = ticketEntries.reduce((acc, ticket) => acc + (ticket.price * ticket.quantity), 0);
+  const addOnsTotal = addOnEntries.reduce((acc, addOn) => acc + (addOn.price * addOn.quantity), 0);
+  const subTotal = ticketTotal + addOnsTotal;
+  const vat = subTotal * 0.05;
+  const total = subTotal + vat;
 
   return (
     <div className="bg-background py-12 sm:py-16">
@@ -64,7 +38,7 @@ function ConfirmationContent() {
               <Separator />
               <div className="space-y-4">
                 
-                {ticketEntries.length > 0 && ticketEntries.map(ticket => (
+                {ticketEntries.map(ticket => (
                   <div key={ticket.id} className="flex items-start justify-between">
                     <div className="flex items-center gap-4">
                       <Ticket className="w-6 h-6 text-primary" />
@@ -79,7 +53,7 @@ function ConfirmationContent() {
                   </div>
                 ))}
                 
-                {addOnEntries.length > 0 && addOnEntries.map(addOn => (
+                {addOnEntries.map(addOn => (
                    <div key={addOn.id} className="flex items-start justify-between">
                     <div className="flex items-center gap-4">
                       <PlusCircle className="w-6 h-6 text-accent" />
@@ -116,13 +90,4 @@ function ConfirmationContent() {
       </div>
     </div>
   );
-}
-
-
-export default function ConfirmationPage() {
-    return (
-        <BookingProvider>
-            <ConfirmationContent />
-        </BookingProvider>
-    )
 }
