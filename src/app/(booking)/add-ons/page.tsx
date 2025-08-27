@@ -10,17 +10,15 @@ import { Check, Plus, Minus, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { useBooking } from '@/context/booking-context';
+import HotelPromptDialog from '@/components/booking/hotel-prompt-dialog';
 
 export default function AddOnsPage() {
   const router = useRouter();
-  const { addOns, selectedAddOns, updateAddOnQuantity } = useBooking();
-
-  const handleContinue = () => {
-    router.push('/guest-details');
-  };
+  const { addOns, selectedAddOns, updateAddOnQuantity, setShowHotelPrompt } = useBooking();
 
   return (
     <>
+      <HotelPromptDialog />
       <div className="space-y-6">
         <div>
             <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">

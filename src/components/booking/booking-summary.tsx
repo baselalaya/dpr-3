@@ -7,7 +7,7 @@ import { Button } from "../ui/button";
 import { Users, Sparkles, ChevronRight, CreditCard } from "lucide-react";
 
 export default function BookingSummary() {
-  const { total, ticketTotal } = useBooking();
+  const { total, ticketTotal, setShowHotelPrompt } = useBooking();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -15,7 +15,7 @@ export default function BookingSummary() {
     if (pathname.includes('/tickets')) {
       router.push('/add-ons');
     } else if (pathname.includes('/add-ons')) {
-      router.push('/guest-details');
+      setShowHotelPrompt(true);
     }
   };
 
