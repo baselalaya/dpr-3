@@ -15,7 +15,7 @@ export default function HotelSearchResultsPage() {
       <div>
         <h1 className="text-3xl font-headline font-bold">Available Hotels</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl">
-          Showing results for your selected dates and guest count.
+          Showing hotels based on your guest selection. Please select a hotel to see date availability.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
