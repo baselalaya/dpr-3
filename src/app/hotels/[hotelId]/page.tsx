@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useParams } from 'next/navigation';
 import { useHotelBooking } from '@/context/hotel-booking-context';
 import { hotels } from '@/lib/hotel-data';
 import { Button } from '@/components/ui/button';
@@ -14,28 +14,30 @@ import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
-export default function SelectRoomPage({ params }: { params: { hotelId: string } }) {
+export default function SelectRoomPage() {
   const router = useRouter();
+  const params = useParams();
+  const hotelId = params.hotelId as string;
   const { selectedRooms, updateRoomQuantity, selectedHotel, selectHotel, addOns, selectedAddOns, updateAddOnQuantity } = useHotelBooking();
   
   useEffect(() => {
     // If the hotel in context doesn't match the URL, update it.
     // This handles direct navigation or refreshes on this page.
-    if (!selectedHotel || selectedHotel.id !== params.hotelId) {
-        const hotelExists = hotels.some(h => h.id === params.hotelId);
+    if (!selectedHotel || selectedHotel.id !== hotelId) {
+        const hotelExists = hotels.some(h => h.id === hotelId);
         if (hotelExists) {
-            selectHotel(params.hotelId);
+            selectHotel(hotelId);
         } else {
             // Handle case where hotelId is invalid, maybe redirect
             router.push('/hotels/select-hotel');
         }
     }
-  }, [params.hotelId, selectedHotel, selectHotel, router]);
+  }, [hotelId, selectedHotel, selectHotel, router]);
 
 
   const hotel = selectedHotel;
 
-   if (!hotel || hotel.id !== params.hotelId) {
+   if (!hotel || hotel.id !== hotelId) {
      return <div className="text-center py-20">Loading hotel details...</div>;
   }
 
