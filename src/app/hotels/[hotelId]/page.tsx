@@ -15,7 +15,7 @@ import Link from 'next/link';
 
 export default function SelectRoomPage({ params }: { params: { hotelId: string } }) {
   const router = useRouter();
-  const { hotelId } = params;
+  const { hotelId } = React.use(params);
   const { selectedRooms, updateRoomQuantity, selectHotel } = useHotelBooking();
   
   const hotel = hotels.find(h => h.id === hotelId);
