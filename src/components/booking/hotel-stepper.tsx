@@ -52,15 +52,16 @@ export default function HotelStepper() {
       <ol role="list" className="flex items-center mb-10">
         {steps.map((step, stepIdx) => {
           const status = getStepStatus(stepIdx);
+          const nextStatus = getStepStatus(stepIdx + 1);
           const StepIcon = step.icon || Calendar;
           
           return (
             <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'pr-8 sm:pr-20 flex-1' : '')}>
-              {stepIdx !== 0 && (
-                <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                  <div className={cn("h-0.5 w-full", status === 'completed' || status === 'current' ? 'bg-primary' : 'bg-gray-200')} />
+              {stepIdx !== steps.length - 1 ? (
+                <div className="absolute inset-0 top-4 left-auto right-0 w-full" aria-hidden="true">
+                  <div className={cn("h-0.5 w-full", status === 'completed' ? 'bg-primary' : 'bg-gray-200')} />
                 </div>
-              )}
+              ) : null}
                <div className="relative flex flex-col items-center">
                 <div className={cn("relative flex h-8 w-8 items-center justify-center rounded-full", {
                   'bg-primary': status === 'completed',
