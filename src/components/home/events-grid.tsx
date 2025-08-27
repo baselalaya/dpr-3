@@ -1,9 +1,10 @@
 
 import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '../ui/button';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 const events = [
   {
@@ -43,29 +44,28 @@ export default function EventsGrid() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {events.map((event) => (
-          <Card key={event.title} className="overflow-hidden group flex flex-col">
-            <div className="relative">
-              <Image
+          <Card key={event.title} className="overflow-hidden group relative flex flex-col justify-end h-[450px] border-none shadow-xl">
+            <Image
                 src={event.image}
                 alt={event.title}
-                width={600}
-                height={400}
-                className="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
+                fill
+                className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
                 data-ai-hint={event.aiHint}
-              />
-               <Badge variant="secondary" className="absolute top-4 right-4">{event.date}</Badge>
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+
+            <div className="relative p-6 text-white space-y-2 transform transition-transform duration-500 ease-in-out group-hover:-translate-y-4">
+                <Badge variant="secondary" className="mb-2">{event.date}</Badge>
+                <h3 className="text-2xl font-headline font-bold drop-shadow-md">{event.title}</h3>
+                <div className="opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-40 transition-all duration-500 ease-in-out space-y-4">
+                    <p className="text-white/90">{event.description}</p>
+                    <Button asChild variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-black">
+                        <Link href={event.link}>
+                            Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                    </Button>
+                </div>
             </div>
-            <CardHeader className="flex-grow">
-              <CardTitle className="font-headline">{event.title}</CardTitle>
-               <CardDescription className="pt-2">{event.description}</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <Button asChild variant="link" className="p-0">
-                    <Link href={event.link}>
-                        Learn More
-                    </Link>
-                </Button>
-            </CardContent>
           </Card>
         ))}
       </div>
