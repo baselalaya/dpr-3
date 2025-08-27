@@ -1,9 +1,10 @@
 
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode, useCallback } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useCallback, useMemo } from 'react';
 import { DateRange } from 'react-day-picker';
 import { hotels, Hotel, Room } from '@/lib/hotel-data';
+import { differenceInDays } from 'date-fns';
 
 // --- Types ---
 
@@ -18,6 +19,14 @@ interface HotelBookingContextType {
     rooms: number;
     selectedHotel: Hotel | null;
     selectedRooms: Record<string, SelectedRoom>;
+
+    // Derived State
+    numberOfNights: number;
+    roomTotal: number;
+    addOnsTotal: number;
+    subTotal: number;
+    vat: number;
+    total: number;
 
     // Actions
     setDates: (dates: DateRange | undefined) => void;
@@ -64,6 +73,28 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
             return newRooms;
         });
     };
+    
+    // --- Derived state calculations ---
+    const numberOfNights = useMemo(() => {
+        if (dates?.from && dates?.to) {
+            const diff = differenceInDays(dates.to, dates.from);
+            return Math.max(1, diff); // Ensure at least 1 night
+        }
+        return 1;
+    }, [dates]);
+
+    const roomTotal = useMemo(() => {
+        return Object.values(selectedRooms).reduce((acc, room) => {
+            return acc + (room.price * room.quantity);
+        }, 0) * numberOfNights;
+    }, [selectedRooms, numberOfNights]);
+    
+    const addOnsTotal = 0; // Placeholder for future implementation
+
+    const subTotal = roomTotal + addOnsTotal;
+    const vat = subTotal * 0.05;
+    const total = subTotal + vat;
+
 
     const resetBooking = () => {
         setDates(undefined);
@@ -79,6 +110,12 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         rooms,
         selectedHotel,
         selectedRooms,
+        numberOfNights,
+        roomTotal,
+        addOnsTotal,
+        subTotal,
+        vat,
+        total,
         setDates,
         setGuests,
         setRooms,
