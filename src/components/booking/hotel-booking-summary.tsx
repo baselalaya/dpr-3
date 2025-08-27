@@ -12,21 +12,24 @@ export default function HotelBookingSummary() {
   const pathname = usePathname();
 
   const handleNextStep = () => {
-    if (pathname.startsWith('/hotels/') && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-add-ons')) {
-      router.push('/hotels/hotel-add-ons');
-    } else if (pathname.includes('/hotel-add-ons')) {
+    // Check if on a room selection page (e.g., /hotels/lapita)
+    const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel');
+
+    if (isRoomSelectionPage) {
+      router.push('/hotels/hotel-summary');
+    } else if (pathname.includes('/hotel-summary')) {
       // Future navigation logic can go here
     }
   };
 
   const getButtonConfig = () => {
-    const isSelectRoomPage = pathname.startsWith('/hotels/') && pathname.split('/').length === 3 && !pathname.endsWith('select-hotel') && !pathname.endsWith('hotel-add-ons');
+    const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel');
     
-    if (isSelectRoomPage) {
-      return { text: "Select Add-ons", icon: <Sparkles className="ml-2 h-4 w-4" />, disabled: totalSelectedRooms === 0, action: handleNextStep };
+    if (isRoomSelectionPage) {
+      return { text: "Review Summary", icon: <FileText className="ml-2 h-4 w-4" />, disabled: totalSelectedRooms === 0, action: handleNextStep };
     }
-    if (pathname.includes('/hotel-add-ons')) {
-      return { text: "Review Summary", icon: <FileText className="ml-2 h-4 w-4" />, disabled: false, action: handleNextStep };
+    if (pathname.includes('/hotel-summary')) {
+      return { text: "Proceed to Payment", icon: <CreditCard className="ml-2 h-4 w-4" />, disabled: false, action: handleNextStep };
     }
     
     return { text: "Continue", icon: <ChevronRight className="ml-2 h-4 w-4" />, disabled: true, action: () => {} };

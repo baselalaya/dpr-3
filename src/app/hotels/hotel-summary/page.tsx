@@ -7,7 +7,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
-export default function HotelAddOnsPage() {
+export default function HotelSummaryPage() {
     const router = useRouter();
 
     return (
@@ -17,8 +17,8 @@ export default function HotelAddOnsPage() {
             </Button>
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline text-2xl">Enhance Your Stay</CardTitle>
-                    <CardDescription>Add optional extras to make your stay even more memorable. (Coming Soon)</CardDescription>
+                    <CardTitle className="font-headline text-2xl">Review Your Booking</CardTitle>
+                    <CardDescription>Review your hotel booking details before proceeding to payment. (Coming Soon)</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <p className="text-muted-foreground">This feature is under construction. For now, you can proceed to the next step.</p>

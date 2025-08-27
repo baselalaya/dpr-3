@@ -6,9 +6,46 @@ import { DateRange } from 'react-day-picker';
 import { hotels, Hotel, Room } from '@/lib/hotel-data';
 import { differenceInDays, isValid } from 'date-fns';
 
+// In a real app, this would come from a CMS or API
+const ADDON_DATA = [
+  {
+    id: 'qfast-hotel',
+    title: 'Q-Fast (Park Access)',
+    description: 'Skip the regular queues on your favorite rides at the theme parks!',
+    details: 'This pass is valid at MOTIONGATE™ Dubai, LEGOLAND® Dubai and Real Madrid World. Not valid at LEGOLAND® Water Park.',
+    price: 150,
+    image: 'https://picsum.photos/id/10/200/150',
+    aiHint: 'fast roller coaster',
+  },
+  {
+    id: 'breakfast-buffet',
+    title: 'Breakfast Buffet',
+    description: 'Add a delicious breakfast buffet for each guest.',
+    details: 'Valid for one breakfast session per guest at the hotel\'s main restaurant. Times may vary.',
+    price: 85,
+    image: 'https://picsum.photos/id/23/200/150',
+    aiHint: 'restaurant buffet',
+  },
+];
+
+
 // --- Types ---
 
+interface AddOn {
+    id: string;
+    title: string;
+    description: string;
+    details: string;
+    price: number;
+    image: string;
+    aiHint: string;
+}
+
 interface SelectedRoom extends Room {
+    quantity: number;
+}
+
+interface SelectedAddOn extends AddOn {
     quantity: number;
 }
 
@@ -19,6 +56,8 @@ interface HotelBookingContextType {
     rooms: number;
     selectedHotel: Hotel | null;
     selectedRooms: Record<string, SelectedRoom>;
+    addOns: AddOn[];
+    selectedAddOns: Record<string, SelectedAddOn>;
 
     // Derived State
     numberOfNights: number;
@@ -35,6 +74,7 @@ interface HotelBookingContextType {
     setRooms: (rooms: number) => void;
     selectHotel: (hotelId: string) => void;
     updateRoomQuantity: (roomId: string, quantity: number) => void;
+    updateAddOnQuantity: (id: string, quantity: number) => void;
     resetBooking: () => void;
 }
 
@@ -50,12 +90,14 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
     const [rooms, setRooms] = useState(1);
     const [selectedHotel, setSelectedHotel] = useState<Hotel | null>(null);
     const [selectedRooms, setSelectedRooms] = useState<Record<string, SelectedRoom>>({});
+    const [selectedAddOns, setSelectedAddOns] = useState<Record<string, SelectedAddOn>>({});
    
     const selectHotelAction = useCallback((hotelId: string) => {
         const hotel = hotels.find(h => h.id === hotelId) || null;
         if (hotel?.id !== selectedHotel?.id) {
             setSelectedHotel(hotel);
             setSelectedRooms({}); // Reset rooms when hotel changes
+            setSelectedAddOns({}); // Reset add-ons when hotel changes
         }
     }, [selectedHotel]);
 
@@ -75,6 +117,23 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
                 delete newRooms[roomId];
             }
             return newRooms;
+        });
+    };
+
+    const updateAddOnQuantity = (id: string, quantity: number) => {
+        const addOn = ADDON_DATA.find(a => a.id === id);
+        if (!addOn) return;
+
+        const newQuantity = Math.max(0, quantity);
+
+        setSelectedAddOns(prev => {
+            const newAddOns = { ...prev };
+            if (newQuantity > 0) {
+                newAddOns[id] = { ...addOn, quantity: newQuantity };
+            } else {
+                delete newAddOns[id];
+            }
+            return newAddOns;
         });
     };
     
@@ -97,7 +156,10 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         }, 0) * numberOfNights;
     }, [selectedRooms, numberOfNights]);
     
-    const addOnsTotal = 0; // Placeholder for future implementation
+    const addOnsTotal = Object.values(selectedAddOns).reduce((acc, addOn) => {
+        // Some add-ons might be per night, some per stay. This logic assumes per stay.
+        return acc + (addOn.price * addOn.quantity);
+    }, 0);
 
     const subTotal = roomTotal + addOnsTotal;
     const vat = subTotal * 0.05;
@@ -110,6 +172,7 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         setRooms(1);
         setSelectedHotel(null);
         setSelectedRooms({});
+        setSelectedAddOns({});
     };
 
     const value = {
@@ -118,6 +181,8 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         rooms,
         selectedHotel,
         selectedRooms,
+        addOns: ADDON_DATA,
+        selectedAddOns,
         numberOfNights,
         roomTotal,
         addOnsTotal,
@@ -130,6 +195,7 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         setRooms,
         selectHotel: selectHotelAction,
         updateRoomQuantity,
+        updateAddOnQuantity,
         resetBooking,
     };
 
