@@ -22,7 +22,7 @@ const attractions = [
     title: 'Hala Madrid Coaster',
     description: 'Experience the exhilarating journey of the Hala Madrid Coaster, the first of its kind in the region.',
     park: 'Real Madrid World',
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/HalaMadridCoaster-Thumbnail-400x300.webp',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2025-01/555x432px%20-%20Thrill%20Rides_0.webp',
     aiHint: "fast roller coaster"
   },
 ];
