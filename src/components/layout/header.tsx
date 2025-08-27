@@ -94,7 +94,7 @@ export default function Header() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                  <Button variant="ghost" className={cn("hover:bg-black/10", text)}>
-                    Parks &amp; Timings
+                    Parks Timings
                     <ChevronDown className="h-4 w-4 ml-1" />
                 </Button>
               </DropdownMenuTrigger>
