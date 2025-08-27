@@ -41,7 +41,8 @@ export default function BookingWidget() {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const { parks, selectedPark, setSelectedParkById } = usePark();
   const displayParks = parks.filter(p => p.id !== 'dpr');
-  const testParks = [...displayParks, ...displayParks.slice(0, 3)];
+  const riverlandPark = parks.find(p => p.id === 'riverland');
+  const testParks = riverlandPark ? [...displayParks, riverlandPark, riverlandPark, riverlandPark] : [...displayParks];
 
 
   const router = useRouter();
@@ -68,23 +69,23 @@ export default function BookingWidget() {
       <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
         <CardContent className="p-6">
           <div className="space-y-4">
-              <div className="grid grid-cols-5 sm:grid-cols-10 gap-1">
+              <div className="grid grid-cols-5 sm:grid-cols-10">
                   {testParks.map((park, index) => (
                       <div
                           key={`${park.id}-${index}`}
                           className={cn(
-                          "flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 cursor-pointer group h-full",
+                          "flex flex-col items-center justify-center p-1 rounded-lg transition-all duration-200 cursor-pointer group h-full",
                            isParkSelected(park.id) ? "bg-white/80" : "hover:bg-white/40"
                           )}
                           onClick={() => handleParkSelection(park.id)}
                       >
-                          <div className={cn("h-20 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-black/10 group-hover:bg-white/20')}>
+                          <div className={cn("h-24 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-black/10 group-hover:bg-white/20')}>
                               <Image
                                 src={isParkSelected(park.id) ? park.logoColor : park.logo}
                                 alt={park.name}
                                 width={120}
                                 height={60}
-                                className={cn("h-12 w-auto object-contain", !isParkSelected(park.id) && "brightness-0 invert")}
+                                className={cn("h-16 w-auto object-contain", !isParkSelected(park.id) && "brightness-0 invert")}
                               />
                           </div>
                       </div>
