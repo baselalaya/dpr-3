@@ -1,3 +1,6 @@
-// This file is intentionally left blank.
-// The primary route for hotels is now handled by src/app/(hotels)/page.tsx
-// to ensure it is part of the hotel booking layout and context.
+
+"use client";
+
+// This component now correctly renders the first step of the hotel booking journey
+// by delegating to the component within the (hotels) route group.
+export { default } from '@/app/(hotels)/page';
