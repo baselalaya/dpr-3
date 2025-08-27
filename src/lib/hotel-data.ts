@@ -28,8 +28,8 @@ export const hotels: Hotel[] = [
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-thumbnail_1.webp',
     aiHint: 'tropical resort pool',
     rooms: [
-        { id: 'lapita-deluxe', name: 'Deluxe King Room', description: 'Spacious room with 1 King Bed, garden views, and Polynesian decor.', price: 800, image: 'https://picsum.photos/600/400?image=659', aiHint: 'hotel room interior', maxGuests: 2 },
-        { id: 'lapita-family', name: 'Family Suite', description: 'Two connecting rooms, perfect for families, with private balconies.', price: 1200, image: 'https://picsum.photos/600/400?image=789', aiHint: 'hotel suite living', maxGuests: 4 },
+        { id: 'lapita-deluxe', name: 'Deluxe King Room', description: 'Spacious room with 1 King Bed, garden views, and Polynesian decor.', price: 800, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-gallery-1.webp', aiHint: 'hotel room interior', maxGuests: 2 },
+        { id: 'lapita-family', name: 'Family Suite', description: 'Two connecting rooms, perfect for families, with private balconies.', price: 1200, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-gallery-5_1.webp', aiHint: 'hotel suite living', maxGuests: 4 },
     ]
   },
   {
@@ -40,8 +40,8 @@ export const hotels: Hotel[] = [
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-thumbnail.webp',
     aiHint: 'modern hotel exterior',
      rooms: [
-        { id: 'rove-rover', name: 'Rover Room', description: 'A comfortable and stylish room with all the essentials for a great stay.', price: 450, image: 'https://picsum.photos/600/400?image=577', aiHint: 'modern hotel bedroom', maxGuests: 2 },
-        { id: 'rove-rover-family', name: 'Rover Family Room', description: 'Interconnecting rooms that offer more space and comfort for the family.', price: 850, image: 'https://picsum.photos/600/400?image=838', aiHint: 'hotel family room', maxGuests: 4 },
+        { id: 'rove-rover', name: 'Rover Room', description: 'A comfortable and stylish room with all the essentials for a great stay.', price: 450, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-gallery-1.webp', aiHint: 'modern hotel bedroom', maxGuests: 2 },
+        { id: 'rove-rover-family', name: 'Rover Family Room', description: 'Interconnecting rooms that offer more space and comfort for the family.', price: 850, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-gallery-5_1.webp', aiHint: 'hotel family room', maxGuests: 4 },
     ]
   },
   {
@@ -52,8 +52,8 @@ export const hotels: Hotel[] = [
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-thumbnail.webp',
     aiHint: 'lego hotel room',
     rooms: [
-        { id: 'lego-themed', name: 'Themed Room', description: 'Choose your adventure! Fully themed rooms - Pirate, Adventure, or Kingdom.', price: 1100, image: 'https://picsum.photos/600/400?image=431', aiHint: 'kids themed bedroom', maxGuests: 5 },
-        { id: 'lego-suite', name: 'Themed Suite', description: 'Spacious suite with separate sleeping areas for adults and kids.', price: 1800, image: 'https://picsum.photos/600/400?image=1040', aiHint: 'colorful kids suite', maxGuests: 5 },
+        { id: 'lego-themed', name: 'Themed Room', description: 'Choose your adventure! Fully themed rooms - Pirate, Adventure, or Kingdom.', price: 1100, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-themed-room-gallery-1.webp', aiHint: 'kids themed bedroom', maxGuests: 5 },
+        { id: 'lego-suite', name: 'Themed Suite', description: 'Spacious suite with separate sleeping areas for adults and kids.', price: 1800, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-themed-suite-gallery-1.webp', aiHint: 'colorful kids suite', maxGuests: 5 },
     ]
   },
   {
