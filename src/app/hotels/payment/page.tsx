@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -30,8 +31,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { CreditCard, ArrowLeft } from "lucide-react";
+import { CreditCard, ArrowLeft, LogIn } from "lucide-react";
 import Image from "next/image";
+import { Separator } from "@/components/ui/separator";
 
 const paymentSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -41,6 +43,7 @@ const paymentSchema = z.object({
   phoneNumber: z.string().min(1, "Phone number is required"),
   countryOfResidence: z.string().min(1, "Country of residence is required"),
   promoCode: z.string().optional(),
+  createAccount: z.boolean().optional(),
   receiveOffers: z.boolean().optional(),
 });
 
@@ -53,6 +56,7 @@ export default function HotelPaymentPage() {
     resolver: zodResolver(paymentSchema),
     defaultValues: {
       countryCode: "+971",
+      createAccount: false,
       receiveOffers: false,
     },
   });
@@ -79,11 +83,26 @@ export default function HotelPaymentPage() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="md:col-span-2">
+          <div className="md:col-span-2 space-y-8">
+             <Card>
+                <CardHeader className="flex-row items-center justify-between">
+                    <div>
+                        <CardTitle className="font-headline text-lg">Already have an account?</CardTitle>
+                        <CardDescription>Log in for a faster checkout.</CardDescription>
+                    </div>
+                    <Button variant="outline"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
+                </CardHeader>
+            </Card>
+
+            <div className="relative">
+                <Separator />
+                <span className="absolute left-1/2 -translate-x-1/2 -top-3 bg-background px-2 text-muted-foreground text-sm">OR</span>
+            </div>
+
             <Card>
               <CardHeader>
                 <CardTitle className="font-headline text-xl">
-                  Enter Your Details
+                  Book as a Guest
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -214,6 +233,27 @@ export default function HotelPaymentPage() {
                       )}
                     />
 
+                     <FormField
+                        control={form.control}
+                        name="createAccount"
+                        render={({ field }) => (
+                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                            <FormControl>
+                            <Checkbox
+                                checked={field.value ?? false}
+                                onCheckedChange={field.onChange}
+                            />
+                            </FormControl>
+                            <div className="space-y-1 leading-none">
+                            <FormLabel>
+                                Create an account with these details for faster checkout next time.
+                            </FormLabel>
+                            </div>
+                        </FormItem>
+                        )}
+                    />
+
+
                     <FormField
                       control={form.control}
                       name="receiveOffers"
@@ -260,24 +300,28 @@ export default function HotelPaymentPage() {
           </div>
 
           <div className="md:col-span-1">
-            <Card>
-              <CardHeader>
-                <CardTitle className="font-headline">Promocode</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex gap-2">
-                  <Input placeholder="Gift or promo code" />
-                  <Button variant="secondary">Apply</Button>
-                </div>
-              </CardContent>
-            </Card>
-             <Button className="w-full h-12 text-lg mt-8" type="submit" form="hotel-payment-form">
-                <CreditCard className="mr-2 h-5 w-5" />
-                Pay Now
-            </Button>
+            <div className="space-y-6 sticky top-24">
+                <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline">Promocode</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex gap-2">
+                    <Input placeholder="Gift or promo code" />
+                    <Button variant="secondary">Apply</Button>
+                    </div>
+                </CardContent>
+                </Card>
+                <Button className="w-full h-12 text-lg" type="submit" form="hotel-payment-form">
+                    <CreditCard className="mr-2 h-5 w-5" />
+                    Pay Now
+                </Button>
+            </div>
           </div>
         </div>
       </div>
     </>
   );
 }
+
+    
