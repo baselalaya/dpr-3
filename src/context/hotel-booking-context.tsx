@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode, useCallback, useMemo, useEffect } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useCallback, useMemo } from 'react';
 import { DateRange } from 'react-day-picker';
 import { hotels, Hotel, Room } from '@/lib/hotel-data';
 import { differenceInDays, isValid } from 'date-fns';
@@ -100,7 +100,7 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         setSelectedAddOns({});
     }, []);
 
-    const updateRoomQuantity = (roomId: string, quantity: number) => {
+    const updateRoomQuantity = useCallback((roomId: string, quantity: number) => {
         if (!selectedHotel) return;
 
         const room = selectedHotel.rooms.find(r => r.id === roomId);
@@ -117,9 +117,9 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
             }
             return newRooms;
         });
-    };
+    }, [selectedHotel]);
 
-    const updateAddOnQuantity = (id: string, quantity: number) => {
+    const updateAddOnQuantity = useCallback((id: string, quantity: number) => {
         const addOn = ADDON_DATA.find(a => a.id === id);
         if (!addOn) return;
 
@@ -134,7 +134,7 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
             }
             return newAddOns;
         });
-    };
+    }, []);
     
     // --- Derived state calculations ---
     const numberOfNights = useMemo(() => {
@@ -155,24 +155,26 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         }, 0) * numberOfNights;
     }, [selectedRooms, numberOfNights]);
     
-    const addOnsTotal = Object.values(selectedAddOns).reduce((acc, addOn) => {
-        // Some add-ons might be per night, some per stay. This logic assumes per stay.
-        return acc + (addOn.price * addOn.quantity);
-    }, 0);
+    const addOnsTotal = useMemo(() => {
+        return Object.values(selectedAddOns).reduce((acc, addOn) => {
+            // Some add-ons might be per night, some per stay. This logic assumes per stay.
+            return acc + (addOn.price * addOn.quantity);
+        }, 0);
+    }, [selectedAddOns]);
 
-    const subTotal = roomTotal + addOnsTotal;
-    const vat = subTotal * 0.05;
-    const total = subTotal + vat;
+    const subTotal = useMemo(() => roomTotal + addOnsTotal, [roomTotal, addOnsTotal]);
+    const vat = useMemo(() => subTotal * 0.05, [subTotal]);
+    const total = useMemo(() => subTotal + vat, [subTotal, vat]);
 
 
-    const resetBooking = () => {
+    const resetBooking = useCallback(() => {
         setDates(undefined);
         setGuests(2);
         setRooms(1);
         setSelectedHotel(null);
         setSelectedRooms({});
         setSelectedAddOns({});
-    };
+    }, []);
 
     const value = {
         dates,
