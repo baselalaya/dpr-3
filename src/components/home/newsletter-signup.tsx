@@ -10,7 +10,11 @@ export default function NewsletterSignup() {
         <p className="mt-4 text-muted-foreground">
           Subscribe to our newsletter and be the first to know about exclusive deals, upcoming events, and new attractions.
         </p>
-        <form className="mt-8 flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+        <form className="mt-8 flex flex-col gap-4 max-w-lg mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+             <Input type="text" placeholder="First Name" className="h-12 text-base bg-background"/>
+             <Input type="text" placeholder="Last Name" className="h-12 text-base bg-background"/>
+          </div>
           <Input type="email" placeholder="Enter your email address" className="h-12 text-base bg-background"/>
           <Button type="submit" size="lg" className="h-12">Subscribe</Button>
         </form>
