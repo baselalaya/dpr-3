@@ -44,7 +44,7 @@ export default function EventsGrid() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {events.map((event) => (
-          <Card key={event.title} className="overflow-hidden group relative flex flex-col justify-end h-[450px] border-none shadow-xl">
+          <Card key={event.title} className="overflow-hidden group relative flex flex-col justify-end h-[450px] border-none shadow-xl rounded-xl">
             <Image
                 src={event.image}
                 alt={event.title}
@@ -52,7 +52,7 @@ export default function EventsGrid() {
                 className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
                 data-ai-hint={event.aiHint}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent/40" />
 
             <div className="relative p-6 text-white space-y-2 transform transition-transform duration-500 ease-in-out group-hover:-translate-y-4">
                 <Badge variant="secondary" className="mb-2">{event.date}</Badge>
@@ -68,6 +68,13 @@ export default function EventsGrid() {
             </div>
           </Card>
         ))}
+      </div>
+      <div className="text-center mt-12">
+        <Button asChild size="lg" variant="secondary">
+          <Link href="#">
+            View All Events <ArrowRight className="ml-2 h-5 w-5" />
+          </Link>
+        </Button>
       </div>
     </section>
   );
