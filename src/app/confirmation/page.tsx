@@ -82,9 +82,6 @@ export default function ConfirmationPage() {
               <Download className="mr-2 h-4 w-4" />
               Download Tickets (PDF)
             </Button>
-            <Button size="lg" variant="secondary" className="w-full sm:w-auto flex-grow">
-              Add to Apple Wallet
-            </Button>
           </CardFooter>
         </Card>
       </div>
