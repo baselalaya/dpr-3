@@ -3,7 +3,7 @@
 
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
-import { Globe, Menu, ShoppingCart, Ticket, User } from "lucide-react";
+import { Globe, Menu, ShoppingCart, Ticket, User, Bed } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import Link from 'next/link';
 import Image from "next/image";
@@ -15,6 +15,10 @@ const navLinks = [
   {
     title: 'Tickets & Passes',
     href: '/tickets',
+  },
+   {
+    title: 'Hotels',
+    href: '/hotels',
   },
   {
     title: 'Parks & Experiences',
@@ -46,7 +50,7 @@ export default function MobileBottomNav() {
 
   return (
     <div className="md:hidden fixed bottom-0 left-0 z-50 w-full h-16 bg-background border-t border-t-muted">
-      <div className="grid h-full max-w-lg grid-cols-3 mx-auto font-medium">
+      <div className="grid h-full max-w-lg grid-cols-4 mx-auto font-medium">
         <Sheet>
             <SheetTrigger asChild>
                 <button type="button" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
@@ -68,15 +72,18 @@ export default function MobileBottomNav() {
                     <nav className="flex flex-col gap-4">
                     {navLinks.map((link) => (
                         <div key={link.title}>
-                            <h3 className="font-headline text-lg mb-2">{link.title}</h3>
+                            
                             {link.items ? (
+                                <>
+                                 <h3 className="font-headline text-lg mb-2">{link.title}</h3>
                                 <div className="flex flex-col gap-2 pl-2 border-l">
                                     {link.items.map(item => (
                                         <Link key={item.title} href={item.href} className="text-muted-foreground hover:text-primary py-1">{item.title}</Link>
                                     ))}
                                 </div>
+                                </>
                             ) : (
-                                <Link href={link.href!} className="text-muted-foreground hover:text-primary">{link.title}</Link>
+                                <Link href={link.href!} className="font-headline text-lg mb-2">{link.title}</Link>
                             )}
                         </div>
                     ))}
@@ -96,12 +103,16 @@ export default function MobileBottomNav() {
                 </ScrollArea>
             </SheetContent>
         </Sheet>
+
+        <Link href="/hotels" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
+            <Bed className="w-6 h-6 mb-1 text-muted-foreground group-hover:text-primary" />
+            <span className="text-sm text-muted-foreground group-hover:text-primary">Hotels</span>
+        </Link>
         
         <div className="inline-flex items-center justify-center">
-            <Button size="lg" className="rounded-full h-14 -translate-y-6 shadow-xl font-headline" asChild>
+            <Button size="lg" className="rounded-full h-14 w-14 -translate-y-6 shadow-xl font-headline" asChild>
                 <Link href="/tickets">
                     <Ticket className="w-5 h-5" />
-                    Buy Tickets
                 </Link>
             </Button>
         </div>
