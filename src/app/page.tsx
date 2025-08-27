@@ -5,7 +5,6 @@ import React, { useState, useEffect } from 'react';
 import HeroSection from '@/components/home/hero-section';
 import BookingWidget from '@/components/booking/booking-widget';
 import ParksGrid from '@/components/home/parks-grid';
-import StatsStrip from '@/components/home/stats-strip';
 import AttractionsHighlight from '@/components/home/attractions-highlight';
 import HotelsTeaser from '@/components/home/hotels-teaser';
 import DiningCarousel from '@/components/home/dining-carousel';
@@ -51,7 +50,6 @@ export default function Home() {
       <TrexGlamping />
 
       <div className="container mx-auto px-4 space-y-16 md:space-y-24 my-16 md:my-24">
-        <StatsStrip />
         <AttractionsHighlight />
         <HotelsTeaser />
         <DiningCarousel />
