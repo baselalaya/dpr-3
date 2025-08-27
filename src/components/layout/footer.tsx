@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -70,11 +71,13 @@ export default function Footer() {
         <Separator className="my-8" />
         <div className="flex flex-col md:flex-row justify-between items-center text-sm">
           <p>&copy; {new Date().getFullYear()} Dubai Parks and Resorts. All Rights Reserved.</p>
-          <div className="flex items-center space-x-4 mt-4 md:mt-0">
-             <p>Official Partners:</p>
-             <Image src="https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/home/partners/emirates-nbd.svg" alt="Emirates NBD" width={80} height={20} />
-             <Image src="https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/home/partners/mastercard-logo.svg" alt="Mastercard" width={40} height={20} />
-          </div>
+          <Image 
+            src="https://www.dubaiparksandresorts.com/sites/default/files/2024-03/partners%20logos%20desktop.svg"
+            alt="Official Partners"
+            width={300}
+            height={40}
+            className="mt-4 md:mt-0"
+          />
         </div>
       </div>
       <style jsx>{`
