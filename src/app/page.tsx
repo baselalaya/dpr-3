@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -40,7 +39,7 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       <HeroSection />
-      <div id="hero-section-end" className="container -mt-32 z-10 px-4 mx-auto">
+      <div id="hero-section-end" className="container -mt-48 z-10 px-4 mx-auto">
         <BookingWidget />
       </div>
       <div className="container mx-auto px-4 space-y-16 md:space-y-24 my-16 md:my-24">
