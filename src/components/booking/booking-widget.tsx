@@ -29,6 +29,7 @@ import { Separator } from "@/components/ui/separator";
 
 
 const moreOptions = [
+    { name: "Hotel Booking", href: "/hotels" },
     { name: "Annual Pass", href: "#" },
     { name: "Groups", href: "#" },
     { name: "School Trips", href: "#" },
@@ -66,20 +67,20 @@ export default function BookingWidget() {
   }
 
   return (
-      <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
-        <CardContent className="p-6">
+      <Card className="w-full max-w-6xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
+        <CardContent className="p-4">
           <div className="space-y-4">
-              <div className="grid grid-cols-5 sm:grid-cols-10">
+              <div className="grid grid-cols-10">
                   {testParks.map((park, index) => (
                       <div
                           key={`${park.id}-${index}`}
                           className={cn(
-                          "flex flex-col items-center justify-center p-1 rounded-lg transition-all duration-200 cursor-pointer group h-full",
+                          "flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full",
                            isParkSelected(park.id) ? "bg-white/80" : "hover:bg-white/40"
                           )}
                           onClick={() => handleParkSelection(park.id)}
                       >
-                          <div className={cn("h-24 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-black/10 group-hover:bg-white/20')}>
+                          <div className={cn("h-28 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-black/10 group-hover:bg-white/20')}>
                               <Image
                                 src={isParkSelected(park.id) ? park.logoColor : park.logo}
                                 alt={park.name}
