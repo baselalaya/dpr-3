@@ -9,14 +9,14 @@ const hotels = [
   {
     name: 'Rove At The Park',
     description: 'A vibrant and modern hotel perfect for adventurous travelers looking for a convenient and fun place to stay.',
-    image: 'https://picsum.photos/800/600?random=15',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-hp-thumb_0.webp',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/rove/logo/rove-logo-w.svg',
     aiHint: 'modern hotel exterior',
   },
   {
     name: 'Lapita™, Dubai Parks and Resorts',
     description: 'A Polynesian-themed family resort, offering a unique and immersive experience right at the heart of the action.',
-    image: 'https://picsum.photos/800/600?random=16',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hp-thumb.webp',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/lapita/lapita-logo.svg',
     aiHint: 'tropical resort pool',
   },
