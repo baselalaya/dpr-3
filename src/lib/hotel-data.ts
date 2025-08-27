@@ -11,7 +11,7 @@ export interface Room {
 
 export interface Hotel {
   id: string;
-  name: string;
+  name:string;
   description: string;
   price: number;
   image: string;
@@ -28,8 +28,8 @@ export const hotels: Hotel[] = [
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-thumbnail_1.webp',
     aiHint: 'tropical resort pool',
     rooms: [
-        { id: 'lapita-deluxe', name: 'Deluxe King Room', description: 'Spacious room with 1 King Bed, garden views, and Polynesian decor.', price: 800, image: 'https://picsum.photos/600/401', aiHint: 'modern hotel room', maxGuests: 2 },
-        { id: 'lapita-family', name: 'Family Suite', description: 'Two connecting rooms, perfect for families, with private balconies.', price: 1200, image: 'https://picsum.photos/600/402', aiHint: 'luxury hotel suite', maxGuests: 4 },
+        { id: 'lapita-deluxe', name: 'Deluxe King Room', description: 'Spacious room with 1 King Bed, garden views, and Polynesian decor.', price: 800, image: 'https://picsum.photos/600/400?random=21', aiHint: 'modern hotel room', maxGuests: 2 },
+        { id: 'lapita-family', name: 'Family Suite', description: 'Two connecting rooms, perfect for families, with private balconies.', price: 1200, image: 'https://picsum.photos/600/400?random=22', aiHint: 'luxury hotel suite', maxGuests: 4 },
     ]
   },
   {
@@ -40,8 +40,8 @@ export const hotels: Hotel[] = [
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-thumbnail.webp',
     aiHint: 'modern hotel exterior',
      rooms: [
-        { id: 'rove-rover', name: 'Rover Room', description: 'A comfortable and stylish room with all the essentials for a great stay.', price: 450, image: 'https://picsum.photos/600/403', aiHint: 'stylish hotel room', maxGuests: 2 },
-        { id: 'rove-rover-family', name: 'Rover Family Room', description: 'Interconnecting rooms that offer more space and comfort for the family.', price: 850, image: 'https://picsum.photos/600/404', aiHint: 'hotel family room', maxGuests: 4 },
+        { id: 'rove-rover', name: 'Rover Room', description: 'A comfortable and stylish room with all the essentials for a great stay.', price: 450, image: 'https://picsum.photos/600/400?random=23', aiHint: 'stylish hotel room', maxGuests: 2 },
+        { id: 'rove-rover-family', name: 'Rover Family Room', description: 'Interconnecting rooms that offer more space and comfort for the family.', price: 850, image: 'https://picsum.photos/600/400?random=24', aiHint: 'hotel family room', maxGuests: 4 },
     ]
   },
   {
@@ -52,8 +52,8 @@ export const hotels: Hotel[] = [
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-thumbnail.webp',
     aiHint: 'lego hotel room',
     rooms: [
-        { id: 'lego-themed', name: 'Themed Room', description: 'Choose your adventure! Fully themed rooms - Pirate, Adventure, or Kingdom.', price: 1100, image: 'https://picsum.photos/600/405', aiHint: 'pirate themed room', maxGuests: 5 },
-        { id: 'lego-suite', name: 'Themed Suite', description: 'Spacious suite with separate sleeping areas for adults and kids.', price: 1800, image: 'https://picsum.photos/600/406', aiHint: 'castle themed bedroom', maxGuests: 5 },
+        { id: 'lego-themed', name: 'Themed Room', description: 'Choose your adventure! Fully themed rooms - Pirate, Adventure, or Kingdom.', price: 1100, image: 'https://picsum.photos/600/400?random=25', aiHint: 'pirate themed room', maxGuests: 5 },
+        { id: 'lego-suite', name: 'Themed Suite', description: 'Spacious suite with separate sleeping areas for adults and kids.', price: 1800, image: 'https://picsum.photos/600/400?random=26', aiHint: 'castle themed bedroom', maxGuests: 5 },
     ]
   },
   {
@@ -64,7 +64,7 @@ export const hotels: Hotel[] = [
     image: 'https://dpruat.prod.acquia-sites.com/sites/default/files/2025-08/Gate.jpg',
     aiHint: 'dinosaur glamping tent',
     rooms: [
-        { id: 'trex-tent', name: 'Dino-Explorer Tent', description: 'A luxurious glamping tent with prehistoric decor, modern amenities, and a view of the dino-park.', price: 1500, image: 'https://picsum.photos/600/407', aiHint: 'luxury glamping tent interior', maxGuests: 4 },
+        { id: 'trex-tent', name: 'Dino-Explorer Tent', description: 'A luxurious glamping tent with prehistoric decor, modern amenities, and a view of the dino-park.', price: 1500, image: 'https://picsum.photos/600/400?random=27', aiHint: 'luxury glamping tent interior', maxGuests: 4 },
     ]
   }
 ];

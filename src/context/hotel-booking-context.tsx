@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode, useCallback, useMemo } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useCallback, useMemo, useEffect } from 'react';
 import { DateRange } from 'react-day-picker';
 import { hotels, Hotel, Room } from '@/lib/hotel-data';
 import { differenceInDays, isValid } from 'date-fns';
@@ -23,7 +23,7 @@ const ADDON_DATA = [
     description: 'Add a delicious breakfast buffet for each guest.',
     details: 'Valid for one breakfast session per guest at the hotel\'s main restaurant. Times may vary.',
     price: 85,
-    image: 'https://picsum.photos/id/23/200/150',
+    image: 'https://picsum.photos/600/400?random=28',
     aiHint: 'restaurant buffet',
   },
 ];
