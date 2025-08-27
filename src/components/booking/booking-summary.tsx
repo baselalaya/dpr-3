@@ -7,7 +7,7 @@ import { Button } from "../ui/button";
 import { Users, Sparkles, ChevronRight, CreditCard } from "lucide-react";
 
 export default function BookingSummary() {
-  const { total } = useBooking();
+  const { total, ticketTotal } = useBooking();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -21,20 +21,40 @@ export default function BookingSummary() {
 
   const getButtonConfig = () => {
     if (pathname.includes('/tickets')) {
-      return { text: "Select Add-ons", icon: <Sparkles className="ml-2 h-4 w-4" /> };
+      return { 
+        text: "Select Add-ons", 
+        icon: <Sparkles className="ml-2 h-4 w-4" />,
+        disabled: ticketTotal === 0,
+      };
     }
     if (pathname.includes('/add-ons')) {
-      return { text: "Enter Guest Details", icon: <Users className="ml-2 h-4 w-4" /> };
+      return { 
+        text: "Continue to Guest Details", 
+        icon: <Users className="ml-2 h-4 w-4" />,
+        disabled: false // Always allow continuing from add-ons
+      };
     }
     if (pathname.includes('/guest-details')) {
-      return { text: "Proceed to Payment", icon: <CreditCard className="ml-2 h-4 w-4" /> };
+      return { 
+        text: "Proceed to Payment", 
+        icon: <CreditCard className="ml-2 h-4 w-4" />,
+        disabled: true // This button is not the final payment trigger
+      };
     }
-    return { text: "Continue", icon: <ChevronRight className="ml-2 h-4 w-4" /> };
+    return { 
+        text: "Continue", 
+        icon: <ChevronRight className="ml-2 h-4 w-4" />,
+        disabled: true,
+    };
   }
 
-  const { text, icon } = getButtonConfig();
+  const { text, icon, disabled } = getButtonConfig();
 
   if (total === 0 || pathname === '/confirmation') return null;
+
+  // For the guest details page, the main payment button is on the page itself, so we hide the summary bar button's action part.
+  const isGuestDetailsPage = pathname.includes('/guest-details');
+
 
   return (
     <>
@@ -56,7 +76,8 @@ export default function BookingSummary() {
                             size="lg" 
                             className="h-12 text-base font-bold px-6" 
                             onClick={handleNextStep} 
-                            disabled={pathname.includes('/guest-details')}
+                            disabled={disabled}
+                            style={{ display: isGuestDetailsPage ? 'none' : 'inline-flex' }}
                           >
                               {text}
                               {icon}
