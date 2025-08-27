@@ -23,7 +23,7 @@ const ADDON_DATA = [
     description: 'Add a delicious breakfast buffet for each guest.',
     details: 'Valid for one breakfast session per guest at the hotel\'s main restaurant. Times may vary.',
     price: 85,
-    image: 'https://picsum.photos/600/400?random=28',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-gallery-5_1.webp',
     aiHint: 'restaurant buffet',
   },
 ];
@@ -60,6 +60,8 @@ interface HotelBookingContextType {
     selectedAddOns: Record<string, SelectedAddOn>;
 
     // Derived State
+    roomEntries: SelectedRoom[];
+    addOnEntries: SelectedAddOn[];
     numberOfNights: number;
     roomTotal: number;
     addOnsTotal: number;
@@ -137,6 +139,9 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
     }, []);
     
     // --- Derived state calculations ---
+    const roomEntries = useMemo(() => Object.values(selectedRooms), [selectedRooms]);
+    const addOnEntries = useMemo(() => Object.values(selectedAddOns), [selectedAddOns]);
+
     const numberOfNights = useMemo(() => {
         if (dates?.from && dates?.to && isValid(dates.from) && isValid(dates.to)) {
             const diff = differenceInDays(dates.to, dates.from);
@@ -146,21 +151,21 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
     }, [dates]);
 
     const totalSelectedRooms = useMemo(() => {
-        return Object.values(selectedRooms).reduce((acc, room) => acc + room.quantity, 0);
-    }, [selectedRooms]);
+        return roomEntries.reduce((acc, room) => acc + room.quantity, 0);
+    }, [roomEntries]);
 
     const roomTotal = useMemo(() => {
-        return Object.values(selectedRooms).reduce((acc, room) => {
+        return roomEntries.reduce((acc, room) => {
             return acc + (room.price * room.quantity);
         }, 0) * numberOfNights;
-    }, [selectedRooms, numberOfNights]);
+    }, [roomEntries, numberOfNights]);
     
     const addOnsTotal = useMemo(() => {
-        return Object.values(selectedAddOns).reduce((acc, addOn) => {
+        return addOnEntries.reduce((acc, addOn) => {
             // Some add-ons might be per night, some per stay. This logic assumes per stay.
             return acc + (addOn.price * addOn.quantity);
         }, 0);
-    }, [selectedAddOns]);
+    }, [addOnEntries]);
 
     const subTotal = useMemo(() => roomTotal + addOnsTotal, [roomTotal, addOnsTotal]);
     const vat = useMemo(() => subTotal * 0.05, [subTotal]);
@@ -184,6 +189,8 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         selectedRooms,
         addOns: ADDON_DATA,
         selectedAddOns,
+        roomEntries,
+        addOnEntries,
         numberOfNights,
         roomTotal,
         addOnsTotal,

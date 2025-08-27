@@ -17,8 +17,8 @@ export default function HotelSummaryPage() {
         dates, 
         guests, 
         rooms,
-        selectedRooms, 
-        selectedAddOns,
+        roomEntries,
+        addOnEntries,
         numberOfNights,
         roomTotal,
         addOnsTotal,
@@ -46,81 +46,94 @@ export default function HotelSummaryPage() {
         );
     }
 
-    const roomEntries = Object.values(selectedRooms);
-    const addOnEntries = Object.values(selectedAddOns);
-
     return (
         <div className="max-w-4xl mx-auto">
              <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
                 <ArrowLeft className="mr-2 h-4 w-4" /> Back to rooms
             </Button>
-            <Card className="shadow-lg">
-                <CardHeader className="flex flex-col md:flex-row gap-6">
-                     <Image src={selectedHotel.image} alt={selectedHotel.name} width={200} height={200} className="rounded-lg object-cover w-full md:w-1/3 h-auto" data-ai-hint={selectedHotel.aiHint} />
-                     <div className="flex-1">
-                        <CardTitle className="font-headline text-2xl mb-2">{selectedHotel.name}</CardTitle>
-                        <div className="space-y-2 text-muted-foreground">
-                            <div className="flex items-center gap-2">
-                                <Calendar className="w-5 h-5"/> 
-                                <span>
-                                    {dates?.from && format(dates.from, 'EEE, dd MMM yyyy')} - {dates?.to && format(dates.to, 'EEE, dd MMM yyyy')}
-                                    <span className="text-sm ml-2">({numberOfNights} {numberOfNights > 1 ? 'nights' : 'night'})</span>
-                                </span>
-                            </div>
-                             <div className="flex items-center gap-2">
-                                <User className="w-5 h-5"/> <span>{guests} Guests</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <BedDouble className="w-5 h-5"/> <span>{rooms} {rooms > 1 ? 'Rooms' : 'Room'}</span>
+            <Card className="shadow-lg overflow-hidden">
+                <CardHeader className="p-0">
+                     <div className="flex flex-col md:flex-row gap-6 bg-muted/30 p-6">
+                        <Image src={selectedHotel.image} alt={selectedHotel.name} width={200} height={200} className="rounded-lg object-cover w-full md:w-1/3 h-auto" data-ai-hint={selectedHotel.aiHint} />
+                        <div className="flex-1">
+                            <p className="text-sm text-muted-foreground">Your Stay at</p>
+                            <CardTitle className="font-headline text-2xl mb-3">{selectedHotel.name}</CardTitle>
+                            <div className="space-y-3 text-muted-foreground">
+                                <div className="flex items-center gap-3">
+                                    <Calendar className="w-5 h-5 text-primary"/> 
+                                    <div>
+                                        <p className="font-semibold text-foreground">
+                                            {dates?.from && format(dates.from, 'EEE, dd MMM yyyy')} - {dates?.to && format(dates.to, 'EEE, dd MMM yyyy')}
+                                        </p>
+                                        <p className="text-sm">({numberOfNights} {numberOfNights > 1 ? 'nights' : 'night'})</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                    <User className="w-5 h-5 text-primary"/> 
+                                    <div>
+                                        <p className="font-semibold text-foreground">{guests} Guests in {rooms} {rooms > 1 ? 'Rooms' : 'Room'}</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                      </div>
                 </CardHeader>
                 <CardContent className="p-6">
-                    <h3 className="font-headline text-lg mb-4">Your Selections</h3>
-                    <div className="space-y-4">
-                        {/* Rooms */}
-                        {roomEntries.map(room => (
-                            <div key={room.id} className="flex justify-between items-start">
-                                <div className="flex items-center gap-4">
-                                    <Building className="w-6 h-6 text-primary"/>
-                                    <div>
-                                        <p className="font-semibold">{room.quantity}x {room.name}</p>
-                                        <p className="text-sm text-muted-foreground">{numberOfNights} {numberOfNights > 1 ? 'nights' : 'night'}</p>
+                    <div className="grid md:grid-cols-2 gap-8">
+                        <div>
+                             <h3 className="font-headline text-lg mb-4 flex items-center gap-2"><BedDouble className="w-5 h-5 text-primary"/> Rooms</h3>
+                             <div className="space-y-4">
+                                {roomEntries.length > 0 ? roomEntries.map(room => (
+                                    <div key={room.id} className="flex justify-between items-start">
+                                        <div>
+                                            <p className="font-semibold">{room.quantity}x {room.name}</p>
+                                            <p className="text-sm text-muted-foreground">{numberOfNights} {numberOfNights > 1 ? 'nights' : 'night'}</p>
+                                        </div>
+                                        <p className="font-semibold text-right">AED {(room.price * room.quantity * numberOfNights).toFixed(2)}</p>
                                     </div>
-                                </div>
-                                <p className="font-semibold text-lg">AED {(room.price * room.quantity * numberOfNights).toFixed(2)}</p>
-                            </div>
-                        ))}
-                        
-                        {/* Add-ons */}
-                         {addOnEntries.map(addOn => (
-                            <div key={addOn.id} className="flex justify-between items-start">
-                                <div className="flex items-center gap-4">
-                                    <PlusCircle className="w-6 h-6 text-accent"/>
-                                    <div>
-                                        <p className="font-semibold">{addOn.quantity}x {addOn.title}</p>
+                                )) : <p className="text-muted-foreground text-sm">No rooms selected.</p>}
+                             </div>
+                        </div>
+                         <div>
+                             <h3 className="font-headline text-lg mb-4 flex items-center gap-2"><PlusCircle className="w-5 h-5 text-primary"/> Add-ons</h3>
+                             <div className="space-y-4">
+                                {addOnEntries.length > 0 ? addOnEntries.map(addOn => (
+                                    <div key={addOn.id} className="flex justify-between items-start">
+                                        <div>
+                                            <p className="font-semibold">{addOn.quantity}x {addOn.title}</p>
+                                        </div>
+                                        <p className="font-semibold text-right">AED {(addOn.price * addOn.quantity).toFixed(2)}</p>
                                     </div>
-                                </div>
-                                <p className="font-semibold text-lg">AED {(addOn.price * addOn.quantity).toFixed(2)}</p>
-                            </div>
-                        ))}
+                                )) : <p className="text-muted-foreground text-sm">No add-ons selected.</p>}
+                             </div>
+                        </div>
                     </div>
 
-                    <Separator className="my-6"/>
+                    <Separator className="my-8"/>
 
-                    <div className="space-y-2 text-right">
-                        <p className="text-muted-foreground">Room Subtotal: <span className="w-32 inline-block font-semibold text-foreground">AED {roomTotal.toFixed(2)}</span></p>
-                        <p className="text-muted-foreground">Add-ons Subtotal: <span className="w-32 inline-block font-semibold text-foreground">AED {addOnsTotal.toFixed(2)}</span></p>
-                        <Separator className="my-2 max-w-xs ml-auto"/>
-                        <p className="text-muted-foreground">Total Before Tax: <span className="w-32 inline-block font-semibold text-foreground">AED {subTotal.toFixed(2)}</span></p>
-                        <p className="text-muted-foreground">VAT (5%): <span className="w-32 inline-block font-semibold text-foreground">AED {vat.toFixed(2)}</span></p>
-                        <p className="text-xl font-bold font-headline text-primary mt-2">Grand Total: <span className="w-32 inline-block">AED {total.toFixed(2)}</span></p>
+                    <div className="max-w-sm ml-auto space-y-2">
+                        <div className="flex justify-between">
+                            <p className="text-muted-foreground">Room Subtotal</p>
+                            <p className="font-semibold text-foreground">AED {roomTotal.toFixed(2)}</p>
+                        </div>
+                         <div className="flex justify-between">
+                            <p className="text-muted-foreground">Add-ons Subtotal</p>
+                            <p className="font-semibold text-foreground">AED {addOnsTotal.toFixed(2)}</p>
+                        </div>
+                        <div className="flex justify-between">
+                            <p className="text-muted-foreground">VAT (5%)</p>
+                            <p className="font-semibold text-foreground">AED {vat.toFixed(2)}</p>
+                        </div>
+                        <Separator className="my-2"/>
+                         <div className="flex justify-between items-center pt-2">
+                            <p className="text-xl font-bold font-headline text-primary">Grand Total</p>
+                            <p className="text-xl font-bold font-headline text-primary">AED {total.toFixed(2)}</p>
+                        </div>
                     </div>
 
                 </CardContent>
-                 <CardFooter>
-                    <p className="text-xs text-muted-foreground">
+                 <CardFooter className="bg-muted/30 p-4 mt-6">
+                    <p className="text-xs text-muted-foreground text-center w-full">
                         By proceeding, you agree to our Terms of Service and Privacy Policy. Cancellation policies may apply.
                     </p>
                 </CardFooter>
