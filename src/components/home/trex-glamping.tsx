@@ -25,7 +25,7 @@ export default function TrexGlamping() {
                   Unleash your inner explorer and spend a night with dinosaurs at the all-new T-Rex Glamping experience. A prehistoric adventure awaits!
                 </p>
                 <Button variant="secondary" size="lg">
-                    Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                    Book Now <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
             </div>
             <div className="relative">
