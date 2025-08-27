@@ -10,21 +10,21 @@ const hotels = [
   {
     name: 'Lapita™, Dubai Parks and Resorts',
     description: 'A Polynesian-themed family resort, offering a unique and immersive experience right at the heart of the action.',
-    image: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/lapita/lapita-teaser-555x432.jpg',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-thumbnail_1.webp',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/lapita/lapita-logo.svg',
     aiHint: 'tropical resort pool',
   },
   {
     name: 'Rove At The Park',
     description: 'A vibrant and modern hotel perfect for adventurous travelers looking for a convenient and fun place to stay.',
-    image: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/rove/rove-teaser-555x432.jpg',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-thumbnail.webp',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/rove/logo/rove-logo-w.svg',
     aiHint: 'modern hotel exterior',
   },
     {
     name: 'LEGOLAND® Hotel',
     description: 'The ultimate family adventure! Stay in a fully LEGO® themed room just steps away from LEGOLAND® Dubai.',
-    image: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/legoland-hotel/legoland-hotel-teaser-555x432.jpg',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-thumbnail.webp',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/our-hotels/legoland-hotel-logo.svg',
     aiHint: 'lego hotel exterior',
     fullWidth: true,
@@ -62,13 +62,7 @@ export default function HotelsTeaser() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
               <div className="absolute bottom-0 left-0 p-8 text-white w-full flex flex-col md:flex-row md:items-end md:justify-between">
                 <div>
-                    <Image
-                    src={hotel.logo}
-                    alt={`${hotel.name} logo`}
-                    width={150}
-                    height={50}
-                    className="h-12 w-auto mb-4 invert"
-                    />
+                    <h3 className="text-2xl font-headline font-bold mb-2">{hotel.name}</h3>
                     <p className="max-w-md text-lg mb-6 md:mb-0">{hotel.description}</p>
                 </div>
                 <Button asChild variant="secondary" size="lg" className="flex-shrink-0">
