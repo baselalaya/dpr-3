@@ -41,14 +41,14 @@ const ratingPlatforms = [
     {
         name: "Google Rating",
         rating: 4.5,
-        icon: "/images/google-g.svg",
+        icon: "https://www.dubaiparksandresorts.com/sites/default/files/Google__G__Logo-2.webp",
         link: "#",
         reviews: "15k+ Reviews"
     },
     {
         name: "Tripadvisor",
         rating: 4.0,
-        icon: "/images/tripadvisor-logo.svg",
+        icon: "https://www.dubaiparksandresorts.com/sites/default/files/Group.webp",
         link: "#",
         reviews: "8k+ Reviews"
     }
@@ -72,7 +72,7 @@ export default function ReviewsSection() {
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8 mb-12">
             {ratingPlatforms.map(platform => (
                 <div key={platform.name} className="flex items-center gap-4 bg-background p-4 rounded-xl w-full md:w-auto shadow-sm border">
-                    <Image src={platform.icon} alt={platform.name} width={40} height={40} className="w-10 h-10"/>
+                    <Image src={platform.icon} alt={platform.name} width={40} height={40} className="w-10 h-10 object-contain"/>
                     <div>
                         <p className="font-bold text-lg text-foreground">{platform.rating.toFixed(1)} <span className="font-normal text-base">out of 5</span></p>
                         <StarRating rating={platform.rating} starClassName="w-4 h-4" />
