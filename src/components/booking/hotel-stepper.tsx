@@ -3,7 +3,7 @@
 
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Calendar, BedDouble, FileText, CreditCard, Check, Building } from 'lucide-react';
+import { Calendar, BedDouble, FileText, CreditCard, CheckCircle, Building } from 'lucide-react';
 
 const steps = [
   { name: 'Dates & Guests', href: '/hotels', pathPattern: /^\/hotels\/?$/, icon: Calendar },
@@ -49,35 +49,46 @@ export default function HotelStepper() {
 
   return (
     <nav aria-label="Progress">
-      <ol role="list" className="flex items-center mb-10">
+      <ol role="list" className="flex items-start mb-10">
         {steps.map((step, stepIdx) => {
           const status = getStepStatus(stepIdx);
-          const nextStatus = getStepStatus(stepIdx + 1);
           const StepIcon = step.icon || Calendar;
           
           return (
-            <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'pr-8 sm:pr-20 flex-1' : '')}>
-              {stepIdx !== steps.length - 1 ? (
-                <div className="absolute inset-0 top-4 left-auto right-0 w-full" aria-hidden="true">
-                  <div className={cn("h-0.5 w-full", status === 'completed' ? 'bg-primary' : 'bg-gray-200')} />
+            <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'flex-1' : '')}>
+               {/* Connecting line */}
+              {stepIdx !== 0 && (
+                <div className="absolute inset-0 right-1/2 hidden md:block" aria-hidden="true">
+                  <div className={cn("h-0.5 w-full -translate-y-1/2 transform", 
+                    status === 'current' || status === 'completed' ? 'bg-primary' : 'bg-gray-200'
+                  )} />
                 </div>
-              ) : null}
+              )}
                <div className="relative flex flex-col items-center">
-                <div className={cn("relative flex h-8 w-8 items-center justify-center rounded-full", {
-                  'bg-primary': status === 'completed',
-                  'border-2 border-primary bg-background': status === 'current',
-                  'border-2 border-gray-300 bg-background group-hover:border-gray-400': status === 'upcoming'
+                <div className={cn("relative flex h-10 w-10 items-center justify-center rounded-full border-2", {
+                  'bg-transparent border-primary': status === 'completed',
+                  'border-primary bg-primary/10': status === 'current',
+                  'border-gray-300 bg-background group-hover:border-gray-400': status === 'upcoming'
                 })}>
                   {status === 'completed' ? (
-                      <Check className="h-5 w-5 text-white" aria-hidden="true" />
+                      <CheckCircle className="h-6 w-6 text-primary" aria-hidden="true" />
                   ) : (
-                      <StepIcon className={cn("h-5 w-5", status === 'current' ? 'text-primary' : 'text-gray-500 group-hover:text-gray-900')} aria-hidden="true" />
+                      <StepIcon className={cn("h-6 w-6", status === 'current' ? 'text-primary' : 'text-gray-400 group-hover:text-gray-900')} aria-hidden="true" />
                   )}
                 </div>
-                <div className="absolute top-10 w-max text-center">
-                    <span className={cn("text-sm", status === 'current' ? 'font-semibold text-primary' : 'font-medium text-gray-500')}>{step.name}</span>
+                <div className="absolute top-12 w-max text-center px-2">
+                    <span className={cn("text-sm", 
+                        status === 'current' ? 'font-bold text-primary' : 'font-medium text-muted-foreground'
+                    )}>{step.name}</span>
                 </div>
               </div>
+               {stepIdx !== steps.length - 1 && (
+                <div className="absolute inset-0 left-1/2 hidden md:block" aria-hidden="true">
+                   <div className={cn("h-0.5 w-full -translate-y-1/2 transform", 
+                    status === 'completed' ? 'bg-primary' : 'bg-gray-200'
+                  )} />
+                </div>
+              )}
             </li>
           )
         })}

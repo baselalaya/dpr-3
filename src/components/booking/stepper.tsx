@@ -15,58 +15,60 @@ const steps = [
 export default function Stepper() {
   const pathname = usePathname();
 
-  const isStepCompleted = (stepHref: string) => {
+  const getStepStatus = (stepHref: string) => {
     const currentStepIndex = steps.findIndex(step => pathname.includes(step.href));
     const stepIndex = steps.findIndex(step => step.href === stepHref);
-    return stepIndex < currentStepIndex;
+    if (stepIndex < currentStepIndex) return 'completed';
+    if (stepIndex === currentStepIndex) return 'current';
+    return 'upcoming';
   };
-  
-  const isCurrentStep = (stepHref: string) => {
-      return pathname.includes(stepHref);
-  }
 
   return (
     <nav aria-label="Progress">
-      <ol role="list" className="flex items-center">
-        {steps.map((step, stepIdx) => (
-          <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'pr-8 sm:pr-20 flex-1' : '')}>
-            {isStepCompleted(step.href) ? (
-              <>
-                <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                  <div className="h-0.5 w-full bg-primary" />
+      <ol role="list" className="flex items-start">
+        {steps.map((step, stepIdx) => {
+           const status = getStepStatus(step.href);
+           const StepIcon = step.icon;
+
+           return (
+            <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'flex-1' : '')}>
+              {/* Connecting line */}
+              {stepIdx !== 0 && (
+                <div className="absolute inset-0 right-1/2 hidden md:block" aria-hidden="true">
+                  <div className={cn("h-0.5 w-full -translate-y-1/2 transform", 
+                    status === 'current' || status === 'completed' ? 'bg-primary' : 'bg-gray-200'
+                  )} />
                 </div>
-                <Link href={step.href} className="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary hover:bg-primary/90">
-                    <CheckCircle className="h-5 w-5 text-white" aria-hidden="true" />
-                    <span className="sr-only">{step.name}</span>
-                </Link>
-              </>
-            ) : isCurrentStep(step.href) ? (
-              <>
-                <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                  <div className="h-0.5 w-full bg-gray-200" />
+              )}
+               <div className="relative flex flex-col items-center">
+                <div className={cn("relative flex h-10 w-10 items-center justify-center rounded-full border-2", {
+                  'bg-transparent border-primary': status === 'completed',
+                  'border-primary bg-primary/10': status === 'current',
+                  'border-gray-300 bg-background group-hover:border-gray-400': status === 'upcoming'
+                })}>
+                  {status === 'completed' ? (
+                      <CheckCircle className="h-6 w-6 text-primary" aria-hidden="true" />
+                  ) : (
+                      <StepIcon className={cn("h-6 w-6", status === 'current' ? 'text-primary' : 'text-gray-400 group-hover:text-gray-900')} aria-hidden="true" />
+                  )}
                 </div>
-                <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary bg-background">
-                    <step.icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                <div className="absolute top-12 w-max text-center px-2">
+                    <span className={cn("text-sm", 
+                        status === 'current' ? 'font-bold text-primary' : 'font-medium text-muted-foreground'
+                    )}>{step.name}</span>
                 </div>
-                 <div className="absolute -bottom-7 w-max text-center">
-                    <span className="text-sm font-semibold text-primary">{step.name}</span>
+              </div>
+
+               {stepIdx !== steps.length - 1 && (
+                <div className="absolute inset-0 left-1/2 hidden md:block" aria-hidden="true">
+                   <div className={cn("h-0.5 w-full -translate-y-1/2 transform", 
+                    status === 'completed' ? 'bg-primary' : 'bg-gray-200'
+                  )} />
                 </div>
-              </>
-            ) : (
-              <>
-                <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                  <div className="h-0.5 w-full bg-gray-200" />
-                </div>
-                <div className="group relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-gray-300 bg-background hover:border-gray-400">
-                    <step.icon className="h-5 w-5 text-gray-500 group-hover:text-gray-900" aria-hidden="true" />
-                </div>
-                 <div className="absolute -bottom-7 w-max text-center">
-                    <span className="text-sm font-medium text-gray-500">{step.name}</span>
-                </div>
-              </>
-            )}
-          </li>
-        ))}
+              )}
+            </li>
+           )
+        })}
       </ol>
     </nav>
   );
