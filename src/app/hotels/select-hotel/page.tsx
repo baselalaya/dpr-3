@@ -17,13 +17,7 @@ import { useRouter } from 'next/navigation';
 import { useHotelBooking } from '@/context/hotel-booking-context';
 
 export default function SelectHotelPage() {
-    const router = useRouter();
     const { selectHotel } = useHotelBooking();
-
-    const handleSelectHotel = (hotelId: string) => {
-        selectHotel(hotelId);
-        router.push(`/hotels/${hotelId}`);
-    };
 
   return (
     <div className="space-y-8">
@@ -75,8 +69,10 @@ export default function SelectHotelPage() {
                   </span>
                 </p>
               </div>
-              <Button onClick={() => handleSelectHotel(hotel.id)} size="lg">
-                  Select Hotel <ArrowRight className="ml-2 h-5 w-5" />
+              <Button asChild size="lg">
+                <Link href={`/hotels/${hotel.id}`} onClick={() => selectHotel(hotel.id)}>
+                    Select Hotel <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
               </Button>
             </CardFooter>
           </Card>
