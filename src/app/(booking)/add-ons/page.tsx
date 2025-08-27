@@ -35,16 +35,20 @@ export default function AddOnsPage() {
           {addOns.map(addOn => (
             <Card key={addOn.id} className={cn("overflow-hidden transition-all", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
               <div className="flex flex-col sm:flex-row">
-                 <div className="sm:w-1/3 relative h-40 sm:h-auto">
-                     <Image src={addOn.image} alt={addOn.title} fill className="w-full h-full object-cover" data-ai-hint={addOn.aiHint} />
+                 <div className="sm:w-1/3 relative bg-muted/30">
+                    <div className="relative aspect-video h-48 sm:h-full">
+                     <Image src={addOn.image} alt={addOn.title} fill className="w-full h-full object-contain p-2" data-ai-hint={addOn.aiHint} />
+                    </div>
                  </div>
-                 <div className="sm:w-2/3">
+                 <div className="sm:w-2/3 flex flex-col">
                     <CardHeader>
                         <CardTitle className="font-headline text-xl">{addOn.title}</CardTitle>
                         <CardDescription>{addOn.description}</CardDescription>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="flex-grow">
                         <p className="text-sm text-muted-foreground mb-4">{addOn.details}</p>
+                    </CardContent>
+                    <div className="p-6 pt-0 mt-auto">
                         <Separator className="my-4"/>
                         <div className="flex items-center justify-between">
                         <p className="text-lg font-bold">AED {addOn.price.toFixed(2)}</p>
@@ -54,7 +58,7 @@ export default function AddOnsPage() {
                             <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateAddOnQuantity(addOn.id, (selectedAddOns[addOn.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
                         </div>
                         </div>
-                    </CardContent>
+                    </div>
                  </div>
               </div>
             </Card>
