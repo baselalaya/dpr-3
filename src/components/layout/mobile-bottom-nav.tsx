@@ -109,13 +109,11 @@ export default function MobileBottomNav() {
             <span className="text-sm text-muted-foreground group-hover:text-primary">Hotels</span>
         </Link>
         
-        <div className="inline-flex items-center justify-center">
-            <Button size="lg" className="rounded-full h-14 w-14 -translate-y-6 shadow-xl font-headline" asChild>
-                <Link href="/tickets">
-                    <Ticket className="w-5 h-5" />
-                </Link>
-            </Button>
-        </div>
+        <Button asChild size="lg" className="rounded-full h-14 w-14 -translate-y-6 shadow-xl font-headline inline-flex items-center justify-center">
+            <Link href="/tickets">
+                <Ticket className="w-5 h-5" />
+            </Link>
+        </Button>
 
         <button type="button" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
           <ShoppingCart className="w-6 h-6 mb-1 text-muted-foreground group-hover:text-primary" />
