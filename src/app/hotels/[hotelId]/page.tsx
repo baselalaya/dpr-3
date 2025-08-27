@@ -19,6 +19,8 @@ export default function SelectRoomPage({ params }: { params: { hotelId: string }
   const { selectedRooms, updateRoomQuantity, selectedHotel, selectHotel, addOns, selectedAddOns, updateAddOnQuantity } = useHotelBooking();
   
   useEffect(() => {
+    // If the hotel in context doesn't match the URL, update it.
+    // This handles direct navigation or refreshes on this page.
     if (!selectedHotel || selectedHotel.id !== params.hotelId) {
         selectHotel(params.hotelId);
     }
@@ -27,11 +29,13 @@ export default function SelectRoomPage({ params }: { params: { hotelId: string }
 
   const hotel = selectedHotel;
 
-  if (!hotel || hotel.id !== params.hotelId) {
-     if (typeof window !== 'undefined') {
-        router.push('/hotels/select-hotel');
-     }
-     return <div>Loading...</div>; // Or a spinner
+  // This check is crucial. If the hotel from context doesn't match the page's hotelId,
+  // it means we are likely in a stale state from a previous selection.
+  // We also handle the case where the context hasn't updated yet after a redirect.
+   if (!hotel || hotel.id !== params.hotelId) {
+     // To avoid flashing content or errors, we can show a loading state
+     // and rely on the useEffect to correct the state or redirect.
+     return <div>Loading hotel details...</div>;
   }
 
   return (

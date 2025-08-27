@@ -92,16 +92,19 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
     const [selectedRooms, setSelectedRooms] = useState<Record<string, SelectedRoom>>({});
     const [selectedAddOns, setSelectedAddOns] = useState<Record<string, SelectedAddOn>>({});
    
-    const selectHotelAction = (hotelId: string) => {
+    const selectHotel = useCallback((hotelId: string) => {
         const hotel = hotels.find(h => h.id === hotelId) || null;
-        if (hotel && hotel.id !== selectedHotel?.id) {
-            setSelectedHotel(hotel);
-            setSelectedRooms({});
-            setSelectedAddOns({});
-        } else if (!hotel) {
-            setSelectedHotel(null)
-        }
-    };
+        
+        // This check prevents unnecessary re-renders if the same hotel is selected again.
+        setSelectedHotel(prevSelectedHotel => {
+            if (prevSelectedHotel?.id !== hotel?.id) {
+                setSelectedRooms({});
+                setSelectedAddOns({});
+                return hotel;
+            }
+            return prevSelectedHotel;
+        });
+    }, []); // No dependencies needed here, this makes the function stable.
 
     const updateRoomQuantity = (roomId: string, quantity: number) => {
         if (!selectedHotel) return;
@@ -195,7 +198,7 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         setDates,
         setGuests,
         setRooms,
-        selectHotel: selectHotelAction,
+        selectHotel,
         updateRoomQuantity,
         updateAddOnQuantity,
         resetBooking,
