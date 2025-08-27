@@ -1,18 +1,11 @@
 
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useCallback } from 'react';
 import { DateRange } from 'react-day-picker';
-import { hotels, Hotel } from '@/lib/hotel-data';
+import { hotels, Hotel, Room } from '@/lib/hotel-data';
 
 // --- Types ---
-
-interface Room {
-    id: string;
-    name: string;
-    price: number;
-    // other room details
-}
 
 interface SelectedRoom extends Room {
     quantity: number;
@@ -48,14 +41,28 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
     const [selectedHotel, setSelectedHotel] = useState<Hotel | null>(null);
     const [selectedRooms, setSelectedRooms] = useState<Record<string, SelectedRoom>>({});
    
-    const selectHotelAction = (hotelId: string) => {
+    const selectHotelAction = useCallback((hotelId: string) => {
         const hotel = hotels.find(h => h.id === hotelId) || null;
         setSelectedHotel(hotel);
-    };
+    }, []);
 
     const updateRoomQuantity = (roomId: string, quantity: number) => {
-        // This will be implemented fully when we have room data.
-        console.log(`Updating room ${roomId} to quantity ${quantity}`);
+        if (!selectedHotel) return;
+
+        const room = selectedHotel.rooms.find(r => r.id === roomId);
+        if (!room) return;
+        
+        const newQuantity = Math.max(0, quantity);
+
+        setSelectedRooms(prev => {
+            const newRooms = { ...prev };
+            if (newQuantity > 0) {
+                newRooms[roomId] = { ...room, quantity: newQuantity };
+            } else {
+                delete newRooms[roomId];
+            }
+            return newRooms;
+        });
     };
 
     const resetBooking = () => {
