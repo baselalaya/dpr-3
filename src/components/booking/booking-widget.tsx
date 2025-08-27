@@ -33,7 +33,6 @@ const moreOptions = [
     { name: "Groups", href: "#" },
     { name: "School Trips", href: "#" },
     { name: "Birthdays", href: "#" },
-    { name: "Hotel Booking", href: "/hotels" },
     { name: "Book A Venue", href: "#" },
     { name: "Sponsorships", href: "#" },
 ];
@@ -46,6 +45,7 @@ export default function BookingWidget() {
   const router = useRouter();
 
   useEffect(() => {
+    // Set date on client side to avoid hydration mismatch
     setDate(new Date());
   }, []);
 

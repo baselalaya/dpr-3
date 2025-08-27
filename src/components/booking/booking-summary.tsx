@@ -5,29 +5,18 @@ import { usePathname, useRouter } from "next/navigation";
 import { useBooking } from "@/context/booking-context";
 import { Button } from "../ui/button";
 import { Users, Sparkles, ChevronRight, CreditCard } from "lucide-react";
-import HotelPromptDialog from "./hotel-prompt-dialog";
 import { useState } from "react";
 
 export default function BookingSummary() {
-  const { total, totalGuests } = useBooking();
+  const { total } = useBooking();
   const router = useRouter();
   const pathname = usePathname();
-  const [showHotelDialog, setShowHotelDialog] = useState(false);
-
-  const onHotelDialogClose = (interested: boolean) => {
-    setShowHotelDialog(false);
-    if (interested) {
-      router.push('/hotels');
-    } else {
-      router.push('/guest-details');
-    }
-  };
 
   const handleNextStep = () => {
     if (pathname.includes('/tickets')) {
       router.push('/add-ons');
     } else if (pathname.includes('/add-ons')) {
-      setShowHotelDialog(true);
+      router.push('/guest-details');
     } else if (pathname.includes('/guest-details')) {
       // This button is handled by the form, but as a fallback:
       console.log("Submit guest details form to pay");
@@ -75,7 +64,6 @@ export default function BookingSummary() {
               </div>
           </div>
       </div>
-      <HotelPromptDialog isOpen={showHotelDialog} onClose={onHotelDialogClose} />
     </>
   );
 }

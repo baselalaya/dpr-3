@@ -78,14 +78,14 @@ const experiences = [
 const hotels = [
   {
     title: "Lapita™, Dubai Parks and Resorts",
-    href: "/hotels/lapita",
+    href: "#",
     description: "A Polynesian-themed family resort in the heart of the action.",
     image: "https://picsum.photos/400/300?random=41",
     aiHint: "tropical resort pool"
   },
   {
     title: "LEGOLAND® Hotel",
-    href: "/hotels/legoland-hotel",
+    href: "#",
     description: "A fully LEGO-themed hotel for the ultimate family adventure.",
     image: "https://picsum.photos/400/300?random=42",
     aiHint: "lego hotel room"
@@ -93,7 +93,7 @@ const hotels = [
   },
   {
     title: "Rove At The Park",
-    href: "/hotels/rove",
+    href: "#",
     description: "A vibrant and modern hotel for adventurous travelers.",
     image: "https://picsum.photos/400/300?random=43",
     aiHint: "modern hotel exterior"
@@ -190,8 +190,10 @@ export function MegaMenu() {
                         <Building className="h-8 w-8 text-primary mb-4" />
                         <h3 className="font-headline text-xl font-semibold text-foreground mb-2">Stay and Play</h3>
                         <p className="text-muted-foreground mb-4 text-sm">Extend your adventure with a stay at one of our amazing family-friendly hotels, just steps away from the parks.</p>
-                        <Button variant="outline">
-                            Explore All Hotels <ArrowRight className="ml-2 h-4 w-4" />
+                        <Button asChild variant="outline">
+                            <Link href="#">
+                                Explore All Hotels <ArrowRight className="ml-2 h-4 w-4" />
+                            </Link>
                         </Button>
                     </div>
                     <ul className="grid grid-cols-3 gap-4 col-span-2 list-none">

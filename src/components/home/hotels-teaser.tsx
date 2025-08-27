@@ -1,7 +1,9 @@
+
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 const hotels = [
   {
@@ -9,14 +11,16 @@ const hotels = [
     description: 'A vibrant and modern hotel perfect for adventurous travelers looking for a convenient and fun place to stay.',
     image: 'https://picsum.photos/800/600?random=15',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/rove/logo/rove-logo-w.svg',
-    aiHint: 'modern hotel exterior'
+    aiHint: 'modern hotel exterior',
+    href: '#'
   },
   {
     name: 'Lapita™, Dubai Parks and Resorts',
     description: 'A Polynesian-themed family resort, offering a unique and immersive experience right at the heart of the action.',
     image: 'https://picsum.photos/800/600?random=16',
     logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/lapita/lapita-logo.svg',
-    aiHint: 'tropical resort pool'
+    aiHint: 'tropical resort pool',
+    href: '#'
   },
 ];
 
@@ -51,8 +55,10 @@ export default function HotelsTeaser() {
                   className="h-12 w-auto mb-4 invert"
                 />
                 <p className="max-w-md text-lg mb-6">{hotel.description}</p>
-                <Button variant="secondary">
-                    Book Your Stay <ArrowRight className="ml-2 h-4 w-4" />
+                <Button asChild variant="secondary">
+                    <Link href={hotel.href}>
+                        Book Your Stay <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
                 </Button>
               </div>
             </CardContent>

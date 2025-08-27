@@ -9,25 +9,13 @@ import { Separator } from '@/components/ui/separator';
 import { Check, Plus, Minus, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
-import HotelPromptDialog from '@/components/booking/hotel-prompt-dialog';
 import { useBooking } from '@/context/booking-context';
 
 export default function AddOnsPage() {
   const router = useRouter();
   const { addOns, selectedAddOns, updateAddOnQuantity } = useBooking();
-  const [showHotelDialog, setShowHotelDialog] = useState(false);
 
   const handleContinue = () => {
-    setShowHotelDialog(true);
-  };
-  
-  const onHotelDialogClose = (interested: boolean) => {
-    setShowHotelDialog(false);
-    if(interested) {
-        // Redirect to a hotel booking page or a combined checkout
-        // For now, we'll just go to the guest details page.
-        console.log("User is interested in booking a hotel!");
-    }
     router.push('/guest-details');
   };
 
@@ -73,7 +61,6 @@ export default function AddOnsPage() {
           ))}
         </div>
       </div>
-        <HotelPromptDialog isOpen={showHotelDialog} onClose={onHotelDialogClose} />
     </>
   );
 }
