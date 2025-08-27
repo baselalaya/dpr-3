@@ -5,7 +5,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useBooking } from "@/context/booking-context";
 import { Button } from "../ui/button";
 import { Users, Sparkles, ChevronRight, CreditCard } from "lucide-react";
-import { useState } from "react";
 
 export default function BookingSummary() {
   const { total } = useBooking();
@@ -17,27 +16,25 @@ export default function BookingSummary() {
       router.push('/add-ons');
     } else if (pathname.includes('/add-ons')) {
       router.push('/guest-details');
-    } else if (pathname.includes('/guest-details')) {
-      // This button is handled by the form, but as a fallback:
-      console.log("Submit guest details form to pay");
     }
   };
 
-  const getButtonText = () => {
-    if (pathname.includes('/tickets')) return "Select Add-ons";
-    if (pathname.includes('/add-ons')) return "Enter Guest Details";
-    if (pathname.includes('/guest-details')) return "Proceed to Payment";
-    return "Continue";
-  }
-  
-  const getButtonIcon = () => {
-    if (pathname.includes('/tickets')) return <Sparkles className="ml-2 h-4 w-4" />;
-    if (pathname.includes('/add-ons')) return <Users className="ml-2 h-4 w-4" />;
-    if (pathname.includes('/guest-details')) return <CreditCard className="ml-2 h-4 w-4" />;
-    return <ChevronRight className="ml-2 h-4 w-4" />;
+  const getButtonConfig = () => {
+    if (pathname.includes('/tickets')) {
+      return { text: "Select Add-ons", icon: <Sparkles className="ml-2 h-4 w-4" /> };
+    }
+    if (pathname.includes('/add-ons')) {
+      return { text: "Enter Guest Details", icon: <Users className="ml-2 h-4 w-4" /> };
+    }
+    if (pathname.includes('/guest-details')) {
+      return { text: "Proceed to Payment", icon: <CreditCard className="ml-2 h-4 w-4" /> };
+    }
+    return { text: "Continue", icon: <ChevronRight className="ml-2 h-4 w-4" /> };
   }
 
-  if (total === 0) return null;
+  const { text, icon } = getButtonConfig();
+
+  if (total === 0 || pathname === '/confirmation') return null;
 
   return (
     <>
@@ -55,9 +52,14 @@ export default function BookingSummary() {
                           </p>
                       </div>
                       <div className="col-span-1 flex justify-end">
-                          <Button size="lg" className="h-12 text-base font-bold px-6" onClick={handleNextStep} disabled={pathname.includes('/guest-details')}>
-                              {getButtonText()}
-                              {getButtonIcon()}
+                          <Button 
+                            size="lg" 
+                            className="h-12 text-base font-bold px-6" 
+                            onClick={handleNextStep} 
+                            disabled={pathname.includes('/guest-details')}
+                          >
+                              {text}
+                              {icon}
                           </Button>
                       </div>
                   </div>
