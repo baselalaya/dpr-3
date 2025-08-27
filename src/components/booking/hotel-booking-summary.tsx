@@ -12,7 +12,7 @@ export default function HotelBookingSummary() {
   const pathname = usePathname();
 
   const handleNextStep = () => {
-    if (pathname.startsWith('/hotels/') && pathname.split('/').length === 3 && !pathname.endsWith('select-hotel') && !pathname.endsWith('hotel-add-ons')) {
+    if (pathname.startsWith('/hotels/') && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-add-ons')) {
       router.push('/hotels/hotel-add-ons');
     } else if (pathname.includes('/hotel-add-ons')) {
       // Future navigation logic can go here
