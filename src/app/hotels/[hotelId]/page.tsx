@@ -29,14 +29,12 @@ export default function SelectRoomPage({ params }: { params: { hotelId: string }
     notFound();
   }
 
-  const handleContinue = () => {
-    router.push('/hotels/hotel-add-ons');
-  }
-
   return (
     <div className="max-w-6xl mx-auto">
-       <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
+       <Button variant="link" asChild>
+        <Link href="/hotels/select-hotel" className="p-0 h-auto mb-4 text-muted-foreground">
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to hotels
+        </Link>
       </Button>
       <div className="text-left mb-8">
         <h1 className="text-3xl md:text-4xl font-headline font-bold">

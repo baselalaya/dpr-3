@@ -6,18 +6,15 @@ import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "../ui/button";
 import { Sparkles, FileText, CreditCard, ChevronRight } from "lucide-react";
 import { useMemo } from "react";
+import Link from 'next/link';
 
 export default function HotelBookingSummary() {
-  const { total, selectedRooms } = useHotelBooking();
+  const { total, totalSelectedRooms } = useHotelBooking();
   const router = useRouter();
   const pathname = usePathname();
 
-  const totalSelectedRooms = useMemo(() => {
-    return Object.values(selectedRooms).reduce((acc, room) => acc + room.quantity, 0);
-  }, [selectedRooms]);
-
   const handleNextStep = () => {
-    if (pathname.includes('/hotels/') && !pathname.includes('select-hotel')) {
+    if (pathname.startsWith('/hotels') && !pathname.includes('select-hotel') && !pathname.includes('add-ons') && !pathname.includes('summary')) {
       router.push('/hotels/hotel-add-ons');
     } else if (pathname.includes('/hotel-add-ons')) {
       router.push('/hotels/hotel-summary');
@@ -27,24 +24,29 @@ export default function HotelBookingSummary() {
   };
 
   const getButtonConfig = () => {
-    if (pathname.includes('/hotels/') && !pathname.includes('select-hotel') && !pathname.includes('add-ons') && !pathname.includes('summary')) {
-      return { text: "Select Add-ons", icon: <Sparkles className="ml-2 h-4 w-4" />, disabled: totalSelectedRooms === 0 };
+    const isSelectRoomPage = /^\/hotels\/[^/]+$/.test(pathname);
+
+    if (isSelectRoomPage) {
+      return { text: "Select Add-ons", icon: <Sparkles className="ml-2 h-4 w-4" />, disabled: totalSelectedRooms === 0, action: handleNextStep };
     }
     if (pathname.includes('/hotel-add-ons')) {
-      return { text: "Review Summary", icon: <FileText className="ml-2 h-4 w-4" />, disabled: false };
+      return { text: "Review Summary", icon: <FileText className="ml-2 h-4 w-4" />, disabled: false, action: handleNextStep };
     }
     if (pathname.includes('/hotel-summary')) {
-       return { text: "Proceed to Payment", icon: <CreditCard className="ml-2 h-4 w-4" />, disabled: false };
+       return { text: "Proceed to Payment", icon: <CreditCard className="ml-2 h-4 w-4" />, disabled: false, action: handleNextStep };
     }
-     if (pathname.includes('/hotel-payment')) {
-      return { text: "Pay Now", icon: <CreditCard className="ml-2 h-4 w-4" />, disabled: true };
+    if (pathname.includes('/hotel-payment')) {
+      return { text: "Pay Now", icon: <CreditCard className="ml-2 h-4 w-4" />, disabled: true, action: () => {} };
     }
-    return { text: "Continue", icon: <ChevronRight className="ml-2 h-4 w-4" />, disabled: true };
+    return { text: "Continue", icon: <ChevronRight className="ml-2 h-4 w-4" />, disabled: true, action: () => {} };
   }
 
   const buttonConfig = getButtonConfig();
 
-  if (total === 0) return null;
+  if (total === 0 || pathname === '/hotels' || pathname === '/hotels/select-hotel') {
+      return null;
+  }
+
 
   return (
     <>
@@ -62,7 +64,7 @@ export default function HotelBookingSummary() {
                           </p>
                       </div>
                       <div className="col-span-1 flex justify-end">
-                          <Button size="lg" className="h-12 text-base font-bold px-6" onClick={handleNextStep} disabled={buttonConfig.disabled}>
+                          <Button size="lg" className="h-12 text-base font-bold px-6" onClick={buttonConfig.action} disabled={buttonConfig.disabled}>
                               {buttonConfig.text}
                               {buttonConfig.icon}
                           </Button>

@@ -1,4 +1,5 @@
 
+"use client"
 import Image from 'next/image';
 import Link from 'next/link';
 import { hotels } from '@/lib/hotel-data';
@@ -11,11 +12,16 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export default function SelectHotelPage() {
+    const router = useRouter();
   return (
     <div className="space-y-8">
+      <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
+          <ArrowLeft className="mr-2 h-4 w-4" /> Back to dates
+      </Button>
       <div className="text-center">
         <h1 className="text-3xl md:text-4xl font-headline font-bold">
           Available Hotels
