@@ -80,7 +80,7 @@ export default function BookingWidget() {
                           )}
                           onClick={() => handleParkSelection(park.id)}
                       >
-                          <div className={cn("h-28 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-black/10 group-hover:bg-white/20')}>
+                          <div className={cn("h-28 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-transparent group-hover:bg-white/10')}>
                               <Image
                                 src={isParkSelected(park.id) ? park.logoColor : park.logo}
                                 alt={park.name}
