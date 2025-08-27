@@ -12,8 +12,7 @@ export default function HotelBookingSummary() {
   const pathname = usePathname();
 
   const handleNextStep = () => {
-    // Check if the current page is a room selection page (e.g., /hotels/some-hotel-id)
-    if (pathname.startsWith('/hotels/') && pathname.split('/').length === 3 && !pathname.endsWith('select-hotel')) {
+    if (pathname.startsWith('/hotels/') && pathname.split('/').length === 3 && !pathname.endsWith('select-hotel') && !pathname.endsWith('hotel-add-ons')) {
       router.push('/hotels/hotel-add-ons');
     } else if (pathname.includes('/hotel-add-ons')) {
       // Future navigation logic can go here
@@ -21,7 +20,7 @@ export default function HotelBookingSummary() {
   };
 
   const getButtonConfig = () => {
-    const isSelectRoomPage = pathname.startsWith('/hotels/') && pathname.split('/').length === 3 && !pathname.endsWith('select-hotel');
+    const isSelectRoomPage = pathname.startsWith('/hotels/') && pathname.split('/').length === 3 && !pathname.endsWith('select-hotel') && !pathname.endsWith('hotel-add-ons');
     
     if (isSelectRoomPage) {
       return { text: "Select Add-ons", icon: <Sparkles className="ml-2 h-4 w-4" />, disabled: totalSelectedRooms === 0, action: handleNextStep };
