@@ -1,3 +1,4 @@
+
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
@@ -5,9 +6,9 @@ export default function NewsletterSignup() {
   return (
     <section className="bg-muted rounded-lg p-8 md:p-12 lg:p-16">
       <div className="max-w-3xl mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-headline font-bold">Sign Up For Our Newsletter</h2>
+        <h2 className="text-3xl md:text-4xl font-headline font-bold">Get The Latest News & Offers</h2>
         <p className="mt-4 text-muted-foreground">
-          Sign up to receive our latest news, awesome offers and deals!
+          Subscribe to our newsletter and be the first to know about exclusive deals, upcoming events, and new attractions.
         </p>
         <form className="mt-8 flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
           <Input type="email" placeholder="Enter your email address" className="h-12 text-base bg-background"/>

@@ -54,9 +54,9 @@ export default function Home() {
         <HotelsTeaser />
         <DiningCarousel />
         <EventsGrid />
-        <NewsletterSignup />
         <ReviewsSection />
         <FaqSection />
+        <NewsletterSignup />
       </div>
       <StickyBookingWidget 
         isVisible={showStickyWidget}
