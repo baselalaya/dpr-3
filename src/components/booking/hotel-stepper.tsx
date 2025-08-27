@@ -49,7 +49,7 @@ export default function HotelStepper() {
 
   return (
     <nav aria-label="Progress">
-      <ol role="list" className="flex items-center">
+      <ol role="list" className="flex items-center mb-10">
         {steps.map((step, stepIdx) => {
           const status = getStepStatus(stepIdx);
           const StepIcon = step.icon || Calendar;
