@@ -60,7 +60,7 @@ const ADDON_DATA = [
     description: 'Skip the regular queues on your favorite rides!',
     details: 'This pass is valid at MOTIONGATE™ Dubai, LEGOLAND® Dubai and Real Madrid World. Not valid at LEGOLAND® Water Park.',
     price: 150,
-    image: 'https://picsum.photos/id/10/200/150',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-02/qfast-addon-dpr.jpg',
     aiHint: 'fast roller coaster',
   },
   {
@@ -69,7 +69,7 @@ const ADDON_DATA = [
     description: 'Enjoy a meal at selected restaurants.',
     details: 'Choose from a variety of cuisines across the parks. See list of participating outlets upon arrival.',
     price: 50,
-    image: 'https://picsum.photos/id/23/200/150',
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-restaurant-city-snacks-thumbnail.webp',
     aiHint: 'restaurant buffet',
   },
 ];
