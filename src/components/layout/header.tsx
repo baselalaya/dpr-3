@@ -5,7 +5,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ShoppingCart, Sun, Search } from 'lucide-react';
+import { Sun } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { MegaMenu } from './mega-menu';
 import { usePark } from '@/context/park-context';
@@ -79,12 +79,6 @@ export default function Header() {
                 <Sun className={cn("h-5 w-5", selectedPark.id === 'legoland' || selectedPark.id === 'legoland_water' ? 'text-orange-500' : 'text-yellow-500')} />
                 <span className="font-semibold text-sm">{selectedPark.id === 'realmadrid' ? <span className="text-gray-600">Dubai 35°C</span> : 'Dubai 35°C'}</span>
             </div>
-             <Button variant="ghost" size="icon" className={cn("hover:bg-black/10", text)}>
-                <Search className="h-5 w-5" />
-            </Button>
-            <Button variant="ghost" size="icon" className={cn("hover:bg-black/10", text)}>
-                <ShoppingCart className="h-5 w-5" />
-            </Button>
             <Button variant="ghost" className={cn("hover:bg-black/10", text)}>
                 العربية
             </Button>
