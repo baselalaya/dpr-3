@@ -3,13 +3,14 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, User, Plus, Minus, BedDouble } from "lucide-react";
+import { Calendar as CalendarIcon, User, Plus, Minus, BedDouble, ChevronDown } from "lucide-react";
 import { format } from "date-fns";
 import { useHotelBooking } from "@/context/hotel-booking-context";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { Separator } from "@/components/ui/separator";
 
 export default function SelectDatesAndGuestsPage() {
     const router = useRouter();
@@ -21,40 +22,41 @@ export default function SelectDatesAndGuestsPage() {
 
     return (
         <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
+            <div className="text-center mb-12">
                 <h1 className="text-3xl md:text-4xl font-headline font-bold">
-                  Find Your Perfect Stay
+                  Your Awesome Stay Awaits
                 </h1>
                 <p className="mt-2 text-muted-foreground">
-                  Select your dates and number of guests to begin.
+                  Select your dates and number of guests to find the perfect hotel.
                 </p>
             </div>
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl">Select Dates & Guests</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="shadow-2xl rounded-2xl">
+                <CardContent className="p-6 md:p-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                        
                         <Popover>
                             <PopoverTrigger asChild>
-                                <Button
-                                variant={"outline"}
-                                className="w-full justify-start text-left font-normal h-14 text-base"
-                                >
-                                <CalendarIcon className="mr-3 ml-1 h-5 w-5" />
-                                {dates?.from ? (
-                                    dates.to ? (
-                                    <>
-                                        {format(dates.from, "LLL dd, y")} -{" "}
-                                        {format(dates.to, "LLL dd, y")}
-                                    </>
-                                    ) : (
-                                    format(dates.from, "LLL dd, y")
-                                    )
-                                ) : (
-                                    <span>Pick your check-in and check-out dates</span>
-                                )}
-                                </Button>
+                                <button className="lg:col-span-2 w-full text-left p-4 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3">
+                                    <CalendarIcon className="h-6 w-6 text-primary" />
+                                    <div className="flex-grow">
+                                        <p className="text-xs font-semibold text-muted-foreground">CHECK-IN / CHECK-OUT</p>
+                                        <p className="font-bold text-base">
+                                            {dates?.from ? (
+                                                dates.to ? (
+                                                <>
+                                                    {format(dates.from, "dd MMM yyyy")} -{" "}
+                                                    {format(dates.to, "dd MMM yyyy")}
+                                                </>
+                                                ) : (
+                                                format(dates.from, "dd MMM yyyy")
+                                                )
+                                            ) : (
+                                                <span>Select your dates</span>
+                                            )}
+                                        </p>
+                                    </div>
+                                    <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                                </button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0" align="start">
                                 <Calendar
@@ -67,38 +69,49 @@ export default function SelectDatesAndGuestsPage() {
                                 />
                             </PopoverContent>
                         </Popover>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="flex items-center justify-between p-3 border rounded-lg">
-                            <div className="flex items-center gap-3">
-                                <User className="h-6 w-6 text-muted-foreground" />
-                                <div>
-                                    <p className="font-semibold">Guests</p>
-                                    <p className="text-xs text-muted-foreground">Adults & Children</p>
+
+                        <Popover>
+                            <PopoverTrigger asChild>
+                                 <button className="lg:col-span-2 w-full text-left p-4 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3">
+                                    <User className="h-6 w-6 text-primary" />
+                                    <div className="flex-grow">
+                                        <p className="text-xs font-semibold text-muted-foreground">GUESTS & ROOMS</p>
+                                        <p className="font-bold text-base">
+                                            {guests} Guest{guests > 1 && 's'}, {rooms} Room{rooms > 1 && 's'}
+                                        </p>
+                                    </div>
+                                     <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                                </button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-80 p-4 space-y-4" align="center">
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
+                                        <User className="h-5 w-5 text-muted-foreground" />
+                                        <p className="font-semibold">Guests</p>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setGuests(Math.max(1, guests - 1)); }}><Minus className="h-4 w-4" /></Button>
+                                        <span className="text-lg font-bold w-10 text-center">{guests}</span>
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setGuests(guests + 1); }}><Plus className="h-4 w-4" /></Button>
+                                    </div>
                                 </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setGuests(Math.max(1, guests - 1))}><Minus className="h-4 w-4" /></Button>
-                                <span className="text-lg font-bold w-10 text-center">{guests}</span>
-                                <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setGuests(guests + 1)}><Plus className="h-4 w-4" /></Button>
-                            </div>
-                        </div>
-                        <div className="flex items-center justify-between p-3 border rounded-lg">
-                            <div className="flex items-center gap-3">
-                                <BedDouble className="h-6 w-6 text-muted-foreground" />
-                                <div>
-                                    <p className="font-semibold">Rooms</p>
-                                    <p className="text-xs text-muted-foreground">No. of rooms</p>
+                                <Separator />
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
+                                        <BedDouble className="h-5 w-5 text-muted-foreground" />
+                                        <p className="font-semibold">Rooms</p>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(Math.max(1, rooms - 1)); }}><Minus className="h-4 w-4" /></Button>
+                                        <span className="text-lg font-bold w-10 text-center">{rooms}</span>
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(rooms + 1); }}><Plus className="h-4 w-4" /></Button>
+                                    </div>
                                 </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setRooms(Math.max(1, rooms - 1))}><Minus className="h-4 w-4" /></Button>
-                                <span className="text-lg font-bold w-10 text-center">{rooms}</span>
-                                <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => setRooms(rooms + 1)}><Plus className="h-4 w-4" /></Button>
-                            </div>
-                        </div>
+                            </PopoverContent>
+                        </Popover>
+                        
+                        <Button size="lg" className="w-full h-auto text-lg lg:col-span-1" onClick={handleFindHotels}>Find Hotels</Button>
                     </div>
-                     <Button size="lg" className="w-full h-12 text-lg" onClick={handleFindHotels}>Find Hotels</Button>
                 </CardContent>
             </Card>
         </div>
