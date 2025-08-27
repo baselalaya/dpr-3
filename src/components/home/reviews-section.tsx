@@ -1,7 +1,13 @@
 
+"use client"
+
+import React from 'react';
 import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
 import StarRating from "@/components/star-rating";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+import { Quote } from 'lucide-react';
 
 const reviews = [
   {
@@ -19,6 +25,16 @@ const reviews = [
     review: "Had a blast for my first theme park experience, we did most of the rides but with so little time.",
     rating: 4,
   },
+   {
+    author: "Faisal Al-Amiri",
+    review: "The LEGO models are incredible. My kids were amazed, and to be honest, so was I! A fantastic family day out that we'll remember for a long time.",
+    rating: 5,
+  },
+  {
+    author: "Sophie Chen",
+    review: "A truly magical experience. The attention to detail in every park is astounding. We stayed at Lapita and it was the perfect complement to our park adventure.",
+    rating: 5,
+  },
 ];
 
 const ratingPlatforms = [
@@ -26,63 +42,75 @@ const ratingPlatforms = [
         name: "Google Rating",
         rating: 4.5,
         icon: "/images/google-g.svg",
-        link: "#"
+        link: "#",
+        reviews: "15k+ Reviews"
     },
     {
         name: "Tripadvisor",
-        rating: 3.5,
+        rating: 4.0,
         icon: "/images/tripadvisor-logo.svg",
-        link: "#"
+        link: "#",
+        reviews: "8k+ Reviews"
     }
 ]
 
 export default function ReviewsSection() {
+  const autoplayPlugin = React.useRef(
+    Autoplay({ delay: 3000, stopOnInteraction: true, stopOnMouseEnter: true })
+  );
+
   return (
-    <section>
-      <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-headline font-bold text-secondary">Our Happy Visitors Have Their Say!</h2>
-        <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">
-          We Love To Hear From Our Visitors About Their Experiences. Discover The Tales Of Fun, Enjoyment And Adventure That Make Us An Experience To Remember.
-        </p>
-      </div>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Testimonials Column */}
-        <div className="lg:col-span-2">
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                {reviews.map((review, index) => (
-                    <Card key={index} className="bg-white p-6 shadow-lg rounded-xl flex flex-col justify-between">
-                        <blockquote className="text-muted-foreground italic mb-4">
-                        "{review.review}"
-                        </blockquote>
-                        <div>
-                            <p className="font-semibold text-foreground">
-                                {review.author}
-                            </p>
-                            <StarRating rating={review.rating} className="mt-2" />
-                        </div>
-                    </Card>
-                ))}
-            </div>
+    <section className="bg-muted/50 py-16 md:py-24">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold">Loved by Adventurers Worldwide</h2>
+            <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">
+            See what our happy visitors have to say about their unforgettable experiences.
+            </p>
         </div>
 
-        {/* Ratings Column */}
-        <div className="lg:col-span-1 space-y-6">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8 mb-12">
             {ratingPlatforms.map(platform => (
-                 <Card key={platform.name} className="bg-white p-4 shadow-lg rounded-xl">
-                    <div className="flex items-center gap-4">
-                        <Image src={platform.icon} alt={platform.name} width={40} height={40} className="w-10 h-10"/>
-                        <div className="flex-1">
-                            <p className="font-semibold text-foreground">{platform.name}</p>
-                            <div className="flex items-center gap-2">
-                                <span className="font-bold text-lg text-foreground">{platform.rating.toFixed(1)}</span>
-                                <StarRating rating={platform.rating} />
-                            </div>
-                            <a href={platform.link} className="text-xs text-muted-foreground hover:underline">See all our reviews</a>
-                        </div>
+                <div key={platform.name} className="flex items-center gap-4 bg-background p-4 rounded-xl w-full md:w-auto shadow-sm">
+                    <Image src={platform.icon} alt={platform.name} width={40} height={40} className="w-10 h-10"/>
+                    <div>
+                        <p className="font-bold text-lg text-foreground">{platform.rating.toFixed(1)} <span className="font-normal text-base">out of 5</span></p>
+                        <StarRating rating={platform.rating} starClassName="w-4 h-4" />
+                        <p className="text-xs text-muted-foreground mt-1">Based on {platform.reviews}</p>
                     </div>
-                 </Card>
+                </div>
             ))}
         </div>
+
+        <Carousel
+            plugins={[autoplayPlugin.current]}
+            opts={{
+                align: "start",
+                loop: true,
+            }}
+            className="w-full"
+        >
+            <CarouselContent className="-ml-4">
+            {reviews.map((review, index) => (
+                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 pl-4">
+                    <div className="p-1 h-full">
+                        <Card className="bg-background shadow-lg rounded-xl flex flex-col justify-between h-full p-8 relative overflow-hidden">
+                             <Quote className="absolute -top-2 -left-2 w-20 h-20 text-primary/5" />
+                            <blockquote className="text-muted-foreground z-10">
+                                {review.review}
+                            </blockquote>
+                            <div className="mt-6 z-10">
+                                <p className="font-bold text-foreground text-base">
+                                    {review.author}
+                                </p>
+                                <StarRating rating={review.rating} className="mt-1" />
+                            </div>
+                        </Card>
+                    </div>
+                </CarouselItem>
+            ))}
+            </CarouselContent>
+        </Carousel>
       </div>
     </section>
   );
