@@ -18,6 +18,7 @@ import { useHotelBooking } from '@/context/hotel-booking-context';
 
 export default function SelectHotelPage() {
     const { selectHotel } = useHotelBooking();
+    const router = useRouter();
 
   return (
     <div className="space-y-8">

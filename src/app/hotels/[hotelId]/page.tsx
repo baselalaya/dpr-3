@@ -22,15 +22,21 @@ export default function SelectRoomPage({ params }: { params: { hotelId: string }
     // If the hotel in context doesn't match the URL, update it.
     // This handles direct navigation or refreshes on this page.
     if (!selectedHotel || selectedHotel.id !== params.hotelId) {
-        selectHotel(params.hotelId);
+        const hotelExists = hotels.some(h => h.id === params.hotelId);
+        if (hotelExists) {
+            selectHotel(params.hotelId);
+        } else {
+            // Handle case where hotelId is invalid, maybe redirect
+            router.push('/hotels/select-hotel');
+        }
     }
-  }, [params.hotelId, selectedHotel, selectHotel]);
+  }, [params.hotelId, selectedHotel, selectHotel, router]);
 
 
   const hotel = selectedHotel;
 
-   if (!hotel) {
-     return <div>Loading hotel details...</div>;
+   if (!hotel || hotel.id !== params.hotelId) {
+     return <div className="text-center py-20">Loading hotel details...</div>;
   }
 
   return (
