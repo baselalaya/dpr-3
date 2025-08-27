@@ -11,11 +11,11 @@ import { Plus, Minus, User, BedSingle, ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import React from 'react';
+import Link from 'next/link';
 
-export default function SelectRoomPage({ params }: { params: { hotelId: string } }) {
+export default function SelectRoomPage({ params: { hotelId } }: { params: { hotelId: string } }) {
   const router = useRouter();
   const { selectedRooms, updateRoomQuantity, selectHotel } = useHotelBooking();
-  const hotelId = params.hotelId;
   
   const hotel = hotels.find(h => h.id === hotelId);
 
