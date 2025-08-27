@@ -31,51 +31,53 @@ const socialIcons = [
 
 export default function Footer() {
   return (
-    <footer className="bg-muted text-muted-foreground">
+    <footer className="bg-foreground text-background">
       <div className="container mx-auto px-4 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="lg:col-span-1">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-4">
              <Image 
                 src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/dubaipark_0.svg"
                 width={200}
                 height={50}
                 alt="Dubai Parks and Resorts Logo"
-                className="mb-4 filter-black-to-gray"
+                className="mb-4 filter-white"
              />
-            <p className="text-sm">
+            <p className="text-sm text-muted-foreground">
                 Middle East's Largest Integrated Theme Park Destination.
             </p>
-             <div className="flex space-x-4 mt-6">
+             <div className="flex space-x-2 mt-6">
               {socialIcons.map((social, index) => (
-                <a key={index} href={social.href} className="text-muted-foreground hover:text-primary">
-                  <social.icon className="w-6 h-6" />
+                <a key={index} href={social.href} className="text-muted-foreground bg-background/10 hover:bg-background/20 p-2 rounded-full transition-colors">
+                  <social.icon className="w-5 h-5" />
                 </a>
               ))}
             </div>
           </div>
-          {footerLinks.map((section) => (
-            <div key={section.title}>
-              <h3 className="font-headline font-semibold text-foreground mb-4">{section.title}</h3>
-              <ul className="space-y-2">
-                {section.links.map((link) => (
-                  <li key={link}>
-                    <a href="#" className="text-sm hover:text-primary hover:underline">
-                      {link}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-8">
+            {footerLinks.map((section) => (
+                <div key={section.title}>
+                <h3 className="font-headline font-semibold text-white mb-4">{section.title}</h3>
+                <ul className="space-y-3">
+                    {section.links.map((link) => (
+                    <li key={link}>
+                        <a href="#" className="text-sm text-muted-foreground hover:text-white hover:underline">
+                        {link}
+                        </a>
+                    </li>
+                    ))}
+                </ul>
+                </div>
+            ))}
+          </div>
         </div>
-        <Separator className="my-8" />
-        <div className="flex flex-col md:flex-row justify-between items-center text-sm">
+        <Separator className="my-8 bg-background/10" />
+        <div className="flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Dubai Parks and Resorts. All Rights Reserved.</p>
         </div>
       </div>
       <style jsx>{`
-        .filter-black-to-gray {
-            filter: brightness(0.4) grayscale(1);
+        .filter-white {
+            filter: brightness(0) invert(1);
         }
       `}</style>
     </footer>
