@@ -185,11 +185,11 @@ export function MegaMenu() {
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-            <Link href="/hotels" legacyBehavior={false}>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Hotels
-                </NavigationMenuLink>
-            </Link>
+          <Link href="/hotels" legacyBehavior passHref>
+            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+              Hotels
+            </NavigationMenuLink>
+          </Link>
         </NavigationMenuItem>
 
         {/* More */}
