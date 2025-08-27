@@ -15,12 +15,15 @@ import React from 'react';
 export default function SelectRoomPage({ params }: { params: { hotelId: string } }) {
   const router = useRouter();
   const { selectedRooms, updateRoomQuantity, selectHotel } = useHotelBooking();
+  const hotelId = params.hotelId;
   
-  const hotel = hotels.find(h => h.id === params.hotelId);
+  const hotel = hotels.find(h => h.id === hotelId);
 
   React.useEffect(() => {
-    selectHotel(params.hotelId);
-  }, [params.hotelId, selectHotel]);
+    if (hotelId) {
+      selectHotel(hotelId);
+    }
+  }, [hotelId, selectHotel]);
 
   if (!hotel) {
     notFound();
