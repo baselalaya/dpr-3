@@ -94,12 +94,16 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
    
     const selectHotelAction = useCallback((hotelId: string) => {
         const hotel = hotels.find(h => h.id === hotelId) || null;
-        if (hotel?.id !== selectedHotel?.id) {
-            setSelectedHotel(hotel);
-            setSelectedRooms({}); // Reset rooms when hotel changes
-            setSelectedAddOns({}); // Reset add-ons when hotel changes
-        }
-    }, [selectedHotel]);
+        // No need to check against previous hotel, just set it.
+        // This also resets rooms and add-ons if the hotel changes.
+        setSelectedHotel(prevHotel => {
+            if (hotel?.id !== prevHotel?.id) {
+                setSelectedRooms({}); 
+                setSelectedAddOns({});
+            }
+            return hotel;
+        });
+    }, []);
 
     const updateRoomQuantity = (roomId: string, quantity: number) => {
         if (!selectedHotel) return;

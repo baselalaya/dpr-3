@@ -16,16 +16,16 @@ import { cn } from '@/lib/utils';
 
 export default function SelectRoomPage({ params }: { params: { hotelId: string } }) {
   const router = useRouter();
-  const hotelId = React.use(params).hotelId;
+  const hotelId = params.hotelId;
   const { selectedRooms, updateRoomQuantity, selectHotel, addOns, selectedAddOns, updateAddOnQuantity } = useHotelBooking();
   
-  const hotel = hotels.find(h => h.id === hotelId);
-
   React.useEffect(() => {
     if (hotelId) {
       selectHotel(hotelId);
     }
   }, [hotelId, selectHotel]);
+  
+  const hotel = hotels.find(h => h.id === hotelId);
 
   if (!hotel) {
     notFound();
