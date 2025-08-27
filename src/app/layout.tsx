@@ -7,6 +7,7 @@ import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import MobileBottomNav from '@/components/layout/mobile-bottom-nav';
 import { ParkProvider } from '@/context/park-context';
+import PartnersBanner from '@/components/layout/partners-banner';
 
 export const metadata: Metadata = {
   title: 'Dubai Parks and Resorts | Best Theme Parks in Dubai',
@@ -31,6 +32,7 @@ export default function RootLayout({
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
+            <PartnersBanner />
           </div>
           <MobileBottomNav />
           <Toaster />

@@ -71,13 +71,6 @@ export default function Footer() {
         <Separator className="my-8" />
         <div className="flex flex-col md:flex-row justify-between items-center text-sm">
           <p>&copy; {new Date().getFullYear()} Dubai Parks and Resorts. All Rights Reserved.</p>
-          <Image 
-            src="https://www.dubaiparksandresorts.com/sites/default/files/2024-03/partners%20logos%20desktop.svg"
-            alt="Official Partners"
-            width={300}
-            height={40}
-            className="mt-4 md:mt-0"
-          />
         </div>
       </div>
       <style jsx>{`
