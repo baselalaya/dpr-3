@@ -61,7 +61,7 @@ export default function BookingWidget() {
       <Card className="w-full max-w-5xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
         <CardContent className="p-6">
           <div className="space-y-4">
-              <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 gap-2">
+              <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
                   {displayParks.map((park) => (
                       <div
                           key={park.id}
@@ -71,7 +71,7 @@ export default function BookingWidget() {
                           )}
                           onClick={() => handleParkSelection(park.id)}
                       >
-                          <div className={cn("h-20 w-full flex items-center justify-center rounded-md p-2 group-hover:bg-white/20 transition-colors", selectedPark.id === park.id || (selectedPark.id === 'dpr' && park.id === 'all') ? 'bg-white/50' : 'bg-black/10')}>
+                          <div className={cn("h-20 w-full flex items-center justify-center rounded-md p-2 transition-colors", selectedPark.id === park.id || (selectedPark.id === 'dpr' && park.id === 'all') ? 'bg-white/50' : 'bg-black/10 group-hover:bg-white/20')}>
                               <Image
                               src={park.logoColor}
                               alt={park.name}
