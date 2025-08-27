@@ -31,7 +31,7 @@ const socialIcons = [
 
 export default function Footer() {
   return (
-    <footer className="bg-foreground text-background">
+    <footer className="bg-black text-background">
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4">
@@ -47,7 +47,7 @@ export default function Footer() {
             </p>
              <div className="flex space-x-2 mt-6">
               {socialIcons.map((social, index) => (
-                <a key={index} href={social.href} className="text-muted-foreground bg-background/10 hover:bg-background/20 p-2 rounded-full transition-colors">
+                <a key={index} href={social.href} className="text-muted-foreground bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors">
                   <social.icon className="w-5 h-5" />
                 </a>
               ))}
@@ -70,7 +70,7 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <Separator className="my-8 bg-background/10" />
+        <Separator className="my-8 bg-white/10" />
         <div className="flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Dubai Parks and Resorts. All Rights Reserved.</p>
         </div>
