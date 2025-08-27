@@ -5,7 +5,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "../ui/button";
 import { Sparkles, FileText, CreditCard, ChevronRight } from "lucide-react";
-import Link from 'next/link';
 
 export default function HotelBookingSummary() {
   const { total, totalSelectedRooms } = useHotelBooking();
@@ -13,10 +12,8 @@ export default function HotelBookingSummary() {
   const pathname = usePathname();
 
   const handleNextStep = () => {
-    // This regex now more strictly checks for a dynamic route segment after /hotels/
-    const isSelectRoomPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.includes('select-hotel') && !pathname.includes('hotel-add-ons');
-
-    if (isSelectRoomPage) {
+    // Check if the current page is a room selection page (e.g., /hotels/some-hotel-id)
+    if (pathname.startsWith('/hotels/') && pathname.split('/').length === 3 && !pathname.endsWith('select-hotel')) {
       router.push('/hotels/hotel-add-ons');
     } else if (pathname.includes('/hotel-add-ons')) {
       // Future navigation logic can go here
@@ -24,8 +21,7 @@ export default function HotelBookingSummary() {
   };
 
   const getButtonConfig = () => {
-    // This regex now more strictly checks for a dynamic route segment after /hotels/
-    const isSelectRoomPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.includes('select-hotel') && !pathname.includes('hotel-add-ons');
+    const isSelectRoomPage = pathname.startsWith('/hotels/') && pathname.split('/').length === 3 && !pathname.endsWith('select-hotel');
     
     if (isSelectRoomPage) {
       return { text: "Select Add-ons", icon: <Sparkles className="ml-2 h-4 w-4" />, disabled: totalSelectedRooms === 0, action: handleNextStep };

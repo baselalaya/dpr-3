@@ -4,22 +4,47 @@
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Calendar, BedDouble, Sparkles, FileText, CreditCard, Check, Building } from 'lucide-react';
-import Link from 'next/link';
 
 const steps = [
-  { name: 'Dates & Guests', href: '/hotels', pathPattern: /^\/hotels\/?$/ },
+  { name: 'Dates & Guests', href: '/hotels', pathPattern: /^\/hotels\/?$/, icon: Calendar },
   { name: 'Select Hotel', href: '/hotels/select-hotel', pathPattern: /^\/hotels\/select-hotel\/?$/, icon: Building },
-  { name: 'Select Room', href: '#', icon: BedDouble, pathPattern: /^\/hotels\/[^/]+(?<!select-hotel|hotel-add-ons|hotel-summary|hotel-payment)\/?$/ },
+  { name: 'Select Room', href: '#', icon: BedDouble, pathPattern: /^\/hotels\/[^/]+$/ },
   { name: 'Add-ons', href: '/hotels/hotel-add-ons', icon: Sparkles, pathPattern: /^\/hotels\/hotel-add-ons\/?$/ },
   { name: 'Summary', href: '/hotels/hotel-summary', icon: FileText, pathPattern: /^\/hotels\/hotel-summary\/?$/ },
   { name: 'Payment', href: '/hotels/hotel-payment', icon: CreditCard, pathPattern: /^\/hotels\/hotel-payment\/?$/ },
+];
+
+const exclusionPatterns = [
+    /^\/hotels\/?$/,
+    /^\/hotels\/select-hotel\/?$/,
+    /^\/hotels\/hotel-add-ons\/?$/,
+    /^\/hotels\/hotel-summary\/?$/,
+    /^\/hotels\/hotel-payment\/?$/,
 ];
 
 export default function HotelStepper() {
   const pathname = usePathname();
 
   const getStepStatus = (stepIndex: number) => {
-    const currentStepIndex = steps.findIndex(s => s.pathPattern.test(pathname));
+    let currentStepIndex = -1;
+
+    // Find the current step, giving priority to specific paths
+    for (let i = 0; i < steps.length; i++) {
+        if (steps[i].pathPattern.test(pathname)) {
+            // This is a potential match. Check if it's a specific path or the general one.
+            const isGeneralRoomPath = steps[i].name === 'Select Room';
+            const isExcluded = exclusionPatterns.some(p => p.test(pathname));
+
+            if (isGeneralRoomPath && isExcluded) {
+                continue; // This is a more specific path, so skip the general one
+            }
+            
+            currentStepIndex = i;
+            // If it's not the general room path, we found our specific match.
+            if (!isGeneralRoomPath) break; 
+        }
+    }
+
 
     if (stepIndex < currentStepIndex) {
         return 'completed';
