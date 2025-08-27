@@ -8,11 +8,11 @@ import Link from 'next/link';
 
 const steps = [
   { name: 'Dates & Guests', href: '/hotels', icon: Calendar },
-  { name: 'Select Hotel', href: '/select-hotel', icon: Building },
-  { name: 'Select Room', href: '/select-room', icon: BedDouble },
-  { name: 'Add-ons', href: '/hotel-add-ons', icon: Sparkles },
-  { name: 'Summary', href: '/hotel-summary', icon: FileText },
-  { name: 'Payment', href: '/hotel-payment', icon: CreditCard },
+  { name: 'Select Hotel', href: '/hotels/select-hotel', icon: Building },
+  { name: 'Select Room', href: '/hotels/select-room', icon: BedDouble },
+  { name: 'Add-ons', href: '/hotels/hotel-add-ons', icon: Sparkles },
+  { name: 'Summary', href: '/hotels/hotel-summary', icon: FileText },
+  { name: 'Payment', href: '/hotels/hotel-payment', icon: CreditCard },
 ];
 
 export default function HotelStepper() {
@@ -37,7 +37,7 @@ export default function HotelStepper() {
   
   const isCurrentStep = (stepHref: string) => {
       if (pathname === '/hotels' && stepHref === '/hotels') return true;
-      if (pathname.startsWith('/hotels/') && stepHref === '/select-room') {
+      if (pathname.startsWith('/hotels/') && !pathname.includes('select-hotel') && stepHref.includes('/select-room')) {
         return true;
       }
       return pathname.includes(stepHref) && stepHref !== '/hotels';
