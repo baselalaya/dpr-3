@@ -51,6 +51,13 @@ export default function Header() {
                 border: 'border-red-700',
                 dropdown: 'bg-black/20 text-white',
             };
+        case 'trex-glamping':
+            return {
+                bg: 'bg-trex',
+                text: 'text-white',
+                border: 'border-orange-800',
+                dropdown: 'bg-black/20 text-white',
+            }
         default:
             return {
                 bg: 'bg-black',

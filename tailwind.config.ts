@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -21,6 +22,7 @@ export default {
         body: ['Open Sans', 'sans-serif'],
       },
       colors: {
+        trex: '#A34924',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
