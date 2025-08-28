@@ -140,7 +140,7 @@ export function MegaMenu() {
                          <h3 className="font-headline text-sm font-semibold text-muted-foreground px-3 mb-3 flex items-center gap-2"><Compass className="h-4 w-4" /> THEME PARKS</h3>
                         <ul className="grid grid-cols-2 gap-4 list-none">
                             {parks.map((park) => (
-                                <ListItem key={park.title} title={park.title} href={park.href} image={park.image} aiHint={park.aiHint} className="hover:bg-muted/50">
+                                <ListItem key={park.title} title={park.title} href={park.href} image={park.image} aiHint={park.aiHint} className="text-white hover:bg-muted/50">
                                     {park.description}
                                 </ListItem>
                             ))}
@@ -233,16 +233,17 @@ const ListItem = React.forwardRef<
           )}
           {...props}
         >
-            <div className={cn("flex items-start gap-4")}>
+            <div className={cn("flex items-start gap-4", { 'relative flex-col items-stretch h-32 justify-end': image })}>
                 {image && (
-                    <div className="relative aspect-video w-24 overflow-hidden rounded-md flex-shrink-0">
-                        <Image src={image} alt={title!} fill className="object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint={aiHint} />
-                    </div>
+                    <>
+                        <Image src={image} alt={title!} fill className="object-cover rounded-md transition-transform duration-300 group-hover:scale-105" data-ai-hint={aiHint} />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent rounded-md" />
+                    </>
                 )}
                 {Icon && <Icon className="h-6 w-6 text-muted-foreground mt-1 flex-shrink-0 group-hover:text-primary transition-colors" />}
-                <div className="space-y-1">
+                <div className={cn("space-y-1", { 'relative z-10 p-2': image })}>
                     <div className="text-base font-medium leading-snug">{title}</div>
-                    {children && <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                    {children && <p className="line-clamp-2 text-sm leading-snug text-muted-foreground group-hover:text-white/90">
                         {children}
                     </p>}
                 </div>
@@ -253,3 +254,5 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
+
+    
