@@ -48,7 +48,7 @@ export default function BookingWidget() {
   const testParks = [
       ...displayParks,
       ...(trexPark ? [trexPark] : []),
-      ...(riverlandPark ? [riverlandPark, riverlandPark] : [])
+      ...(riverlandPark ? [riverlandPark] : [])
   ];
 
 
@@ -77,7 +77,7 @@ export default function BookingWidget() {
         <CardContent className="p-4">
           <div className="space-y-4">
               <div className="grid grid-cols-10">
-                  {testParks.map((park, index) => (
+                  {testParks.slice(0, 9).map((park, index) => (
                       <div
                           key={`${park.id}-${index}`}
                           className={cn(
