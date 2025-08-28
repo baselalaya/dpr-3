@@ -41,15 +41,17 @@ const moreOptions = [
 export default function BookingWidget() {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const { parks, selectedPark, setSelectedParkById } = usePark();
-  const displayParks = parks.filter(p => p.id !== 'dpr' && p.id !== 'trex-glamping');
+  const displayParks = parks.filter(p => p.id !== 'dpr' && p.id !== 'all' && p.id !== 'riverland' && p.id !== 'trex-glamping');
   const riverlandPark = parks.find(p => p.id === 'riverland');
   const trexPark = parks.find(p => p.id === 'trex-glamping');
+  const allParks = parks.find(p => p.id === 'all');
 
   const testParks = [
+      ...(allParks ? [allParks] : []),
       ...displayParks,
       ...(trexPark ? [trexPark] : []),
       ...(riverlandPark ? [riverlandPark] : [])
-  ];
+  ].slice(0,9);
 
 
   const router = useRouter();
@@ -76,8 +78,8 @@ export default function BookingWidget() {
       <Card className="w-full max-w-6xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
         <CardContent className="p-4">
           <div className="space-y-4">
-              <div className="grid grid-cols-10">
-                  {testParks.slice(0, 9).map((park, index) => (
+              <div className="grid grid-cols-9">
+                  {testParks.map((park, index) => (
                       <div
                           key={`${park.id}-${index}`}
                           className={cn(
@@ -106,7 +108,7 @@ export default function BookingWidget() {
                           <SelectValue placeholder="Select a park" />
                       </SelectTrigger>
                       <SelectContent>
-                          {displayParks.map(park => (
+                          {parks.filter(p=>p.id !=='dpr' && p.id !== 'trex-glamping' && p.id !== 'riverland').map(park => (
                               <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
                           ))}
                       </SelectContent>
