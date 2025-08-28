@@ -183,13 +183,13 @@ export function MegaMenu() {
           <NavigationMenuContent>
             <div className="container mx-auto p-6 w-[80vw] max-w-[800px]">
                  <div className="grid grid-cols-12 gap-8">
-                    <div className="col-span-4 h-full w-full select-none flex-col justify-end overflow-hidden rounded-lg no-underline outline-none focus:shadow-md flex">
+                    <div className="col-span-4 h-full w-full select-none flex flex-col justify-end overflow-hidden rounded-lg no-underline outline-none focus:shadow-md">
                         <Image 
                             src="https://www.dubaiparksandresorts.com/sites/default/files/2024-03/motiongate-homepage-thumbnail_0.webp"
                             alt="Plan your visit to Dubai Parks and Resorts" 
                             width={400} 
                             height={500} 
-                            className="object-cover w-full h-full"
+                            className="object-cover w-full h-full rounded-md"
                             data-ai-hint="theme park entrance"
                         />
                     </div>
@@ -241,10 +241,10 @@ export function MegaMenu() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>More</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="container mx-auto p-4 w-[300px]">
+            <div className="p-4 w-auto">
                 <ul className="grid w-full gap-2 grid-cols-1 list-none">
                     {moreLinks.map((link) => (
-                        <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/50">
+                        <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/50 w-[300px]">
                            {link.description}
                         </ListItem>
                     ))}
@@ -301,3 +301,4 @@ ListItem.displayName = "ListItem"
     
 
     
+
