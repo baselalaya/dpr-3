@@ -6,7 +6,7 @@ import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { ArrowLeft, Calendar, User, BedDouble, PlusCircle, Building } from "lucide-react";
+import { ArrowLeft, Calendar, User, BedDouble, PlusCircle, Building, Ticket } from "lucide-react";
 import { format } from "date-fns";
 import Image from "next/image";
 
@@ -18,10 +18,14 @@ export default function HotelSummaryPage() {
         guests, 
         rooms,
         roomEntries,
-        addOnEntries,
+        hotelAddOnEntries,
+        ticketEntries,
+        parkAddOnEntries,
         numberOfNights,
         roomTotal,
-        addOnsTotal,
+        hotelAddOnsTotal,
+        ticketTotal,
+        parkAddOnsTotal,
         subTotal,
         vat,
         total
@@ -45,11 +49,14 @@ export default function HotelSummaryPage() {
             </div>
         );
     }
+    
+    const hasParkItems = ticketEntries.length > 0 || parkAddOnEntries.length > 0;
+
 
     return (
         <div className="max-w-4xl mx-auto">
              <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
-                <ArrowLeft className="mr-2 h-4 w-4" /> Back to rooms
+                <ArrowLeft className="mr-2 h-4 w-4" /> Back to summary
             </Button>
             <Card className="shadow-lg overflow-hidden">
                 <CardHeader className="p-0">
@@ -79,10 +86,10 @@ export default function HotelSummaryPage() {
                      </div>
                 </CardHeader>
                 <CardContent className="p-6">
-                    <div className="grid md:grid-cols-2 gap-8">
+                    <div className="space-y-8">
                         <div>
-                             <h3 className="font-headline text-lg mb-4 flex items-center gap-2"><BedDouble className="w-5 h-5 text-primary"/> Rooms</h3>
-                             <div className="space-y-4">
+                             <h3 className="font-headline text-lg mb-4 flex items-center gap-2"><BedDouble className="w-5 h-5 text-primary"/> Hotel Stay</h3>
+                             <div className="space-y-4 pl-7">
                                 {roomEntries.length > 0 ? roomEntries.map(room => (
                                     <div key={room.id} className="flex justify-between items-start">
                                         <div>
@@ -92,33 +99,74 @@ export default function HotelSummaryPage() {
                                         <p className="font-semibold text-right">AED {(room.price * room.quantity * numberOfNights).toFixed(2)}</p>
                                     </div>
                                 )) : <p className="text-muted-foreground text-sm">No rooms selected.</p>}
-                             </div>
-                        </div>
-                         <div>
-                             <h3 className="font-headline text-lg mb-4 flex items-center gap-2"><PlusCircle className="w-5 h-5 text-primary"/> Add-ons</h3>
-                             <div className="space-y-4">
-                                {addOnEntries.length > 0 ? addOnEntries.map(addOn => (
+
+                                {hotelAddOnEntries.length > 0 && <Separator className="my-4"/>}
+
+                                {hotelAddOnEntries.map(addOn => (
                                     <div key={addOn.id} className="flex justify-between items-start">
                                         <div>
                                             <p className="font-semibold">{addOn.quantity}x {addOn.title}</p>
                                         </div>
                                         <p className="font-semibold text-right">AED {(addOn.price * addOn.quantity).toFixed(2)}</p>
                                     </div>
-                                )) : <p className="text-muted-foreground text-sm">No add-ons selected.</p>}
+                                ))}
                              </div>
                         </div>
+
+                        {hasParkItems && (
+                            <div>
+                                <h3 className="font-headline text-lg mb-4 flex items-center gap-2"><Ticket className="w-5 h-5 text-primary"/> Park Fun</h3>
+                                <div className="space-y-4 pl-7">
+                                    {ticketEntries.map(ticket => (
+                                        <div key={ticket.id} className="flex justify-between items-start">
+                                            <div>
+                                                <p className="font-semibold">{ticket.quantity}x {ticket.title}</p>
+                                            </div>
+                                            <p className="font-semibold text-right">AED {(ticket.price * ticket.quantity).toFixed(2)}</p>
+                                        </div>
+                                    ))}
+
+                                    {parkAddOnEntries.length > 0 && <Separator className="my-4"/>}
+
+                                    {parkAddOnEntries.map(addOn => (
+                                        <div key={addOn.id} className="flex justify-between items-start">
+                                            <div>
+                                                <p className="font-semibold">{addOn.quantity}x {addOn.title}</p>
+                                            </div>
+                                            <p className="font-semibold text-right">AED {(addOn.price * addOn.quantity).toFixed(2)}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
                     </div>
 
                     <Separator className="my-8"/>
 
                     <div className="max-w-sm ml-auto space-y-2">
                         <div className="flex justify-between">
-                            <p className="text-muted-foreground">Room Subtotal</p>
+                            <p className="text-muted-foreground">Hotel Subtotal</p>
                             <p className="font-semibold text-foreground">AED {roomTotal.toFixed(2)}</p>
                         </div>
+                        <div className="flex justify-between">
+                            <p className="text-muted-foreground">Hotel Add-ons</p>
+                            <p className="font-semibold text-foreground">AED {hotelAddOnsTotal.toFixed(2)}</p>
+                        </div>
+                        {hasParkItems && <>
                          <div className="flex justify-between">
-                            <p className="text-muted-foreground">Add-ons Subtotal</p>
-                            <p className="font-semibold text-foreground">AED {addOnsTotal.toFixed(2)}</p>
+                            <p className="text-muted-foreground">Ticket Subtotal</p>
+                            <p className="font-semibold text-foreground">AED {ticketTotal.toFixed(2)}</p>
+                        </div>
+                        <div className="flex justify-between">
+                            <p className="text-muted-foreground">Park Add-ons</p>
+                            <p className="font-semibold text-foreground">AED {parkAddOnsTotal.toFixed(2)}</p>
+                        </div>
+                        </>}
+                        <Separator className="my-2"/>
+                         <div className="flex justify-between">
+                            <p className="text-muted-foreground">Total Before Tax</p>
+                            <p className="font-semibold text-foreground">AED {subTotal.toFixed(2)}</p>
                         </div>
                         <div className="flex justify-between">
                             <p className="text-muted-foreground">VAT (5%)</p>

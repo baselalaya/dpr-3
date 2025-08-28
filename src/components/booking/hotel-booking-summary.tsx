@@ -4,14 +4,16 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "../ui/button";
-import { FileText, CreditCard } from "lucide-react";
+import { FileText, CreditCard, Sparkles, Ticket } from "lucide-react";
 
 export default function HotelBookingSummary() {
-  const { total, totalSelectedRooms } = useHotelBooking();
+  const { total, totalSelectedRooms, ticketTotal } = useHotelBooking();
   const router = useRouter();
   const pathname = usePathname();
 
-  const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment');
+  const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment') && !pathname.endsWith('/tickets') && !pathname.endsWith('/add-ons');
+  const isTicketPage = pathname.endsWith('/tickets');
+  const isAddOnPage = pathname.endsWith('/add-ons');
   const isSummaryPage = pathname.endsWith('/hotel-summary');
   const isPaymentPage = pathname.endsWith('/payment');
 
@@ -24,9 +26,23 @@ export default function HotelBookingSummary() {
 
   if (isRoomSelectionPage) {
     buttonConfig = {
+      text: "Continue",
+      icon: <Ticket className="ml-2 h-4 w-4" />,
+      disabled: totalSelectedRooms === 0,
+      action: () => router.push('/hotels/hotel-summary')
+    };
+  } else if (isTicketPage) {
+      buttonConfig = {
+      text: "Select Add-ons",
+      icon: <Sparkles className="ml-2 h-4 w-4" />,
+      disabled: ticketTotal === 0,
+      action: () => router.push('/hotels/add-ons')
+    };
+  } else if (isAddOnPage) {
+      buttonConfig = {
       text: "Review Summary",
       icon: <FileText className="ml-2 h-4 w-4" />,
-      disabled: totalSelectedRooms === 0,
+      disabled: false,
       action: () => router.push('/hotels/hotel-summary')
     };
   } else if (isSummaryPage) {
@@ -36,14 +52,6 @@ export default function HotelBookingSummary() {
       disabled: false,
       action: () => router.push('/hotels/payment')
     };
-  } else if (isPaymentPage) {
-      // The button in the summary dock should be a submit button for the form on the page
-      buttonConfig = {
-          text: "Pay Now",
-          icon: <CreditCard className="ml-2 h-4 w-4" />,
-          disabled: true, // It's not the primary pay button
-          action: () => {}
-      }
   }
 
 

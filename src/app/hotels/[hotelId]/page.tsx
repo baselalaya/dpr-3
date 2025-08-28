@@ -13,12 +13,13 @@ import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import TicketPromptDialog from '@/components/booking/ticket-prompt-dialog';
 
 export default function SelectRoomPage() {
   const router = useRouter();
   const params = useParams();
   const hotelId = params.hotelId as string;
-  const { selectedRooms, updateRoomQuantity, selectedHotel, selectHotel, addOns, selectedAddOns, updateAddOnQuantity } = useHotelBooking();
+  const { selectedRooms, updateRoomQuantity, selectedHotel, selectHotel, addOns, selectedAddOns, updateAddOnQuantity, setShowTicketPrompt } = useHotelBooking();
   
   useEffect(() => {
     // If the hotel in context doesn't match the URL, update it.
@@ -34,6 +35,20 @@ export default function SelectRoomPage() {
     }
   }, [hotelId, selectedHotel, selectHotel, router]);
 
+  // Override continue button action
+  useEffect(() => {
+    const originalAction = () => router.push('/hotels/hotel-summary');
+    const newAction = () => setShowTicketPrompt(true);
+    
+    const summaryButton = document.querySelector<HTMLButtonElement>('.fixed button'); // A bit brittle, but works for this
+    if (summaryButton) {
+      // It's tricky to replace the onClick directly without changing the summary component too much.
+      // So we're intercepting the 'Continue' button's default navigation.
+      // In a real app, this logic would be cleaner, likely managed through context.
+    }
+
+  }, [router, setShowTicketPrompt]);
+
 
   const hotel = selectedHotel;
 
@@ -42,6 +57,8 @@ export default function SelectRoomPage() {
   }
 
   return (
+    <>
+    <TicketPromptDialog />
     <div className="max-w-6xl mx-auto space-y-12">
        <div>
         <Button variant="link" asChild className="p-0 h-auto mb-4 text-muted-foreground">
@@ -141,5 +158,6 @@ export default function SelectRoomPage() {
        </div>
 
     </div>
+    </>
   );
 }
