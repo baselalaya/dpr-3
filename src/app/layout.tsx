@@ -32,7 +32,9 @@ export default function RootLayout({
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
-            <PartnersBanner />
+            <div className="pb-20 md:pb-0">
+                <PartnersBanner />
+            </div>
           </div>
           <MobileBottomNav />
           <Toaster />
