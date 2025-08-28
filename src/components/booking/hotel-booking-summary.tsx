@@ -7,7 +7,7 @@ import { Button } from "../ui/button";
 import { FileText, CreditCard, Sparkles, Ticket } from "lucide-react";
 
 export default function HotelBookingSummary() {
-  const { total, totalSelectedRooms, ticketTotal } = useHotelBooking();
+  const { total, totalSelectedRooms, ticketTotal, setShowTicketPrompt } = useHotelBooking();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -29,7 +29,7 @@ export default function HotelBookingSummary() {
       text: "Continue",
       icon: <Ticket className="ml-2 h-4 w-4" />,
       disabled: totalSelectedRooms === 0,
-      action: () => router.push('/hotels/hotel-summary')
+      action: () => setShowTicketPrompt(true)
     };
   } else if (isTicketPage) {
       buttonConfig = {
