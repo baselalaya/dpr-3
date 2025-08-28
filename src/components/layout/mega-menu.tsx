@@ -167,14 +167,15 @@ export function MegaMenu() {
           <NavigationMenuContent>
             <div className="container mx-auto p-6 w-[80vw] max-w-[800px]">
                  <div className="grid grid-cols-12 gap-8">
-                    <div className="col-span-4 flex h-full w-full select-none flex-col justify-end rounded-lg bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md">
-                        <Image src="/images/main-logo-color.svg" width={150} height={40} alt="Dubai Parks and Resorts"/>
-                        <div className="mb-2 mt-4 text-lg font-medium font-headline">
-                            Your Adventure Awaits
-                        </div>
-                        <p className="text-sm leading-tight text-muted-foreground">
-                            The Middle East's Largest Integrated Theme Park Destination.
-                        </p>
+                    <div className="col-span-4 h-full w-full select-none overflow-hidden rounded-lg no-underline outline-none focus:shadow-md">
+                        <Image 
+                            src="https://www.dubaiparksandresorts.com/sites/default/files/2024-03/motiongate-homepage-thumbnail_0.webp"
+                            alt="Plan your visit to Dubai Parks and Resorts" 
+                            width={400} 
+                            height={500} 
+                            className="object-cover w-full h-full"
+                            data-ai-hint="theme park entrance"
+                        />
                     </div>
                     <div className="col-span-8">
                          <h3 className="font-headline text-sm font-semibold text-muted-foreground px-3 mb-3 flex items-center gap-2"><Map className="h-4 w-4" /> GUEST INFORMATION</h3>
