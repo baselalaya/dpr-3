@@ -102,10 +102,10 @@ export default function HotelPaymentPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="font-headline text-xl">
-                  Create an Account
+                  Don’t have an AMAZING Login Account?
                 </CardTitle>
                 <CardDescription>
-                    Create an account for a faster checkout next time.
+                    Create one now and enjoy a seamless experience.
                 </CardDescription>
               </CardHeader>
               <CardContent>
