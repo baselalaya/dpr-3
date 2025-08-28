@@ -241,8 +241,8 @@ export function MegaMenu() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>More</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="container mx-auto p-4 w-[500px]">
-                <ul className="grid w-full gap-2 grid-cols-2 list-none">
+            <div className="container mx-auto p-4 w-[300px]">
+                <ul className="grid w-full gap-2 grid-cols-1 list-none">
                     {moreLinks.map((link) => (
                         <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/50">
                            {link.description}
