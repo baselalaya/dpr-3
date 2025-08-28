@@ -241,15 +241,13 @@ export function MegaMenu() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>More</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="p-4 w-auto">
-                <ul className="grid w-full gap-2 grid-cols-1 list-none">
-                    {moreLinks.map((link) => (
-                        <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/50 w-[300px]">
-                           {link.description}
-                        </ListItem>
-                    ))}
-                </ul>
-            </div>
+            <ul className="grid w-[300px] gap-2 p-4 list-none">
+                {moreLinks.map((link) => (
+                    <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/50">
+                       {link.description}
+                    </ListItem>
+                ))}
+            </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
 
@@ -295,10 +293,3 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
-
-    
-
-    
-
-    
-
