@@ -117,21 +117,25 @@ const moreLinks = [
         title: "About Us",
         href: "#",
         icon: Info,
+        description: "Learn more about our story and mission."
     },
     {
         title: "School Trips",
         href: "#",
         icon: Users,
+        description: "Plan an educational and fun-filled trip."
     },
     {
         title: "Sponsorship",
         href: "#",
         icon: Star,
+        description: "Partner with us for unique opportunities."
     },
     {
         title: "Annual Passes",
         href: "#",
         icon: Ticket,
+        description: "Unlock a year of unlimited fun."
     },
 ]
 
@@ -240,7 +244,9 @@ export function MegaMenu() {
             <div className="container mx-auto p-4 w-[500px]">
                 <ul className="grid w-full gap-2 grid-cols-2 list-none">
                     {moreLinks.map((link) => (
-                        <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/50 text-base" />
+                        <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/50">
+                           {link.description}
+                        </ListItem>
                     ))}
                 </ul>
             </div>
@@ -289,6 +295,8 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
+
+    
 
     
 
