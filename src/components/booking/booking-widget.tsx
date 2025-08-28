@@ -41,9 +41,15 @@ const moreOptions = [
 export default function BookingWidget() {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const { parks, selectedPark, setSelectedParkById } = usePark();
-  const displayParks = parks.filter(p => p.id !== 'dpr');
+  const displayParks = parks.filter(p => p.id !== 'dpr' && p.id !== 'trex-glamping');
   const riverlandPark = parks.find(p => p.id === 'riverland');
-  const testParks = riverlandPark ? [...displayParks, riverlandPark, riverlandPark, riverlandPark] : [...displayParks];
+  const trexPark = parks.find(p => p.id === 'trex-glamping');
+
+  const testParks = [
+      ...displayParks,
+      ...(trexPark ? [trexPark] : []),
+      ...(riverlandPark ? [riverlandPark, riverlandPark] : [])
+  ];
 
 
   const router = useRouter();

@@ -53,6 +53,12 @@ const PARKS_DATA = [
     logo: "/images/riverland-white.svg",
     logoColor: "/images/riverland-colored.svg",
   },
+  {
+    id: 'trex-glamping',
+    name: 'T-REX Glamping',
+    logo: 'https://dpruat.prod.acquia-sites.com/sites/default/files/trex-img.png',
+    logoColor: 'https://dpruat.prod.acquia-sites.com/sites/default/files/trex-img.png',
+  },
 ];
 
 interface Park {
