@@ -19,7 +19,7 @@ export default function SelectRoomPage() {
   const router = useRouter();
   const params = useParams();
   const hotelId = params.hotelId as string;
-  const { selectedRooms, updateRoomQuantity, selectedHotel, selectHotel, addOns, selectedAddOns, updateAddOnQuantity, setShowTicketPrompt } = useHotelBooking();
+  const { selectedRooms, updateRoomQuantity, selectedHotel, selectHotel, addOns, selectedHotelAddOns, updateHotelAddOnQuantity, setShowTicketPrompt } = useHotelBooking();
   
   useEffect(() => {
     // If the hotel in context doesn't match the URL, update it.
@@ -128,7 +128,7 @@ export default function SelectRoomPage() {
         </div>
          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {addOns.map(addOn => (
-            <Card key={addOn.id} className={cn("overflow-hidden transition-all", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
+            <Card key={addOn.id} className={cn("overflow-hidden transition-all", selectedHotelAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
               <div className="flex flex-col sm:flex-row">
                  <div className="sm:w-1/3 relative h-40 sm:h-auto">
                      <Image src={addOn.image} alt={addOn.title} fill className="w-full h-full object-cover" data-ai-hint={addOn.aiHint} />
@@ -144,9 +144,9 @@ export default function SelectRoomPage() {
                         <div className="flex items-center justify-between">
                         <p className="text-lg font-bold">AED {addOn.price.toFixed(2)}</p>
                         <div className="flex items-center gap-2">
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateAddOnQuantity(addOn.id, (selectedAddOns[addOn.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
-                            <span className="text-lg font-bold w-10 text-center">{selectedAddOns[addOn.id]?.quantity || 0}</span>
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateAddOnQuantity(addOn.id, (selectedAddOns[addOn.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
+                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateHotelAddOnQuantity(addOn.id, (selectedHotelAddOns[addOn.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
+                            <span className="text-lg font-bold w-10 text-center">{selectedHotelAddOns[addOn.id]?.quantity || 0}</span>
+                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateHotelAddOnQuantity(addOn.id, (selectedHotelAddOns[addOn.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
                         </div>
                         </div>
                     </CardContent>
