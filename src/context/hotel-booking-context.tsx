@@ -11,15 +11,6 @@ import { TICKET_DATA, ADDON_DATA as PARK_ADDON_DATA, Ticket, AddOn as ParkAddOn,
 // In a real app, this would come from a CMS or API
 const HOTEL_ADDON_DATA = [
   {
-    id: 'qfast-hotel',
-    title: 'Q-Fast (Park Access)',
-    description: 'Skip the regular queues on your favorite rides at the theme parks!',
-    details: 'This pass is valid at MOTIONGATE™ Dubai, LEGOLAND® Dubai and Real Madrid World. Not valid at LEGOLAND® Water Park.',
-    price: 150,
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-qfast-addon.webp',
-    aiHint: 'fast roller coaster',
-  },
-  {
     id: 'breakfast-buffet',
     title: 'Breakfast Buffet',
     description: 'Add a delicious breakfast buffet for each guest.',
