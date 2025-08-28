@@ -15,7 +15,8 @@ import {
 import { cn } from "@/lib/utils"
 import Image from "next/image"
 import { Button } from "../ui/button"
-import { ArrowRight, Calendar, Map, ToyBrick, HelpCircle, Building, Utensils, ShoppingBag, Gift, Users, Star, Info, Phone, Ticket, Compass } from "lucide-react"
+import { ArrowRight, Calendar, Map, ToyBrick, HelpCircle, Building, Utensils, ShoppingBag, Gift, Users, Star, Info, Phone, Ticket, Compass, Bed } from "lucide-react"
+import { hotels as hotelData } from "@/lib/hotel-data"
 
 const parks = [
   {
@@ -47,6 +48,15 @@ const parks = [
     aiHint: "water park kids"
   },
 ]
+
+const hotels = hotelData.map(hotel => ({
+    title: hotel.name,
+    href: `/hotels/${hotel.id}`,
+    image: hotel.image,
+    aiHint: hotel.aiHint,
+    description: hotel.description,
+}));
+
 
 const experiences = [
     {
@@ -140,8 +150,10 @@ export function MegaMenu() {
                          <h3 className="font-headline text-sm font-semibold text-muted-foreground px-3 mb-3 flex items-center gap-2"><Compass className="h-4 w-4" /> THEME PARKS</h3>
                         <ul className="grid grid-cols-2 gap-4 list-none">
                             {parks.map((park) => (
-                                <ListItem key={park.title} title={park.title} href={park.href} image={park.image} aiHint={park.aiHint} className="text-white hover:bg-muted/50">
-                                    {park.description}
+                                <ListItem key={park.title} title={park.title} href={park.href} image={park.image} aiHint={park.aiHint} className="text-white hover:bg-muted/50 h-32">
+                                    <p className="line-clamp-2 text-sm leading-snug text-white/90 group-hover:text-white">
+                                        {park.description}
+                                    </p>
                                 </ListItem>
                             ))}
                         </ul>
@@ -167,7 +179,7 @@ export function MegaMenu() {
           <NavigationMenuContent>
             <div className="container mx-auto p-6 w-[80vw] max-w-[800px]">
                  <div className="grid grid-cols-12 gap-8">
-                    <div className="col-span-4 h-full w-full select-none overflow-hidden rounded-lg no-underline outline-none focus:shadow-md">
+                    <div className="col-span-4 h-full w-full select-none flex-col justify-end overflow-hidden rounded-lg no-underline outline-none focus:shadow-md flex">
                         <Image 
                             src="https://www.dubaiparksandresorts.com/sites/default/files/2024-03/motiongate-homepage-thumbnail_0.webp"
                             alt="Plan your visit to Dubai Parks and Resorts" 
@@ -193,9 +205,32 @@ export function MegaMenu() {
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-            <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-              <Link href="/hotels">Hotels</Link>
-            </NavigationMenuLink>
+            <NavigationMenuTrigger>Hotels</NavigationMenuTrigger>
+            <NavigationMenuContent>
+                 <div className="container mx-auto p-6 w-[90vw] max-w-[1100px]">
+                    <div className="grid grid-cols-12 gap-8">
+                         <div className="col-span-9">
+                             <h3 className="font-headline text-sm font-semibold text-muted-foreground px-3 mb-3 flex items-center gap-2"><Bed className="h-4 w-4" /> OUR HOTELS</h3>
+                             <ul className="grid grid-cols-3 gap-4 list-none">
+                                {hotels.map((hotel) => (
+                                    <ListItem key={hotel.title} title={hotel.title} href={hotel.href} image={hotel.image} aiHint={hotel.aiHint} className="text-white hover:bg-muted/50 h-40" />
+                                ))}
+                            </ul>
+                        </div>
+                        <div className="col-span-3 flex flex-col justify-between rounded-lg bg-muted/30 p-6">
+                            <div>
+                                <h3 className="font-headline text-lg font-bold">Stay and Play</h3>
+                                <p className="text-muted-foreground mt-2">Extend your adventure with a stay at one of our amazing family-friendly hotels.</p>
+                            </div>
+                            <Button asChild className="w-full" size="lg">
+                                <Link href="/hotels">
+                                    Book a Stay <ArrowRight className="ml-2 h-4 w-4" />
+                                </Link>
+                            </Button>
+                        </div>
+                    </div>
+                </div>
+            </NavigationMenuContent>
         </NavigationMenuItem>
 
         {/* More */}
@@ -233,19 +268,19 @@ const ListItem = React.forwardRef<
           )}
           {...props}
         >
-            <div className={cn("flex items-start gap-4", { 'relative flex-col items-stretch h-32 justify-end': image })}>
+            <div className={cn("flex items-start gap-4", { 'relative flex-col items-stretch h-full justify-end': image })}>
                 {image && (
                     <>
                         <Image src={image} alt={title!} fill className="object-cover rounded-md transition-transform duration-300 group-hover:scale-105" data-ai-hint={aiHint} />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent rounded-md" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent rounded-md" />
                     </>
                 )}
                 {Icon && <Icon className="h-6 w-6 text-muted-foreground mt-1 flex-shrink-0 group-hover:text-primary transition-colors" />}
                 <div className={cn("space-y-1", { 'relative z-10 p-2': image })}>
                     <div className="text-base font-medium leading-snug">{title}</div>
-                    {children && <p className="line-clamp-2 text-sm leading-snug text-muted-foreground group-hover:text-white/90">
+                    {children && <div className="line-clamp-2 text-sm leading-snug text-muted-foreground group-hover:text-white/90">
                         {children}
-                    </p>}
+                    </div>}
                 </div>
             </div>
         </Link>
@@ -254,5 +289,7 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
+
+    
 
     
