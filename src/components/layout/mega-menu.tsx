@@ -49,17 +49,13 @@ const parks = [
   },
 ]
 
-const hotels = hotelData.map(hotel => ({
+const hotels = [...hotelData].reverse().map(hotel => ({
     title: hotel.name,
     href: `/hotels/${hotel.id}`,
     image: hotel.image,
     aiHint: hotel.aiHint,
     description: hotel.description,
-})).sort((a, b) => {
-    if (a.title.includes('T-Rex')) return -1;
-    if (b.title.includes('T-Rex')) return 1;
-    return 0;
-});
+}));
 
 
 const experiences = [
