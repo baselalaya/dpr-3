@@ -55,7 +55,11 @@ const hotels = hotelData.map(hotel => ({
     image: hotel.image,
     aiHint: hotel.aiHint,
     description: hotel.description,
-}));
+})).sort((a, b) => {
+    if (a.title.includes('T-Rex')) return -1;
+    if (b.title.includes('T-Rex')) return 1;
+    return 0;
+});
 
 
 const experiences = [
