@@ -51,7 +51,7 @@ export default function SelectHotelPage() {
       >
         <CarouselContent className="-ml-4">
           {hotels.map((hotel) => (
-            <CarouselItem key={hotel.id} className="lg:basis-1/2 pl-4">
+            <CarouselItem key={hotel.id} className="md:basis-1/2 lg:basis-1/3 pl-4">
               <div className="h-full">
                 <Card
                   className="overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col h-full"
