@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, 'react';
+import React from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useHotelBooking } from '@/context/hotel-booking-context';
 import { hotels } from '@/lib/hotel-data';
