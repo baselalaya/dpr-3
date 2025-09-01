@@ -66,45 +66,58 @@ export default function SelectRoomPage() {
             </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+        <Carousel
+          opts={{
+            align: "start",
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-4">
             {hotel.rooms.map(room => (
-            <Card key={room.id} className="flex flex-col">
-                <CardHeader className="p-0">
-                <div className="relative h-56 w-full">
-                    <Image src={room.image} alt={room.name} fill className="object-cover rounded-t-lg" data-ai-hint={room.aiHint} />
+              <CarouselItem key={room.id} className="md:basis-1/2 xl:basis-1/3 pl-4">
+                <div className="h-full">
+                  <Card key={room.id} className="flex flex-col h-full">
+                      <CardHeader className="p-0">
+                      <div className="relative h-56 w-full">
+                          <Image src={room.image} alt={room.name} fill className="object-cover rounded-t-lg" data-ai-hint={room.aiHint} />
+                      </div>
+                      <div className="p-6">
+                          <CardTitle className="font-headline text-xl">{room.name}</CardTitle>
+                          <CardDescription className="mt-2">{room.description}</CardDescription>
+                      </div>
+                      </CardHeader>
+                      <CardContent className="flex-grow space-y-4">
+                          <div className="flex items-center gap-2">
+                              <User className="h-4 w-4 text-muted-foreground" />
+                              <span className="text-sm text-muted-foreground">Sleeps up to {room.maxGuests}</span>
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                              <Badge variant="outline">Free WiFi</Badge>
+                              <Badge variant="outline">Breakfast included</Badge>
+                              <Badge variant="outline">Park Access</Badge>
+                          </div>
+                      </CardContent>
+                      <CardFooter className="flex-col items-start space-y-4 p-6 bg-muted/50 rounded-b-lg mt-auto">
+                          <div className="w-full flex items-center justify-between">
+                              <div>
+                                  <p className="text-sm text-muted-foreground">From AED</p>
+                                  <p className="text-2xl font-bold text-primary">{room.price.toFixed(2)}<span className="text-sm font-normal"> / night</span></p>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                  <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
+                                  <span className="text-lg font-bold w-10 text-center">{selectedRooms[room.id]?.quantity || 0}</span>
+                                  <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
+                              </div>
+                          </div>
+                      </CardFooter>
+                  </Card>
                 </div>
-                <div className="p-6">
-                    <CardTitle className="font-headline text-xl">{room.name}</CardTitle>
-                    <CardDescription className="mt-2">{room.description}</CardDescription>
-                </div>
-                </CardHeader>
-                <CardContent className="flex-grow space-y-4">
-                    <div className="flex items-center gap-2">
-                        <User className="h-4 w-4 text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">Sleeps up to {room.maxGuests}</span>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                        <Badge variant="outline">Free WiFi</Badge>
-                        <Badge variant="outline">Breakfast included</Badge>
-                        <Badge variant="outline">Park Access</Badge>
-                    </div>
-                </CardContent>
-                <CardFooter className="flex-col items-start space-y-4 p-6 bg-muted/50 rounded-b-lg">
-                    <div className="w-full flex items-center justify-between">
-                        <div>
-                            <p className="text-sm text-muted-foreground">From AED</p>
-                            <p className="text-2xl font-bold text-primary">{room.price.toFixed(2)}<span className="text-sm font-normal"> / night</span></p>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
-                            <span className="text-lg font-bold w-10 text-center">{selectedRooms[room.id]?.quantity || 0}</span>
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
-                        </div>
-                    </div>
-                </CardFooter>
-            </Card>
+              </CarouselItem>
             ))}
-        </div>
+          </CarouselContent>
+          <CarouselPrevious className="hidden xl:flex" />
+          <CarouselNext className="hidden xl:flex" />
+        </Carousel>
       </div>
 
        <div>
