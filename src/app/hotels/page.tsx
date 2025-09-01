@@ -14,7 +14,8 @@ import { Separator } from "@/components/ui/separator";
 
 export default function SelectDatesAndGuestsPage() {
     const router = useRouter();
-    const { dates, setDates, guests, setGuests, rooms, setRooms } = useHotelBooking();
+    const { dates, setDates, adults, setAdults, children, setChildren, rooms, setRooms } = useHotelBooking();
+    const totalGuests = adults + children;
 
     const handleFindHotels = () => {
         router.push('/hotels/select-hotel');
@@ -77,7 +78,7 @@ export default function SelectDatesAndGuestsPage() {
                                     <div className="flex-grow">
                                         <p className="text-xs font-semibold text-muted-foreground">GUESTS & ROOMS</p>
                                         <p className="font-bold text-base">
-                                            {guests} Guest{guests > 1 && 's'}, {rooms} Room{rooms > 1 && 's'}
+                                            {totalGuests} Guest{totalGuests > 1 && 's'}, {rooms} Room{rooms > 1 && 's'}
                                         </p>
                                     </div>
                                      <ChevronDown className="h-5 w-5 text-muted-foreground" />
@@ -87,12 +88,24 @@ export default function SelectDatesAndGuestsPage() {
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-3">
                                         <User className="h-5 w-5 text-muted-foreground" />
-                                        <p className="font-semibold">Guests</p>
+                                        <p className="font-semibold">Adults</p>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setGuests(Math.max(1, guests - 1)); }}><Minus className="h-4 w-4" /></Button>
-                                        <span className="text-lg font-bold w-10 text-center">{guests}</span>
-                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setGuests(guests + 1); }}><Plus className="h-4 w-4" /></Button>
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setAdults(Math.max(1, adults - 1)); }}><Minus className="h-4 w-4" /></Button>
+                                        <span className="text-lg font-bold w-10 text-center">{adults}</span>
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setAdults(adults + 1); }}><Plus className="h-4 w-4" /></Button>
+                                    </div>
+                                </div>
+                                <Separator />
+                                 <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
+                                        <User className="h-5 w-5 text-muted-foreground" />
+                                        <p className="font-semibold">Children</p>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setChildren(Math.max(0, children - 1)); }}><Minus className="h-4 w-4" /></Button>
+                                        <span className="text-lg font-bold w-10 text-center">{children}</span>
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setChildren(children + 1); }}><Plus className="h-4 w-4" /></Button>
                                     </div>
                                 </div>
                                 <Separator />

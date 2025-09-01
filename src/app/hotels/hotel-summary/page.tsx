@@ -15,7 +15,8 @@ export default function HotelSummaryPage() {
     const { 
         selectedHotel, 
         dates, 
-        guests, 
+        adults,
+        children,
         rooms,
         roomEntries,
         hotelAddOnEntries,
@@ -49,6 +50,7 @@ export default function HotelSummaryPage() {
     }
     
     const hasParkAddOns = parkAddOnEntries.length > 0;
+    const totalGuests = adults + children;
 
 
     return (
@@ -76,7 +78,8 @@ export default function HotelSummaryPage() {
                                 <div className="flex items-center gap-3">
                                     <User className="w-5 h-5 text-primary"/> 
                                     <div>
-                                        <p className="font-semibold text-foreground">{guests} Guests in {rooms} {rooms > 1 ? 'Rooms' : 'Room'}</p>
+                                        <p className="font-semibold text-foreground">{totalGuests} Guest(s) in {rooms} {rooms > 1 ? 'Rooms' : 'Room'}</p>
+                                        <p className="text-sm">{adults} Adult(s), {children} Child(ren)</p>
                                     </div>
                                 </div>
                             </div>

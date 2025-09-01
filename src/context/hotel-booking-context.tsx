@@ -64,7 +64,8 @@ interface SelectedHotelAddOn extends HotelAddOn {
 interface HotelBookingContextType {
     // State
     dates: DateRange | undefined;
-    guests: number;
+    adults: number;
+    children: number;
     rooms: number;
     selectedHotel: Hotel | null;
     selectedRooms: Record<string, SelectedRoom>;
@@ -91,7 +92,8 @@ interface HotelBookingContextType {
 
     // Actions
     setDates: (dates: DateRange | undefined) => void;
-    setGuests: (guests: number) => void;
+    setAdults: (adults: number) => void;
+    setChildren: (children: number) => void;
     setRooms: (rooms: number) => void;
     selectHotel: (hotelId: string) => void;
     updateRoomQuantity: (roomId: string, quantity: number) => void;
@@ -106,9 +108,10 @@ const HotelBookingContext = createContext<HotelBookingContextType | undefined>(u
 
 // --- Provider ---
 
-export function HotelBookingProvider({ children }: { children: ReactNode }) {
+export function HotelBookingProvider({ children: componentChildren }: { children: ReactNode }) {
     const [dates, setDates] = useState<DateRange | undefined>(undefined);
-    const [guests, setGuests] = useState(2);
+    const [adults, setAdults] = useState(2);
+    const [children, setChildren] = useState(0);
     const [rooms, setRooms] = useState(1);
     const [selectedHotel, setSelectedHotel] = useState<Hotel | null>(null);
     const [selectedRooms, setSelectedRooms] = useState<Record<string, SelectedRoom>>({});
@@ -220,7 +223,8 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
 
     const resetBooking = useCallback(() => {
         setDates(undefined);
-        setGuests(2);
+        setAdults(2);
+        setChildren(0);
         setRooms(1);
         setSelectedHotel(null);
         setSelectedRooms({});
@@ -230,7 +234,8 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
 
     const value = {
         dates,
-        guests,
+        adults,
+        children,
         rooms,
         selectedHotel,
         selectedRooms,
@@ -250,7 +255,8 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         total,
         totalSelectedRooms,
         setDates,
-        setGuests,
+        setAdults,
+        setChildren,
         setRooms,
         selectHotel,
         updateRoomQuantity,
@@ -261,7 +267,7 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
 
     return (
         <HotelBookingContext.Provider value={value}>
-            {children}
+            {componentChildren}
         </HotelBookingContext.Provider>
     );
 }
