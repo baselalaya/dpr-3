@@ -50,7 +50,7 @@ export default function SelectHotelPage() {
         className="w-full max-w-6xl mx-auto"
       >
         <CarouselContent className="-ml-4">
-          {hotels.map((hotel) => (
+          {[...hotels].reverse().map((hotel) => (
             <CarouselItem key={hotel.id} className="md:basis-1/2 lg:basis-1/3 pl-4">
               <div className="h-full">
                 <Card
