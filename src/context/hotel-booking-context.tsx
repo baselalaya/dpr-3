@@ -11,13 +11,31 @@ import { TICKET_DATA, ADDON_DATA as PARK_ADDON_DATA, Ticket, AddOn as ParkAddOn,
 // In a real app, this would come from a CMS or API
 const HOTEL_ADDON_DATA = [
   {
-    id: 'breakfast-buffet',
-    title: 'Breakfast Buffet',
-    description: 'Add a delicious breakfast buffet for each guest.',
-    details: 'Valid for one breakfast session per guest at the hotel\'s main restaurant. Times may vary.',
+    id: 'breakfast',
+    title: 'Breakfast Plan',
+    description: 'Start your day right with a delicious breakfast.',
+    details: 'Includes a daily breakfast buffet for each guest at the hotel\'s main restaurant. Fuel up for a day of fun!',
     price: 85,
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-gallery-5_1.webp',
-    aiHint: 'restaurant buffet',
+    aiHint: 'breakfast buffet',
+  },
+  {
+    id: 'half-board',
+    title: 'Half Board',
+    description: 'Enjoy breakfast and dinner during your stay.',
+    details: 'Includes daily breakfast and dinner buffets. A great value option for a hassle-free dining experience.',
+    price: 250,
+    image: 'https://picsum.photos/600/400?random=13',
+    aiHint: 'dinner buffet',
+  },
+  {
+    id: 'full-board',
+    title: 'Full Board',
+    description: 'All your meals are covered - breakfast, lunch & dinner.',
+    details: 'The ultimate convenience. Includes daily breakfast, lunch, and dinner buffets for each guest.',
+    price: 400,
+    image: 'https://picsum.photos/600/400?random=14',
+    aiHint: 'lunch platter',
   },
 ];
 
