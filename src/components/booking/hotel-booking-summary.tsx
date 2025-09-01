@@ -11,8 +11,7 @@ export default function HotelBookingSummary() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment') && !pathname.endsWith('/add-ons');
-  const isAddOnPage = pathname.endsWith('/add-ons');
+  const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment');
   const isSummaryPage = pathname.endsWith('/hotel-summary');
   const isPaymentPage = pathname.endsWith('/payment');
 
@@ -25,16 +24,9 @@ export default function HotelBookingSummary() {
 
   if (isRoomSelectionPage) {
     buttonConfig = {
-      text: "Select Add-ons",
-      icon: <Sparkles className="ml-2 h-4 w-4" />,
-      disabled: totalSelectedRooms === 0,
-      action: () => router.push('/hotels/add-ons')
-    };
-  } else if (isAddOnPage) {
-      buttonConfig = {
       text: "Review Summary",
       icon: <FileText className="ml-2 h-4 w-4" />,
-      disabled: false,
+      disabled: totalSelectedRooms === 0,
       action: () => router.push('/hotels/hotel-summary')
     };
   } else if (isSummaryPage) {

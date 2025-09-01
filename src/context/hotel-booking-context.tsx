@@ -5,8 +5,6 @@ import React, { createContext, useContext, useState, ReactNode, useCallback, use
 import { DateRange } from 'react-day-picker';
 import { hotels, Hotel, Room } from '@/lib/hotel-data';
 import { differenceInDays, isValid } from 'date-fns';
-import { TICKET_DATA, ADDON_DATA as PARK_ADDON_DATA, Ticket, AddOn as ParkAddOn, SelectedTicket, SelectedAddOn as SelectedParkAddOn } from './booking-context-data';
-
 
 // In a real app, this would come from a CMS or API
 const HOTEL_ADDON_DATA = [
@@ -72,19 +70,12 @@ interface HotelBookingContextType {
     addOns: HotelAddOn[];
     selectedHotelAddOns: Record<string, SelectedHotelAddOn>;
 
-    // Park booking state
-    parkAddOns: ParkAddOn[];
-    selectedParkAddOns: Record<string, SelectedParkAddOn>;
-
-
     // Derived State
     roomEntries: SelectedRoom[];
     hotelAddOnEntries: SelectedHotelAddOn[];
-    parkAddOnEntries: SelectedParkAddOn[];
     numberOfNights: number;
     roomTotal: number;
     hotelAddOnsTotal: number;
-    parkAddOnsTotal: number;
     subTotal: number;
     vat: number;
     total: number;
@@ -98,7 +89,6 @@ interface HotelBookingContextType {
     selectHotel: (hotelId: string) => void;
     updateRoomQuantity: (roomId: string, quantity: number) => void;
     updateHotelAddOnQuantity: (id: string, quantity: number) => void;
-    updateParkAddOnQuantity: (id: string, quantity: number) => void;
     resetBooking: () => void;
 }
 
@@ -116,9 +106,6 @@ export function HotelBookingProvider({ children: componentChildren }: { children
     const [selectedHotel, setSelectedHotel] = useState<Hotel | null>(null);
     const [selectedRooms, setSelectedRooms] = useState<Record<string, SelectedRoom>>({});
     const [selectedHotelAddOns, setSelectedHotelAddOns] = useState<Record<string, SelectedHotelAddOn>>({});
-
-    // Park booking state
-    const [selectedParkAddOns, setSelectedParkAddOns] = useState<Record<string, SelectedParkAddOn>>({});
 
    
     const selectHotel = useCallback((hotelId: string) => {
@@ -164,28 +151,10 @@ export function HotelBookingProvider({ children: componentChildren }: { children
             return newAddOns;
         });
     }, []);
-
-    const updateParkAddOnQuantity = useCallback((id: string, quantity: number) => {
-        const addOn = PARK_ADDON_DATA.find(a => a.id === id);
-        if (!addOn) return;
-
-        const newQuantity = Math.max(0, quantity);
-
-        setSelectedParkAddOns(prev => {
-            const newAddOns = { ...prev };
-            if (newQuantity > 0) {
-                newAddOns[id] = { ...addOn, quantity: newQuantity };
-            } else {
-                delete newAddOns[id];
-            }
-            return newAddOns;
-        });
-    }, []);
     
     // --- Derived state calculations ---
     const roomEntries = useMemo(() => Object.values(selectedRooms), [selectedRooms]);
     const hotelAddOnEntries = useMemo(() => Object.values(selectedHotelAddOns), [selectedHotelAddOns]);
-    const parkAddOnEntries = useMemo(() => Object.values(selectedParkAddOns), [selectedParkAddOns]);
 
 
     const numberOfNights = useMemo(() => {
@@ -212,11 +181,7 @@ export function HotelBookingProvider({ children: componentChildren }: { children
         }, 0);
     }, [hotelAddOnEntries]);
 
-    const parkAddOnsTotal = Object.values(selectedParkAddOns).reduce((acc, addOn) => {
-        return acc + (addOn.price * addOn.quantity);
-    }, 0);
-
-    const subTotal = useMemo(() => roomTotal + hotelAddOnsTotal + parkAddOnsTotal, [roomTotal, hotelAddOnsTotal, parkAddOnsTotal]);
+    const subTotal = useMemo(() => roomTotal + hotelAddOnsTotal, [roomTotal, hotelAddOnsTotal]);
     const vat = useMemo(() => subTotal * 0.05, [subTotal]);
     const total = useMemo(() => subTotal + vat, [subTotal, vat]);
 
@@ -229,7 +194,6 @@ export function HotelBookingProvider({ children: componentChildren }: { children
         setSelectedHotel(null);
         setSelectedRooms({});
         setSelectedHotelAddOns({});
-        setSelectedParkAddOns({});
     }, []);
 
     const value = {
@@ -241,15 +205,11 @@ export function HotelBookingProvider({ children: componentChildren }: { children
         selectedRooms,
         addOns: HOTEL_ADDON_DATA,
         selectedHotelAddOns,
-        parkAddOns: PARK_ADDON_DATA,
-        selectedParkAddOns,
         roomEntries,
         hotelAddOnEntries,
-        parkAddOnEntries,
         numberOfNights,
         roomTotal,
         hotelAddOnsTotal,
-        parkAddOnsTotal,
         subTotal,
         vat,
         total,
@@ -261,7 +221,6 @@ export function HotelBookingProvider({ children: componentChildren }: { children
         selectHotel,
         updateRoomQuantity,
         updateHotelAddOnQuantity: updateHotelAddOnQuantity,
-        updateParkAddOnQuantity,
         resetBooking,
     };
 
@@ -281,6 +240,3 @@ export function useHotelBooking() {
     }
     return context;
 }
-
-export { TICKET_DATA, PARK_ADDON_DATA };
-export type { Ticket, ParkAddOn, SelectedTicket, SelectedParkAddOn };
