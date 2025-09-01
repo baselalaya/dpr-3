@@ -147,11 +147,12 @@ export default function BookingWidget() {
             </div>
              <Separator className="bg-white/20"/>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-foreground">
-              <span className="font-bold">More Options:</span>
               <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
                   {moreOptions.map((option, index) => (
                       <React.Fragment key={option.name}>
-                          <Link href={option.href} className="hover:underline transition-colors hover:text-primary">
+                          <Link href={option.href} className={cn("hover:underline transition-colors hover:text-primary", {
+                            "font-bold text-secondary hover:text-secondary/80": option.name === "Annual Pass"
+                          })}>
                               {option.name}
                           </Link>
                           {index < moreOptions.length - 1 && <Separator orientation="vertical" className="h-4 w-px bg-foreground/30" />}
