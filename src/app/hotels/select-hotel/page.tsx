@@ -15,6 +15,13 @@ import {
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useHotelBooking } from '@/context/hotel-booking-context';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 export default function SelectHotelPage() {
     const { selectHotel } = useHotelBooking();
@@ -36,49 +43,61 @@ export default function SelectHotelPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-        {hotels.map((hotel) => (
-          <Card
-            key={hotel.id}
-            className="overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col"
-          >
-            <CardHeader className="p-0">
-              <div className="relative h-64 w-full">
-                <Image
-                  src={hotel.image}
-                  alt={hotel.name}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={hotel.aiHint}
-                />
+      <Carousel
+        opts={{
+          align: "start",
+        }}
+        className="w-full max-w-6xl mx-auto"
+      >
+        <CarouselContent className="-ml-4">
+          {hotels.map((hotel) => (
+            <CarouselItem key={hotel.id} className="lg:basis-1/2 pl-4">
+              <div className="h-full">
+                <Card
+                  className="overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col h-full"
+                >
+                  <CardHeader className="p-0">
+                    <div className="relative h-64 w-full">
+                      <Image
+                        src={hotel.image}
+                        alt={hotel.name}
+                        fill
+                        className="object-cover"
+                        data-ai-hint={hotel.aiHint}
+                      />
+                    </div>
+                  </CardHeader>
+                  <CardContent className="p-6 flex-grow">
+                    <CardTitle className="font-headline text-2xl mb-2">
+                      {hotel.name}
+                    </CardTitle>
+                    <CardDescription>{hotel.description}</CardDescription>
+                  </CardContent>
+                  <CardFooter className="p-6 bg-muted/50 flex justify-between items-center mt-auto">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Rooms from</p>
+                      <p className="text-2xl font-bold text-primary">
+                        AED {hotel.price.toFixed(2)}
+                        <span className="text-sm font-normal text-muted-foreground">
+                          {' '}
+                          / night
+                        </span>
+                      </p>
+                    </div>
+                    <Button asChild size="lg">
+                      <Link href={`/hotels/${hotel.id}`} onClick={() => selectHotel(hotel.id)}>
+                          Select Hotel <ArrowRight className="ml-2 h-5 w-5" />
+                      </Link>
+                    </Button>
+                  </CardFooter>
+                </Card>
               </div>
-            </CardHeader>
-            <CardContent className="p-6 flex-grow">
-              <CardTitle className="font-headline text-2xl mb-2">
-                {hotel.name}
-              </CardTitle>
-              <CardDescription>{hotel.description}</CardDescription>
-            </CardContent>
-            <CardFooter className="p-6 bg-muted/50 flex justify-between items-center">
-              <div>
-                <p className="text-sm text-muted-foreground">Rooms from</p>
-                <p className="text-2xl font-bold text-primary">
-                  AED {hotel.price.toFixed(2)}
-                  <span className="text-sm font-normal text-muted-foreground">
-                    {' '}
-                    / night
-                  </span>
-                </p>
-              </div>
-              <Button asChild size="lg">
-                <Link href={`/hotels/${hotel.id}`} onClick={() => selectHotel(hotel.id)}>
-                    Select Hotel <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-            </CardFooter>
-          </Card>
-        ))}
-      </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="hidden xl:flex" />
+        <CarouselNext className="hidden xl:flex" />
+      </Carousel>
     </div>
   );
 }
