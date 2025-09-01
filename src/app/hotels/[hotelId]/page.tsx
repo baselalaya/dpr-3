@@ -14,6 +14,13 @@ import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import TicketPromptDialog from '@/components/booking/ticket-prompt-dialog';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 export default function SelectRoomPage() {
   const router = useRouter();
@@ -126,35 +133,48 @@ export default function SelectRoomPage() {
                 Add these optional extras to make your visit even more memorable.
             </p>
         </div>
-         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-          {addOns.map(addOn => (
-            <Card key={addOn.id} className={cn("overflow-hidden transition-all", selectedHotelAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
-              <div className="flex flex-col sm:flex-row">
-                 <div className="sm:w-1/3 relative h-40 sm:h-auto">
-                     <Image src={addOn.image} alt={addOn.title} fill className="w-full h-full object-cover" data-ai-hint={addOn.aiHint} />
-                 </div>
-                 <div className="sm:w-2/3">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-xl">{addOn.title}</CardTitle>
-                        <CardDescription>{addOn.description}</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-sm text-muted-foreground mb-4">{addOn.details}</p>
-                        <Separator className="my-4"/>
-                        <div className="flex items-center justify-between">
-                        <p className="text-lg font-bold">AED {addOn.price.toFixed(2)}</p>
-                        <div className="flex items-center gap-2">
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateHotelAddOnQuantity(addOn.id, (selectedHotelAddOns[addOn.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
-                            <span className="text-lg font-bold w-10 text-center">{selectedHotelAddOns[addOn.id]?.quantity || 0}</span>
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateHotelAddOnQuantity(addOn.id, (selectedHotelAddOns[addOn.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
-                        </div>
-                        </div>
-                    </CardContent>
-                 </div>
-              </div>
-            </Card>
-          ))}
-        </div>
+        <Carousel
+            opts={{
+                align: "start",
+            }}
+            className="w-full"
+        >
+            <CarouselContent className="-ml-4">
+                {addOns.map(addOn => (
+                    <CarouselItem key={addOn.id} className="md:basis-1/2 xl:basis-1/2 pl-4">
+                        <Card key={addOn.id} className={cn("overflow-hidden transition-all flex flex-col h-full", selectedHotelAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
+                          <div className="flex flex-col sm:flex-row flex-grow">
+                             <div className="sm:w-1/3 relative h-48 sm:h-auto">
+                                 <Image src={addOn.image} alt={addOn.title} fill className="w-full h-full object-cover" data-ai-hint={addOn.aiHint} />
+                             </div>
+                             <div className="sm:w-2/3 flex flex-col">
+                                <CardHeader>
+                                    <CardTitle className="font-headline text-xl">{addOn.title}</CardTitle>
+                                    <CardDescription>{addOn.description}</CardDescription>
+                                </CardHeader>
+                                <CardContent className="flex-grow">
+                                    <p className="text-sm text-muted-foreground mb-4">{addOn.details}</p>
+                                </CardContent>
+                                <div className="p-6 pt-0 mt-auto">
+                                    <Separator className="my-4"/>
+                                    <div className="flex items-center justify-between">
+                                    <p className="text-lg font-bold">AED {addOn.price.toFixed(2)}</p>
+                                    <div className="flex items-center gap-2">
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateHotelAddOnQuantity(addOn.id, (selectedHotelAddOns[addOn.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
+                                        <span className="text-lg font-bold w-10 text-center">{selectedHotelAddOns[addOn.id]?.quantity || 0}</span>
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateHotelAddOnQuantity(addOn.id, (selectedHotelAddOns[addOn.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
+                                    </div>
+                                    </div>
+                                </div>
+                             </div>
+                          </div>
+                        </Card>
+                    </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden xl:flex" />
+            <CarouselNext className="hidden xl:flex" />
+        </Carousel>
        </div>
 
     </div>
