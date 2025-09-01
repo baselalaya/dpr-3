@@ -20,7 +20,7 @@ export default function HotelAddOnsPage() {
       <div className="space-y-6 max-w-6xl mx-auto">
         <div>
             <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
-                <ArrowLeft className="mr-2 h-4 w-4" /> Back to tickets
+                <ArrowLeft className="mr-2 h-4 w-4" /> Back to room selection
             </Button>
             <h2 className="text-2xl font-headline font-bold">Enhance Your Visit</h2>
             <p className="text-muted-foreground">

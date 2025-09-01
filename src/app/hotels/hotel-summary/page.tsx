@@ -19,12 +19,10 @@ export default function HotelSummaryPage() {
         rooms,
         roomEntries,
         hotelAddOnEntries,
-        ticketEntries,
         parkAddOnEntries,
         numberOfNights,
         roomTotal,
         hotelAddOnsTotal,
-        ticketTotal,
         parkAddOnsTotal,
         subTotal,
         vat,
@@ -50,13 +48,13 @@ export default function HotelSummaryPage() {
         );
     }
     
-    const hasParkItems = ticketEntries.length > 0 || parkAddOnEntries.length > 0;
+    const hasParkAddOns = parkAddOnEntries.length > 0;
 
 
     return (
         <div className="max-w-4xl mx-auto">
              <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
-                <ArrowLeft className="mr-2 h-4 w-4" /> Back to summary
+                <ArrowLeft className="mr-2 h-4 w-4" /> Back to add-ons
             </Button>
             <Card className="shadow-lg overflow-hidden">
                 <CardHeader className="p-0">
@@ -113,21 +111,10 @@ export default function HotelSummaryPage() {
                              </div>
                         </div>
 
-                        {hasParkItems && (
+                        {hasParkAddOns && (
                             <div>
-                                <h3 className="font-headline text-lg mb-4 flex items-center gap-2"><Ticket className="w-5 h-5 text-primary"/> Park Fun</h3>
+                                <h3 className="font-headline text-lg mb-4 flex items-center gap-2"><PlusCircle className="w-5 h-5 text-primary"/> Park Add-ons</h3>
                                 <div className="space-y-4 pl-7">
-                                    {ticketEntries.map(ticket => (
-                                        <div key={ticket.id} className="flex justify-between items-start">
-                                            <div>
-                                                <p className="font-semibold">{ticket.quantity}x {ticket.title}</p>
-                                            </div>
-                                            <p className="font-semibold text-right">AED {(ticket.price * ticket.quantity).toFixed(2)}</p>
-                                        </div>
-                                    ))}
-
-                                    {parkAddOnEntries.length > 0 && <Separator className="my-4"/>}
-
                                     {parkAddOnEntries.map(addOn => (
                                         <div key={addOn.id} className="flex justify-between items-start">
                                             <div>
@@ -153,15 +140,11 @@ export default function HotelSummaryPage() {
                             <p className="text-muted-foreground">Hotel Add-ons</p>
                             <p className="font-semibold text-foreground">AED {hotelAddOnsTotal.toFixed(2)}</p>
                         </div>
-                        {hasParkItems && <>
-                         <div className="flex justify-between">
-                            <p className="text-muted-foreground">Ticket Subtotal</p>
-                            <p className="font-semibold text-foreground">AED {ticketTotal.toFixed(2)}</p>
-                        </div>
-                        <div className="flex justify-between">
-                            <p className="text-muted-foreground">Park Add-ons</p>
-                            <p className="font-semibold text-foreground">AED {parkAddOnsTotal.toFixed(2)}</p>
-                        </div>
+                        {hasParkAddOns && <>
+                            <div className="flex justify-between">
+                                <p className="text-muted-foreground">Park Add-ons</p>
+                                <p className="font-semibold text-foreground">AED {parkAddOnsTotal.toFixed(2)}</p>
+                            </div>
                         </>}
                         <Separator className="my-2"/>
                          <div className="flex justify-between">

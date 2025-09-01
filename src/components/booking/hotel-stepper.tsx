@@ -9,7 +9,6 @@ const steps = [
   { name: 'Dates & Guests', href: '/hotels', pathPattern: /^\/hotels\/?$/, icon: Calendar },
   { name: 'Select Hotel', href: '/hotels/select-hotel', pathPattern: /^\/hotels\/select-hotel\/?$/, icon: Building },
   { name: 'Select Room', href: '#', icon: BedDouble, pathPattern: /^\/hotels\/[^/]+$/ },
-  { name: 'Tickets', href: '/hotels/tickets', icon: Ticket, pathPattern: /^\/hotels\/tickets\/?$/ },
   { name: 'Add-ons', href: '/hotels/add-ons', icon: Sparkles, pathPattern: /^\/hotels\/add-ons\/?$/ },
   { name: 'Summary', href: '/hotels/hotel-summary', icon: FileText, pathPattern: /^\/hotels\/hotel-summary\/?$/ },
   { name: 'Payment', href: '/hotels/payment', icon: CreditCard, pathPattern: /^\/hotels\/payment\/?$/ },
@@ -19,7 +18,6 @@ const steps = [
 const exclusionPatterns = [
     /^\/hotels\/?$/,
     /^\/hotels\/select-hotel\/?$/,
-    /^\/hotels\/tickets\/?$/,
     /^\/hotels\/add-ons\/?$/,
     /^\/hotels\/hotel-summary\/?$/,
     /^\/hotels\/payment\/?$/,

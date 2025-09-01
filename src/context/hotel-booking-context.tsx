@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode, useCallback, useMemo, useEffect } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useCallback, useMemo } from 'react';
 import { DateRange } from 'react-day-picker';
 import { hotels, Hotel, Room } from '@/lib/hotel-data';
 import { differenceInDays, isValid } from 'date-fns';
@@ -70,24 +70,19 @@ interface HotelBookingContextType {
     selectedRooms: Record<string, SelectedRoom>;
     addOns: HotelAddOn[];
     selectedHotelAddOns: Record<string, SelectedHotelAddOn>;
-    showTicketPrompt: boolean;
 
     // Park booking state
-    tickets: Ticket[];
     parkAddOns: ParkAddOn[];
-    selectedTickets: Record<string, SelectedTicket>;
     selectedParkAddOns: Record<string, SelectedParkAddOn>;
 
 
     // Derived State
     roomEntries: SelectedRoom[];
     hotelAddOnEntries: SelectedHotelAddOn[];
-    ticketEntries: SelectedTicket[];
     parkAddOnEntries: SelectedParkAddOn[];
     numberOfNights: number;
     roomTotal: number;
     hotelAddOnsTotal: number;
-    ticketTotal: number;
     parkAddOnsTotal: number;
     subTotal: number;
     vat: number;
@@ -101,8 +96,6 @@ interface HotelBookingContextType {
     selectHotel: (hotelId: string) => void;
     updateRoomQuantity: (roomId: string, quantity: number) => void;
     updateHotelAddOnQuantity: (id: string, quantity: number) => void;
-    setShowTicketPrompt: (show: boolean) => void;
-    updateTicketQuantity: (id: string, quantity: number) => void;
     updateParkAddOnQuantity: (id: string, quantity: number) => void;
     resetBooking: () => void;
 }
@@ -120,10 +113,8 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
     const [selectedHotel, setSelectedHotel] = useState<Hotel | null>(null);
     const [selectedRooms, setSelectedRooms] = useState<Record<string, SelectedRoom>>({});
     const [selectedHotelAddOns, setSelectedHotelAddOns] = useState<Record<string, SelectedHotelAddOn>>({});
-    const [showTicketPrompt, setShowTicketPrompt] = useState(false);
 
     // Park booking state
-    const [selectedTickets, setSelectedTickets] = useState<Record<string, SelectedTicket>>({});
     const [selectedParkAddOns, setSelectedParkAddOns] = useState<Record<string, SelectedParkAddOn>>({});
 
    
@@ -171,23 +162,6 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         });
     }, []);
 
-     const updateTicketQuantity = useCallback((id: string, quantity: number) => {
-        const ticket = TICKET_DATA.find(t => t.id === id);
-        if (!ticket) return;
-
-        const newQuantity = Math.max(0, quantity);
-
-        setSelectedTickets(prev => {
-            const newTickets = { ...prev };
-            if (newQuantity > 0) {
-                newTickets[id] = { ...ticket, quantity: newQuantity };
-            } else {
-                delete newTickets[id];
-            }
-            return newTickets;
-        });
-    }, []);
-
     const updateParkAddOnQuantity = useCallback((id: string, quantity: number) => {
         const addOn = PARK_ADDON_DATA.find(a => a.id === id);
         if (!addOn) return;
@@ -208,7 +182,6 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
     // --- Derived state calculations ---
     const roomEntries = useMemo(() => Object.values(selectedRooms), [selectedRooms]);
     const hotelAddOnEntries = useMemo(() => Object.values(selectedHotelAddOns), [selectedHotelAddOns]);
-    const ticketEntries = useMemo(() => Object.values(selectedTickets), [selectedTickets]);
     const parkAddOnEntries = useMemo(() => Object.values(selectedParkAddOns), [selectedParkAddOns]);
 
 
@@ -236,15 +209,11 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         }, 0);
     }, [hotelAddOnEntries]);
 
-     const ticketTotal = Object.values(selectedTickets).reduce((acc, ticket) => {
-        return acc + (ticket.price * ticket.quantity);
-    }, 0);
-    
     const parkAddOnsTotal = Object.values(selectedParkAddOns).reduce((acc, addOn) => {
         return acc + (addOn.price * addOn.quantity);
     }, 0);
 
-    const subTotal = useMemo(() => roomTotal + hotelAddOnsTotal + ticketTotal + parkAddOnsTotal, [roomTotal, hotelAddOnsTotal, ticketTotal, parkAddOnsTotal]);
+    const subTotal = useMemo(() => roomTotal + hotelAddOnsTotal + parkAddOnsTotal, [roomTotal, hotelAddOnsTotal, parkAddOnsTotal]);
     const vat = useMemo(() => subTotal * 0.05, [subTotal]);
     const total = useMemo(() => subTotal + vat, [subTotal, vat]);
 
@@ -256,9 +225,7 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         setSelectedHotel(null);
         setSelectedRooms({});
         setSelectedHotelAddOns({});
-        setSelectedTickets({});
         setSelectedParkAddOns({});
-        setShowTicketPrompt(false);
     }, []);
 
     const value = {
@@ -269,19 +236,14 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         selectedRooms,
         addOns: HOTEL_ADDON_DATA,
         selectedHotelAddOns,
-        showTicketPrompt,
-        tickets: TICKET_DATA,
         parkAddOns: PARK_ADDON_DATA,
-        selectedTickets,
         selectedParkAddOns,
         roomEntries,
         hotelAddOnEntries,
-        ticketEntries,
         parkAddOnEntries,
         numberOfNights,
         roomTotal,
         hotelAddOnsTotal,
-        ticketTotal,
         parkAddOnsTotal,
         subTotal,
         vat,
@@ -293,8 +255,6 @@ export function HotelBookingProvider({ children }: { children: ReactNode }) {
         selectHotel,
         updateRoomQuantity,
         updateHotelAddOnQuantity: updateHotelAddOnQuantity,
-        setShowTicketPrompt,
-        updateTicketQuantity,
         updateParkAddOnQuantity,
         resetBooking,
     };

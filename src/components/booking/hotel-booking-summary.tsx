@@ -7,12 +7,11 @@ import { Button } from "../ui/button";
 import { FileText, CreditCard, Sparkles, Ticket } from "lucide-react";
 
 export default function HotelBookingSummary() {
-  const { total, totalSelectedRooms, ticketTotal, setShowTicketPrompt } = useHotelBooking();
+  const { total, totalSelectedRooms } = useHotelBooking();
   const router = useRouter();
   const pathname = usePathname();
 
-  const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment') && !pathname.endsWith('/tickets') && !pathname.endsWith('/add-ons');
-  const isTicketPage = pathname.endsWith('/tickets');
+  const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment') && !pathname.endsWith('/add-ons');
   const isAddOnPage = pathname.endsWith('/add-ons');
   const isSummaryPage = pathname.endsWith('/hotel-summary');
   const isPaymentPage = pathname.endsWith('/payment');
@@ -26,16 +25,9 @@ export default function HotelBookingSummary() {
 
   if (isRoomSelectionPage) {
     buttonConfig = {
-      text: "Continue",
-      icon: <Ticket className="ml-2 h-4 w-4" />,
-      disabled: totalSelectedRooms === 0,
-      action: () => setShowTicketPrompt(true)
-    };
-  } else if (isTicketPage) {
-      buttonConfig = {
       text: "Select Add-ons",
       icon: <Sparkles className="ml-2 h-4 w-4" />,
-      disabled: ticketTotal === 0,
+      disabled: totalSelectedRooms === 0,
       action: () => router.push('/hotels/add-ons')
     };
   } else if (isAddOnPage) {
