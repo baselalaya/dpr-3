@@ -64,7 +64,10 @@ export const hotels: Hotel[] = [
     image: 'https://dpruat.prod.acquia-sites.com/sites/default/files/2025-08/Gate.jpg',
     aiHint: 'dinosaur glamping tent',
     rooms: [
-        { id: 'trex-tent', name: 'Dino-Explorer Tent', description: 'A luxurious glamping tent with prehistoric decor, modern amenities, and a view of the dino-park.', price: 1500, image: 'https://picsum.photos/600/400?image=1078', aiHint: 'luxury glamping interior', maxGuests: 4 },
+      { id: 'jurassic-signature', name: 'Jurassic Signature Tent', description: 'Garden View with 2 Double Beds. Features a dedicated BBQ area.', price: 1500, image: 'https://picsum.photos/600/400?random=101', aiHint: 'luxury glamping tent', maxGuests: 4 },
+      { id: 'triassic-megapod', name: 'Triassic Megapod', description: 'Garden View with 2 Double Beds & 2 Single Beds. Features a dedicated BBQ area.', price: 1800, image: 'https://picsum.photos/600/400?random=102', aiHint: 'spacious family tent', maxGuests: 6 },
+      { id: 't-rex-terahaven', name: 'T-Rex Terahaven', description: 'Lagoon View with 2 Double Beds. Includes a private Jacuzzi.', price: 2000, image: 'https://picsum.photos/600/400?random=103', aiHint: 'tent with jacuzzi', maxGuests: 4 },
+      { id: 'permian-gigaden', name: 'Permian Gigaden', description: 'Garden View with 2 Double Beds & 2 Single Beds. Boasts a Private Pool, BBQ Area, and Parking Bay.', price: 2500, image: 'https://picsum.photos/600/400?random=104', aiHint: 'tent with private pool', maxGuests: 6 },
     ]
   }
 ];
