@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select"
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
 
 
 const moreOptions = [
@@ -150,11 +151,18 @@ export default function BookingWidget() {
               <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
                   {moreOptions.map((option, index) => (
                       <React.Fragment key={option.name}>
-                          <Link href={option.href} className={cn("hover:underline transition-colors hover:text-primary", {
-                            "font-bold text-secondary hover:text-secondary/80": option.name === "Annual Pass"
-                          })}>
-                              {option.name}
-                          </Link>
+                        {option.name === 'Annual Pass' ? (
+                             <Badge variant="secondary" className="text-sm">
+                                <Link href={option.href} className="hover:opacity-80 transition-opacity">
+                                    {option.name}
+                                </Link>
+                            </Badge>
+                        ) : (
+                             <Link href={option.href} className="hover:underline transition-colors hover:text-primary">
+                                {option.name}
+                            </Link>
+                        )}
+                         
                           {index < moreOptions.length - 1 && <Separator orientation="vertical" className="h-4 w-px bg-foreground/30" />}
                       </React.Fragment>
                   ))}
