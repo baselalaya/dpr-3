@@ -26,7 +26,7 @@ export default function Stepper() {
   };
 
   return (
-    <nav aria-label="Progress">
+    <nav aria-label="Progress" className="overflow-hidden">
       <ol role="list" className="flex items-start">
         {steps.map((step, stepIdx) => {
           const status = getStepStatus(step.href);
@@ -37,10 +37,10 @@ export default function Stepper() {
               {/* Connecting line */}
               {stepIdx < steps.length - 1 && (
                 <>
-                  <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-[calc(100%-2rem)] md:block" aria-hidden="true">
+                  <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-full md:block" aria-hidden="true">
                     <div className="h-0.5 w-full bg-gray-200" />
                   </div>
-                  <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-[calc(100%-2rem)] md:block" aria-hidden="true">
+                  <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-full md:block" aria-hidden="true">
                     <div className={cn("h-0.5 w-full transition-all", status === 'completed' ? 'bg-primary' : 'bg-transparent')} />
                   </div>
                 </>

@@ -54,7 +54,7 @@ export default function HotelStepper() {
   }
 
   return (
-    <nav aria-label="Progress">
+    <nav aria-label="Progress" className="overflow-hidden">
       <ol role="list" className="flex items-start">
         {steps.map((step, stepIdx) => {
           const status = getStepStatus(stepIdx);
@@ -64,13 +64,13 @@ export default function HotelStepper() {
             <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'flex-1' : '')}>
               {/* Connecting line - Full line underneath */}
               {stepIdx < steps.length - 1 && (
-                <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-[calc(100%-2rem)] md:block" aria-hidden="true">
+                <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-full md:block" aria-hidden="true">
                   <div className="h-0.5 w-full bg-gray-200" />
                 </div>
               )}
                {/* Connecting line - Colored line on top for completed steps */}
               {stepIdx < steps.length - 1 && (
-                 <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-[calc(100%-2rem)] md:block" aria-hidden="true">
+                 <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-full md:block" aria-hidden="true">
                    <div className={cn("h-0.5 w-full transition-all", status === 'completed' ? 'bg-primary' : 'bg-transparent')} />
                 </div>
               )}
