@@ -3,11 +3,12 @@
 
 import React, { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon } from "lucide-react";
+import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { usePark } from "@/context/park-context";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 
 const moreOptions = [
@@ -42,17 +44,16 @@ const moreOptions = [
 export default function BookingWidget() {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const { parks, selectedPark, setSelectedParkById } = usePark();
-  const displayParks = parks.filter(p => p.id !== 'dpr' && p.id !== 'all' && p.id !== 'riverland' && p.id !== 'trex-glamping');
-  const riverlandPark = parks.find(p => p.id === 'riverland');
-  const trexPark = parks.find(p => p.id === 'trex-glamping');
-  const allParks = parks.find(p => p.id === 'all');
+  const isMobile = useIsMobile();
+  const [isParkSelectorOpen, setIsParkSelectorOpen] = useState(false);
 
-  const testParks = [
-      ...(allParks ? [allParks] : []),
-      ...displayParks,
-      ...(trexPark ? [trexPark] : []),
-      ...(riverlandPark ? [riverlandPark] : [])
-  ].slice(0,9);
+  const displayParks = parks.filter(p => p.id !== 'dpr');
+  const allParksOption = parks.find(p => p.id === 'all');
+  
+  const selectableParks = [
+      ...(allParksOption ? [allParksOption] : []),
+      ...displayParks.filter(p => p.id !== 'all')
+  ];
 
 
   const router = useRouter();
@@ -68,54 +69,103 @@ export default function BookingWidget() {
 
   const handleParkSelection = (parkId: string) => {
     setSelectedParkById(parkId);
+    if(isMobile) {
+        setIsParkSelectorOpen(false);
+    }
   }
 
   const isParkSelected = (parkId: string) => {
+      // 'dpr' is the default state representing 'all parks'
       if (selectedPark.id === 'dpr' && parkId === 'all') return true;
       return selectedPark.id === parkId;
   }
+
+  const renderDesktopParkSelector = () => (
+    <div className="grid grid-cols-9 w-full gap-1">
+        {selectableParks.slice(0,9).map((park) => (
+            <div
+                key={park.id}
+                className={cn(
+                "flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full",
+                isParkSelected(park.id) ? "bg-white/80" : "hover:bg-white/40"
+                )}
+                onClick={() => handleParkSelection(park.id)}
+            >
+                <div className={cn("h-28 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-transparent group-hover:bg-white/10')}>
+                    <Image
+                        src={isParkSelected(park.id) ? park.logoColor : park.logo}
+                        alt={park.name}
+                        width={120}
+                        height={60}
+                        className={cn("h-16 w-auto object-contain", !isParkSelected(park.id) && "brightness-0 invert")}
+                    />
+                </div>
+            </div>
+        ))}
+    </div>
+  );
+
+  const renderMobileParkSelector = () => (
+     <Collapsible open={isParkSelectorOpen} onOpenChange={setIsParkSelectorOpen}>
+        <CollapsibleTrigger asChild>
+             <button className="w-full text-left p-4 rounded-lg border border-white/60 bg-white/70 hover:bg-white/90 transition-colors flex items-center gap-3">
+                <Image src={selectedPark.logoColor} alt={selectedPark.name} width={100} height={40} className="h-8 w-auto object-contain" />
+                <div className="flex-grow">
+                    <p className="text-xs font-semibold text-muted-foreground">SELECTED PARK</p>
+                    <p className="font-bold text-base text-foreground">
+                       {selectedPark.id === 'dpr' ? 'All Parks' : selectedPark.name}
+                    </p>
+                </div>
+                <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform", isParkSelectorOpen && "rotate-180")} />
+            </button>
+        </CollapsibleTrigger>
+        <CollapsibleContent className="mt-2 p-2 rounded-lg border border-white/60 bg-white/50">
+             <div className="grid grid-cols-2 gap-2">
+                 {selectableParks.map((park) => (
+                    <div
+                        key={park.id}
+                        className={cn(
+                        "flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full p-2",
+                        isParkSelected(park.id) ? "bg-white/80" : "hover:bg-white/40"
+                        )}
+                        onClick={() => handleParkSelection(park.id)}
+                    >
+                         <Image
+                            src={park.logoColor}
+                            alt={park.name}
+                            width={120}
+                            height={60}
+                            className="h-14 w-auto object-contain"
+                        />
+                    </div>
+                ))}
+             </div>
+        </CollapsibleContent>
+    </Collapsible>
+  );
 
   return (
       <Card className="w-full max-w-6xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
         <CardContent className="p-4">
           <div className="space-y-4">
-              <div className="grid grid-cols-9 w-full gap-1">
-                  {testParks.map((park, index) => (
-                      <div
-                          key={`${park.id}-${index}`}
-                          className={cn(
-                          "flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full",
-                           isParkSelected(park.id) ? "bg-white/80" : "hover:bg-white/40"
-                          )}
-                          onClick={() => handleParkSelection(park.id)}
-                      >
-                          <div className={cn("h-28 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-transparent group-hover:bg-white/10')}>
-                              <Image
-                                src={isParkSelected(park.id) ? park.logoColor : park.logo}
-                                alt={park.name}
-                                width={120}
-                                height={60}
-                                className={cn("h-16 w-auto object-contain", !isParkSelected(park.id) && "brightness-0 invert")}
-                              />
-                          </div>
-                      </div>
-                  ))}
-              </div>
+              { isMobile ? renderMobileParkSelector() : renderDesktopParkSelector() }
 
-              <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center pt-4">
-                <div className="md:col-span-2">
+              <div className={cn("items-center pt-4", isMobile ? "flex flex-col gap-4" : "grid grid-cols-1 md:grid-cols-5 gap-4")}>
+                
+                {isMobile && (
                      <Select value={selectedPark.id === 'dpr' ? 'all' : selectedPark.id} onValueChange={handleParkSelection}>
-                      <SelectTrigger className="h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground placeholder:text-foreground/80 focus:ring-primary-foreground hover:bg-white/90 hover:text-foreground">
+                      <SelectTrigger className="h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground placeholder:text-foreground/80 focus:ring-primary-foreground hover:bg-white/90 hover:text-foreground w-full">
                           <SelectValue placeholder="Select a park" />
                       </SelectTrigger>
                       <SelectContent>
-                          {parks.filter(p=>p.id !=='dpr' && p.id !== 'trex-glamping' && p.id !== 'riverland').map(park => (
+                          {selectableParks.map(park => (
                               <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
                           ))}
                       </SelectContent>
                   </Select>
-                </div>
-                <div className="md:col-span-1">
+                )}
+
+                <div className={cn(!isMobile && "md:col-span-2")}>
                     <Popover>
                         <PopoverTrigger asChild>
                             <Button
@@ -140,7 +190,7 @@ export default function BookingWidget() {
                         </PopoverContent>
                     </Popover>
                 </div>
-                <div className="md:col-span-2">
+                <div className={cn("w-full", !isMobile && "md:col-span-2")}>
                   <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
                       Book Now
                   </Button>
