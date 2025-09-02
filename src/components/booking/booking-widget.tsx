@@ -151,21 +151,8 @@ export default function BookingWidget() {
               { isMobile ? renderMobileParkSelector() : renderDesktopParkSelector() }
 
               <div className={cn("items-center pt-4", isMobile ? "flex flex-col gap-4" : "grid grid-cols-1 md:grid-cols-5 gap-4")}>
-                
-                {isMobile && (
-                     <Select value={selectedPark.id === 'dpr' ? 'all' : selectedPark.id} onValueChange={handleParkSelection}>
-                      <SelectTrigger className="h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground placeholder:text-foreground/80 focus:ring-primary-foreground hover:bg-white/90 hover:text-foreground w-full">
-                          <SelectValue placeholder="Select a park" />
-                      </SelectTrigger>
-                      <SelectContent>
-                          {selectableParks.map(park => (
-                              <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
-                          ))}
-                      </SelectContent>
-                  </Select>
-                )}
 
-                <div className={cn(!isMobile && "md:col-span-2")}>
+                <div className={cn("w-full", !isMobile && "md:col-span-2")}>
                     <Popover>
                         <PopoverTrigger asChild>
                             <Button
