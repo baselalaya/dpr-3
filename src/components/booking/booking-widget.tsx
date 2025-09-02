@@ -109,7 +109,7 @@ export default function BookingWidget() {
      <Collapsible open={isParkSelectorOpen} onOpenChange={setIsParkSelectorOpen}>
         <CollapsibleTrigger asChild>
              <button className="w-full text-left p-4 rounded-lg border border-white/60 bg-white/70 hover:bg-white/90 transition-colors flex items-center gap-3">
-                <Image src={selectedPark.logoColor} alt={selectedPark.name} width={100} height={40} className="h-8 w-auto object-contain" />
+                <Image src={selectedPark.id === 'dpr' ? '/images/main-logo.svg' : selectedPark.logoColor} alt={selectedPark.name} width={100} height={40} className="h-8 w-auto object-contain" />
                 <div className="flex-grow">
                     <p className="text-xs font-semibold text-muted-foreground">SELECTED PARK</p>
                     <p className="font-bold text-base text-foreground">
