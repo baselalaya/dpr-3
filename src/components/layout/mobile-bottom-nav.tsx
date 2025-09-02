@@ -74,11 +74,11 @@ export default function MobileBottomNav() {
                 <SheetHeader className="p-6">
                     <SheetTitle className="sr-only">Main Menu</SheetTitle>
                     <Link href="/" className="mb-8 block">
-                        <Image
-                            src={selectedPark.logoColor}
+                         <Image
+                            src="/images/main-logo-color.svg"
                             width={180}
                             height={40}
-                            alt={selectedPark.name}
+                            alt="Dubai Parks and Resorts"
                         />
                     </Link>
                 </SheetHeader>
