@@ -3,8 +3,9 @@
 
 import React, { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Users, Ticket, Edit2, Plus, Minus } from "lucide-react";
+import { Calendar as CalendarIcon, Ticket, Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Link from 'next/link';
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -21,17 +22,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
-import { Separator } from "../ui/separator";
-
-const parks = [
-   { id: "all", name: "All Parks" },
-  { id: "motiongate", name: "Motiongate™ Dubai" },
-  { id: "realmadrid", name: "Real Madrid World" },
-  { id: "legoland", name: "LEGOLAND® Dubai" },
-  { id: "legoland_water", name: "LEGOLAND® Water Park" },
-  { id: "neongalaxy", name: "Neon Galaxy" },
-  { id: "riverland", name: "Riverland™ Dubai" },
-];
+import { usePark } from "@/context/park-context";
 
 type StickyBookingWidgetProps = {
   isVisible: boolean;
@@ -39,7 +30,7 @@ type StickyBookingWidgetProps = {
 
 export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetProps) {
   const [date, setDate] = useState<Date | undefined>(undefined);
-  const [selectedPark, setSelectedPark] = useState("all");
+  const { parks, selectedPark, setSelectedParkById } = usePark();
 
   const router = useRouter();
 
@@ -51,12 +42,12 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
     router.push("/tickets");
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+  const handleParkSelection = (parkId: string) => {
+    if (parkId === 'placeholder') return;
+    setSelectedParkById(parkId);
   }
+
+  const selectableParks = parks.filter(p => p.id !== 'dpr');
 
   return (
     <div
@@ -70,13 +61,13 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
           <div className="flex items-center justify-between gap-4">
             
             <div className="flex-grow grid grid-cols-2 md:grid-cols-2 gap-2">
-                <Select value={selectedPark} onValueChange={setSelectedPark}>
+                <Select value={selectedPark.id === 'dpr' ? 'all' : selectedPark.id} onValueChange={handleParkSelection}>
                     <SelectTrigger className="h-12 text-base rounded-full">
-                        <Ticket className="mr-2 h-5 w-5 text-muted-foreground" />
+                        <Sparkles className="mr-2 h-5 w-5 text-muted-foreground" />
                         <SelectValue placeholder="Select Park" />
                     </SelectTrigger>
                     <SelectContent>
-                        {parks.map(park => (
+                        {selectableParks.map(park => (
                             <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
                         ))}
                     </SelectContent>
@@ -104,7 +95,13 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
                 </Popover>
             </div>
 
-            <div className="flex-shrink-0">
+            <div className="flex-shrink-0 flex items-center gap-2">
+               <Button asChild variant="secondary" size="lg" className="h-12 text-base font-bold rounded-full px-6">
+                <Link href="#">
+                    <Ticket className="mr-2 h-5 w-5" />
+                    Annual Pass
+                </Link>
+               </Button>
               <Button size="lg" className="h-12 text-base font-bold rounded-full px-6" onClick={handleBooking}>
                 Book Now
               </Button>
