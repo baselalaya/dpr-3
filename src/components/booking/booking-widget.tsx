@@ -148,7 +148,7 @@ export default function BookingWidget() {
   );
 
   return (
-      <Card className="w-full max-w-6xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/30 backdrop-blur-md">
+      <Card className="w-full max-w-6xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/70 backdrop-blur-md">
         <CardContent className="p-4">
           <div className="space-y-4">
               { isMobile ? renderMobileParkSelector() : renderDesktopParkSelector() }
