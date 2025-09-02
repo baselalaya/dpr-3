@@ -107,6 +107,12 @@ const planLinks = [
         description: "Find your way around our parks."
     },
     {
+        title: "Accommodations",
+        href: "/hotels",
+        icon: Bed,
+        description: "Explore our on-site hotels and stays."
+    },
+    {
         title: "FAQs",
         href: "#",
         icon: HelpCircle,
@@ -305,4 +311,5 @@ const ListItem = React.forwardRef<
 })
 ListItem.displayName = "ListItem"
 
+    
     
