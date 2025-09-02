@@ -152,6 +152,21 @@ export default function BookingWidget() {
 
               <div className={cn("items-center pt-4", isMobile ? "flex flex-col gap-4" : "grid grid-cols-1 md:grid-cols-5 gap-4")}>
 
+                {!isMobile && (
+                    <div className="md:col-span-2">
+                        <Select value={selectedPark.id === 'dpr' ? 'all' : selectedPark.id} onValueChange={handleParkSelection}>
+                            <SelectTrigger className="w-full h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90">
+                                <SelectValue placeholder="Select a park" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {selectableParks.map((park) => (
+                                    <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                )}
+
                 <div className={cn("w-full", !isMobile && "md:col-span-2")}>
                     <Popover>
                         <PopoverTrigger asChild>
@@ -177,7 +192,7 @@ export default function BookingWidget() {
                         </PopoverContent>
                     </Popover>
                 </div>
-                <div className={cn("w-full", !isMobile && "md:col-span-2")}>
+                <div className={cn("w-full", !isMobile && "md:col-span-1")}>
                   <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
                       Book Now
                   </Button>
