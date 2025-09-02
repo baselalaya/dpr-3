@@ -102,15 +102,14 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
             </div>
 
             <div className="flex-shrink-0 flex items-center gap-2">
-               <Button asChild variant="secondary" size="lg" className="h-12 text-base font-bold rounded-full px-6">
+               <Button size="lg" className="h-12 text-base font-bold rounded-full px-6" onClick={handleBooking}>
+                Book Now
+              </Button>
+              <Button asChild variant="outline" size="lg" className="h-12 text-base font-bold rounded-full px-6">
                 <Link href="#">
-                    <Ticket className="mr-2 h-5 w-5" />
                     Annual Pass
                 </Link>
                </Button>
-              <Button size="lg" className="h-12 text-base font-bold rounded-full px-6" onClick={handleBooking}>
-                Book Now
-              </Button>
             </div>
           </div>
         </div>
