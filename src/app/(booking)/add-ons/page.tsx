@@ -47,10 +47,10 @@ export default function AddOnsPage() {
                 className="w-full"
             >
                 <CarouselContent className="-ml-2 md:-ml-4">
-                {hotels.map((hotel) => (
-                    <CarouselItem key={hotel.id} className="basis-11/12 md:basis-1/2 xl:basis-1/3 pl-2 md:pl-4">
+                {[...hotels].reverse().map((hotel) => (
+                    <CarouselItem key={hotel.id} className="basis-11/12 md:basis-1/2 xl:basis-1/4 pl-2 md:pl-4">
                         <div className="h-full">
-                            <Card className="overflow-hidden group relative flex flex-col justify-end h-[450px] border-none shadow-xl rounded-xl">
+                            <Card className="overflow-hidden group relative flex flex-col justify-end h-[400px] border-none shadow-xl rounded-xl">
                                 <Image
                                     src={hotel.image}
                                     alt={hotel.name}
@@ -61,9 +61,9 @@ export default function AddOnsPage() {
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent/40" />
 
                                 <div className="relative p-6 text-white space-y-2 transform transition-transform duration-500 ease-in-out group-hover:-translate-y-4">
-                                    <h3 className="text-2xl font-headline font-bold drop-shadow-md">{hotel.name}</h3>
+                                    <h3 className="text-xl font-headline font-bold drop-shadow-md">{hotel.name}</h3>
                                     <div className="opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-40 transition-all duration-500 ease-in-out space-y-4">
-                                        <p className="text-white/90">{hotel.description}</p>
+                                        <p className="text-white/90 text-sm">{hotel.description}</p>
                                         <Button asChild variant="secondary">
                                             <Link href="/hotels">
                                                 Explore Stays <ArrowRight className="ml-2 h-4 w-4" />
