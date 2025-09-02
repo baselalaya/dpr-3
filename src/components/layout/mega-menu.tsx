@@ -151,10 +151,10 @@ export function MegaMenu() {
             <div className="container mx-auto p-6 w-[90vw] max-w-[1100px]">
                 <div className="grid grid-cols-12 gap-8">
                     <div className="col-span-8">
-                         <h3 className="font-headline text-sm font-semibold text-muted-foreground px-3 mb-3 flex items-center gap-2"><Compass className="h-4 w-4" /> THEME PARKS</h3>
+                         <h3 className="font-headline text-sm font-semibold text-gray-400 px-3 mb-3 flex items-center gap-2"><Compass className="h-4 w-4" /> THEME PARKS</h3>
                         <ul className="grid grid-cols-2 gap-4 list-none">
                             {parks.map((park) => (
-                                <ListItem key={park.title} title={park.title} href={park.href} image={park.image} aiHint={park.aiHint} className="text-white hover:bg-muted/50 h-32">
+                                <ListItem key={park.title} title={park.title} href={park.href} image={park.image} aiHint={park.aiHint} className="text-white hover:bg-white/10 h-32">
                                     <p className="line-clamp-2 text-sm leading-snug text-white/90 group-hover:text-white">
                                         {park.description}
                                     </p>
@@ -163,10 +163,10 @@ export function MegaMenu() {
                         </ul>
                     </div>
                     <div className="col-span-4">
-                        <h3 className="font-headline text-sm font-semibold text-muted-foreground px-3 mb-3 flex items-center gap-2"><Star className="h-4 w-4" /> IN-PARK EXPERIENCES</h3>
+                        <h3 className="font-headline text-sm font-semibold text-gray-400 px-3 mb-3 flex items-center gap-2"><Star className="h-4 w-4" /> IN-PARK EXPERIENCES</h3>
                         <ul className="grid grid-cols-1 gap-2 list-none">
                         {experiences.map((link) => (
-                            <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/50">
+                            <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-white/10">
                                 {link.description}
                             </ListItem>
                         ))}
@@ -194,10 +194,10 @@ export function MegaMenu() {
                         />
                     </div>
                     <div className="col-span-8">
-                         <h3 className="font-headline text-sm font-semibold text-muted-foreground px-3 mb-3 flex items-center gap-2"><Map className="h-4 w-4" /> GUEST INFORMATION</h3>
+                         <h3 className="font-headline text-sm font-semibold text-gray-400 px-3 mb-3 flex items-center gap-2"><Map className="h-4 w-4" /> GUEST INFORMATION</h3>
                         <ul className="grid grid-cols-2 gap-2 list-none">
                         {planLinks.map((link) => (
-                            <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/50">
+                            <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-white/10">
                                 {link.description}
                             </ListItem>
                         ))}
@@ -214,17 +214,17 @@ export function MegaMenu() {
                  <div className="container mx-auto p-6 w-[90vw] max-w-[1100px]">
                     <div className="grid grid-cols-12 gap-8">
                          <div className="col-span-9">
-                             <h3 className="font-headline text-sm font-semibold text-muted-foreground px-3 mb-3 flex items-center gap-2"><Bed className="h-4 w-4" /> OUR HOTELS</h3>
+                             <h3 className="font-headline text-sm font-semibold text-gray-400 px-3 mb-3 flex items-center gap-2"><Bed className="h-4 w-4" /> OUR HOTELS</h3>
                              <ul className="grid grid-cols-3 gap-4 list-none">
                                 {hotels.map((hotel) => (
-                                    <ListItem key={hotel.title} title={hotel.title} href={hotel.href} image={hotel.image} aiHint={hotel.aiHint} className="text-white hover:bg-muted/50 h-40" />
+                                    <ListItem key={hotel.title} title={hotel.title} href={hotel.href} image={hotel.image} aiHint={hotel.aiHint} className="text-white hover:bg-white/10 h-40" />
                                 ))}
                             </ul>
                         </div>
-                        <div className="col-span-3 flex flex-col justify-between rounded-lg bg-muted/30 p-6">
+                        <div className="col-span-3 flex flex-col justify-between rounded-lg bg-white/5 p-6">
                             <div>
                                 <h3 className="font-headline text-lg font-bold">Stay and Play</h3>
-                                <p className="text-muted-foreground mt-2">Extend your adventure with a stay at one of our amazing family-friendly hotels.</p>
+                                <p className="text-gray-400 mt-2">Extend your adventure with a stay at one of our amazing family-friendly hotels.</p>
                             </div>
                             <Button asChild className="w-full" size="lg">
                                 <Link href="/hotels">
@@ -243,7 +243,7 @@ export function MegaMenu() {
           <NavigationMenuContent>
             <ul className="grid w-[300px] gap-2 p-4 list-none">
                 {moreLinks.map((link) => (
-                    <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-muted/50">
+                    <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-white/10">
                        {link.description}
                     </ListItem>
                 ))}
@@ -279,10 +279,10 @@ const ListItem = React.forwardRef<
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent rounded-md" />
                     </>
                 )}
-                {Icon && <Icon className="h-6 w-6 text-muted-foreground mt-1 flex-shrink-0 group-hover:text-primary transition-colors" />}
+                {Icon && <Icon className="h-6 w-6 text-gray-400 mt-1 flex-shrink-0 group-hover:text-primary transition-colors" />}
                 <div className={cn("space-y-1", { 'relative z-10 p-2': image })}>
                     <div className="text-base font-medium leading-snug">{title}</div>
-                    {children && <div className="line-clamp-2 text-sm leading-snug text-muted-foreground group-hover:text-white/90">
+                    {children && <div className="line-clamp-2 text-sm leading-snug text-gray-400 group-hover:text-gray-200">
                         {children}
                     </div>}
                 </div>
