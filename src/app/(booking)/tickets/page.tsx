@@ -30,16 +30,16 @@ export default function SelectTicketsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
-            <h2 className="text-2xl font-headline font-bold">Please Select Your Tickets</h2>
-            <p className="text-muted-foreground">
+            <h2 className="text-xl md:text-2xl font-headline font-bold">Please Select Your Tickets</h2>
+            <p className="text-muted-foreground text-sm md:text-base">
                 Choose Your Park Pass And Embark On An Unforgettable Journey!
             </p>
         </div>
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-2 shrink-0">
             <Switch id="buy-as-gift" />
-            <Label htmlFor="buy-as-gift" className="text-base">Buy as a gift</Label>
+            <Label htmlFor="buy-as-gift" className="text-sm md:text-base">Buy as a gift</Label>
         </div>
       </div>
 
@@ -49,9 +49,9 @@ export default function SelectTicketsPage() {
         }}
         className="w-full"
       >
-        <CarouselContent className="-ml-4">
+        <CarouselContent className="-ml-2 md:-ml-4">
           {tickets.map(ticket => (
-            <CarouselItem key={ticket.id} className="md:basis-1/2 xl:basis-1/3 pl-4">
+            <CarouselItem key={ticket.id} className="basis-11/12 md:basis-1/2 xl:basis-1/3 pl-2 md:pl-4">
               <div className="h-full">
                 <Card
                   key={ticket.id}
@@ -66,33 +66,33 @@ export default function SelectTicketsPage() {
                       <div className="relative h-48 w-full">
                           <Image src={ticket.image} alt={ticket.title} fill className="object-cover rounded-t-lg" data-ai-hint={ticket.aiHint} />
                       </div>
-                      <div className="p-6">
-                          <CardTitle className="font-headline text-xl">{ticket.title}</CardTitle>
-                          <CardDescription className="mt-2">{ticket.description}</CardDescription>
+                      <div className="p-4 md:p-6">
+                          <CardTitle className="font-headline text-lg md:text-xl">{ticket.title}</CardTitle>
+                          <CardDescription className="mt-1 md:mt-2 text-sm">{ticket.description}</CardDescription>
                       </div>
                   </CardHeader>
-                  <CardContent className="flex-grow space-y-4">
+                  <CardContent className="flex-grow space-y-4 px-4 md:px-6">
                     <div className="flex flex-wrap gap-2">
                       {ticket.features.map((feature, i) => (
                           <Badge key={i} variant="outline" className="font-normal">{feature}</Badge>
                       ))}
                     </div>
-                    <Button variant="link" className="p-0 h-auto text-muted-foreground">
+                    <Button variant="link" className="p-0 h-auto text-muted-foreground text-sm">
                       <Info className="h-4 w-4 mr-1" />
                       Ticket T&Cs
                     </Button>
                   </CardContent>
-                  <CardFooter className="flex-col items-start space-y-4 p-6 bg-muted/50 rounded-b-lg mt-auto">
+                  <CardFooter className="flex-col items-start space-y-4 p-4 md:p-6 bg-muted/50 rounded-b-lg mt-auto">
                       <Separator />
                       <div className="w-full">
                           <div className="flex items-center justify-between">
                               <div>
-                                  <p className="font-semibold text-base flex items-center gap-2"><User className="h-4 w-4 text-muted-foreground"/> No. of Guests</p>
-                                  <p className="text-xs text-muted-foreground pl-6">Kids under 3 enter free (ID Required)</p>
+                                  <p className="font-semibold text-sm md:text-base flex items-center gap-2"><User className="h-4 w-4 text-muted-foreground"/> No. of Guests</p>
+                                  <p className="text-xs text-muted-foreground pl-6">Kids under 3 enter free</p>
                               </div>
                               <div className="flex items-center gap-2">
                                   <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
-                                  <span className="text-lg font-bold w-10 text-center">{selectedTickets[ticket.id]?.quantity || 0}</span>
+                                  <span className="text-lg font-bold w-8 text-center">{selectedTickets[ticket.id]?.quantity || 0}</span>
                                   <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
                               </div>
                           </div>
@@ -103,9 +103,9 @@ export default function SelectTicketsPage() {
                               <p className="text-sm text-muted-foreground">Starting from AED</p>
                               <p className="text-xs text-muted-foreground">including tax</p>
                           </div>
-                          <p className="text-2xl font-bold text-primary">{ticket.price.toFixed(2)}</p>
+                          <p className="text-xl md:text-2xl font-bold text-primary">{ticket.price.toFixed(2)}</p>
                       </div>
-                      <div className="flex items-center justify-center text-sm text-muted-foreground p-2 bg-white rounded-lg w-full">
+                      <div className="flex items-center justify-center text-xs md:text-sm text-muted-foreground p-2 bg-white rounded-lg w-full">
                           <Image src="https://www.dubaiparksandresorts.com/modules/custom/dpr_vgs/images/tabby.svg" alt="Tabby" width={50} height={20} className="mr-2"/>
                           Pay 4 interest-free payments of AED {(ticket.price / 4).toFixed(2)}
                       </div>
@@ -115,8 +115,8 @@ export default function SelectTicketsPage() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
+        <CarouselPrevious className="hidden md:flex" />
+        <CarouselNext className="hidden md:flex" />
       </Carousel>
     </div>
   );

@@ -76,8 +76,8 @@ export default function GuestDetailsPage() {
         >
           Back to add-ons
         </Button>
-        <h2 className="text-2xl font-headline font-bold">Your Details</h2>
-        <p className="text-muted-foreground mb-6">
+        <h2 className="text-xl md:text-2xl font-headline font-bold">Your Details</h2>
+        <p className="text-muted-foreground text-sm md:text-base mb-6">
           Almost there! Just a few more details to complete your booking.
         </p>
       </div>
@@ -85,12 +85,12 @@ export default function GuestDetailsPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="md:col-span-2 space-y-8">
             <Card>
-                <CardHeader className="flex-row items-center justify-between">
+                <CardHeader className="flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <CardTitle className="font-headline text-lg">Already have an account?</CardTitle>
                         <CardDescription>Log in for a faster checkout.</CardDescription>
                     </div>
-                    <Button variant="outline"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
+                    <Button variant="outline" className="w-full sm:w-auto"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
                 </CardHeader>
             </Card>
 
@@ -310,7 +310,7 @@ export default function GuestDetailsPage() {
                         />
                         Pay in 4 interest-free payments.
                     </div>
-                     <Button className="w-full h-12 text-lg mt-4" type="submit" form="guest-details-form">
+                     <Button className="w-full h-12 text-base md:text-lg mt-4" type="submit" form="guest-details-form">
                         <CreditCard className="mr-2 h-5 w-5" />
                         Pay Now
                     </Button>

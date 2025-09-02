@@ -24,22 +24,22 @@ export default function AddOnsPage() {
             <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
                 Back to tickets
             </Button>
-            <h2 className="text-2xl font-headline font-bold">Enhance Your Visit</h2>
-            <p className="text-muted-foreground">
+            <h2 className="text-xl md:text-2xl font-headline font-bold">Enhance Your Visit</h2>
+            <p className="text-muted-foreground text-sm md:text-base">
                 Add these optional extras to make your day even more memorable.
             </p>
         </div>
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {addOns.map(addOn => (
             <Card key={addOn.id} className={cn("overflow-hidden transition-all flex flex-col", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
-              <div className="flex flex-col sm:flex-row flex-grow">
-                 <div className="sm:w-1/3 relative h-48 sm:h-auto">
+              <div className="flex flex-col md:flex-row flex-grow">
+                 <div className="md:w-1/3 relative h-48 md:h-auto">
                     <Image src={addOn.image} alt={addOn.title} fill className="object-cover" data-ai-hint={addOn.aiHint} />
                  </div>
-                 <div className="sm:w-2/3 flex flex-col">
+                 <div className="md:w-2/3 flex flex-col">
                     <CardHeader>
-                        <CardTitle className="font-headline text-xl">{addOn.title}</CardTitle>
-                        <CardDescription>{addOn.description}</CardDescription>
+                        <CardTitle className="font-headline text-lg md:text-xl">{addOn.title}</CardTitle>
+                        <CardDescription className="text-sm">{addOn.description}</CardDescription>
                     </CardHeader>
                     <CardContent className="flex-grow">
                         <p className="text-sm text-muted-foreground mb-4">{addOn.details}</p>
