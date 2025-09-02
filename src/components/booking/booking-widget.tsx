@@ -265,11 +265,6 @@ export default function BookingWidget() {
                          {index < moreOptions.length -1 && <Separator orientation="vertical" className="h-4 w-px bg-foreground/30" />}
                       </React.Fragment>
                   ))}
-                    <Badge className="text-sm bg-amber-400 text-amber-900 hover:bg-amber-500 border-amber-500 font-bold">
-                        <Link href={'#'} className="hover:opacity-80 transition-opacity">
-                            Annual Pass
-                        </Link>
-                    </Badge>
               </div>
             </div>
           </div>
