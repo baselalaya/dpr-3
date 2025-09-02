@@ -70,6 +70,15 @@ export default function BookingSummary() {
                             <div className="grid grid-cols-2 gap-2">
                                 <Button 
                                     size="lg" 
+                                    className="h-12 w-full text-base font-bold" 
+                                    onClick={handleNextStep} 
+                                    disabled={ticketTotal === 0}
+                                >
+                                    Upgrade Your Experience
+                                    <Sparkles className="ml-2 h-4 w-4" />
+                                </Button>
+                                <Button 
+                                    size="lg" 
                                     variant="outline"
                                     className="h-12 w-full text-base font-bold" 
                                     onClick={handleCheckout} 
@@ -77,15 +86,6 @@ export default function BookingSummary() {
                                 >
                                     Check out
                                     <ShoppingCart className="ml-2 h-4 w-4" />
-                                </Button>
-                                 <Button 
-                                    size="lg" 
-                                    className="h-12 w-full text-base font-bold" 
-                                    onClick={handleNextStep} 
-                                    disabled={ticketTotal === 0}
-                                >
-                                    Upgrade Your Experience
-                                    <Sparkles className="ml-2 h-4 w-4" />
                                 </Button>
                             </div>
                         ) : (
@@ -126,21 +126,21 @@ export default function BookingSummary() {
                             <>
                                 <Button 
                                   size="lg" 
-                                  variant="outline"
-                                  className="h-12 text-base font-bold px-6" 
-                                  onClick={handleCheckout} 
-                                  disabled={ticketTotal === 0}
-                                >
-                                    Check out
-                                </Button>
-                                <Button 
-                                  size="lg" 
                                   className="h-12 text-base font-bold px-6" 
                                   onClick={handleNextStep} 
                                   disabled={ticketTotal === 0}
                                 >
                                     Upgrade Your Experience
                                     <Sparkles className="ml-2 h-4 w-4" />
+                                </Button>
+                                <Button 
+                                  size="lg" 
+                                  variant="outline"
+                                  className="h-12 text-base font-bold px-6" 
+                                  onClick={handleCheckout} 
+                                  disabled={ticketTotal === 0}
+                                >
+                                    Check out
                                 </Button>
                             </>
                         ) : (
