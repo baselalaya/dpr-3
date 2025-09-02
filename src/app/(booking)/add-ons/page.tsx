@@ -3,27 +3,86 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { Check, Plus, Minus, Sparkles } from 'lucide-react';
+import { Check, Plus, Minus, Sparkles, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { useBooking } from '@/context/booking-context';
-import HotelPromptDialog from '@/components/booking/hotel-prompt-dialog';
+import { hotels } from '@/lib/hotel-data';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+
 
 export default function AddOnsPage() {
   const router = useRouter();
-  const { addOns, selectedAddOns, updateAddOnQuantity, setShowHotelPrompt } = useBooking();
+  const { addOns, selectedAddOns, updateAddOnQuantity } = useBooking();
 
   return (
     <>
-      <HotelPromptDialog />
-      <div className="space-y-6">
+      <div className="space-y-12">
         <div>
             <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
                 Back to tickets
             </Button>
+            <div className="text-left mb-8">
+                <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold">
+                    Stay and Play?
+                </h1>
+                <p className="mt-2 text-muted-foreground text-sm md:text-base">
+                    Enhance your visit with an unforgettable stay at one of our themed hotels.
+                </p>
+            </div>
+            <Carousel
+                opts={{
+                align: "start",
+                }}
+                className="w-full"
+            >
+                <CarouselContent className="-ml-2 md:-ml-4">
+                {hotels.map((hotel) => (
+                    <CarouselItem key={hotel.id} className="basis-11/12 md:basis-1/2 xl:basis-1/3 pl-2 md:pl-4">
+                        <div className="h-full">
+                            <Card className="overflow-hidden group relative flex flex-col justify-end h-[450px] border-none shadow-xl rounded-xl">
+                                <Image
+                                    src={hotel.image}
+                                    alt={hotel.name}
+                                    fill
+                                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                                    data-ai-hint={hotel.aiHint}
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent/40" />
+
+                                <div className="relative p-6 text-white space-y-2 transform transition-transform duration-500 ease-in-out group-hover:-translate-y-4">
+                                    <h3 className="text-2xl font-headline font-bold drop-shadow-md">{hotel.name}</h3>
+                                    <div className="opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-40 transition-all duration-500 ease-in-out space-y-4">
+                                        <p className="text-white/90">{hotel.description}</p>
+                                        <Button asChild variant="secondary">
+                                            <Link href="/hotels">
+                                                Explore Stays <ArrowRight className="ml-2 h-4 w-4" />
+                                            </Link>
+                                        </Button>
+                                    </div>
+                                </div>
+                            </Card>
+                        </div>
+                    </CarouselItem>
+                ))}
+                </CarouselContent>
+                <CarouselPrevious className="hidden md:flex" />
+                <CarouselNext className="hidden md:flex" />
+            </Carousel>
+        </div>
+
+
+        <div>
             <h2 className="text-xl md:text-2xl font-headline font-bold">Enhance Your Visit</h2>
             <p className="text-muted-foreground text-sm md:text-base">
                 Add these optional extras to make your day even more memorable.

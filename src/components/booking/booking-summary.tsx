@@ -8,7 +8,7 @@ import { Users, Sparkles, ChevronRight, CreditCard } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function BookingSummary() {
-  const { total, ticketTotal, setShowHotelPrompt } = useBooking();
+  const { total, ticketTotal } = useBooking();
   const router = useRouter();
   const pathname = usePathname();
   const isMobile = useIsMobile();
@@ -17,7 +17,7 @@ export default function BookingSummary() {
     if (pathname.includes('/tickets')) {
       router.push('/add-ons');
     } else if (pathname.includes('/add-ons')) {
-      setShowHotelPrompt(true);
+      router.push('/guest-details');
     }
   };
 

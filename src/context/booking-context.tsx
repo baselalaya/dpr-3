@@ -13,7 +13,6 @@ interface BookingContextType {
     addOns: AddOn[];
     selectedTickets: Record<string, SelectedTicket>;
     selectedAddOns: Record<string, SelectedAddOn>;
-    showHotelPrompt: boolean;
 
     // Derived State
     ticketTotal: number;
@@ -26,7 +25,6 @@ interface BookingContextType {
     // Actions
     updateTicketQuantity: (id: string, quantity: number) => void;
     updateAddOnQuantity: (id: string, quantity: number) => void;
-    setShowHotelPrompt: (show: boolean) => void;
     resetBooking: () => void;
 }
 
@@ -39,7 +37,6 @@ const BookingContext = createContext<BookingContextType | undefined>(undefined);
 export function BookingProvider({ children }: { children: ReactNode }) {
     const [selectedTickets, setSelectedTickets] = useState<Record<string, SelectedTicket>>({});
     const [selectedAddOns, setSelectedAddOns] = useState<Record<string, SelectedAddOn>>({});
-    const [showHotelPrompt, setShowHotelPrompt] = useState(false);
 
     // --- Derived state calculations ---
     const ticketTotal = Object.values(selectedTickets).reduce((acc, ticket) => {
@@ -96,7 +93,6 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     const resetBooking = useCallback(() => {
         setSelectedTickets({});
         setSelectedAddOns({});
-        setShowHotelPrompt(false);
     }, []);
 
 
@@ -105,7 +101,6 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         addOns: ADDON_DATA,
         selectedTickets,
         selectedAddOns,
-        showHotelPrompt,
         ticketTotal,
         addOnsTotal,
         subTotal,
@@ -114,12 +109,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         totalGuests,
         updateTicketQuantity,
         updateAddOnQuantity,
-        setShowHotelPrompt,
         resetBooking,
     }), [
         selectedTickets,
         selectedAddOns,
-        showHotelPrompt,
         ticketTotal,
         addOnsTotal,
         subTotal,
