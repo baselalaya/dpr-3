@@ -31,12 +31,12 @@ import { Badge } from "@/components/ui/badge";
 
 const moreOptions = [
     { name: "Hotel Booking", href: "/hotels" },
-    { name: "Annual Pass", href: "#" },
     { name: "Groups", href: "#" },
     { name: "School Trips", href: "#" },
     { name: "Birthdays", href: "#" },
     { name: "Book A Venue", href: "#" },
     { name: "Sponsorships", href: "#" },
+    { name: "Annual Pass", href: "#" },
 ];
 
 export default function BookingWidget() {
