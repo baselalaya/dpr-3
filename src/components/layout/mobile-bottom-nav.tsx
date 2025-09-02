@@ -47,7 +47,10 @@ export default function MobileBottomNav() {
   const pathname = usePathname();
 
   const isLinkActive = (href: string) => {
-    return pathname.startsWith(href);
+    // Handle the special case for the root path of tickets and hotels
+    if (href === '/tickets') return pathname.startsWith('/tickets') || pathname.startsWith('/add-ons') || pathname.startsWith('/guest-details');
+    if (href === '/hotels') return pathname.startsWith('/hotels');
+    return pathname === href;
   }
 
   if (!isMobile) {
@@ -56,29 +59,29 @@ export default function MobileBottomNav() {
 
   return (
     <>
-    <div className="md:hidden fixed bottom-0 left-0 z-50 w-full h-20 px-4">
+    <div className="md:hidden fixed bottom-4 left-0 z-50 w-full h-20 px-4">
         <div className="grid h-full max-w-lg grid-cols-3 mx-auto font-medium bg-black/50 backdrop-blur-lg rounded-full border border-white/10 shadow-2xl">
 
-            <Link href="/tickets" className={cn("inline-flex flex-col items-center justify-center px-5 group", isLinkActive('/tickets') ? 'text-primary' : 'text-gray-400 hover:text-white')}>
+            <Link href="/tickets" className={cn("inline-flex flex-col items-center justify-center px-5 group", isLinkActive('/tickets') ? 'text-primary' : 'text-white/80 hover:text-white')}>
                 <Ticket className="w-6 h-6 mb-1" />
                 <span className="text-xs font-bold">Parks</span>
             </Link>
             
-            <Link href="/hotels" className={cn("inline-flex flex-col items-center justify-center px-5 group", isLinkActive('/hotels') ? 'text-primary' : 'text-gray-400 hover:text-white')}>
+            <Link href="/hotels" className={cn("inline-flex flex-col items-center justify-center px-5 group", isLinkActive('/hotels') ? 'text-primary' : 'text-white/80 hover:text-white')}>
                 <Bed className="w-6 h-6 mb-1" />
                 <span className="text-xs font-bold">Hotels</span>
             </Link>
             
             <Sheet>
                 <SheetTrigger asChild>
-                    <button type="button" className="inline-flex flex-col items-center justify-center px-5 text-gray-400 hover:text-white group">
+                    <button type="button" className="inline-flex flex-col items-center justify-center px-5 text-white/80 hover:text-white group">
                         <Menu className="w-6 h-6 mb-1" />
                         <span className="text-xs font-bold">More</span>
                     </button>
                 </SheetTrigger>
                 <SheetContent side="left" className="w-full max-w-sm p-0 bg-black text-white border-gray-800">
                     <SheetHeader className="p-6 pb-4 border-b border-gray-800">
-                        <Link href="/" className="mb-4 block">
+                         <Link href="/" className="mb-4 block">
                             <Image
                                 src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/dubaipark_0.svg"
                                 width={180}
