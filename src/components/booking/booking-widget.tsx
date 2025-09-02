@@ -93,11 +93,14 @@ export default function BookingWidget() {
             >
                 <div className={cn("h-28 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-transparent group-hover:bg-white/10')}>
                     <Image
-                        src={isParkSelected(park.id) ? park.logoColor : park.logo}
+                        src={park.logoColor}
                         alt={park.name}
                         width={120}
                         height={60}
-                        className={cn("h-16 w-auto object-contain", !isParkSelected(park.id) && "brightness-0 invert")}
+                        className={cn(
+                            "h-16 w-auto object-contain transition-opacity duration-300",
+                            isParkSelected(park.id) ? "opacity-100" : "opacity-50 group-hover:opacity-100"
+                        )}
                     />
                 </div>
             </div>
