@@ -2,14 +2,14 @@
 "use client";
 
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Button } from "@/components/ui/button";
-import { Globe, Menu, Ticket, User, Bed } from "lucide-react";
+import { Globe, Menu, Ticket, User, Bed, Compass } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import Link from 'next/link';
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { usePark } from "@/context/park-context";
+import { Button } from "@/components/ui/button";
 
 const navLinks = [
   {
@@ -50,12 +50,23 @@ export default function MobileBottomNav() {
 
   return (
     <div className="md:hidden fixed bottom-0 left-0 z-50 w-full h-16 bg-background border-t border-t-muted">
-      <div className="grid h-full max-w-lg grid-cols-4 mx-auto font-medium">
+      <div className="grid h-full max-w-lg grid-cols-3 mx-auto font-medium">
+
+        <Link href="/tickets" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
+            <Ticket className="w-6 h-6 mb-1 text-muted-foreground group-hover:text-primary" />
+            <span className="text-sm text-muted-foreground group-hover:text-primary">Parks</span>
+        </Link>
+        
+        <Link href="/hotels" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
+            <Bed className="w-6 h-6 mb-1 text-muted-foreground group-hover:text-primary" />
+            <span className="text-sm text-muted-foreground group-hover:text-primary">Hotels</span>
+        </Link>
+        
         <Sheet>
             <SheetTrigger asChild>
                 <button type="button" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
                     <Menu className="w-6 h-6 mb-1 text-muted-foreground group-hover:text-primary" />
-                    <span className="text-sm text-muted-foreground group-hover:text-primary">Menu</span>
+                    <span className="text-sm text-muted-foreground group-hover:text-primary">More</span>
                 </button>
             </SheetTrigger>
             <SheetContent side="left" className="w-full max-w-sm p-0">
@@ -103,21 +114,6 @@ export default function MobileBottomNav() {
                 </ScrollArea>
             </SheetContent>
         </Sheet>
-
-        <Link href="/hotels" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
-            <Bed className="w-6 h-6 mb-1 text-muted-foreground group-hover:text-primary" />
-            <span className="text-sm text-muted-foreground group-hover:text-primary">Hotels</span>
-        </Link>
-        
-        <Link href="/tickets" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group text-primary">
-            <Ticket className="w-6 h-6 mb-1" />
-            <span className="text-sm font-bold">Tickets</span>
-        </Link>
-
-         <button type="button" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
-          <User className="w-6 h-6 mb-1 text-muted-foreground group-hover:text-primary" />
-          <span className="text-sm text-muted-foreground group-hover:text-primary">Account</span>
-        </button>
       </div>
     </div>
   );
