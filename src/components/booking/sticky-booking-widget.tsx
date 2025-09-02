@@ -47,7 +47,13 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
     setSelectedParkById(parkId);
   }
 
-  const selectableParks = parks.filter(p => p.id !== 'dpr');
+  const allParksOption = parks.find(p => p.id === 'all');
+  const displayParks = parks.filter(p => p.id !== 'dpr');
+
+  const selectableParks = [
+      ...(allParksOption ? [allParksOption] : []),
+      ...displayParks.filter(p => p.id !== 'all')
+  ];
 
   return (
     <div
@@ -61,12 +67,12 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
           <div className="flex items-center justify-between gap-4">
             
             <div className="flex-grow grid grid-cols-2 md:grid-cols-2 gap-2">
-                <Select value={selectedPark.id === 'dpr' ? 'all' : selectedPark.id} onValueChange={handleParkSelection}>
+                <Select value={selectedPark.id === 'dpr' ? 'placeholder' : selectedPark.id} onValueChange={handleParkSelection}>
                     <SelectTrigger className="h-12 text-base rounded-full">
-                        <Sparkles className="mr-2 h-5 w-5 text-muted-foreground" />
-                        <SelectValue placeholder="Select Park" />
+                        <SelectValue placeholder="Choose your Experience" />
                     </SelectTrigger>
                     <SelectContent>
+                        <SelectItem value="placeholder" disabled>Choose your Experience</SelectItem>
                         {selectableParks.map(park => (
                             <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
                         ))}
