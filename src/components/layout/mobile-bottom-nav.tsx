@@ -43,7 +43,6 @@ const navLinks = [
 
 export default function MobileBottomNav() {
   const isMobile = useIsMobile();
-  const { selectedPark } = usePark();
 
   if (!isMobile) {
     return null;
@@ -71,10 +70,9 @@ export default function MobileBottomNav() {
                     <span className="text-sm text-muted-foreground group-hover:text-primary">More</span>
                 </button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-full max-w-sm p-0">
-                <SheetHeader className="p-6 pb-0">
-                    <SheetTitle className="sr-only">Main Menu</SheetTitle>
-                    <Link href="/" className="mb-4 block">
+            <SheetContent side="left" className="w-full max-w-sm p-0 bg-black text-white border-gray-800">
+                <SheetHeader className="p-6 pb-0 border-b border-gray-800">
+                     <Link href="/" className="mb-4 block">
                          <Image
                             src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/dubaipark_0.svg"
                             width={180}
@@ -83,6 +81,7 @@ export default function MobileBottomNav() {
                             className="filter-white"
                         />
                     </Link>
+                     <SheetTitle className="sr-only">Main Menu</SheetTitle>
                 </SheetHeader>
                 <ScrollArea className="h-[calc(100%-80px)]">
                   <div className="p-6">
@@ -92,15 +91,15 @@ export default function MobileBottomNav() {
                             
                             {link.items ? (
                                 <>
-                                 <h3 className="font-headline text-lg mb-2">{link.title}</h3>
-                                <div className="flex flex-col gap-2 pl-2 border-l">
+                                 <h3 className="font-headline text-lg mb-2 text-white">{link.title}</h3>
+                                <div className="flex flex-col gap-2 pl-2 border-l border-gray-700">
                                     {link.items.map(item => (
-                                        <Link key={item.title} href={item.href} className="text-muted-foreground hover:text-primary py-1">{item.title}</Link>
+                                        <Link key={item.title} href={item.href} className="text-gray-400 hover:text-white py-1">{item.title}</Link>
                                     ))}
                                 </div>
                                 </>
                             ) : (
-                                <Link href={link.href!} className="font-headline text-lg mb-2">{link.title}</Link>
+                                <Link href={link.href!} className="font-headline text-lg mb-2 text-white hover:text-primary">{link.title}</Link>
                             )}
                         </div>
                     ))}
