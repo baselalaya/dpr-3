@@ -50,7 +50,7 @@ export default function MobileBottomNav() {
 
   return (
     <div className="md:hidden fixed bottom-0 left-0 z-50 w-full h-16 bg-background border-t border-t-muted">
-      <div className="grid h-full max-w-lg grid-cols-4 mx-auto font-medium">
+      <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
         <Sheet>
             <SheetTrigger asChild>
                 <button type="button" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
@@ -63,7 +63,7 @@ export default function MobileBottomNav() {
                   <div className="p-6">
                     <Link href="/" className="mb-8 block">
                         <Image
-                            src={selectedPark.logo}
+                            src={selectedPark.logoColor}
                             width={180}
                             height={40}
                             alt={selectedPark.name}
@@ -109,15 +109,22 @@ export default function MobileBottomNav() {
             <span className="text-sm text-muted-foreground group-hover:text-primary">Hotels</span>
         </Link>
         
-        <Button asChild size="lg" className="rounded-full h-14 w-14 -translate-y-6 shadow-xl font-headline inline-flex items-center justify-center">
-            <Link href="/tickets">
-                <Ticket className="w-5 h-5" />
-            </Link>
-        </Button>
+        <div className="flex items-center justify-center">
+            <Button asChild size="lg" className="rounded-full h-16 w-16 -translate-y-6 shadow-xl font-headline inline-flex items-center justify-center">
+                <Link href="/tickets">
+                    <Ticket className="w-8 h-8" />
+                </Link>
+            </Button>
+        </div>
 
         <button type="button" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
           <ShoppingCart className="w-6 h-6 mb-1 text-muted-foreground group-hover:text-primary" />
           <span className="text-sm text-muted-foreground group-hover:text-primary">Cart</span>
+        </button>
+
+         <button type="button" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
+          <User className="w-6 h-6 mb-1 text-muted-foreground group-hover:text-primary" />
+          <span className="text-sm text-muted-foreground group-hover:text-primary">Account</span>
         </button>
       </div>
     </div>
