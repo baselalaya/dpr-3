@@ -50,6 +50,7 @@ export default function MobileBottomNav() {
   }
 
   return (
+    <>
     <div className="md:hidden fixed bottom-0 left-0 z-50 w-full h-16 bg-background border-t border-t-muted">
       <div className="grid h-full max-w-lg grid-cols-3 mx-auto font-medium">
 
@@ -71,19 +72,20 @@ export default function MobileBottomNav() {
                 </button>
             </SheetTrigger>
             <SheetContent side="left" className="w-full max-w-sm p-0">
-                <SheetHeader className="p-6">
+                <SheetHeader className="p-6 pb-0">
                     <SheetTitle className="sr-only">Main Menu</SheetTitle>
-                    <Link href="/" className="mb-8 block">
+                    <Link href="/" className="mb-4 block">
                          <Image
-                            src="/images/main-logo-color.svg"
+                            src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/dubaipark_0.svg"
                             width={180}
                             height={40}
                             alt="Dubai Parks and Resorts"
+                            className="filter-white"
                         />
                     </Link>
                 </SheetHeader>
-                <ScrollArea className="h-[calc(100%-120px)]">
-                  <div className="p-6 pt-0">
+                <ScrollArea className="h-[calc(100%-80px)]">
+                  <div className="p-6">
                     <nav className="flex flex-col gap-4">
                     {navLinks.map((link) => (
                         <div key={link.title}>
@@ -109,5 +111,11 @@ export default function MobileBottomNav() {
         </Sheet>
       </div>
     </div>
+     <style jsx>{`
+        .filter-white {
+            filter: brightness(0) invert(1);
+        }
+      `}</style>
+    </>
   );
 }
