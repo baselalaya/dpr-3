@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Ticket, Sparkles } from "lucide-react";
+import { Calendar as CalendarIcon, Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from 'next/link';
 
@@ -68,7 +68,7 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
             
             <div className="flex-grow grid grid-cols-2 md:grid-cols-2 gap-2">
                 <Select value={selectedPark.id === 'dpr' ? 'placeholder' : selectedPark.id} onValueChange={handleParkSelection}>
-                    <SelectTrigger className="h-12 text-base rounded-full">
+                    <SelectTrigger className="h-12 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90">
                         <SelectValue placeholder="Choose your Experience" />
                     </SelectTrigger>
                     <SelectContent>
@@ -83,7 +83,7 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
                     <PopoverTrigger asChild>
                         <Button
                         variant={"outline"}
-                        className="w-full justify-start text-left font-normal h-12 text-base rounded-full"
+                        className="w-full justify-start text-left font-normal h-12 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90 hover:text-foreground"
                         >
                         <CalendarIcon className="mr-2 h-5 w-5 text-muted-foreground" />
                         {date ? format(date, "MMM dd, yyyy") : <span>Pick a date</span>}
@@ -105,7 +105,7 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
                <Button size="lg" className="h-12 text-base font-bold rounded-full px-6" onClick={handleBooking}>
                 Book Now
               </Button>
-              <Button asChild variant="outline" size="lg" className="h-12 text-base font-bold rounded-full px-6">
+              <Button asChild variant="outline" size="lg" className="h-12 text-base font-bold rounded-full px-6 border-primary">
                 <Link href="#">
                     Annual Pass
                 </Link>
