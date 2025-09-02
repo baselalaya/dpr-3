@@ -85,6 +85,14 @@ const experiences = [
     },
 ]
 
+const annualPass = {
+    title: "Annual Pass",
+    href: "#",
+    icon: Ticket,
+    description: "Unlock a year of unlimited fun and benefits!",
+    highlighted: true,
+};
+
 const planLinks = [
     {
         title: "Park Hours & Calendar",
@@ -165,11 +173,14 @@ export function MegaMenu() {
                     <div className="col-span-4">
                         <h3 className="font-headline text-sm font-semibold text-gray-400 px-3 mb-3 flex items-center gap-2"><Star className="h-4 w-4" /> IN-PARK EXPERIENCES</h3>
                         <ul className="grid grid-cols-1 gap-2 list-none">
-                        {experiences.map((link) => (
-                            <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-white/10">
-                                {link.description}
+                            {experiences.map((link) => (
+                                <ListItem key={link.title} href={link.href} title={link.title} icon={link.icon} className="hover:bg-white/10">
+                                    {link.description}
+                                </ListItem>
+                            ))}
+                             <ListItem key={annualPass.title} href={annualPass.href} title={annualPass.title} icon={annualPass.icon} className="bg-primary/20 hover:bg-primary/30 text-white">
+                                <p className="text-primary-foreground/80 group-hover:text-primary-foreground">{annualPass.description}</p>
                             </ListItem>
-                        ))}
                         </ul>
                     </div>
                 </div>
@@ -293,3 +304,5 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
+
+    
