@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
+import { Calendar as CalendarIcon, ChevronDown, Ticket } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -38,7 +38,6 @@ const moreOptions = [
     { name: "Birthdays", href: "#" },
     { name: "Book A Venue", href: "#" },
     { name: "Sponsorships", href: "#" },
-    { name: "Annual Pass", href: "#" },
 ];
 
 export default function BookingWidget() {
@@ -161,81 +160,116 @@ export default function BookingWidget() {
     </Collapsible>
   );
 
+  const renderDesktopControls = () => (
+     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+        <div className="md:col-span-1">
+            <Select value={selectedPark.id === 'dpr' ? 'placeholder' : selectedPark.id} onValueChange={handleParkSelection}>
+                <SelectTrigger className="w-full h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90">
+                    <SelectValue placeholder="Choose your Experience" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="placeholder" disabled>Choose your Experience</SelectItem>
+                    {selectableParks.map((park) => (
+                        <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+        </div>
+         <div className="md:col-span-1">
+            <Popover>
+                <PopoverTrigger asChild>
+                    <Button
+                    variant={"outline"}
+                    className={cn(
+                        "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90 hover:text-foreground",
+                        !date && "text-foreground/80"
+                    )}
+                    >
+                    <CalendarIcon className="mr-3 ml-1 h-5 w-5" />
+                    {date ? format(date, "MMM dd, yyyy") : <span>Pick a date</span>}
+                    </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0 rounded-xl">
+                    <Calendar
+                    mode="single"
+                    selected={date}
+                    onSelect={setDate}
+                    disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
+                    initialFocus
+                    />
+                </PopoverContent>
+            </Popover>
+        </div>
+        <div className="md:col-span-1 flex items-center gap-2">
+            <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
+                Book Now
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-14 text-lg font-bold rounded-full w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+                <Link href="#">
+                    Annual Pass
+                </Link>
+            </Button>
+        </div>
+     </div>
+  );
+
+  const renderMobileControls = () => (
+    <div className="w-full flex flex-col gap-4">
+       <Popover>
+            <PopoverTrigger asChild>
+                <Button
+                variant={"outline"}
+                className={cn(
+                    "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90 hover:text-foreground",
+                    !date && "text-foreground/80"
+                )}
+                >
+                <CalendarIcon className="mr-3 ml-1 h-5 w-5" />
+                {date ? format(date, "MMM dd, yyyy") : <span>Pick a date</span>}
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0 rounded-xl">
+                <Calendar
+                mode="single"
+                selected={date}
+                onSelect={setDate}
+                disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
+                initialFocus
+                />
+            </PopoverContent>
+        </Popover>
+        <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
+            Book Now
+        </Button>
+    </div>
+  );
+
+
   return (
       <Card className="w-full max-w-6xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/70 backdrop-blur-md">
         <CardContent className="p-4">
           <div className="space-y-4">
               { isMobile ? renderMobileParkSelector() : renderDesktopParkSelector() }
 
-              <div className={cn("items-center pt-4", isMobile ? "flex flex-col gap-4" : "grid grid-cols-1 md:grid-cols-5 gap-4")}>
-
-                {!isMobile && (
-                    <div className="md:col-span-2">
-                        <Select value={selectedPark.id === 'dpr' ? 'placeholder' : selectedPark.id} onValueChange={handleParkSelection}>
-                            <SelectTrigger className="w-full h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90">
-                                <SelectValue placeholder="Choose your Experience" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="placeholder" disabled>Choose your Experience</SelectItem>
-                                {selectableParks.map((park) => (
-                                    <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                    </div>
-                )}
-
-                <div className={cn("w-full", !isMobile && "md:col-span-2")}>
-                    <Popover>
-                        <PopoverTrigger asChild>
-                            <Button
-                            variant={"outline"}
-                            className={cn(
-                                "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90 hover:text-foreground",
-                                !date && "text-foreground/80"
-                            )}
-                            >
-                            <CalendarIcon className="mr-3 ml-1 h-5 w-5" />
-                            {date ? format(date, "MMM dd, yyyy") : <span>Pick a date</span>}
-                            </Button>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0 rounded-xl">
-                            <Calendar
-                            mode="single"
-                            selected={date}
-                            onSelect={setDate}
-                            disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
-                            initialFocus
-                            />
-                        </PopoverContent>
-                    </Popover>
-                </div>
-                <div className={cn("w-full", !isMobile && "md:col-span-1")}>
-                  <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
-                      Book Now
-                  </Button>
-                </div>
-            </div>
+              <div className="items-center pt-4 flex">
+                 { isMobile ? renderMobileControls() : renderDesktopControls() }
+              </div>
              <Separator className="bg-white/20"/>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-foreground">
               <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
                   {moreOptions.map((option, index) => (
                       <React.Fragment key={option.name}>
-                        {option.name === 'Annual Pass' ? (
-                             <Badge className="text-sm bg-amber-400 text-amber-900 hover:bg-amber-500 border-amber-500 font-bold">
-                                <Link href={option.href} className="hover:opacity-80 transition-opacity">
-                                    {option.name}
-                                </Link>
-                            </Badge>
-                        ) : (
-                             <Link href={option.href} className="hover:underline transition-colors hover:text-primary">
-                                {option.name}
-                            </Link>
-                        )}
-                         
-                          {index < moreOptions.length - 2 && option.name !== 'Sponsorships' && <Separator orientation="vertical" className="h-4 w-px bg-foreground/30" />}
+                         <Link href={option.href} className="hover:underline transition-colors hover:text-primary">
+                            {option.name}
+                        </Link>
+                         {index < moreOptions.length -1 && <Separator orientation="vertical" className="h-4 w-px bg-foreground/30" />}
                       </React.Fragment>
                   ))}
+                    <Badge className="text-sm bg-amber-400 text-amber-900 hover:bg-amber-500 border-amber-500 font-bold">
+                        <Link href={'#'} className="hover:opacity-80 transition-opacity">
+                            Annual Pass
+                        </Link>
+                    </Badge>
               </div>
             </div>
           </div>
@@ -243,4 +277,3 @@ export default function BookingWidget() {
       </Card>
   );
 }
-
