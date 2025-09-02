@@ -222,7 +222,7 @@ export default function BookingWidget() {
                   {moreOptions.map((option, index) => (
                       <React.Fragment key={option.name}>
                         {option.name === 'Annual Pass' ? (
-                             <Badge variant="secondary" className="text-sm">
+                             <Badge className="text-sm bg-amber-400 text-amber-900 hover:bg-amber-500 border-amber-500 font-bold">
                                 <Link href={option.href} className="hover:opacity-80 transition-opacity">
                                     {option.name}
                                 </Link>
@@ -233,7 +233,7 @@ export default function BookingWidget() {
                             </Link>
                         )}
                          
-                          {index < moreOptions.length - 1 && <Separator orientation="vertical" className="h-4 w-px bg-foreground/30" />}
+                          {index < moreOptions.length - 2 && option.name !== 'Sponsorships' && <Separator orientation="vertical" className="h-4 w-px bg-foreground/30" />}
                       </React.Fragment>
                   ))}
               </div>
@@ -243,3 +243,4 @@ export default function BookingWidget() {
       </Card>
   );
 }
+
