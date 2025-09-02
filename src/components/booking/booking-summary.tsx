@@ -4,7 +4,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useBooking } from "@/context/booking-context";
 import { Button } from "../ui/button";
-import { Users, Sparkles, ChevronRight, CreditCard } from "lucide-react";
+import { Users, Sparkles, ChevronRight, CreditCard, ShoppingCart } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function BookingSummary() {
@@ -20,15 +20,12 @@ export default function BookingSummary() {
       router.push('/guest-details');
     }
   };
+  
+  const handleCheckout = () => {
+      router.push('/guest-details');
+  }
 
   const getButtonConfig = () => {
-    if (pathname.includes('/tickets')) {
-      return { 
-        text: "Select Add-ons", 
-        icon: <Sparkles className="ml-2 h-4 w-4" />,
-        disabled: ticketTotal === 0,
-      };
-    }
     if (pathname.includes('/add-ons')) {
       return { 
         text: "Guest Details", 
@@ -43,6 +40,7 @@ export default function BookingSummary() {
         disabled: true // This button is not the final payment trigger
       };
     }
+    // Default/fallback
     return { 
         text: "Continue", 
         icon: <ChevronRight className="ml-2 h-4 w-4" />,
@@ -50,11 +48,11 @@ export default function BookingSummary() {
     };
   }
 
-  const { text, icon, disabled } = getButtonConfig();
-
   if (total === 0 || pathname === '/confirmation') return null;
 
+  const isTicketsPage = pathname.includes('/tickets');
   const isGuestDetailsPage = pathname.includes('/guest-details');
+  const { text, icon, disabled } = getButtonConfig();
 
   if (isMobile) {
     return (
@@ -68,16 +66,40 @@ export default function BookingSummary() {
                               AED {total.toFixed(2)}
                            </p>
                        </div>
-                        <Button 
-                            size="lg" 
-                            className="h-12 w-full text-base font-bold" 
-                            onClick={handleNextStep} 
-                            disabled={disabled}
-                            style={{ display: isGuestDetailsPage ? 'none' : 'flex' }}
-                          >
-                              {text}
-                              {icon}
-                          </Button>
+                        {isTicketsPage ? (
+                            <div className="grid grid-cols-2 gap-2">
+                                <Button 
+                                    size="lg" 
+                                    variant="outline"
+                                    className="h-12 w-full text-base font-bold" 
+                                    onClick={handleCheckout} 
+                                    disabled={ticketTotal === 0}
+                                >
+                                    Check out
+                                    <ShoppingCart className="ml-2 h-4 w-4" />
+                                </Button>
+                                 <Button 
+                                    size="lg" 
+                                    className="h-12 w-full text-base font-bold" 
+                                    onClick={handleNextStep} 
+                                    disabled={ticketTotal === 0}
+                                >
+                                    Upgrade Your Experience
+                                    <Sparkles className="ml-2 h-4 w-4" />
+                                </Button>
+                            </div>
+                        ) : (
+                             <Button 
+                                size="lg" 
+                                className="h-12 w-full text-base font-bold" 
+                                onClick={handleNextStep} 
+                                disabled={disabled}
+                                style={{ display: isGuestDetailsPage ? 'none' : 'flex' }}
+                              >
+                                  {text}
+                                  {icon}
+                              </Button>
+                        )}
                   </div>
               </div>
           </div>
@@ -99,17 +121,40 @@ export default function BookingSummary() {
                             AED {total.toFixed(2)}
                         </p>
                     </div>
-                    <div className="col-span-1 flex justify-end">
-                        <Button 
-                          size="lg" 
-                          className="h-12 text-base font-bold px-6" 
-                          onClick={handleNextStep} 
-                          disabled={disabled}
-                          style={{ display: isGuestDetailsPage ? 'none' : 'inline-flex' }}
-                        >
-                            {text}
-                            {icon}
-                        </Button>
+                    <div className="col-span-1 flex justify-end items-center gap-4">
+                        {isTicketsPage ? (
+                            <>
+                                <Button 
+                                  size="lg" 
+                                  variant="outline"
+                                  className="h-12 text-base font-bold px-6" 
+                                  onClick={handleCheckout} 
+                                  disabled={ticketTotal === 0}
+                                >
+                                    Check out
+                                </Button>
+                                <Button 
+                                  size="lg" 
+                                  className="h-12 text-base font-bold px-6" 
+                                  onClick={handleNextStep} 
+                                  disabled={ticketTotal === 0}
+                                >
+                                    Upgrade Your Experience
+                                    <Sparkles className="ml-2 h-4 w-4" />
+                                </Button>
+                            </>
+                        ) : (
+                             <Button 
+                                size="lg" 
+                                className="h-12 text-base font-bold px-6" 
+                                onClick={handleNextStep} 
+                                disabled={disabled}
+                                style={{ display: isGuestDetailsPage ? 'none' : 'inline-flex' }}
+                                >
+                                {text}
+                                {icon}
+                            </Button>
+                        )}
                     </div>
                 </div>
             </div>
