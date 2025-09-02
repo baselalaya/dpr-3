@@ -3,7 +3,7 @@
 
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
-import { Globe, Menu, ShoppingCart, Ticket, User, Bed } from "lucide-react";
+import { Globe, Menu, Ticket, User, Bed } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import Link from 'next/link';
 import Image from "next/image";
@@ -50,7 +50,7 @@ export default function MobileBottomNav() {
 
   return (
     <div className="md:hidden fixed bottom-0 left-0 z-50 w-full h-16 bg-background border-t border-t-muted">
-      <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
+      <div className="grid h-full max-w-lg grid-cols-4 mx-auto font-medium">
         <Sheet>
             <SheetTrigger asChild>
                 <button type="button" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
@@ -109,18 +109,10 @@ export default function MobileBottomNav() {
             <span className="text-sm text-muted-foreground group-hover:text-primary">Hotels</span>
         </Link>
         
-        <div className="flex items-center justify-center">
-            <Button asChild size="lg" className="rounded-full h-16 w-16 -translate-y-6 shadow-xl font-headline inline-flex items-center justify-center">
-                <Link href="/tickets">
-                    <Ticket className="w-8 h-8" />
-                </Link>
-            </Button>
-        </div>
-
-        <button type="button" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
-          <ShoppingCart className="w-6 h-6 mb-1 text-muted-foreground group-hover:text-primary" />
-          <span className="text-sm text-muted-foreground group-hover:text-primary">Cart</span>
-        </button>
+        <Link href="/tickets" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group text-primary">
+            <Ticket className="w-6 h-6 mb-1" />
+            <span className="text-sm font-bold">Tickets</span>
+        </Link>
 
          <button type="button" className="inline-flex flex-col items-center justify-center px-5 hover:bg-muted group">
           <User className="w-6 h-6 mb-1 text-muted-foreground group-hover:text-primary" />
