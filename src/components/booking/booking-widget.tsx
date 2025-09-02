@@ -107,9 +107,11 @@ export default function BookingWidget() {
         ))}
          <div className="flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full">
             <div className="h-28 w-full flex items-center justify-center rounded-md p-2 transition-colors bg-transparent">
-                <img
-                    src="https://www.dubaiparksandresorts.com/sites/default/files/2024-03/annual-pass-thumbnail.webp"
+                <Image
+                    src="/images/alogo-1.png"
                     alt="Annual Pass"
+                    width={120}
+                    height={60}
                     className="h-auto w-24 object-contain opacity-80 group-hover:opacity-100"
                 />
             </div>
