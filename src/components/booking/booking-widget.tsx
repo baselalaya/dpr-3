@@ -101,7 +101,7 @@ export default function BookingWidget() {
                             "h-auto w-24 object-contain transition-all duration-300",
                             isParkSelected(park.id)
                             ? "opacity-100"
-                            : "opacity-80 grayscale group-hover:opacity-100 group-hover:grayscale-0"
+                            : "opacity-80 saturate-50 group-hover:opacity-100 group-hover:saturate-100"
                         )}
                     />
                 </div>
