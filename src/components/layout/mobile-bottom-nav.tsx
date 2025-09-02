@@ -2,14 +2,15 @@
 "use client";
 
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Globe, Menu, Ticket, User, Bed, Compass } from "lucide-react";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Menu, Ticket, Bed } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import Link from 'next/link';
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { usePark } from "@/context/park-context";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
   {
@@ -70,8 +71,8 @@ export default function MobileBottomNav() {
                 </button>
             </SheetTrigger>
             <SheetContent side="left" className="w-full max-w-sm p-0">
-                <ScrollArea className="h-full">
-                  <div className="p-6">
+                <SheetHeader className="p-6">
+                    <SheetTitle className="sr-only">Main Menu</SheetTitle>
                     <Link href="/" className="mb-8 block">
                         <Image
                             src={selectedPark.logoColor}
@@ -80,6 +81,9 @@ export default function MobileBottomNav() {
                             alt={selectedPark.name}
                         />
                     </Link>
+                </SheetHeader>
+                <ScrollArea className="h-[calc(100%-120px)]">
+                  <div className="p-6 pt-0">
                     <nav className="flex flex-col gap-4">
                     {navLinks.map((link) => (
                         <div key={link.title}>
@@ -99,17 +103,6 @@ export default function MobileBottomNav() {
                         </div>
                     ))}
                     </nav>
-                    <Separator className="my-8" />
-                    <div className="space-y-2">
-                      <Button variant="ghost" className="w-full justify-start gap-2 text-base font-normal text-muted-foreground">
-                        <User className="h-5 w-5" />
-                        My Account
-                      </Button>
-                      <Button variant="ghost" className="w-full justify-start gap-2 text-base font-normal text-muted-foreground">
-                        <Globe className="h-5 w-5" />
-                        English
-                      </Button>
-                    </div>
                   </div>
                 </ScrollArea>
             </SheetContent>
