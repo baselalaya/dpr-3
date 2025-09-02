@@ -68,6 +68,7 @@ export default function BookingWidget() {
   };
 
   const handleParkSelection = (parkId: string) => {
+    if (parkId === 'placeholder') return;
     setSelectedParkById(parkId);
     if(isMobile) {
         setIsParkSelectorOpen(false);
@@ -82,7 +83,7 @@ export default function BookingWidget() {
 
   const renderDesktopParkSelector = () => (
     <div className="grid grid-cols-9 w-full gap-1">
-        {selectableParks.slice(0,9).map((park) => (
+        {selectableParks.slice(0,8).map((park) => (
             <div
                 key={park.id}
                 className={cn(
@@ -170,7 +171,7 @@ export default function BookingWidget() {
 
                 {!isMobile && (
                     <div className="md:col-span-2">
-                        <Select value={selectedPark.id === 'dpr' ? 'all' : selectedPark.id} onValueChange={handleParkSelection}>
+                        <Select value={selectedPark.id === 'dpr' ? 'placeholder' : selectedPark.id} onValueChange={handleParkSelection}>
                             <SelectTrigger className="w-full h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90">
                                 <SelectValue placeholder="Choose your Experience" />
                             </SelectTrigger>
