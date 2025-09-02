@@ -99,7 +99,7 @@ export default function BookingWidget() {
                         height={60}
                         className={cn(
                             "h-16 w-auto object-contain transition-opacity duration-300",
-                            isParkSelected(park.id) ? "opacity-100" : "opacity-50 group-hover:opacity-100"
+                            isParkSelected(park.id) ? "opacity-100" : "opacity-60 group-hover:opacity-100"
                         )}
                     />
                 </div>
