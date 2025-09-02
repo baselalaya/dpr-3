@@ -95,8 +95,8 @@ export default function SelectHotelPage() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="hidden xl:flex" />
-        <CarouselNext className="hidden xl:flex" />
+        <CarouselPrevious />
+        <CarouselNext />
       </Carousel>
     </div>
   );

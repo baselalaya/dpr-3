@@ -5,7 +5,7 @@ import React from 'react';
 import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
 import StarRating from "@/components/star-rating";
-import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import { Quote } from 'lucide-react';
 
@@ -110,6 +110,8 @@ export default function ReviewsSection() {
                 </CarouselItem>
             ))}
             </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
         </Carousel>
       </div>
     </section>

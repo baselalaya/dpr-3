@@ -89,8 +89,8 @@ export default function DiningCarousel() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="hidden md:flex" />
-        <CarouselNext className="hidden md:flex" />
+        <CarouselPrevious />
+        <CarouselNext />
       </Carousel>
     </section>
   );

@@ -74,8 +74,8 @@ export default function ParksGrid() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="hidden lg:flex" />
-        <CarouselNext className="hidden lg:flex" />
+        <CarouselPrevious />
+        <CarouselNext />
       </Carousel>
     </section>
   );

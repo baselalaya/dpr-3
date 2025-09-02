@@ -115,8 +115,8 @@ export default function SelectRoomPage() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="hidden xl:flex" />
-          <CarouselNext className="hidden xl:flex" />
+          <CarouselPrevious />
+          <CarouselNext />
         </Carousel>
       </div>
 
@@ -169,8 +169,8 @@ export default function SelectRoomPage() {
                     </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden xl:flex" />
-            <CarouselNext className="hidden xl:flex" />
+            <CarouselPrevious />
+            <CarouselNext />
         </Carousel>
        </div>
 
