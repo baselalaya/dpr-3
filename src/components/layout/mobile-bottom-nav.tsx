@@ -46,6 +46,12 @@ export default function MobileBottomNav() {
   const isMobile = useIsMobile();
   const pathname = usePathname();
 
+  const isBookingJourney = pathname.startsWith('/tickets') || 
+                           pathname.startsWith('/add-ons') || 
+                           pathname.startsWith('/guest-details') || 
+                           pathname.startsWith('/hotels') ||
+                           pathname.startsWith('/confirmation');
+
   const isLinkActive = (href: string) => {
     // Handle the special case for the root path of tickets and hotels
     if (href === '/tickets') return pathname.startsWith('/tickets') || pathname.startsWith('/add-ons') || pathname.startsWith('/guest-details');
@@ -53,29 +59,29 @@ export default function MobileBottomNav() {
     return pathname === href;
   }
 
-  if (!isMobile) {
+  if (!isMobile || isBookingJourney) {
     return null;
   }
 
   return (
     <>
-    <div className="md:hidden fixed bottom-4 left-0 z-50 w-full h-20 px-4">
-        <div className="grid h-full max-w-lg grid-cols-3 mx-auto font-medium bg-black/50 backdrop-blur-lg rounded-full border border-white/10 shadow-2xl">
+    <div className="md:hidden fixed bottom-4 left-4 right-4 z-50 h-16">
+        <div className="grid h-full max-w-lg grid-cols-3 mx-auto font-medium bg-black/80 backdrop-blur-lg rounded-full border border-white/20 shadow-2xl">
 
-            <Link href="/tickets" className={cn("inline-flex flex-col items-center justify-center px-5 group", isLinkActive('/tickets') ? 'text-primary' : 'text-white/80 hover:text-white')}>
-                <Ticket className="w-6 h-6 mb-1" />
+            <Link href="/tickets" className={cn("inline-flex flex-col items-center justify-center px-5 group rounded-l-full", isLinkActive('/tickets') ? 'text-primary' : 'text-white/80 hover:text-white')}>
+                <Ticket className="w-5 h-5 mb-1" />
                 <span className="text-xs font-bold">Parks</span>
             </Link>
             
             <Link href="/hotels" className={cn("inline-flex flex-col items-center justify-center px-5 group", isLinkActive('/hotels') ? 'text-primary' : 'text-white/80 hover:text-white')}>
-                <Bed className="w-6 h-6 mb-1" />
+                <Bed className="w-5 h-5 mb-1" />
                 <span className="text-xs font-bold">Hotels</span>
             </Link>
             
             <Sheet>
                 <SheetTrigger asChild>
-                    <button type="button" className="inline-flex flex-col items-center justify-center px-5 text-white/80 hover:text-white group">
-                        <Menu className="w-6 h-6 mb-1" />
+                    <button type="button" className="inline-flex flex-col items-center justify-center px-5 text-white/80 hover:text-white group rounded-r-full">
+                        <Menu className="w-5 h-5 mb-1" />
                         <span className="text-xs font-bold">More</span>
                     </button>
                 </SheetTrigger>

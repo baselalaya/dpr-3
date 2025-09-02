@@ -15,7 +15,7 @@ export default function BookingLayout({
         <div className="container mx-auto px-4 py-8 md:py-12">
             <Stepper />
             <div className="mt-8 md:mt-12">
-                <div className="pb-24">
+                <div>
                     {children}
                 </div>
             </div>
