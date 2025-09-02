@@ -23,25 +23,25 @@ export default function SelectDatesAndGuestsPage() {
 
     return (
         <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-                <h1 className="text-3xl md:text-4xl font-headline font-bold">
+            <div className="text-center mb-8 md:mb-12">
+                <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold">
                   Your Awesome Stay Awaits
                 </h1>
-                <p className="mt-2 text-muted-foreground">
+                <p className="mt-2 text-muted-foreground text-sm md:text-base">
                   Select your dates and number of guests to find the perfect hotel.
                 </p>
             </div>
             <Card className="shadow-2xl rounded-2xl">
-                <CardContent className="p-6 md:p-8">
+                <CardContent className="p-4 md:p-6 lg:p-8">
                     <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
                         
                         <Popover>
                             <PopoverTrigger asChild>
-                                <button className="lg:col-span-2 w-full text-left p-4 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3">
-                                    <CalendarIcon className="h-6 w-6 text-primary" />
+                                <button className="lg:col-span-2 w-full text-left p-3 md:p-4 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3">
+                                    <CalendarIcon className="h-5 w-5 md:h-6 md:w-6 text-primary" />
                                     <div className="flex-grow">
                                         <p className="text-xs font-semibold text-muted-foreground">CHECK-IN / CHECK-OUT</p>
-                                        <p className="font-bold text-base">
+                                        <p className="font-bold text-sm md:text-base">
                                             {dates?.from ? (
                                                 dates.to ? (
                                                 <>
@@ -73,11 +73,11 @@ export default function SelectDatesAndGuestsPage() {
 
                         <Popover>
                             <PopoverTrigger asChild>
-                                 <button className="lg:col-span-2 w-full text-left p-4 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3">
-                                    <User className="h-6 w-6 text-primary" />
+                                 <button className="lg:col-span-2 w-full text-left p-3 md:p-4 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3">
+                                    <User className="h-5 w-5 md:h-6 md:w-6 text-primary" />
                                     <div className="flex-grow">
                                         <p className="text-xs font-semibold text-muted-foreground">GUESTS & ROOMS</p>
-                                        <p className="font-bold text-base">
+                                        <p className="font-bold text-sm md:text-base">
                                             {totalGuests} Guest{totalGuests > 1 && 's'}, {rooms} Room{rooms > 1 && 's'}
                                         </p>
                                     </div>
@@ -123,7 +123,7 @@ export default function SelectDatesAndGuestsPage() {
                             </PopoverContent>
                         </Popover>
                         
-                        <Button size="lg" className="w-full h-auto text-lg lg:col-span-1" onClick={handleFindHotels}>Find Hotels</Button>
+                        <Button size="lg" className="w-full h-auto text-base md:text-lg lg:col-span-1" onClick={handleFindHotels}>Find Hotels</Button>
                     </div>
                 </CardContent>
             </Card>

@@ -57,33 +57,33 @@ export default function HotelSummaryPage() {
             </Button>
             <Card className="shadow-lg overflow-hidden">
                 <CardHeader className="p-0">
-                     <div className="flex flex-col md:flex-row gap-6 bg-muted/30 p-6">
+                     <div className="flex flex-col md:flex-row gap-6 bg-muted/30 p-4 md:p-6">
                         <Image src={selectedHotel.image} alt={selectedHotel.name} width={200} height={200} className="rounded-lg object-cover w-full md:w-1/3 h-auto" data-ai-hint={selectedHotel.aiHint} />
                         <div className="flex-1">
                             <p className="text-sm text-muted-foreground">Your Stay at</p>
-                            <CardTitle className="font-headline text-2xl mb-3">{selectedHotel.name}</CardTitle>
+                            <CardTitle className="font-headline text-xl md:text-2xl mb-3">{selectedHotel.name}</CardTitle>
                             <div className="space-y-3 text-muted-foreground">
                                 <div className="flex items-center gap-3">
                                     <Calendar className="w-5 h-5 text-primary"/> 
                                     <div>
-                                        <p className="font-semibold text-foreground">
+                                        <p className="font-semibold text-foreground text-sm md:text-base">
                                             {dates?.from && format(dates.from, 'EEE, dd MMM yyyy')} - {dates?.to && format(dates.to, 'EEE, dd MMM yyyy')}
                                         </p>
-                                        <p className="text-sm">({numberOfNights} {numberOfNights > 1 ? 'nights' : 'night'})</p>
+                                        <p className="text-xs md:text-sm">({numberOfNights} {numberOfNights > 1 ? 'nights' : 'night'})</p>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-3">
                                     <User className="w-5 h-5 text-primary"/> 
                                     <div>
-                                        <p className="font-semibold text-foreground">{totalGuests} Guest(s) in {rooms} {rooms > 1 ? 'Rooms' : 'Room'}</p>
-                                        <p className="text-sm">{adults} Adult(s), {children} Child(ren)</p>
+                                        <p className="font-semibold text-foreground text-sm md:text-base">{totalGuests} Guest(s) in {rooms} {rooms > 1 ? 'Rooms' : 'Room'}</p>
+                                        <p className="text-xs md:text-sm">{adults} Adult(s), {children} Child(ren)</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
                      </div>
                 </CardHeader>
-                <CardContent className="p-6">
+                <CardContent className="p-4 md:p-6">
                     <div className="space-y-8">
                         <div>
                              <h3 className="font-headline text-lg mb-4 flex items-center gap-2"><BedDouble className="w-5 h-5 text-primary"/> Hotel Stay & Add-ons</h3>
@@ -112,30 +112,30 @@ export default function HotelSummaryPage() {
                         </div>
                     </div>
 
-                    <Separator className="my-8"/>
+                    <Separator className="my-6 md:my-8"/>
 
                     <div className="max-w-sm ml-auto space-y-2">
-                        <div className="flex justify-between">
+                        <div className="flex justify-between text-sm md:text-base">
                             <p className="text-muted-foreground">Hotel Subtotal</p>
                             <p className="font-semibold text-foreground">AED {roomTotal.toFixed(2)}</p>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex justify-between text-sm md:text-base">
                             <p className="text-muted-foreground">Hotel Add-ons</p>
                             <p className="font-semibold text-foreground">AED {hotelAddOnsTotal.toFixed(2)}</p>
                         </div>
                         <Separator className="my-2"/>
-                         <div className="flex justify-between">
+                         <div className="flex justify-between text-sm md:text-base">
                             <p className="text-muted-foreground">Total Before Tax</p>
                             <p className="font-semibold text-foreground">AED {subTotal.toFixed(2)}</p>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex justify-between text-sm md:text-base">
                             <p className="text-muted-foreground">VAT (5%)</p>
                             <p className="font-semibold text-foreground">AED {vat.toFixed(2)}</p>
                         </div>
                         <Separator className="my-2"/>
                          <div className="flex justify-between items-center pt-2">
-                            <p className="text-xl font-bold font-headline text-primary">Grand Total</p>
-                            <p className="text-xl font-bold font-headline text-primary">AED {total.toFixed(2)}</p>
+                            <p className="text-lg md:text-xl font-bold font-headline text-primary">Grand Total</p>
+                            <p className="text-lg md:text-xl font-bold font-headline text-primary">AED {total.toFixed(2)}</p>
                         </div>
                     </div>
 

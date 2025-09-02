@@ -76,8 +76,8 @@ export default function HotelPaymentPage() {
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to summary
         </Button>
-        <h2 className="text-2xl font-headline font-bold">Your Details</h2>
-        <p className="text-muted-foreground mb-6">
+        <h2 className="text-xl md:text-2xl font-headline font-bold">Your Details</h2>
+        <p className="text-muted-foreground mb-6 text-sm md:text-base">
           Log in or create an account to complete your booking.
         </p>
 
@@ -85,12 +85,12 @@ export default function HotelPaymentPage() {
           <div className="md:col-span-2 space-y-8">
             
             <Card>
-                <CardHeader className="flex-row items-center justify-between">
+                <CardHeader className="flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <CardTitle className="font-headline text-lg">Already have an account?</CardTitle>
                         <CardDescription>Log in for a faster checkout.</CardDescription>
                     </div>
-                    <Button variant="outline"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
+                    <Button variant="outline" className="w-full sm:w-auto"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
                 </CardHeader>
             </Card>
 
@@ -101,7 +101,7 @@ export default function HotelPaymentPage() {
             
             <Card>
               <CardHeader>
-                <CardTitle className="font-headline text-xl">
+                <CardTitle className="font-headline text-lg md:text-xl">
                   Don’t have an AMAZING Login Account?
                 </CardTitle>
                 <CardDescription>
@@ -299,7 +299,7 @@ export default function HotelPaymentPage() {
             <div className="space-y-6 sticky top-24">
                 <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline">Promocode</CardTitle>
+                    <CardTitle className="font-headline text-lg">Promocode</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <div className="flex gap-2">
@@ -313,7 +313,7 @@ export default function HotelPaymentPage() {
                         <CardTitle className="font-headline text-xl">Payment</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-muted-foreground mb-4">This is a placeholder for the payment gateway integration.</p>
+                        <p className="text-muted-foreground mb-4 text-sm">This is a placeholder for the payment gateway integration.</p>
                         <div className="flex items-center justify-center text-sm text-muted-foreground p-3 bg-muted/50 rounded-lg mt-6">
                             <Image
                             src="https://www.dubaiparksandresorts.com/modules/custom/dpr_vgs/images/tabby.svg"
@@ -326,7 +326,7 @@ export default function HotelPaymentPage() {
                         </div>
                     </CardContent>
                 </Card>
-                <Button className="w-full h-12 text-lg" type="submit" form="hotel-payment-form">
+                <Button className="w-full h-12 text-base md:text-lg" type="submit" form="hotel-payment-form">
                     <CreditCard className="mr-2 h-5 w-5" />
                     Confirm and Pay
                 </Button>

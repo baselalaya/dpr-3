@@ -60,32 +60,32 @@ export default function HotelStepper() {
             <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'flex-1' : '')}>
               {/* Connecting line - Full line underneath */}
               {stepIdx < steps.length - 1 && (
-                <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-full md:block" aria-hidden="true">
+                <div className="absolute left-1/2 top-4 md:top-5 -z-10 ml-2 md:ml-4 hidden w-full md:block" aria-hidden="true">
                   <div className="h-0.5 w-full bg-gray-200" />
                 </div>
               )}
                {/* Connecting line - Colored line on top for completed steps */}
               {stepIdx < steps.length - 1 && (
-                 <div className="absolute left-1/2 top-5 -z-10 ml-4 hidden w-full md:block" aria-hidden="true">
+                 <div className="absolute left-1/2 top-4 md:top-5 -z-10 ml-2 md:ml-4 hidden w-full md:block" aria-hidden="true">
                    <div className={cn("h-0.5 w-full transition-all", status === 'completed' ? 'bg-primary' : 'bg-transparent')} />
                 </div>
               )}
                
                <div className="relative flex flex-col items-center gap-2">
-                  <div className={cn("flex h-10 w-10 items-center justify-center rounded-full border-2 bg-background z-10", {
+                  <div className={cn("flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-full border-2 bg-background z-10", {
                     "border-primary": status === 'completed' || status === 'current',
                     "border-gray-300": status === 'upcoming',
                   })}>
                     {status === 'completed' ? (
-                        <CheckCircle className="h-6 w-6 text-primary" aria-hidden="true" />
+                        <CheckCircle className="h-5 w-5 md:h-6 md:w-6 text-primary" aria-hidden="true" />
                     ) : (
-                        <StepIcon className={cn("h-6 w-6", {
+                        <StepIcon className={cn("h-5 w-5 md:h-6 md:w-6", {
                           "text-primary": status === 'current',
                           "text-gray-400": status === 'upcoming'
                         })} aria-hidden="true" />
                     )}
                   </div>
-                   <p className={cn("text-sm text-center font-medium", {
+                   <p className={cn("text-xs md:text-sm text-center font-medium", {
                     "text-primary font-bold": status === 'current',
                     "text-muted-foreground": status !== 'current'
                   })}>

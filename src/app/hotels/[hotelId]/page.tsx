@@ -58,10 +58,10 @@ export default function SelectRoomPage() {
             </Link>
         </Button>
         <div className="text-left mb-8">
-            <h1 className="text-3xl md:text-4xl font-headline font-bold">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold">
             Select Your Room at {hotel.name}
             </h1>
-            <p className="mt-2 text-muted-foreground">
+            <p className="mt-2 text-muted-foreground text-sm md:text-base">
             Choose from our available rooms to create your perfect stay.
             </p>
         </div>
@@ -72,21 +72,21 @@ export default function SelectRoomPage() {
           }}
           className="w-full"
         >
-          <CarouselContent className="-ml-4">
+          <CarouselContent className="-ml-2 md:-ml-4">
             {hotel.rooms.map(room => (
-              <CarouselItem key={room.id} className="md:basis-1/2 xl:basis-1/3 pl-4">
+              <CarouselItem key={room.id} className="basis-11/12 md:basis-1/2 xl:basis-1/3 pl-2 md:pl-4">
                 <div className="h-full">
                   <Card key={room.id} className="flex flex-col h-full">
                       <CardHeader className="p-0">
-                      <div className="relative h-56 w-full">
+                      <div className="relative h-48 md:h-56 w-full">
                           <Image src={room.image} alt={room.name} fill className="object-cover rounded-t-lg" data-ai-hint={room.aiHint} />
                       </div>
-                      <div className="p-6">
-                          <CardTitle className="font-headline text-xl">{room.name}</CardTitle>
-                          <CardDescription className="mt-2">{room.description}</CardDescription>
+                      <div className="p-4 md:p-6">
+                          <CardTitle className="font-headline text-lg md:text-xl">{room.name}</CardTitle>
+                          <CardDescription className="mt-2 text-sm">{room.description}</CardDescription>
                       </div>
                       </CardHeader>
-                      <CardContent className="flex-grow space-y-4">
+                      <CardContent className="flex-grow space-y-4 px-4 md:px-6">
                           <div className="flex items-center gap-2">
                               <User className="h-4 w-4 text-muted-foreground" />
                               <span className="text-sm text-muted-foreground">Sleeps up to {room.maxGuests}</span>
@@ -97,15 +97,15 @@ export default function SelectRoomPage() {
                               <Badge variant="outline">Park Access</Badge>
                           </div>
                       </CardContent>
-                      <CardFooter className="flex-col items-start space-y-4 p-6 bg-muted/50 rounded-b-lg mt-auto">
+                      <CardFooter className="flex-col items-start space-y-4 p-4 md:p-6 bg-muted/50 rounded-b-lg mt-auto">
                           <div className="w-full flex items-center justify-between">
                               <div>
                                   <p className="text-sm text-muted-foreground">From AED</p>
-                                  <p className="text-2xl font-bold text-primary">{room.price.toFixed(2)}<span className="text-sm font-normal"> / night</span></p>
+                                  <p className="text-xl md:text-2xl font-bold text-primary">{room.price.toFixed(2)}<span className="text-sm font-normal"> / night</span></p>
                               </div>
                               <div className="flex items-center gap-2">
                                   <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
-                                  <span className="text-lg font-bold w-10 text-center">{selectedRooms[room.id]?.quantity || 0}</span>
+                                  <span className="text-lg font-bold w-8 md:w-10 text-center">{selectedRooms[room.id]?.quantity || 0}</span>
                                   <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
                               </div>
                           </div>
@@ -122,11 +122,11 @@ export default function SelectRoomPage() {
 
        <div>
         <div className="text-left mb-8">
-            <h2 className="text-2xl font-headline font-bold flex items-center">
-                <Sparkles className="w-6 h-6 mr-3 text-accent"/>
+            <h2 className="text-xl md:text-2xl font-headline font-bold flex items-center">
+                <Sparkles className="w-5 h-5 md:w-6 md:h-6 mr-3 text-accent"/>
                 Enhance Your Stay
             </h2>
-            <p className="mt-2 text-muted-foreground">
+            <p className="mt-2 text-muted-foreground text-sm md:text-base">
                 Add these optional extras to make your visit even more memorable.
             </p>
         </div>
@@ -136,9 +136,9 @@ export default function SelectRoomPage() {
             }}
             className="w-full"
         >
-            <CarouselContent className="-ml-4">
+            <CarouselContent className="-ml-2 md:-ml-4">
                 {addOns.map(addOn => (
-                    <CarouselItem key={addOn.id} className="md:basis-1/2 xl:basis-1/2 pl-4">
+                    <CarouselItem key={addOn.id} className="basis-full md:basis-1/2 pl-2 md:pl-4">
                         <Card key={addOn.id} className={cn("overflow-hidden transition-all flex flex-col h-full", selectedHotelAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
                           <div className="flex flex-col sm:flex-row flex-grow">
                              <div className="sm:w-1/3 relative h-48 sm:h-auto">
@@ -146,13 +146,13 @@ export default function SelectRoomPage() {
                              </div>
                              <div className="sm:w-2/3 flex flex-col">
                                 <CardHeader>
-                                    <CardTitle className="font-headline text-xl">{addOn.title}</CardTitle>
-                                    <CardDescription>{addOn.description}</CardDescription>
+                                    <CardTitle className="font-headline text-lg md:text-xl">{addOn.title}</CardTitle>
+                                    <CardDescription className="text-sm">{addOn.description}</CardDescription>
                                 </CardHeader>
                                 <CardContent className="flex-grow">
                                     <p className="text-sm text-muted-foreground mb-4">{addOn.details}</p>
                                 </CardContent>
-                                <div className="p-6 pt-0 mt-auto">
+                                <div className="p-4 md:p-6 pt-0 mt-auto">
                                     <Separator className="my-4"/>
                                     <div className="flex items-center justify-between">
                                     <p className="text-lg font-bold">AED {addOn.price.toFixed(2)}</p>
