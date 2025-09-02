@@ -172,9 +172,10 @@ export default function BookingWidget() {
                     <div className="md:col-span-2">
                         <Select value={selectedPark.id === 'dpr' ? 'all' : selectedPark.id} onValueChange={handleParkSelection}>
                             <SelectTrigger className="w-full h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90">
-                                <SelectValue placeholder="Select a park" />
+                                <SelectValue placeholder="Choose your Experience" />
                             </SelectTrigger>
                             <SelectContent>
+                                <SelectItem value="placeholder" disabled>Choose your Experience</SelectItem>
                                 {selectableParks.map((park) => (
                                     <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
                                 ))}
