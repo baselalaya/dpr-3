@@ -13,6 +13,7 @@ import { usePark } from "@/context/park-context";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { usePathname, useRouter } from 'next/navigation';
+import { hotels as hotelData } from '@/lib/hotel-data';
 
 const navLinks = [
   {
@@ -49,6 +50,7 @@ export default function MobileBottomNav() {
   const router = useRouter();
   const { parks, selectedPark, setSelectedParkById } = usePark();
   const [isParkSelectorOpen, setParkSelectorOpen] = useState(false);
+  const [isHotelSelectorOpen, setHotelSelectorOpen] = useState(false);
   const [isMenuOpen, setMenuOpen] = useState(false);
   
   const displayParks = parks.filter(p => p.id !== 'dpr');
@@ -75,6 +77,11 @@ export default function MobileBottomNav() {
     setSelectedParkById(parkId);
     setParkSelectorOpen(false);
     router.push('/tickets');
+  }
+
+  const handleHotelSelection = (hotelId: string) => {
+    setHotelSelectorOpen(false);
+    router.push(`/hotels/${hotelId}`);
   }
 
   const isParkSelected = (parkId: string) => {
@@ -127,10 +134,43 @@ export default function MobileBottomNav() {
                 </SheetContent>
             </Sheet>
             
-            <Link href="/hotels" className={cn("inline-flex flex-col items-center justify-center px-5 group", isLinkActive('/hotels') ? 'text-primary' : 'text-white/80 hover:text-white')}>
-                <Bed className="w-5 h-5 mb-1" />
-                <span className="text-xs font-bold">Hotels</span>
-            </Link>
+            <Sheet open={isHotelSelectorOpen} onOpenChange={setHotelSelectorOpen}>
+                <SheetTrigger asChild>
+                     <button type="button" className={cn("inline-flex flex-col items-center justify-center px-5 group", isLinkActive('/hotels') ? 'text-primary' : 'text-white/80 hover:text-white')}>
+                        <Bed className="w-5 h-5 mb-1" />
+                        <span className="text-xs font-bold">Hotels</span>
+                    </button>
+                </SheetTrigger>
+                 <SheetContent side="bottom" className="w-full p-0 bg-black text-white border-gray-800 rounded-t-lg">
+                    <SheetHeader className="p-4 border-b border-gray-800 text-left">
+                        <SheetTitle className="text-white text-lg font-headline">Choose your Hotel</SheetTitle>
+                    </SheetHeader>
+                    <div className="p-4">
+                       <div className="grid grid-cols-1 gap-3">
+                         {hotelData.map((hotel) => (
+                            <div
+                                key={hotel.id}
+                                className="flex items-center gap-4 rounded-lg transition-all duration-200 cursor-pointer group p-2 bg-white/5 hover:bg-white/20"
+                                onClick={() => handleHotelSelection(hotel.id)}
+                            >
+                                 <Image
+                                    src={hotel.image}
+                                    alt={hotel.name}
+                                    width={120}
+                                    height={80}
+                                    className="h-20 w-28 object-cover rounded-md"
+                                    data-ai-hint={hotel.aiHint}
+                                 />
+                                 <div className="flex-1">
+                                    <h4 className="font-headline text-base font-bold text-white">{hotel.name}</h4>
+                                    <p className="text-xs text-gray-400 line-clamp-2">{hotel.description}</p>
+                                 </div>
+                            </div>
+                        ))}
+                     </div>
+                    </div>
+                </SheetContent>
+            </Sheet>
             
             <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
                 <SheetTrigger asChild>
