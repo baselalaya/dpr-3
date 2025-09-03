@@ -14,6 +14,12 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { usePathname, useRouter } from 'next/navigation';
 import { hotels as hotelData } from '@/lib/hotel-data';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 
 const navLinks = [
@@ -211,36 +217,44 @@ export default function MobileBottomNav() {
                         </SheetClose>
                     </SheetHeader>
                     <ScrollArea className="flex-grow">
-                        <div className="p-6">
-                            <nav className="flex flex-col gap-6">
-                            {navLinks.map((link) => (
+                        <div className="p-4">
+                           <Accordion type="multiple" className="w-full">
+                            {navLinks.map((link, index) => (
                                 <div key={link.title}>
-                                    {link.items ? (
-                                        <>
-                                        <h3 className="font-headline text-xl mb-3 text-white">{link.title}</h3>
-                                        <div className="flex flex-col gap-1 pl-2 border-l border-gray-700">
-                                            {link.items.map(item => (
-                                                item.isSeparator ? <Separator key={Math.random()} className="my-2 bg-gray-700" /> :
-                                                <Link 
-                                                    key={item.title} 
-                                                    href={item.href} 
-                                                    onClick={() => setMenuOpen(false)} 
-                                                    className={cn(
-                                                        "text-gray-300 hover:text-white text-base py-1.5 px-2 rounded-md",
-                                                        item.highlighted && "bg-primary/20 text-white font-bold"
-                                                    )}
-                                                >
-                                                    {item.title}
-                                                </Link>
-                                            ))}
-                                        </div>
-                                        </>
-                                    ) : (
-                                        <Link href={link.href!} onClick={() => setMenuOpen(false)} className="font-headline text-xl mb-2 text-white hover:text-primary">{link.title}</Link>
-                                    )}
+                                {link.items ? (
+                                     <AccordionItem value={`item-${index}`} className="border-b-white/10">
+                                        <AccordionTrigger className="font-headline text-lg text-white hover:no-underline">{link.title}</AccordionTrigger>
+                                        <AccordionContent>
+                                            <div className="flex flex-col gap-1 pt-2">
+                                                {link.items.map(item => (
+                                                    item.isSeparator ? <Separator key={Math.random()} className="my-2 bg-gray-700" /> :
+                                                    <Link 
+                                                        key={item.title} 
+                                                        href={item.href} 
+                                                        onClick={() => setMenuOpen(false)} 
+                                                        className={cn(
+                                                            "text-gray-300 hover:text-white text-base py-2 px-3 rounded-md",
+                                                            item.highlighted && "bg-primary/20 text-white font-bold"
+                                                        )}
+                                                    >
+                                                        {item.title}
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        </AccordionContent>
+                                    </AccordionItem>
+                                ) : (
+                                    <Link 
+                                        href={link.href!} 
+                                        onClick={() => setMenuOpen(false)} 
+                                        className="block font-headline text-lg py-4 text-white hover:text-primary border-b border-b-white/10"
+                                    >
+                                        {link.title}
+                                    </Link>
+                                )}
                                 </div>
                             ))}
-                            </nav>
+                            </Accordion>
                         </div>
                     </ScrollArea>
                 </SheetContent>
