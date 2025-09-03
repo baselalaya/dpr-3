@@ -8,7 +8,7 @@ import { Users, Sparkles, ChevronRight, CreditCard, ShoppingCart, FileText } fro
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function BookingSummary() {
-  const { total, ticketTotal } = useBooking();
+  const { total, ticketTotal, setShowHotelPrompt } = useBooking();
   const router = useRouter();
   const pathname = usePathname();
   const isMobile = useIsMobile();
@@ -19,7 +19,7 @@ export default function BookingSummary() {
     } else if (pathname.includes('/add-ons')) {
       router.push('/summary');
     } else if (pathname.includes('/summary')) {
-        router.push('/guest-details');
+        setShowHotelPrompt(true);
     }
   };
   
@@ -53,14 +53,13 @@ export default function BookingSummary() {
     return { 
         text: "Continue", 
         icon: <ChevronRight className="ml-2 h-4 w-4" />,
-        disabled: true,
+        disabled: ticketTotal === 0,
     };
   }
 
-  if (total === 0 || pathname === '/confirmation') return null;
+  if (total === 0 || pathname === '/confirmation' || pathname.includes('/guest-details')) return null;
 
   const isTicketsPage = pathname.includes('/tickets');
-  const isGuestDetailsPage = pathname.includes('/guest-details');
   const { text, icon, disabled } = getButtonConfig();
 
   if (isMobile) {
@@ -103,7 +102,6 @@ export default function BookingSummary() {
                                 className="h-12 w-full text-base font-bold" 
                                 onClick={handleNextStep} 
                                 disabled={disabled}
-                                style={{ display: isGuestDetailsPage ? 'none' : 'flex' }}
                               >
                                   {text}
                                   {icon}
@@ -158,7 +156,6 @@ export default function BookingSummary() {
                                 className="h-12 text-base font-bold px-6" 
                                 onClick={handleNextStep} 
                                 disabled={disabled}
-                                style={{ display: isGuestDetailsPage ? 'none' : 'inline-flex' }}
                                 >
                                 {text}
                                 {icon}
