@@ -91,14 +91,14 @@ export default function BookingWidget() {
                 )}
                 onClick={() => handleParkSelection(park.id)}
             >
-                <div className={cn("h-28 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-transparent group-hover:bg-white/10')}>
+                <div className={cn("h-32 w-full flex items-center justify-center rounded-md p-2 transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-transparent group-hover:bg-white/10')}>
                     <Image
                         src={park.logoColor}
                         alt={park.name}
                         width={120}
                         height={60}
                         className={cn(
-                            "h-auto w-24 object-contain transition-all duration-300",
+                            "h-auto w-28 object-contain transition-all duration-300",
                             isParkSelected(park.id)
                             ? "opacity-100"
                             : "opacity-80 saturate-50 group-hover:opacity-100 group-hover:saturate-100"
@@ -108,13 +108,13 @@ export default function BookingWidget() {
             </div>
         ))}
          <div className="flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full">
-            <div className="h-28 w-full flex items-center justify-center rounded-md p-2 transition-colors bg-transparent">
+            <div className="h-32 w-full flex items-center justify-center rounded-md p-2 transition-colors bg-transparent">
                 <Image
                     src="/images/alogo-1.png"
                     alt="Annual Pass"
                     width={120}
                     height={60}
-                    className="h-auto w-24 object-contain opacity-80 group-hover:opacity-100"
+                    className="h-auto w-28 object-contain opacity-80 group-hover:opacity-100"
                 />
             </div>
         </div>
@@ -151,7 +151,7 @@ export default function BookingWidget() {
                             alt={park.name}
                             width={120}
                             height={60}
-                            className="h-14 w-auto object-contain"
+                            className="h-16 w-auto object-contain"
                         />
                     </div>
                 ))}
