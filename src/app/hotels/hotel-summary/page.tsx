@@ -34,15 +34,15 @@ export default function HotelSummaryPage() {
         // Ideally, redirect or show a message if the hotel is not selected
         return (
             <div className="max-w-4xl mx-auto text-center">
-                 <Button variant="link" onClick={() => router.push('/hotels')} className="p-0 h-auto mb-4 text-muted-foreground">
-                    <ArrowLeft className="mr-2 h-4 w-4" /> Start Over
-                </Button>
                 <Card>
                     <CardHeader>
                         <CardTitle>Booking Incomplete</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <p>Please select a hotel to see your booking summary.</p>
+                        <Button onClick={() => router.push('/hotels')} className="mt-4">
+                            <ArrowLeft className="mr-2 h-4 w-4" /> Start Over
+                        </Button>
                     </CardContent>
                 </Card>
             </div>
@@ -55,9 +55,6 @@ export default function HotelSummaryPage() {
     return (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             <div className="md:col-span-2">
-                <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
-                    <ArrowLeft className="mr-2 h-4 w-4" /> Back to room selection
-                </Button>
                 <Card className="shadow-lg overflow-hidden">
                     <CardHeader className="p-0">
                         <div className="flex flex-col md:flex-row gap-6 bg-muted/30 p-4 md:p-6">

@@ -37,19 +37,15 @@ export default function SummaryPage() {
     // Redirect if no tickets are selected
     return (
       <div className="max-w-4xl mx-auto text-center">
-        <Button
-          variant="link"
-          onClick={() => router.push("/tickets")}
-          className="p-0 h-auto mb-4 text-muted-foreground"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" /> Go back to tickets
-        </Button>
         <Card>
           <CardHeader>
             <CardTitle>Your cart is empty</CardTitle>
           </CardHeader>
           <CardContent>
             <p>Please select some tickets to proceed.</p>
+            <Button onClick={() => router.push('/tickets')} className="mt-4">
+              <ArrowLeft className="mr-2 h-4 w-4" /> Go back to tickets
+            </Button>
           </CardContent>
         </Card>
       </div>
@@ -59,13 +55,6 @@ export default function SummaryPage() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
       <div className="md:col-span-2">
-        <Button
-          variant="link"
-          onClick={() => router.back()}
-          className="p-0 h-auto mb-4 text-muted-foreground"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" /> Back to Enhance your visit
-        </Button>
         <Card className="shadow-lg overflow-hidden">
           <CardHeader className="bg-muted/30 p-6">
             <CardTitle className="font-headline text-2xl">

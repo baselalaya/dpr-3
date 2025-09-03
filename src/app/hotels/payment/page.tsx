@@ -73,14 +73,6 @@ export default function HotelPaymentPage() {
   return (
     <>
       <div className="max-w-6xl mx-auto">
-        <Button
-          variant="link"
-          onClick={() => router.back()}
-          className="p-0 h-auto mb-4 text-muted-foreground"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to summary
-        </Button>
         <h2 className="text-xl md:text-2xl font-headline font-bold">Your Details</h2>
         <p className="text-muted-foreground mb-6 text-sm md:text-base">
           Log in or create an account to complete your booking.

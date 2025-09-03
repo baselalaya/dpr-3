@@ -4,7 +4,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "../ui/button";
-import { FileText, CreditCard, User, BedDouble, Calendar, Hotel } from "lucide-react";
+import { FileText, CreditCard, User, BedDouble, Calendar, Hotel, ArrowLeft } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
 import HotelStepper from "./hotel-stepper";
@@ -16,10 +16,12 @@ export default function HotelBookingSummary() {
   const isMobile = useIsMobile();
 
 
-  const isHotelSelectionPage = pathname.endsWith('/select-hotel');
+  const isHotelSelectionPage = pathname.endsWith('/select-hotel') || pathname.endsWith('/hotels');
   const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !isHotelSelectionPage && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment');
   const isSummaryPage = pathname.endsWith('/hotel-summary');
   const isPaymentPage = pathname.endsWith('/payment');
+  
+  const showBackButton = !pathname.endsWith('/hotels/select-hotel') && !pathname.endsWith('/hotels');
 
   let buttonConfig = {
     text: "Continue",
@@ -89,7 +91,19 @@ export default function HotelBookingSummary() {
         <div className="fixed bottom-0 left-0 right-0 z-50">
           <div className="container mx-auto px-4 pb-4">
               <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-3 space-y-3">
-                  <HotelStepper />
+                  <div className="flex items-center gap-4">
+                    <div className="w-10">
+                      {showBackButton && (
+                          <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full">
+                              <ArrowLeft className="h-5 w-5" />
+                          </Button>
+                      )}
+                    </div>
+                    <div className="flex-grow">
+                      <HotelStepper />
+                    </div>
+                    <div className="w-10" />
+                  </div>
                   <div className="px-1">
                     {renderSummaryBrief()}
                   </div>
@@ -121,7 +135,19 @@ export default function HotelBookingSummary() {
     <div className="fixed bottom-0 left-0 right-0 z-50">
         <div className="container mx-auto px-4 pb-4">
             <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-4 space-y-4">
-                 <HotelStepper />
+                 <div className="flex items-center gap-6">
+                    <div className="w-16">
+                      {showBackButton && (
+                          <Button variant="outline" size="icon" onClick={() => router.back()} className="rounded-full h-10 w-10">
+                              <ArrowLeft className="h-5 w-5" />
+                          </Button>
+                      )}
+                    </div>
+                    <div className="flex-grow">
+                        <HotelStepper />
+                    </div>
+                    <div className="w-16" />
+                 </div>
                  <div className="grid grid-cols-3 items-center gap-4">
                     <div className="col-span-1">
                         {renderSummaryBrief()}

@@ -52,11 +52,6 @@ export default function SelectRoomPage() {
     <>
     <div className="max-w-6xl mx-auto space-y-12">
        <div>
-        <Button variant="link" asChild className="p-0 h-auto mb-4 text-muted-foreground">
-            <Link href="/hotels/select-hotel">
-            <ArrowLeft className="mr-2 h-4 w-4" /> Back to hotels
-            </Link>
-        </Button>
         <div className="text-left mb-8">
             <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold">
             Select Your Room at {hotel.name}

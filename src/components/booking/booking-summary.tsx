@@ -4,7 +4,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useBooking } from "@/context/booking-context";
 import { Button } from "../ui/button";
-import { Users, Sparkles, ChevronRight, CreditCard, ShoppingCart, FileText, Ticket, PlusCircle } from "lucide-react";
+import { Users, Sparkles, ChevronRight, CreditCard, ShoppingCart, FileText, Ticket, PlusCircle, ArrowLeft } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
 import Stepper from "./stepper";
@@ -32,6 +32,8 @@ export default function BookingSummary() {
   const handleCheckout = () => {
       router.push('/guest-details');
   }
+  
+  const showBackButton = !pathname.includes('/tickets');
 
   const getButtonConfig = () => {
     if (pathname.includes('/add-ons')) {
@@ -85,7 +87,19 @@ export default function BookingSummary() {
 
   const renderDesktopView = () => (
      <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-4 space-y-4">
-        <Stepper />
+        <div className="flex items-center gap-6">
+            <div className="w-16">
+                 {showBackButton && (
+                    <Button variant="outline" size="icon" onClick={() => router.back()} className="rounded-full h-10 w-10">
+                        <ArrowLeft className="h-5 w-5" />
+                    </Button>
+                )}
+            </div>
+            <div className="flex-grow">
+                 <Stepper />
+            </div>
+            <div className="w-16"></div>
+        </div>
         <div className="grid grid-cols-3 items-center gap-4">
             <div className="col-span-1">
                 {renderSummaryBrief()}
@@ -142,7 +156,19 @@ export default function BookingSummary() {
   const renderMobileView = () => (
     <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-3">
         <div className="flex flex-col gap-2">
-            <Stepper />
+            <div className="flex items-center gap-4">
+                <div className="w-10">
+                    {showBackButton && (
+                        <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full">
+                            <ArrowLeft className="h-5 w-5" />
+                        </Button>
+                    )}
+                </div>
+                <div className="flex-grow">
+                    <Stepper />
+                </div>
+                <div className="w-10"></div>
+            </div>
             <div className="px-1 my-2">
               {renderSummaryBrief()}
             </div>

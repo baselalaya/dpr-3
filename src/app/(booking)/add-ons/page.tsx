@@ -29,9 +29,6 @@ export default function AddOnsPage() {
     <>
       <div className="space-y-12">
         <div>
-            <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
-                Back to tickets
-            </Button>
             <div className="text-left mb-8">
                 <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold">
                     Stay and Play?

@@ -29,11 +29,6 @@ export default function SelectHotelPage() {
 
   return (
     <div className="space-y-8">
-      <Button variant="link" asChild className="p-0 h-auto mb-4 text-muted-foreground">
-        <Link href="/hotels">
-          <ArrowLeft className="mr-2 h-4 w-4" /> Back to dates
-        </Link>
-      </Button>
       <div className="text-center">
         <h1 className="text-3xl md:text-4xl font-headline font-bold">
           Available Hotels
