@@ -15,7 +15,7 @@ const PARKS_DATA = [
     id: "all",
     name: "All Parks",
     logo: "/images/main-logo-white.svg",
-    logoColor: "/images/main-logo.svg",
+    logoColor: "/images/all-parks.png",
   },
   {
     id: "motiongate",
