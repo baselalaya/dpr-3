@@ -51,7 +51,7 @@ const PARKS_DATA = [
     id: "riverland",
     name: "Riverland™ Dubai",
     logo: "/images/riverland-white.svg",
-    logoColor: "/images/riverland-colored.svg",
+    logoColor: "/images/riverland.png",
   },
   {
     id: 'trex-glamping',
