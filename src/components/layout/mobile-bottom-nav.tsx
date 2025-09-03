@@ -212,9 +212,6 @@ export default function MobileBottomNav() {
                             />
                         </Link>
                          <SheetTitle className="sr-only">Main Menu</SheetTitle>
-                        <SheetClose>
-                             <X className="h-5 w-5 text-white" />
-                        </SheetClose>
                     </SheetHeader>
                     <ScrollArea className="flex-grow">
                         <div className="p-4">
