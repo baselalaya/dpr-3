@@ -98,7 +98,7 @@ export default function BookingWidget() {
                         width={120}
                         height={60}
                         className={cn(
-                            "h-auto w-28 object-contain transition-all duration-300",
+                            "h-auto w-32 object-contain transition-all duration-300",
                             isParkSelected(park.id)
                             ? "opacity-100"
                             : "opacity-80 saturate-50 group-hover:opacity-100 group-hover:saturate-100"
@@ -114,7 +114,7 @@ export default function BookingWidget() {
                     alt="Annual Pass"
                     width={120}
                     height={60}
-                    className="h-auto w-28 object-contain opacity-80 group-hover:opacity-100"
+                    className="h-auto w-32 object-contain opacity-80 group-hover:opacity-100"
                 />
             </div>
         </div>
