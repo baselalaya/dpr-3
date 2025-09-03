@@ -52,7 +52,7 @@ export default function HotelBookingSummary() {
   }
 
 
-  if (pathname === '/hotels' || isPaymentPage) {
+  if (pathname === '/hotels') {
       return null;
   }
 
@@ -100,6 +100,7 @@ export default function HotelBookingSummary() {
                           {total.toFixed(2)}
                        </p>
                    </div>
+                   {!isPaymentPage && (
                     <Button 
                         size="lg" 
                         className="h-12 w-full text-base font-bold" 
@@ -109,6 +110,7 @@ export default function HotelBookingSummary() {
                           {buttonConfig.text}
                           {buttonConfig.icon}
                       </Button>
+                    )}
               </div>
           </div>
       </div>
@@ -133,10 +135,12 @@ export default function HotelBookingSummary() {
                         </p>
                     </div>
                     <div className="col-span-1 flex justify-end">
-                        <Button size="lg" className="h-12 text-base font-bold px-6" onClick={buttonConfig.action} disabled={buttonConfig.disabled}>
+                       {!isPaymentPage && (
+                         <Button size="lg" className="h-12 text-base font-bold px-6" onClick={buttonConfig.action} disabled={buttonConfig.disabled}>
                             {buttonConfig.text}
                             {buttonConfig.icon}
                         </Button>
+                       )}
                     </div>
                 </div>
             </div>

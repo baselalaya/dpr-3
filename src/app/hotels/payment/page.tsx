@@ -42,7 +42,6 @@ const paymentSchema = z.object({
   countryCode: z.string().min(1, "Country code is required"),
   phoneNumber: z.string().min(1, "Phone number is required"),
   countryOfResidence: z.string().min(1, "Country of residence is required"),
-  promoCode: z.string().optional(),
   password: z.string().min(8, "Password must be at least 8 characters"),
   receiveOffers: z.boolean().optional(),
 });
@@ -55,7 +54,13 @@ export default function HotelPaymentPage() {
   const form = useForm<PaymentForm>({
     resolver: zodResolver(paymentSchema),
     defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
       countryCode: "+971",
+      phoneNumber: "",
+      countryOfResidence: "",
+      password: "",
       receiveOffers: false,
     },
   });
@@ -297,17 +302,6 @@ export default function HotelPaymentPage() {
 
           <div className="md:col-span-1">
             <div className="space-y-6 sticky top-24">
-                <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline text-lg">Promocode</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <div className="flex gap-2">
-                    <Input placeholder="Gift or promo code" />
-                    <Button variant="secondary">Apply</Button>
-                    </div>
-                </CardContent>
-                </Card>
                  <Card>
                     <CardHeader>
                         <CardTitle className="font-headline text-xl">Payment</CardTitle>
@@ -337,5 +331,3 @@ export default function HotelPaymentPage() {
     </>
   );
 }
-
-    
