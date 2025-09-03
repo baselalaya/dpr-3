@@ -15,15 +15,8 @@ import { cn } from "@/lib/utils";
 import { usePathname, useRouter } from 'next/navigation';
 import { hotels as hotelData } from '@/lib/hotel-data';
 
+
 const navLinks = [
-  {
-    title: 'Tickets & Passes',
-    href: '/tickets',
-  },
-   {
-    title: 'Hotels',
-    href: '/hotels',
-  },
   {
     title: 'Parks & Experiences',
     items: [
@@ -31,16 +24,37 @@ const navLinks = [
       { title: 'Real Madrid World', href: '#' },
       { title: 'LEGOLAND® Dubai', href: '#' },
       { title: 'LEGOLAND® Water Park', href: '#' },
-    ],
+      { isSeparator: true },
+      { title: 'Attractions', href: '#' },
+      { title: 'Dining', href: '#' },
+      { title: 'Shopping', href: '#' },
+      { title: 'Events', href: '#' },
+      { isSeparator: true },
+      { title: 'Annual Pass', href: '#', highlighted: true },
+    ]
   },
   {
     title: 'Plan Your Visit',
     items: [
-      { title: 'Opening Hours', href: '#' },
-      { title: 'Getting Here', href: '#' },
-      { title: 'Park Map', href: '#' },
-    ],
+      { title: 'Park Hours & Calendar', href: '#' },
+      { title: 'Park Maps', href: '#' },
+      { title: 'Accommodations', href: '/hotels' },
+      { title: 'FAQs', href: '#' },
+      { title: 'Contact Us', href: '#' },
+    ]
   },
+  {
+    title: 'Hotels',
+    href: '/hotels',
+  },
+  {
+    title: 'More',
+    items: [
+      { title: 'About Us', href: '#' },
+      { title: 'School Trips', href: '#' },
+      { title: 'Sponsorship', href: '#' },
+    ]
+  }
 ];
 
 
@@ -63,12 +77,13 @@ export default function MobileBottomNav() {
 
   const isBookingJourney = pathname.startsWith('/tickets') || 
                            pathname.startsWith('/add-ons') || 
+                           pathname.startsWith('/summary') ||
                            pathname.startsWith('/guest-details') || 
                            pathname.startsWith('/hotels') ||
                            pathname.startsWith('/confirmation');
 
   const isLinkActive = (href: string) => {
-    if (href === '/tickets') return pathname.startsWith('/tickets') || pathname.startsWith('/add-ons') || pathname.startsWith('/guest-details');
+    if (href === '/tickets') return pathname.startsWith('/tickets') || pathname.startsWith('/add-ons') || pathname.startsWith('/summary') || pathname.startsWith('/guest-details');
     if (href === '/hotels') return pathname.startsWith('/hotels');
     return pathname === href;
   }
@@ -125,7 +140,7 @@ export default function MobileBottomNav() {
                                     alt={park.name}
                                     width={120}
                                     height={60}
-                                    className="h-14 w-auto object-contain"
+                                    className="h-20 w-auto object-contain"
                                 />
                             </div>
                         ))}
@@ -203,9 +218,20 @@ export default function MobileBottomNav() {
                                     {link.items ? (
                                         <>
                                         <h3 className="font-headline text-xl mb-3 text-white">{link.title}</h3>
-                                        <div className="flex flex-col gap-3 pl-2 border-l border-gray-700">
+                                        <div className="flex flex-col gap-1 pl-2 border-l border-gray-700">
                                             {link.items.map(item => (
-                                                <Link key={item.title} href={item.href} onClick={() => setMenuOpen(false)} className="text-gray-300 hover:text-white text-base py-1">{item.title}</Link>
+                                                item.isSeparator ? <Separator key={Math.random()} className="my-2 bg-gray-700" /> :
+                                                <Link 
+                                                    key={item.title} 
+                                                    href={item.href} 
+                                                    onClick={() => setMenuOpen(false)} 
+                                                    className={cn(
+                                                        "text-gray-300 hover:text-white text-base py-1.5 px-2 rounded-md",
+                                                        item.highlighted && "bg-primary/20 text-white font-bold"
+                                                    )}
+                                                >
+                                                    {item.title}
+                                                </Link>
                                             ))}
                                         </div>
                                         </>
