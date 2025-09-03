@@ -42,7 +42,6 @@ const guestDetailsSchema = z.object({
   countryCode: z.string().min(1, "Country code is required"),
   phoneNumber: z.string().min(1, "Phone number is required"),
   countryOfResidence: z.string().min(1, "Country of residence is required"),
-  promoCode: z.string().optional(),
   createAccount: z.boolean().optional(),
   receiveOffers: z.boolean().optional(),
 });
@@ -61,7 +60,6 @@ export default function GuestDetailsPage() {
       countryCode: "+971",
       phoneNumber: "",
       countryOfResidence: "",
-      promoCode: "",
       createAccount: false,
       receiveOffers: false,
     },

@@ -111,6 +111,7 @@ export default function BookingSummary() {
                           disabled={ticketTotal === 0}
                         >
                             Check out
+                             <ShoppingCart className="ml-2 h-4 w-4" />
                         </Button>
                         <Button 
                           size="lg" 
