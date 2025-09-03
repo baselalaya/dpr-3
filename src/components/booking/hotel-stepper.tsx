@@ -4,7 +4,7 @@
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Calendar, BedDouble, FileText, CreditCard, CheckCircle, Building } from 'lucide-react';
-import { useIsMobile } from '../hooks/use-mobile';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const steps = [
   { name: 'Dates', href: '/hotels', pathPattern: /^\/hotels\/?$/, icon: Calendar },
@@ -102,3 +102,4 @@ export default function HotelStepper() {
     </nav>
   );
 }
+
