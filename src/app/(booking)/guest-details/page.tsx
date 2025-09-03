@@ -55,7 +55,13 @@ export default function GuestDetailsPage() {
   const form = useForm<GuestDetailsForm>({
     resolver: zodResolver(guestDetailsSchema),
     defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
       countryCode: "+971",
+      phoneNumber: "",
+      countryOfResidence: "",
+      promoCode: "",
       createAccount: false,
       receiveOffers: false,
     },
@@ -311,7 +317,3 @@ export default function GuestDetailsPage() {
     </>
   );
 }
-
-    
-
-    
