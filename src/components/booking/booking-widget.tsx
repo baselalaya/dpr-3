@@ -108,7 +108,7 @@ export default function BookingWidget() {
             </div>
         ))}
          <div className="flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full">
-            <div className="h-32 w-full flex items-center justify-center rounded-md p-2 transition-colors bg-transparent">
+            <div className="h-32 w-full flex items-center justify-center rounded-md transition-colors bg-transparent">
                 <Image
                     src="/images/alogo-1.png"
                     alt="Annual Pass"
@@ -238,9 +238,16 @@ export default function BookingWidget() {
                 />
             </PopoverContent>
         </Popover>
-        <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
-            Book Now
-        </Button>
+        <div className="grid grid-cols-2 gap-2">
+            <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
+                Book Now
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-14 text-lg font-bold rounded-full w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+                <Link href="#">
+                    Annual Pass
+                </Link>
+            </Button>
+        </div>
     </div>
   );
 
@@ -272,3 +279,5 @@ export default function BookingWidget() {
       </Card>
   );
 }
+
+    
