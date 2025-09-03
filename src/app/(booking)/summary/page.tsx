@@ -1,5 +1,5 @@
 
-"use an client";
+"use client";
 
 import { useRouter } from "next/navigation";
 import { useBooking } from "@/context/booking-context";
