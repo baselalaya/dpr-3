@@ -117,6 +117,17 @@ export default function HotelSummaryPage() {
                                 ))}
                              </div>
                         </div>
+                        
+                        <div className="pl-7">
+                            <div className="p-3 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3">
+                                <Ticket className="h-6 w-6 text-green-600" />
+                                <div>
+                                    <p className="font-semibold text-green-800">Access to Parks is included in your stay!</p>
+                                    <p className="text-xs text-green-700">One park-per-day access for all registered guests.</p>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
 
                     <Separator className="my-6 md:my-8"/>
