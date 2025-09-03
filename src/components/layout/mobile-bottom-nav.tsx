@@ -190,6 +190,7 @@ export default function MobileBottomNav() {
                                 className="filter-white"
                             />
                         </Link>
+                         <SheetTitle className="sr-only">Main Menu</SheetTitle>
                         <SheetClose>
                              <X className="h-5 w-5 text-white" />
                         </SheetClose>
