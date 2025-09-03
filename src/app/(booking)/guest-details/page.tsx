@@ -102,7 +102,7 @@ export default function GuestDetailsPage() {
             <Card>
                 <CardHeader>
                 <CardTitle className="font-headline text-xl">
-                    Book as a Guest
+                    Your Information
                 </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -311,5 +311,7 @@ export default function GuestDetailsPage() {
     </>
   );
 }
+
+    
 
     
