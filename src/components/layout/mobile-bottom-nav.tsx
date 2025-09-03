@@ -218,7 +218,7 @@ export default function MobileBottomNav() {
                     </SheetHeader>
                     <ScrollArea className="flex-grow">
                         <div className="p-4">
-                           <Accordion type="multiple" className="w-full">
+                           <Accordion type="multiple" className="w-full" defaultValue={['item-0']}>
                             {navLinks.map((link, index) => (
                                 <div key={link.title}>
                                 {link.items ? (
