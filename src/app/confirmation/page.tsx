@@ -51,7 +51,7 @@ export default function ConfirmationPage() {
                         </div>
                       </div>
                     </div>
-                    <p className="font-semibold text-lg">AED {(ticket.price * ticket.quantity).toFixed(2)}</p>
+                    <p className="font-semibold text-lg">USD {(ticket.price * ticket.quantity).toFixed(2)}</p>
                   </div>
                 ))}
                 
@@ -66,16 +66,16 @@ export default function ConfirmationPage() {
                         </div>
                       </div>
                     </div>
-                    <p className="font-semibold text-lg">AED {(addOn.price * addOn.quantity).toFixed(2)}</p>
+                    <p className="font-semibold text-lg">USD {(addOn.price * addOn.quantity).toFixed(2)}</p>
                   </div>
                 ))}
 
               </div>
               <Separator />
                <div className="space-y-2 text-right">
-                  <p className="text-muted-foreground">Subtotal: <span className="w-24 inline-block text-right">AED {subTotal.toFixed(2)}</span></p>
-                  <p className="text-muted-foreground">VAT (5%): <span className="w-24 inline-block text-right">AED {vat.toFixed(2)}</span></p>
-                  <p className="text-xl font-bold font-headline text-primary">Total: <span className="w-24 inline-block text-right">AED {total.toFixed(2)}</span></p>
+                  <p className="text-muted-foreground">Subtotal: <span className="w-24 inline-block text-right">USD {subTotal.toFixed(2)}</span></p>
+                  <p className="text-muted-foreground">VAT (5%): <span className="w-24 inline-block text-right">USD {vat.toFixed(2)}</span></p>
+                  <p className="text-xl font-bold font-headline text-primary">Total: <span className="w-24 inline-block text-right">USD {total.toFixed(2)}</span></p>
               </div>
             </div>
           </CardContent>

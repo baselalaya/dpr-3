@@ -96,7 +96,7 @@ export default function BookingSummary() {
                        <div className="flex justify-between items-center text-sm">
                            <p className="font-semibold">Total Amount (Incl. VAT)</p>
                            <p className="text-xl font-bold font-headline text-primary">
-                              AED {total.toFixed(2)}
+                              USD {total.toFixed(2)}
                            </p>
                        </div>
                         {isTicketsPage ? (
@@ -152,7 +152,7 @@ export default function BookingSummary() {
                              <p className="text-sm font-semibold">Total Amount</p>
                              <p className="text-xs text-muted-foreground">Incl. VAT</p>
                              <p className="text-xl font-bold font-headline text-primary">
-                                AED {total.toFixed(2)}
+                                USD {total.toFixed(2)}
                             </p>
                         </div>
                     </div>

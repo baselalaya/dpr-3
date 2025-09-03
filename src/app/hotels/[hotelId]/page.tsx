@@ -100,7 +100,7 @@ export default function SelectRoomPage() {
                       <CardFooter className="flex-col items-start space-y-4 p-4 md:p-6 bg-muted/50 rounded-b-lg mt-auto">
                           <div className="w-full flex items-center justify-between">
                               <div>
-                                  <p className="text-sm text-muted-foreground">From AED</p>
+                                  <p className="text-sm text-muted-foreground">From USD</p>
                                   <p className="text-xl md:text-2xl font-bold text-primary">{room.price.toFixed(2)}<span className="text-sm font-normal"> / night</span></p>
                               </div>
                               <div className="flex items-center gap-2">

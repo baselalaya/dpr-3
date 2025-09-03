@@ -63,9 +63,9 @@ export default function SummaryPage() {
                                     <div key={ticket.id} className="flex justify-between items-start">
                                         <div>
                                             <p className="font-semibold">{ticket.quantity}x {ticket.title}</p>
-                                            <p className="text-sm text-muted-foreground">AED {ticket.price.toFixed(2)} each</p>
+                                            <p className="text-sm text-muted-foreground">USD {ticket.price.toFixed(2)} each</p>
                                         </div>
-                                        <p className="font-semibold text-right">AED {(ticket.price * ticket.quantity).toFixed(2)}</p>
+                                        <p className="font-semibold text-right">USD {(ticket.price * ticket.quantity).toFixed(2)}</p>
                                     </div>
                                 ))}
                              </div>
@@ -80,9 +80,9 @@ export default function SummaryPage() {
                                         <div key={addOn.id} className="flex justify-between items-start">
                                             <div>
                                                 <p className="font-semibold">{addOn.quantity}x {addOn.title}</p>
-                                                 <p className="text-sm text-muted-foreground">AED {addOn.price.toFixed(2)} each</p>
+                                                 <p className="text-sm text-muted-foreground">USD {addOn.price.toFixed(2)} each</p>
                                             </div>
-                                            <p className="font-semibold text-right">AED {(addOn.price * addOn.quantity).toFixed(2)}</p>
+                                            <p className="font-semibold text-right">USD {(addOn.price * addOn.quantity).toFixed(2)}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -95,24 +95,24 @@ export default function SummaryPage() {
                     <div className="space-y-2">
                         <div className="flex justify-between">
                             <p className="text-muted-foreground">Ticket Total</p>
-                            <p className="font-semibold text-foreground">AED {ticketTotal.toFixed(2)}</p>
+                            <p className="font-semibold text-foreground">USD {ticketTotal.toFixed(2)}</p>
                         </div>
                          <div className="flex justify-between">
                             <p className="text-muted-foreground">Enhancements Total</p>
-                            <p className="font-semibold text-foreground">AED {addOnsTotal.toFixed(2)}</p>
+                            <p className="font-semibold text-foreground">USD {addOnsTotal.toFixed(2)}</p>
                         </div>
                          <div className="flex justify-between">
                             <p className="text-muted-foreground">Subtotal</p>
-                            <p className="font-semibold text-foreground">AED {subTotal.toFixed(2)}</p>
+                            <p className="font-semibold text-foreground">USD {subTotal.toFixed(2)}</p>
                         </div>
                         <div className="flex justify-between">
                             <p className="text-muted-foreground">VAT (5%)</p>
-                            <p className="font-semibold text-foreground">AED {vat.toFixed(2)}</p>
+                            <p className="font-semibold text-foreground">USD {vat.toFixed(2)}</p>
                         </div>
                         <Separator className="my-2"/>
                          <div className="flex justify-between items-center pt-2">
                             <p className="text-xl font-bold font-headline text-primary">Grand Total</p>
-                            <p className="text-xl font-bold font-headline text-primary">AED {total.toFixed(2)}</p>
+                            <p className="text-xl font-bold font-headline text-primary">USD {total.toFixed(2)}</p>
                         </div>
                     </div>
 

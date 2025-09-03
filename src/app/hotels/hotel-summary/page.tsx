@@ -94,7 +94,7 @@ export default function HotelSummaryPage() {
                                             <p className="font-semibold">{room.quantity}x {room.name}</p>
                                             <p className="text-sm text-muted-foreground">{numberOfNights} {numberOfNights > 1 ? 'nights' : 'night'}</p>
                                         </div>
-                                        <p className="font-semibold text-right">AED {(room.price * room.quantity * numberOfNights).toFixed(2)}</p>
+                                        <p className="font-semibold text-right">USD {(room.price * room.quantity * numberOfNights).toFixed(2)}</p>
                                     </div>
                                 )) : <p className="text-muted-foreground text-sm">No rooms selected.</p>}
 
@@ -105,7 +105,7 @@ export default function HotelSummaryPage() {
                                         <div>
                                             <p className="font-semibold">{addOn.quantity}x {addOn.title}</p>
                                         </div>
-                                        <p className="font-semibold text-right">AED {(addOn.price * addOn.quantity).toFixed(2)}</p>
+                                        <p className="font-semibold text-right">USD {(addOn.price * addOn.quantity).toFixed(2)}</p>
                                     </div>
                                 ))}
                              </div>
@@ -117,25 +117,25 @@ export default function HotelSummaryPage() {
                     <div className="max-w-sm ml-auto space-y-2">
                         <div className="flex justify-between text-sm md:text-base">
                             <p className="text-muted-foreground">Hotel Subtotal</p>
-                            <p className="font-semibold text-foreground">AED {roomTotal.toFixed(2)}</p>
+                            <p className="font-semibold text-foreground">USD {roomTotal.toFixed(2)}</p>
                         </div>
                         <div className="flex justify-between text-sm md:text-base">
                             <p className="text-muted-foreground">Hotel Add-ons</p>
-                            <p className="font-semibold text-foreground">AED {hotelAddOnsTotal.toFixed(2)}</p>
+                            <p className="font-semibold text-foreground">USD {hotelAddOnsTotal.toFixed(2)}</p>
                         </div>
                         <Separator className="my-2"/>
                          <div className="flex justify-between text-sm md:text-base">
                             <p className="text-muted-foreground">Total Before Tax</p>
-                            <p className="font-semibold text-foreground">AED {subTotal.toFixed(2)}</p>
+                            <p className="font-semibold text-foreground">USD {subTotal.toFixed(2)}</p>
                         </div>
                         <div className="flex justify-between text-sm md:text-base">
                             <p className="text-muted-foreground">VAT (5%)</p>
-                            <p className="font-semibold text-foreground">AED {vat.toFixed(2)}</p>
+                            <p className="font-semibold text-foreground">USD {vat.toFixed(2)}</p>
                         </div>
                         <Separator className="my-2"/>
                          <div className="flex justify-between items-center pt-2">
                             <p className="text-lg md:text-xl font-bold font-headline text-primary">Grand Total</p>
-                            <p className="text-lg md:text-xl font-bold font-headline text-primary">AED {total.toFixed(2)}</p>
+                            <p className="text-lg md:text-xl font-bold font-headline text-primary">USD {total.toFixed(2)}</p>
                         </div>
                     </div>
 

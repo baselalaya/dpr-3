@@ -77,7 +77,7 @@ export default function SelectHotelPage() {
                     <div>
                       <p className="text-sm text-muted-foreground">Rooms from</p>
                       <p className="text-2xl font-bold text-primary">
-                        AED {hotel.price.toFixed(2)}
+                        USD {hotel.price.toFixed(2)}
                         <span className="text-sm font-normal text-muted-foreground">
                           {' '}
                           / night

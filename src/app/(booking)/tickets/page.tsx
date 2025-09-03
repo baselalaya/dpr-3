@@ -101,14 +101,14 @@ export default function SelectTicketsPage() {
                         <Separator />
                         <div className="w-full flex items-end justify-between">
                             <div>
-                                <p className="text-sm text-muted-foreground">Starting from AED</p>
+                                <p className="text-sm text-muted-foreground">Starting from USD</p>
                                 <p className="text-xs text-muted-foreground">including tax</p>
                             </div>
                             <p className="text-xl md:text-2xl font-bold text-primary">{ticket.price.toFixed(2)}</p>
                         </div>
                         <div className="flex items-center justify-center text-xs md:text-sm text-muted-foreground p-2 bg-white rounded-lg w-full">
                             <Image src="https://www.dubaiparksandresorts.com/modules/custom/dpr_vgs/images/tabby.svg" alt="Tabby" width={50} height={20} className="mr-2"/>
-                            Pay 4 interest-free payments of AED {(ticket.price / 4).toFixed(2)}
+                            Pay 4 interest-free payments of USD {(ticket.price / 4).toFixed(2)}
                         </div>
                     </CardFooter>
                   </Card>
