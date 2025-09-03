@@ -120,8 +120,8 @@ export default function BookingSummary() {
                                     onClick={() => router.push('/summary')}
                                     disabled={ticketTotal === 0}
                                 >
-                                    Skip to Summary
-                                    <FileText className="ml-2 h-4 w-4" />
+                                    Check out
+                                    <ShoppingCart className="ml-2 h-4 w-4" />
                                 </Button>
                             </div>
                         ) : (
@@ -179,7 +179,7 @@ export default function BookingSummary() {
                                   onClick={() => router.push('/summary')}
                                   disabled={ticketTotal === 0}
                                 >
-                                    Skip to Summary
+                                    Check out
                                 </Button>
                             </>
                         ) : (
