@@ -184,7 +184,7 @@ export function MegaMenu() {
                                     {link.description}
                                 </ListItem>
                             ))}
-                             <ListItem key={annualPass.title} href={annualPass.href} title={annualPass.title} icon={annualPass.icon} className="bg-primary/20 hover:bg-primary/30 text-white">
+                             <ListItem key={annualPass.title} href={annualPass.href} title={annualPass.title} icon={annualPass.icon} className="bg-primary/20 hover:bg-primary/30 text-white ring-2 ring-primary/80 hover:ring-primary">
                                 <p className="text-primary-foreground/80 group-hover:text-primary-foreground">{annualPass.description}</p>
                             </ListItem>
                         </ul>
