@@ -151,7 +151,7 @@ export default function BookingWidget() {
                             alt={park.name}
                             width={120}
                             height={60}
-                            className="h-16 w-auto object-contain"
+                            className="h-20 w-auto object-contain"
                         />
                     </div>
                 ))}
@@ -279,5 +279,7 @@ export default function BookingWidget() {
       </Card>
   );
 }
+
+    
 
     
