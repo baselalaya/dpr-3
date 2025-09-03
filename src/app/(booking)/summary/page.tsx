@@ -47,7 +47,7 @@ export default function SummaryPage() {
     return (
         <div className="max-w-2xl mx-auto">
              <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
-                <ArrowLeft className="mr-2 h-4 w-4" /> Back to add-ons
+                <ArrowLeft className="mr-2 h-4 w-4" /> Back to Enhance your visit
             </Button>
             <Card className="shadow-lg overflow-hidden">
                 <CardHeader className="bg-muted/30 p-6">

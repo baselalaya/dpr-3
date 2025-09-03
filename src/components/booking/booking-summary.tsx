@@ -4,14 +4,17 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useBooking } from "@/context/booking-context";
 import { Button } from "../ui/button";
-import { Users, Sparkles, ChevronRight, CreditCard, ShoppingCart, FileText } from "lucide-react";
+import { Users, Sparkles, ChevronRight, CreditCard, ShoppingCart, FileText, Ticket, PlusCircle } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function BookingSummary() {
-  const { total, ticketTotal, setShowHotelPrompt } = useBooking();
+  const { total, ticketTotal, setShowHotelPrompt, selectedTickets, selectedAddOns } = useBooking();
   const router = useRouter();
   const pathname = usePathname();
   const isMobile = useIsMobile();
+
+  const totalTickets = Object.values(selectedTickets).reduce((acc, ticket) => acc + ticket.quantity, 0);
+  const totalAddOns = Object.values(selectedAddOns).reduce((acc, addOn) => acc + addOn.quantity, 0);
 
   const handleNextStep = () => {
     if (pathname.includes('/tickets')) {
@@ -24,7 +27,7 @@ export default function BookingSummary() {
   };
   
   const handleCheckout = () => {
-      router.push('/summary');
+      router.push('/guest-details');
   }
 
   const getButtonConfig = () => {
@@ -39,7 +42,8 @@ export default function BookingSummary() {
       return { 
         text: "Guest Details", 
         icon: <Users className="ml-2 h-4 w-4" />,
-        disabled: false
+        disabled: false,
+        action: handleCheckout
       };
     }
     if (pathname.includes('/guest-details')) {
@@ -51,16 +55,34 @@ export default function BookingSummary() {
     }
     // Default/fallback (tickets page)
     return { 
-        text: "Continue", 
-        icon: <ChevronRight className="ml-2 h-4 w-4" />,
+        text: "Enhance your visit", 
+        icon: <Sparkles className="ml-2 h-4 w-4" />,
         disabled: ticketTotal === 0,
+        action: handleNextStep,
     };
   }
 
   if (total === 0 || pathname === '/confirmation' || pathname.includes('/guest-details')) return null;
 
   const isTicketsPage = pathname.includes('/tickets');
-  const { text, icon, disabled } = getButtonConfig();
+  const { text, icon, disabled, action } = getButtonConfig();
+
+  const renderSummaryBrief = () => (
+    <div className="flex items-center gap-4 text-sm text-muted-foreground">
+        {totalTickets > 0 && (
+            <div className="flex items-center gap-2">
+                <Ticket className="h-5 w-5 text-primary"/>
+                <span className="font-semibold text-foreground">{totalTickets}</span> {totalTickets > 1 ? 'Tickets' : 'Ticket'}
+            </div>
+        )}
+        {totalAddOns > 0 && (
+             <div className="flex items-center gap-2">
+                <PlusCircle className="h-5 w-5 text-accent"/>
+                <span className="font-semibold text-foreground">{totalAddOns}</span> {totalAddOns > 1 ? 'Enhancements' : 'Enhancement'}
+            </div>
+        )}
+    </div>
+  )
 
   if (isMobile) {
     return (
@@ -68,6 +90,9 @@ export default function BookingSummary() {
           <div className="container mx-auto px-4 pb-4">
               <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-3">
                   <div className="flex flex-col gap-2">
+                      <div className="px-1 mb-1">
+                        {renderSummaryBrief()}
+                      </div>
                        <div className="flex justify-between items-center text-sm">
                            <p className="font-semibold">Total Amount (Incl. VAT)</p>
                            <p className="text-xl font-bold font-headline text-primary">
@@ -89,7 +114,7 @@ export default function BookingSummary() {
                                     size="lg" 
                                     variant="outline"
                                     className="h-12 w-full text-base font-bold" 
-                                    onClick={handleCheckout} 
+                                    onClick={() => router.push('/summary')}
                                     disabled={ticketTotal === 0}
                                 >
                                     Skip to Summary
@@ -100,7 +125,7 @@ export default function BookingSummary() {
                              <Button 
                                 size="lg" 
                                 className="h-12 w-full text-base font-bold" 
-                                onClick={handleNextStep} 
+                                onClick={action} 
                                 disabled={disabled}
                               >
                                   {text}
@@ -120,13 +145,16 @@ export default function BookingSummary() {
             <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-4">
                 <div className="grid grid-cols-3 items-center gap-4">
                     <div className="col-span-1">
-                        <p className="text-sm font-semibold">Total Amount</p>
-                        <p className="text-xs text-muted-foreground">Incl. VAT</p>
+                        {renderSummaryBrief()}
                     </div>
                     <div className="col-span-1 text-center">
-                        <p className="text-xl font-bold font-headline text-primary">
-                            AED {total.toFixed(2)}
-                        </p>
+                        <div>
+                             <p className="text-sm font-semibold">Total Amount</p>
+                             <p className="text-xs text-muted-foreground">Incl. VAT</p>
+                             <p className="text-xl font-bold font-headline text-primary">
+                                AED {total.toFixed(2)}
+                            </p>
+                        </div>
                     </div>
                     <div className="col-span-1 flex justify-end items-center gap-4">
                         {isTicketsPage ? (
@@ -144,7 +172,7 @@ export default function BookingSummary() {
                                   size="lg" 
                                   variant="outline"
                                   className="h-12 text-base font-bold px-6" 
-                                  onClick={handleCheckout} 
+                                  onClick={() => router.push('/summary')}
                                   disabled={ticketTotal === 0}
                                 >
                                     Skip to Summary
@@ -154,7 +182,7 @@ export default function BookingSummary() {
                              <Button 
                                 size="lg" 
                                 className="h-12 text-base font-bold px-6" 
-                                onClick={handleNextStep} 
+                                onClick={action} 
                                 disabled={disabled}
                                 >
                                 {text}
