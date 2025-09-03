@@ -234,7 +234,7 @@ export default function MobileBottomNav() {
                                                         onClick={() => setMenuOpen(false)} 
                                                         className={cn(
                                                             "text-gray-300 hover:text-white text-base py-2 px-3 rounded-md",
-                                                            item.highlighted && "bg-primary/20 text-white font-bold"
+                                                            item.highlighted && "bg-primary text-primary-foreground font-bold"
                                                         )}
                                                     >
                                                         {item.title}
