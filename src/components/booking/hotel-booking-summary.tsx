@@ -4,21 +4,20 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "../ui/button";
-import { FileText, CreditCard, User, BedDouble, Calendar } from "lucide-react";
+import { FileText, CreditCard, User, BedDouble, Calendar, Hotel } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
 import HotelStepper from "./hotel-stepper";
-import { format } from "date-fns";
 
 export default function HotelBookingSummary() {
-  const { total, totalSelectedRooms, numberOfNights, adults, children, rooms } = useHotelBooking();
+  const { total, totalSelectedRooms, numberOfNights, adults, children, rooms, selectedHotel } = useHotelBooking();
   const router = useRouter();
   const pathname = usePathname();
   const isMobile = useIsMobile();
-  const { dates } = useHotelBooking();
 
 
-  const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment');
+  const isHotelSelectionPage = pathname.endsWith('/select-hotel');
+  const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !isHotelSelectionPage && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment');
   const isSummaryPage = pathname.endsWith('/hotel-summary');
   const isPaymentPage = pathname.endsWith('/payment');
 
@@ -29,7 +28,14 @@ export default function HotelBookingSummary() {
     action: () => {}
   };
 
-  if (isRoomSelectionPage) {
+  if (isHotelSelectionPage) {
+    buttonConfig = {
+        text: "Select a Hotel",
+        icon: <Hotel className="ml-2 h-4 w-4" />,
+        disabled: true,
+        action: () => {}
+    }
+  } else if (isRoomSelectionPage) {
     buttonConfig = {
       text: "Review Summary",
       icon: <FileText className="ml-2 h-4 w-4" />,
@@ -46,7 +52,7 @@ export default function HotelBookingSummary() {
   }
 
 
-  if (total === 0 || pathname === '/hotels' || pathname === '/hotels/select-hotel' || isPaymentPage) {
+  if (pathname === '/hotels' || isPaymentPage) {
       return null;
   }
 
@@ -54,20 +60,27 @@ export default function HotelBookingSummary() {
 
   const renderSummaryBrief = () => (
     <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap">
-        {dates?.from && dates?.to && (
+        {isHotelSelectionPage && selectedHotel === null ? (
             <div className="flex items-center gap-2">
-                <Calendar className="h-5 w-5 text-primary"/>
-                <span className="font-semibold text-foreground">{numberOfNights}</span> {numberOfNights > 1 ? 'Nights' : 'Night'}
+                <Hotel className="h-5 w-5 text-primary"/>
+                <span className="font-semibold text-foreground">Select a hotel to continue</span>
             </div>
+        ) : (
+            <>
+                <div className="flex items-center gap-2">
+                    <Calendar className="h-5 w-5 text-primary"/>
+                    <span className="font-semibold text-foreground">{numberOfNights}</span> {numberOfNights > 1 ? 'Nights' : 'Night'}
+                </div>
+                <div className="flex items-center gap-2">
+                    <User className="h-5 w-5 text-primary"/>
+                    <span className="font-semibold text-foreground">{totalGuests}</span> {totalGuests > 1 ? 'Guests' : 'Guest'}
+                </div>
+                 <div className="flex items-center gap-2">
+                    <BedDouble className="h-5 w-5 text-primary"/>
+                    <span className="font-semibold text-foreground">{rooms}</span> {rooms > 1 ? 'Rooms' : 'Room'}
+                </div>
+            </>
         )}
-        <div className="flex items-center gap-2">
-            <User className="h-5 w-5 text-primary"/>
-            <span className="font-semibold text-foreground">{totalGuests}</span> {totalGuests > 1 ? 'Guests' : 'Guest'}
-        </div>
-         <div className="flex items-center gap-2">
-            <BedDouble className="h-5 w-5 text-primary"/>
-            <span className="font-semibold text-foreground">{rooms}</span> {rooms > 1 ? 'Rooms' : 'Room'}
-        </div>
     </div>
   )
   
