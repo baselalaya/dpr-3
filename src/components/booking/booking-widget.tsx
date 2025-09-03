@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { format } from "date-fns";
 import { Calendar as CalendarIcon, ChevronDown, Ticket } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -45,6 +45,8 @@ export default function BookingWidget() {
   const { parks, selectedPark, setSelectedParkById } = usePark();
   const isMobile = useIsMobile();
   const [isParkSelectorOpen, setIsParkSelectorOpen] = useState(false);
+  const collapsibleContentRef = useRef<HTMLDivElement>(null);
+
 
   const displayParks = parks.filter(p => p.id !== 'dpr');
   const allParksOption = parks.find(p => p.id === 'all');
@@ -79,6 +81,17 @@ export default function BookingWidget() {
       if (selectedPark.id === 'dpr' && parkId === 'all') return true;
       return selectedPark.id === parkId;
   }
+
+   const handleMobileParkSelectorClick = () => {
+    if (!isParkSelectorOpen) {
+      setTimeout(() => {
+        collapsibleContentRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+        });
+      }, 100);
+    }
+  };
 
   const renderDesktopParkSelector = () => (
     <div className="grid grid-cols-9 w-full gap-1">
@@ -124,7 +137,7 @@ export default function BookingWidget() {
   const renderMobileParkSelector = () => (
      <Collapsible open={isParkSelectorOpen} onOpenChange={setIsParkSelectorOpen}>
         <CollapsibleTrigger asChild>
-             <button className="w-full text-left p-4 rounded-lg border border-white/60 bg-white/70 hover:bg-white/90 transition-colors flex items-center gap-3">
+             <button className="w-full text-left p-4 rounded-lg border border-white/60 bg-white/70 hover:bg-white/90 transition-colors flex items-center gap-3" onClick={handleMobileParkSelectorClick}>
                 <Image src={selectedPark.id === 'dpr' ? '/images/main-logo.svg' : selectedPark.logoColor} alt={selectedPark.name} width={100} height={40} className="h-8 w-auto object-contain" />
                 <div className="flex-grow">
                     <p className="text-xs font-semibold text-muted-foreground">SELECTED PARK</p>
@@ -135,7 +148,7 @@ export default function BookingWidget() {
                 <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform", isParkSelectorOpen && "rotate-180")} />
             </button>
         </CollapsibleTrigger>
-        <CollapsibleContent className="mt-2 p-2 rounded-lg border border-white/60 bg-white/50">
+        <CollapsibleContent ref={collapsibleContentRef} className="mt-2 p-2 rounded-lg border border-white/60 bg-white/50">
              <div className="grid grid-cols-2 gap-2">
                  {selectableParks.map((park) => (
                     <div
@@ -279,6 +292,8 @@ export default function BookingWidget() {
       </Card>
   );
 }
+
+    
 
     
 
