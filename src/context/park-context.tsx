@@ -45,7 +45,7 @@ const PARKS_DATA = [
     id: "neongalaxy",
     name: "Neon Galaxy",
     logo: "/images/galaxy-white.svg",
-    logoColor: "/images/galaxy-color.svg",
+    logoColor: "/images/neo-galaxy.png",
   },
     {
     id: "riverland",
