@@ -283,17 +283,6 @@ export default function GuestDetailsPage() {
         <div className="md:col-span-1">
           <div className="space-y-6 sticky top-24">
             <Card>
-              <CardHeader>
-                <CardTitle className="font-headline">Promocode</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex gap-2">
-                  <Input placeholder="Gift or promo code" />
-                  <Button variant="secondary">Apply</Button>
-                </div>
-              </CardContent>
-            </Card>
-            <Card>
                 <CardHeader>
                     <CardTitle className="font-headline text-xl">
                         Secure Checkout
