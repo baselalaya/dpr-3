@@ -74,8 +74,8 @@ export default function SummaryPage() {
                         {addOnEntries.length > 0 && (
                             <div>
                                 <Separator className="my-6"/>
-                                <h3 className="font-headline text-lg mb-4 flex items-center gap-3"><PlusCircle className="w-5 h-5 text-primary"/> Add-ons</h3>
-                                <div className="space-y-4 pl-8">
+                                <h3 className="font-headline text-lg mb-4 flex items-center gap-2"><PlusCircle className="w-5 h-5 text-primary"/> Enhancements</h3>
+                                <div className="space-y-4 pl-7">
                                     {addOnEntries.map(addOn => (
                                         <div key={addOn.id} className="flex justify-between items-start">
                                             <div>
@@ -98,7 +98,7 @@ export default function SummaryPage() {
                             <p className="font-semibold text-foreground">AED {ticketTotal.toFixed(2)}</p>
                         </div>
                          <div className="flex justify-between">
-                            <p className="text-muted-foreground">Add-ons Total</p>
+                            <p className="text-muted-foreground">Enhancements Total</p>
                             <p className="font-semibold text-foreground">AED {addOnsTotal.toFixed(2)}</p>
                         </div>
                          <div className="flex justify-between">

@@ -82,7 +82,7 @@ export default function BookingSummary() {
                                     onClick={handleNextStep} 
                                     disabled={ticketTotal === 0}
                                 >
-                                    Add-ons
+                                    Enhance Visit
                                     <Sparkles className="ml-2 h-4 w-4" />
                                 </Button>
                                 <Button 
@@ -137,7 +137,7 @@ export default function BookingSummary() {
                                   onClick={handleNextStep} 
                                   disabled={ticketTotal === 0}
                                 >
-                                    Continue to Add-ons
+                                    Continue to Enhance Visit
                                     <Sparkles className="ml-2 h-4 w-4" />
                                 </Button>
                                 <Button 
