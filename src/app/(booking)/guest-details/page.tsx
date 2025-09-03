@@ -71,7 +71,7 @@ export default function GuestDetailsPage() {
   };
 
   return (
-    <>
+    <div className="max-w-6xl mx-auto">
       <div>
         <Button
           variant="link"
@@ -312,6 +312,6 @@ export default function GuestDetailsPage() {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
