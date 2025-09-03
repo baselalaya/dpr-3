@@ -6,6 +6,7 @@ import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "../ui/button";
 import { FileText, CreditCard, Sparkles, Ticket } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
+import Image from "next/image";
 
 export default function HotelBookingSummary() {
   const { total, totalSelectedRooms } = useHotelBooking();
@@ -53,8 +54,9 @@ export default function HotelBookingSummary() {
                   <div className="flex flex-col gap-2">
                        <div className="flex justify-between items-center text-sm">
                            <p className="font-semibold">Total Amount (Incl. VAT)</p>
-                           <p className="text-xl font-bold font-headline text-primary">
-                              USD {total.toFixed(2)}
+                           <p className="text-xl font-bold font-headline text-primary flex items-center gap-1.5">
+                              <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
+                              {total.toFixed(2)}
                            </p>
                        </div>
                         <Button 
@@ -84,8 +86,9 @@ export default function HotelBookingSummary() {
                           <p className="text-xs text-muted-foreground">Incl. VAT</p>
                       </div>
                       <div className="col-span-1 text-center">
-                          <p className="text-xl font-bold font-headline text-primary">
-                              USD {total.toFixed(2)}
+                          <p className="text-xl font-bold font-headline text-primary flex items-center justify-center gap-1.5">
+                              <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
+                              {total.toFixed(2)}
                           </p>
                       </div>
                       <div className="col-span-1 flex justify-end">

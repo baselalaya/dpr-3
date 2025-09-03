@@ -76,8 +76,9 @@ export default function SelectHotelPage() {
                   <CardFooter className="p-6 bg-muted/50 flex justify-between items-center mt-auto">
                     <div>
                       <p className="text-sm text-muted-foreground">Rooms from</p>
-                      <p className="text-2xl font-bold text-primary">
-                        USD {hotel.price.toFixed(2)}
+                      <p className="text-2xl font-bold text-primary flex items-center gap-1.5">
+                         <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
+                        {hotel.price.toFixed(2)}
                         <span className="text-sm font-normal text-muted-foreground">
                           {' '}
                           / night

@@ -6,6 +6,7 @@ import { useBooking } from "@/context/booking-context";
 import { Button } from "../ui/button";
 import { Users, Sparkles, ChevronRight, CreditCard, ShoppingCart, FileText, Ticket, PlusCircle } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
+import Image from "next/image";
 
 export default function BookingSummary() {
   const { total, ticketTotal, setShowHotelPrompt, selectedTickets, selectedAddOns } = useBooking();
@@ -35,7 +36,8 @@ export default function BookingSummary() {
       return { 
         text: "Review Summary", 
         icon: <FileText className="ml-2 h-4 w-4" />,
-        disabled: false
+        disabled: false,
+        action: handleNextStep,
       };
     }
     if (pathname.includes('/summary')) {
@@ -95,8 +97,9 @@ export default function BookingSummary() {
                       </div>
                        <div className="flex justify-between items-center text-sm">
                            <p className="font-semibold">Total Amount (Incl. VAT)</p>
-                           <p className="text-xl font-bold font-headline text-primary">
-                              USD {total.toFixed(2)}
+                           <p className="text-xl font-bold font-headline text-primary flex items-center gap-1.5">
+                              <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
+                              {total.toFixed(2)}
                            </p>
                        </div>
                         {isTicketsPage ? (
@@ -151,8 +154,9 @@ export default function BookingSummary() {
                         <div>
                              <p className="text-sm font-semibold">Total Amount</p>
                              <p className="text-xs text-muted-foreground">Incl. VAT</p>
-                             <p className="text-xl font-bold font-headline text-primary">
-                                USD {total.toFixed(2)}
+                             <p className="text-xl font-bold font-headline text-primary flex items-center justify-center gap-1.5">
+                                <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
+                                {total.toFixed(2)}
                             </p>
                         </div>
                     </div>
