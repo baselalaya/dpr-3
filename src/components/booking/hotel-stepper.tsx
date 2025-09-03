@@ -50,7 +50,7 @@ export default function HotelStepper() {
   }
 
   return (
-    <nav aria-label="Progress" className="overflow-hidden">
+    <nav aria-label="Progress">
       <ol role="list" className="flex items-start">
         {steps.map((step, stepIdx) => {
           const status = getStepStatus(stepIdx);
