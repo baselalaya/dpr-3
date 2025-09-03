@@ -28,7 +28,7 @@ export default function Stepper() {
 
   return (
     <nav aria-label="Progress">
-      <ol role="list" className="flex items-center">
+      <ol role="list" className="flex items-start">
         {steps.map((step, stepIdx) => {
           const status = getStepStatus(step.href);
           const isCompleted = status === 'completed';
@@ -36,10 +36,12 @@ export default function Stepper() {
           const StepIcon = step.icon;
 
           return (
-            <li key={step.name} className={cn('relative', stepIdx !== steps.length - 1 ? 'flex-1' : '')}>
-                <div className="flex flex-col items-center gap-y-2">
+            <li key={step.name} className="relative flex-1">
+              <div className="flex flex-col items-center gap-y-2">
+                <div className="flex items-center gap-x-2 w-full">
+                   <div className={cn("h-0.5 w-full", stepIdx === 0 ? 'bg-transparent' : isCompleted || isCurrent ? 'bg-primary' : 'bg-gray-200')} />
                     <div
-                        className={cn('flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-full z-10 transition-all duration-300', {
+                        className={cn('flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-full z-10 transition-all duration-300 flex-shrink-0', {
                             'bg-primary border-2 border-primary': isCompleted,
                             'bg-background border-2 border-primary': isCurrent,
                             'bg-background border-2 border-gray-300': !isCompleted && !isCurrent,
@@ -54,21 +56,15 @@ export default function Stepper() {
                             })} />
                         )}
                     </div>
-                    <p className={cn("text-xs md:text-sm text-center font-medium", {
-                        "text-primary font-bold": isCurrent,
-                        "text-muted-foreground": !isCurrent,
-                    })}>
-                        {step.name}
-                    </p>
+                    <div className={cn("h-0.5 w-full", stepIdx === steps.length - 1 ? 'bg-transparent' : isCompleted ? 'bg-primary' : 'bg-gray-200')} />
                 </div>
-
-              {stepIdx !== 0 && (
-                <div className="absolute inset-0 right-1/2 hidden h-0.5 w-full -translate-y-1/2 transform bg-gray-200 top-5 md:block" aria-hidden="true" />
-              )}
-
-              {isCompleted && stepIdx !== 0 && (
-                 <div className="absolute inset-0 right-1/2 hidden h-0.5 w-full -translate-y-1/2 transform bg-primary top-5 md:block" aria-hidden="true" />
-              )}
+                 <p className={cn("text-xs md:text-sm text-center font-medium absolute top-full mt-2 w-max max-w-40", {
+                    "text-primary font-bold": isCurrent,
+                    "text-muted-foreground": !isCurrent,
+                })}>
+                    {step.name}
+                </p>
+              </div>
             </li>
           )
         })}
