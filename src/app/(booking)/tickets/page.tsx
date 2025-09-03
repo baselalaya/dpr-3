@@ -51,7 +51,7 @@ export default function SelectTicketsPage() {
       >
         <CarouselContent className="-ml-2 md:-ml-4">
           {tickets.map(ticket => (
-            <CarouselItem key={ticket.id} className="basis-11/12 md:basis-1/2 xl:basis-1/3 pl-2 md:pl-4">
+            <CarouselItem key={ticket.id} className="basis-11/12 md:basis-1/2 xl:basis-1/4 pl-2 md:pl-4">
               <div className="h-full">
                 <Card
                   key={ticket.id}
