@@ -7,6 +7,8 @@ import { Button } from "../ui/button";
 import { Users, Sparkles, ChevronRight, CreditCard, ShoppingCart, FileText, Ticket, PlusCircle } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
+import Stepper from "./stepper";
+import { cn } from "@/lib/utils";
 
 export default function BookingSummary() {
   const { total, ticketTotal, setShowHotelPrompt, selectedTickets, selectedAddOns } = useBooking();
@@ -48,13 +50,6 @@ export default function BookingSummary() {
         action: handleCheckout
       };
     }
-    if (pathname.includes('/guest-details')) {
-      return { 
-        text: "Proceed to Payment", 
-        icon: <CreditCard className="ml-2 h-4 w-4" />,
-        disabled: true // This button is not the final payment trigger
-      };
-    }
     // Default/fallback (tickets page)
     return { 
         text: "Enhance your visit", 
@@ -64,9 +59,11 @@ export default function BookingSummary() {
     };
   }
 
-  if (total === 0 || pathname === '/confirmation' || pathname.includes('/guest-details')) return null;
+  if (total === 0 || pathname === '/confirmation') return null;
 
   const isTicketsPage = pathname.includes('/tickets');
+  const isGuestDetailsPage = pathname.includes('/guest-details');
+  
   const { text, icon, disabled, action } = getButtonConfig();
 
   const renderSummaryBrief = () => (
@@ -86,117 +83,117 @@ export default function BookingSummary() {
     </div>
   )
 
-  if (isMobile) {
-    return (
-        <div className="fixed bottom-0 left-0 right-0 z-50">
-          <div className="container mx-auto px-4 pb-4">
-              <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-3">
-                  <div className="flex flex-col gap-2">
-                      <div className="px-1 mb-1">
-                        {renderSummaryBrief()}
-                      </div>
-                       <div className="flex justify-between items-center text-sm">
-                           <p className="font-semibold">Total Amount (Incl. VAT)</p>
-                           <p className="text-xl font-bold font-headline text-primary flex items-center gap-1.5">
-                              <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
-                              {total.toFixed(2)}
-                           </p>
-                       </div>
-                        {isTicketsPage ? (
-                            <div className="grid grid-cols-2 gap-2">
-                                <Button 
-                                    size="lg" 
-                                    className="h-12 w-full text-base font-bold" 
-                                    onClick={handleNextStep} 
-                                    disabled={ticketTotal === 0}
-                                >
-                                    Enhance Visit
-                                    <Sparkles className="ml-2 h-4 w-4" />
-                                </Button>
-                                <Button 
-                                    size="lg" 
-                                    variant="outline"
-                                    className="h-12 w-full text-base font-bold" 
-                                    onClick={() => router.push('/summary')}
-                                    disabled={ticketTotal === 0}
-                                >
-                                    Check out
-                                    <ShoppingCart className="ml-2 h-4 w-4" />
-                                </Button>
-                            </div>
-                        ) : (
-                             <Button 
-                                size="lg" 
-                                className="h-12 w-full text-base font-bold" 
-                                onClick={action} 
-                                disabled={disabled}
-                              >
-                                  {text}
-                                  {icon}
-                              </Button>
-                        )}
+  const renderDesktopView = () => (
+     <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-4 space-y-4">
+        <Stepper />
+        <div className="grid grid-cols-3 items-center gap-4">
+            <div className="col-span-1">
+                {renderSummaryBrief()}
+            </div>
+            <div className="col-span-1 text-center">
+                <div>
+                     <p className="text-sm font-semibold">Total Amount</p>
+                     <p className="text-xs text-muted-foreground">Incl. VAT</p>
+                     <p className="text-xl font-bold font-headline text-primary flex items-center justify-center gap-1.5">
+                        <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
+                        {total.toFixed(2)}
+                    </p>
+                </div>
+            </div>
+            <div className="col-span-1 flex justify-end items-center gap-4">
+                {isTicketsPage ? (
+                    <>
+                        <Button 
+                          size="lg" 
+                          variant="outline"
+                          className="h-12 text-base font-bold px-6" 
+                          onClick={() => router.push('/summary')}
+                          disabled={ticketTotal === 0}
+                        >
+                            Check out
+                        </Button>
+                        <Button 
+                          size="lg" 
+                          className="h-12 text-base font-bold px-6" 
+                          onClick={handleNextStep} 
+                          disabled={ticketTotal === 0}
+                        >
+                            Continue
+                            <ChevronRight className="ml-2 h-4 w-4" />
+                        </Button>
+                    </>
+                ) : !isGuestDetailsPage ? (
+                     <Button 
+                        size="lg" 
+                        className="h-12 text-base font-bold px-6" 
+                        onClick={action} 
+                        disabled={disabled}
+                        >
+                        {text}
+                        {icon}
+                    </Button>
+                ) : null}
+            </div>
+        </div>
+    </div>
+  );
+
+  const renderMobileView = () => (
+    <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-3">
+        <div className="flex flex-col gap-2">
+            <Stepper />
+            <div className="px-1 my-2">
+              {renderSummaryBrief()}
+            </div>
+             <div className="flex justify-between items-center text-sm">
+                 <p className="font-semibold">Total Amount (Incl. VAT)</p>
+                 <p className="text-xl font-bold font-headline text-primary flex items-center gap-1.5">
+                    <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
+                    {total.toFixed(2)}
+                 </p>
+             </div>
+              {isTicketsPage ? (
+                  <div className="grid grid-cols-2 gap-2">
+                      <Button 
+                          size="lg" 
+                          variant="outline"
+                          className="h-12 w-full text-base font-bold" 
+                          onClick={() => router.push('/summary')}
+                          disabled={ticketTotal === 0}
+                      >
+                          Check out
+                          <ShoppingCart className="ml-2 h-4 w-4" />
+                      </Button>
+                      <Button 
+                          size="lg" 
+                          className="h-12 w-full text-base font-bold" 
+                          onClick={handleNextStep} 
+                          disabled={ticketTotal === 0}
+                      >
+                          Continue
+                          <ChevronRight className="ml-2 h-4 w-4" />
+                      </Button>
                   </div>
-              </div>
-          </div>
-      </div>
-    )
-  }
+              ) : !isGuestDetailsPage ? (
+                   <Button 
+                      size="lg" 
+                      className="h-12 w-full text-base font-bold" 
+                      onClick={action} 
+                      disabled={disabled}
+                    >
+                        {text}
+                        {icon}
+                    </Button>
+              ) : null}
+        </div>
+    </div>
+  );
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50">
-        <div className="container mx-auto px-4 pb-4">
-            <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-4">
-                <div className="grid grid-cols-3 items-center gap-4">
-                    <div className="col-span-1">
-                        {renderSummaryBrief()}
-                    </div>
-                    <div className="col-span-1 text-center">
-                        <div>
-                             <p className="text-sm font-semibold">Total Amount</p>
-                             <p className="text-xs text-muted-foreground">Incl. VAT</p>
-                             <p className="text-xl font-bold font-headline text-primary flex items-center justify-center gap-1.5">
-                                <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
-                                {total.toFixed(2)}
-                            </p>
-                        </div>
-                    </div>
-                    <div className="col-span-1 flex justify-end items-center gap-4">
-                        {isTicketsPage ? (
-                            <>
-                                <Button 
-                                  size="lg" 
-                                  className="h-12 text-base font-bold px-6" 
-                                  onClick={handleNextStep} 
-                                  disabled={ticketTotal === 0}
-                                >
-                                    Continue to Enhance Visit
-                                    <Sparkles className="ml-2 h-4 w-4" />
-                                </Button>
-                                <Button 
-                                  size="lg" 
-                                  variant="outline"
-                                  className="h-12 text-base font-bold px-6" 
-                                  onClick={() => router.push('/summary')}
-                                  disabled={ticketTotal === 0}
-                                >
-                                    Check out
-                                </Button>
-                            </>
-                        ) : (
-                             <Button 
-                                size="lg" 
-                                className="h-12 text-base font-bold px-6" 
-                                onClick={action} 
-                                disabled={disabled}
-                                >
-                                {text}
-                                {icon}
-                            </Button>
-                        )}
-                    </div>
-                </div>
-            </div>
-        </div>
+      <div className="container mx-auto px-4 pb-4">
+        {isMobile ? renderMobileView() : renderDesktopView()}
+      </div>
     </div>
   );
 }
