@@ -3,11 +3,12 @@
 
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Ticket, Sparkles, User, CheckCircle } from 'lucide-react';
+import { Ticket, Sparkles, User, CheckCircle, FileText } from 'lucide-react';
 
 const steps = [
   { name: 'Select Tickets', href: '/tickets', icon: Ticket },
   { name: 'Add-ons', href: '/add-ons', icon: Sparkles },
+  { name: 'Summary', href: '/summary', icon: FileText },
   { name: 'Your Details', href: '/guest-details', icon: User },
 ];
 

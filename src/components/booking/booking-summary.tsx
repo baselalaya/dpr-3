@@ -4,7 +4,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useBooking } from "@/context/booking-context";
 import { Button } from "../ui/button";
-import { Users, Sparkles, ChevronRight, CreditCard, ShoppingCart } from "lucide-react";
+import { Users, Sparkles, ChevronRight, CreditCard, ShoppingCart, FileText } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function BookingSummary() {
@@ -17,20 +17,29 @@ export default function BookingSummary() {
     if (pathname.includes('/tickets')) {
       router.push('/add-ons');
     } else if (pathname.includes('/add-ons')) {
-      router.push('/guest-details');
+      router.push('/summary');
+    } else if (pathname.includes('/summary')) {
+        router.push('/guest-details');
     }
   };
   
   const handleCheckout = () => {
-      router.push('/guest-details');
+      router.push('/summary');
   }
 
   const getButtonConfig = () => {
     if (pathname.includes('/add-ons')) {
       return { 
+        text: "Review Summary", 
+        icon: <FileText className="ml-2 h-4 w-4" />,
+        disabled: false
+      };
+    }
+    if (pathname.includes('/summary')) {
+      return { 
         text: "Guest Details", 
         icon: <Users className="ml-2 h-4 w-4" />,
-        disabled: false // Always allow continuing from add-ons
+        disabled: false
       };
     }
     if (pathname.includes('/guest-details')) {
@@ -40,7 +49,7 @@ export default function BookingSummary() {
         disabled: true // This button is not the final payment trigger
       };
     }
-    // Default/fallback
+    // Default/fallback (tickets page)
     return { 
         text: "Continue", 
         icon: <ChevronRight className="ml-2 h-4 w-4" />,
@@ -74,7 +83,7 @@ export default function BookingSummary() {
                                     onClick={handleNextStep} 
                                     disabled={ticketTotal === 0}
                                 >
-                                    Upgrade Your Experience
+                                    Add-ons
                                     <Sparkles className="ml-2 h-4 w-4" />
                                 </Button>
                                 <Button 
@@ -84,8 +93,8 @@ export default function BookingSummary() {
                                     onClick={handleCheckout} 
                                     disabled={ticketTotal === 0}
                                 >
-                                    Check out
-                                    <ShoppingCart className="ml-2 h-4 w-4" />
+                                    Skip to Summary
+                                    <FileText className="ml-2 h-4 w-4" />
                                 </Button>
                             </div>
                         ) : (
@@ -130,7 +139,7 @@ export default function BookingSummary() {
                                   onClick={handleNextStep} 
                                   disabled={ticketTotal === 0}
                                 >
-                                    Upgrade Your Experience
+                                    Continue to Add-ons
                                     <Sparkles className="ml-2 h-4 w-4" />
                                 </Button>
                                 <Button 
@@ -140,7 +149,7 @@ export default function BookingSummary() {
                                   onClick={handleCheckout} 
                                   disabled={ticketTotal === 0}
                                 >
-                                    Check out
+                                    Skip to Summary
                                 </Button>
                             </>
                         ) : (

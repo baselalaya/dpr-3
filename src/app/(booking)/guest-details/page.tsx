@@ -74,7 +74,7 @@ export default function GuestDetailsPage() {
           onClick={() => router.back()}
           className="p-0 h-auto mb-4 text-muted-foreground"
         >
-          Back to add-ons
+          Back to summary
         </Button>
         <h2 className="text-xl md:text-2xl font-headline font-bold">Your Details</h2>
         <p className="text-muted-foreground text-sm md:text-base mb-6">

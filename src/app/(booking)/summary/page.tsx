@@ -1,0 +1,128 @@
+
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useBooking } from "@/context/booking-context";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { ArrowLeft, Ticket, PlusCircle } from "lucide-react";
+import Image from "next/image";
+
+export default function SummaryPage() {
+    const router = useRouter();
+    const { 
+        selectedTickets,
+        selectedAddOns,
+        ticketTotal,
+        addOnsTotal,
+        subTotal,
+        vat,
+        total,
+        totalGuests
+    } = useBooking();
+
+    const ticketEntries = Object.values(selectedTickets);
+    const addOnEntries = Object.values(selectedAddOns);
+
+    if (totalGuests === 0) {
+        // Redirect if no tickets are selected
+        return (
+            <div className="max-w-4xl mx-auto text-center">
+                 <Button variant="link" onClick={() => router.push('/tickets')} className="p-0 h-auto mb-4 text-muted-foreground">
+                    <ArrowLeft className="mr-2 h-4 w-4" /> Go back to tickets
+                </Button>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Your cart is empty</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p>Please select some tickets to proceed.</p>
+                    </CardContent>
+                </Card>
+            </div>
+        );
+    }
+
+    return (
+        <div className="max-w-2xl mx-auto">
+             <Button variant="link" onClick={() => router.back()} className="p-0 h-auto mb-4 text-muted-foreground">
+                <ArrowLeft className="mr-2 h-4 w-4" /> Back to add-ons
+            </Button>
+            <Card className="shadow-lg overflow-hidden">
+                <CardHeader className="bg-muted/30 p-6">
+                    <CardTitle className="font-headline text-2xl">Order Summary</CardTitle>
+                    <CardDescription>Review your selections before proceeding to payment.</CardDescription>
+                </CardHeader>
+                <CardContent className="p-6">
+                    <div className="space-y-6">
+                        <div>
+                             <h3 className="font-headline text-lg mb-4 flex items-center gap-3"><Ticket className="w-5 h-5 text-primary"/> Tickets</h3>
+                             <div className="space-y-4 pl-8">
+                                {ticketEntries.map(ticket => (
+                                    <div key={ticket.id} className="flex justify-between items-start">
+                                        <div>
+                                            <p className="font-semibold">{ticket.quantity}x {ticket.title}</p>
+                                            <p className="text-sm text-muted-foreground">AED {ticket.price.toFixed(2)} each</p>
+                                        </div>
+                                        <p className="font-semibold text-right">AED {(ticket.price * ticket.quantity).toFixed(2)}</p>
+                                    </div>
+                                ))}
+                             </div>
+                        </div>
+                        
+                        {addOnEntries.length > 0 && (
+                            <div>
+                                <Separator className="my-6"/>
+                                <h3 className="font-headline text-lg mb-4 flex items-center gap-3"><PlusCircle className="w-5 h-5 text-primary"/> Add-ons</h3>
+                                <div className="space-y-4 pl-8">
+                                    {addOnEntries.map(addOn => (
+                                        <div key={addOn.id} className="flex justify-between items-start">
+                                            <div>
+                                                <p className="font-semibold">{addOn.quantity}x {addOn.title}</p>
+                                                 <p className="text-sm text-muted-foreground">AED {addOn.price.toFixed(2)} each</p>
+                                            </div>
+                                            <p className="font-semibold text-right">AED {(addOn.price * addOn.quantity).toFixed(2)}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    <Separator className="my-6"/>
+
+                    <div className="space-y-2">
+                        <div className="flex justify-between">
+                            <p className="text-muted-foreground">Ticket Total</p>
+                            <p className="font-semibold text-foreground">AED {ticketTotal.toFixed(2)}</p>
+                        </div>
+                         <div className="flex justify-between">
+                            <p className="text-muted-foreground">Add-ons Total</p>
+                            <p className="font-semibold text-foreground">AED {addOnsTotal.toFixed(2)}</p>
+                        </div>
+                         <div className="flex justify-between">
+                            <p className="text-muted-foreground">Subtotal</p>
+                            <p className="font-semibold text-foreground">AED {subTotal.toFixed(2)}</p>
+                        </div>
+                        <div className="flex justify-between">
+                            <p className="text-muted-foreground">VAT (5%)</p>
+                            <p className="font-semibold text-foreground">AED {vat.toFixed(2)}</p>
+                        </div>
+                        <Separator className="my-2"/>
+                         <div className="flex justify-between items-center pt-2">
+                            <p className="text-xl font-bold font-headline text-primary">Grand Total</p>
+                            <p className="text-xl font-bold font-headline text-primary">AED {total.toFixed(2)}</p>
+                        </div>
+                    </div>
+
+                </CardContent>
+                 <CardFooter className="bg-muted/30 p-4 mt-6">
+                    <p className="text-xs text-muted-foreground text-center w-full">
+                        By proceeding, you agree to our Terms of Service and Privacy Policy.
+                    </p>
+                </CardFooter>
+            </Card>
+        </div>
+    );
+}
