@@ -17,6 +17,7 @@ export default function HotelSummaryPage() {
         dates, 
         adults,
         children,
+        infants,
         rooms,
         roomEntries,
         hotelAddOnEntries,
@@ -76,7 +77,7 @@ export default function HotelSummaryPage() {
                                     <User className="w-5 h-5 text-primary"/> 
                                     <div>
                                         <p className="font-semibold text-foreground text-sm md:text-base">{totalGuests} Guest(s) in {rooms} {rooms > 1 ? 'Rooms' : 'Room'}</p>
-                                        <p className="text-xs md:text-sm">{adults} Adult(s), {children} Child(ren)</p>
+                                        <p className="text-xs md:text-sm">{adults} Adult(s), {children} Child(ren){infants > 0 && `, ${infants} Infant(s)`}</p>
                                     </div>
                                 </div>
                             </div>
