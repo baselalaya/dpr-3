@@ -23,6 +23,7 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 import { usePark } from "@/context/park-context";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 type StickyBookingWidgetProps = {
   isVisible: boolean;
@@ -31,6 +32,7 @@ type StickyBookingWidgetProps = {
 export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetProps) {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const { parks, selectedPark, setSelectedParkById } = usePark();
+  const isMobile = useIsMobile();
 
   const router = useRouter();
 
@@ -54,6 +56,10 @@ export default function StickyBookingWidget({ isVisible }: StickyBookingWidgetPr
       ...(allParksOption ? [allParksOption] : []),
       ...displayParks.filter(p => p.id !== 'all')
   ];
+
+  if (isMobile) {
+    return null;
+  }
 
   return (
     <div
