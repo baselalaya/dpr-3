@@ -4,12 +4,12 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle, Download, Home, BedDouble, Calendar, User, Wifi, Car, Shield, Wheelchair, MapPin, Wind, Utensils, Tv, Coffee, HandPlatter, Sparkles, ConciergeBell, ShowerHead } from "lucide-react";
+import { CheckCircle, Download, Home, BedDouble, Calendar, User, Wifi, Shield, MapPin, Utensils, Tv, Coffee, HandPlatter, Sparkles, ConciergeBell, ShowerHead } from "lucide-react";
 import Link from 'next/link';
 import Image from "next/image";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { format } from "date-fns";
-import { AirConditioning, Bbq, Buggy, Parking } from "@/components/icons/trex-amenity-icons";
+import { AirConditioning, Bbq, Buggy, Parking, Wheelchair } from "@/components/icons/trex-amenity-icons";
 
 const amenities = [
     { icon: AirConditioning, text: 'Air Conditioning' },
