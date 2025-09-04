@@ -160,18 +160,14 @@ export default function HotelConfirmationPage() {
                     
                     <Separator className="bg-border"/>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-foreground">
-                        <div className="text-center md:text-left">
+                    <div className="grid grid-cols-1 md:grid-cols-1 gap-8 text-foreground">
+                        <div className="text-center">
                             <h4 className="font-headline text-lg font-bold">Check-in &amp; Check-out</h4>
                             <ul className="list-disc list-inside mt-2 inline-block text-left text-muted-foreground">
                                 <li>Check-in: 3:00 PM</li>
                                 <li>Check-out: 12:00 PM</li>
                                 <li className="text-xs">Early check-in/late check-out available upon request (subject to availability)</li>
                             </ul>
-                        </div>
-                        <div className="text-center md:text-right">
-                             <h4 className="font-headline text-lg font-bold flex items-center justify-center md:justify-end gap-2"><MapPin className="w-5 h-5"/> Location</h4>
-                             <p className="text-muted-foreground">Dubai Parks™ and Resorts</p>
                         </div>
                     </div>
                 </div>
