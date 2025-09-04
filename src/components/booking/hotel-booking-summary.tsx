@@ -54,7 +54,7 @@ export default function HotelBookingSummary() {
   }
 
 
-  if (pathname === '/hotels') {
+  if (pathname === '/hotels' || pathname === '/hotels/confirmation') {
       return null;
   }
 
