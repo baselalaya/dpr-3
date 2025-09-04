@@ -122,7 +122,7 @@ export default function HotelConfirmationPage() {
               </div>
 
             {isTrex && (
-                <div className="space-y-6 pt-4 bg-muted/50 p-6 rounded-lg -m-6 mt-6">
+                <div className="space-y-6 pt-4 bg-white p-6 rounded-lg -m-6 mt-6">
                     <div>
                         <h3 className="font-headline text-xl font-bold text-center mb-6 text-foreground">In-room Amenities</h3>
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 text-center">
