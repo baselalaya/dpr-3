@@ -23,7 +23,6 @@ const TrexBenefits = () => {
     return (
         <div className="pl-7 mt-8">
             <div className="bg-stone-50 border border-[#e79025] rounded-xl p-6">
-                <h3 className="font-headline text-lg mb-4 text-foreground">Added Benefits</h3>
                 <ul className="space-y-2 list-disc pl-5 mb-6 text-muted-foreground">
                     <li>Stay includes complimentary access to four theme parks at Dubai Parks™ and Resorts</li>
                     <li>Complimentary access to Riverland and selected Riverland activities.</li>
@@ -72,7 +71,7 @@ export default function HotelSummaryPage() {
     if (!selectedHotel) {
         // Ideally, redirect or show a message if the hotel is not selected
         return (
-            <div className="max-w-4xl mx-auto text-center">
+            <div className="max-w-6xl mx-auto text-center">
                 <Card>
                     <CardHeader>
                         <CardTitle>Booking Incomplete</CardTitle>
