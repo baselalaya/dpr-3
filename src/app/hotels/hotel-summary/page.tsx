@@ -11,6 +11,45 @@ import { format } from "date-fns";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 
+const TrexBenefits = () => {
+    const { numberOfNights } = useHotelBooking();
+
+    const benefits = [
+        { nights: 1, text: 'Complimentary Pick a Park Ticket per guest (choose from 4 parks)' },
+        { nights: 2, text: 'Complimentary Access to Any Two Parks for each guest throughout their stay (choose from 4 parks)' },
+        { nights: 3, text: 'Complimentary Multi-Park Access for each guest throughout their stay (choose from 4 parks)' },
+    ]
+
+    return (
+        <div className="pl-7 mt-8">
+            <div className="bg-[#f0eacc] border border-[#e79025] rounded-xl p-6">
+                <h3 className="font-headline text-lg mb-4 text-foreground">Added Benefits</h3>
+                <ul className="space-y-2 list-disc pl-5 mb-6 text-muted-foreground">
+                    <li>Stay includes complimentary access to four theme parks at Dubai Parks™ and Resorts</li>
+                    <li>Complimentary access to Riverland and selected Riverland activities.</li>
+                </ul>
+
+                <div className="border border-stone-300 rounded-lg overflow-hidden">
+                    {benefits.map((benefit, index) => {
+                        const isActive = (numberOfNights === benefit.nights) || (benefit.nights === 3 && numberOfNights >= 3);
+                        return (
+                            <div key={benefit.nights} className={`flex flex-col sm:flex-row ${index !== benefits.length - 1 ? 'border-b border-stone-300' : ''}`}>
+                                <div className={`p-4 bg-stone-200/50 sm:w-1/4 text-center flex items-center justify-center font-bold text-foreground ${isActive ? 'bg-amber-100' : ''}`}>
+                                    Stays {benefit.nights === 3 ? '≥ 3' : benefit.nights} night{benefit.nights > 1 && 's'}
+                                </div>
+                                <div className={`p-4 sm:w-3/4 flex items-center gap-4 ${isActive ? 'bg-amber-50' : ''}`}>
+                                    <Ticket className="w-8 h-8 text-primary opacity-70 flex-shrink-0" />
+                                    <p className="text-muted-foreground">{benefit.text}</p>
+                                </div>
+                            </div>
+                        )
+                    })}
+                </div>
+            </div>
+        </div>
+    )
+}
+
 export default function HotelSummaryPage() {
     const router = useRouter();
     const { 
@@ -117,15 +156,20 @@ export default function HotelSummaryPage() {
                                 </div>
                             </div>
                             
-                            <div className="pl-7">
-                                <div className="p-3 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3">
-                                    <Ticket className="h-6 w-6 text-green-600" />
-                                    <div>
-                                        <p className="font-semibold text-green-800">Access to Parks is included in your stay!</p>
-                                        <p className="text-xs text-green-700">One park-per-day access for all registered guests.</p>
+                            {selectedHotel.id === 'trex-glamping' ? (
+                                <TrexBenefits />
+                            ) : (
+                                <div className="pl-7">
+                                    <div className="p-3 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3">
+                                        <Ticket className="h-6 w-6 text-green-600" />
+                                        <div>
+                                            <p className="font-semibold text-green-800">Access to Parks is included in your stay!</p>
+                                            <p className="text-xs text-green-700">One park-per-day access for all registered guests.</p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            )}
+
                         </div>
                     </CardContent>
                     <CardFooter className="bg-muted/30 p-4 mt-6">
