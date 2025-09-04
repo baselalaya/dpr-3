@@ -122,37 +122,34 @@ export default function HotelConfirmationPage() {
               </div>
 
             {isTrex && (
-                <div className="space-y-6 pt-4" style={{ backgroundColor: '#F0EACC', padding: '2rem', borderRadius: '0.5rem', margin: '-1rem' }}>
-                    <div className="relative">
-                        <Image src="/images/leaf-divider.svg" alt="divider" width={500} height={30} className="absolute -top-12 left-1/2 -translate-x-1/2 w-full h-auto" />
-                    </div>
+                <div className="space-y-6 pt-4 bg-muted/50 p-6 rounded-lg -m-6 mt-6">
                     <div>
-                        <h3 className="font-headline text-xl font-bold text-center mb-6 text-green-900">In-room Amenities</h3>
+                        <h3 className="font-headline text-xl font-bold text-center mb-6 text-foreground">In-room Amenities</h3>
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 text-center">
                             {amenities.map(amenity => (
                                 <div key={amenity.text} className="flex flex-col items-center gap-2">
-                                    <div className="w-16 h-16 rounded-full bg-green-800 flex items-center justify-center text-white">
+                                    <div className="w-16 h-16 rounded-full bg-black/5 border flex items-center justify-center text-foreground">
                                         <amenity.icon className="w-8 h-8" />
                                     </div>
-                                    <p className="text-sm font-semibold text-green-900">{amenity.text}</p>
+                                    <p className="text-sm font-semibold text-foreground">{amenity.text}</p>
                                 </div>
                             ))}
                         </div>
                     </div>
 
-                    <Separator className="bg-green-800/20"/>
+                    <Separator className="bg-border"/>
 
                     <div>
-                        <h3 className="font-headline text-xl font-bold text-center mb-6 text-green-900">Transportation &amp; Accessibility</h3>
+                        <h3 className="font-headline text-xl font-bold text-center mb-6 text-foreground">Transportation &amp; Accessibility</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                             {transportAndAccess.map(item => (
                                 <div key={item.title} className="flex items-start gap-4">
-                                    <div className="w-12 h-12 rounded-full bg-green-800 flex-shrink-0 flex items-center justify-center text-white mt-1">
+                                    <div className="w-12 h-12 rounded-full bg-black/5 border flex-shrink-0 flex items-center justify-center text-foreground mt-1">
                                         <item.icon className="w-6 h-6" />
                                     </div>
                                     <div>
-                                        <h4 className="font-headline font-bold text-green-900">{item.title}</h4>
-                                        <ul className="list-disc list-inside text-sm text-green-900/80">
+                                        <h4 className="font-headline font-bold text-foreground">{item.title}</h4>
+                                        <ul className="list-disc list-inside text-sm text-muted-foreground">
                                             {item.details.map(detail => <li key={detail}>{detail}</li>)}
                                         </ul>
                                     </div>
@@ -161,12 +158,12 @@ export default function HotelConfirmationPage() {
                         </div>
                     </div>
                     
-                    <Separator className="bg-green-800/20"/>
+                    <Separator className="bg-border"/>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-green-900">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-foreground">
                         <div className="text-center md:text-left">
                             <h4 className="font-headline text-lg font-bold">Check-in &amp; Check-out</h4>
-                            <ul className="list-disc list-inside mt-2 inline-block text-left">
+                            <ul className="list-disc list-inside mt-2 inline-block text-left text-muted-foreground">
                                 <li>Check-in: 3:00 PM</li>
                                 <li>Check-out: 12:00 PM</li>
                                 <li className="text-xs">Early check-in/late check-out available upon request (subject to availability)</li>
@@ -174,14 +171,9 @@ export default function HotelConfirmationPage() {
                         </div>
                         <div className="text-center md:text-right">
                              <h4 className="font-headline text-lg font-bold flex items-center justify-center md:justify-end gap-2"><MapPin className="w-5 h-5"/> Location</h4>
-                             <p>Dubai Parks™ and Resorts</p>
+                             <p className="text-muted-foreground">Dubai Parks™ and Resorts</p>
                         </div>
                     </div>
-
-                    <div className="relative">
-                        <Image src="/images/leaf-divider-bottom.svg" alt="divider" width={500} height={30} className="absolute -bottom-12 left-1/2 -translate-x-1/2 w-full h-auto" />
-                    </div>
-
                 </div>
             )}
 
