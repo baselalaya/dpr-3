@@ -22,7 +22,7 @@ const TrexBenefits = () => {
 
     return (
         <div className="pl-7 mt-8">
-            <div className="bg-[#f0eacc] border border-[#e79025] rounded-xl p-6">
+            <div className="bg-stone-50 border border-[#e79025] rounded-xl p-6">
                 <h3 className="font-headline text-lg mb-4 text-foreground">Added Benefits</h3>
                 <ul className="space-y-2 list-disc pl-5 mb-6 text-muted-foreground">
                     <li>Stay includes complimentary access to four theme parks at Dubai Parks™ and Resorts</li>
