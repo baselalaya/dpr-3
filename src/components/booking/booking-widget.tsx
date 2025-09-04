@@ -271,7 +271,7 @@ export default function BookingWidget() {
           <div className="space-y-4">
               { isMobile ? renderMobileParkSelector() : renderDesktopParkSelector() }
 
-              <div className="items-center pt-4 flex">
+              <div className="items-center flex">
                  { isMobile ? renderMobileControls() : renderDesktopControls() }
               </div>
              <Separator className="bg-white/20"/>
@@ -292,9 +292,5 @@ export default function BookingWidget() {
       </Card>
   );
 }
-
-    
-
-    
 
     
