@@ -136,8 +136,8 @@ export default function MobileBottomNav() {
                             <div
                                 key={park.id}
                                 className={cn(
-                                "flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full p-2 bg-white/5",
-                                isParkSelected(park.id) ? "bg-white ring-2 ring-primary text-black" : "hover:bg-white/20"
+                                "flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full p-2",
+                                isParkSelected(park.id) ? "bg-white ring-2 ring-primary text-black" : "bg-white/70 hover:bg-white/90"
                                 )}
                                 onClick={() => handleParkSelection(park.id)}
                             >
