@@ -67,7 +67,7 @@ export default function HotelPaymentPage() {
 
   const onSubmit = (data: PaymentForm) => {
     console.log(data);
-    router.push("/confirmation"); // This would eventually go to a hotel-specific confirmation page
+    router.push("/hotels/confirmation");
   };
 
   return (
