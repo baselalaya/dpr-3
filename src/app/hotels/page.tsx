@@ -129,18 +129,6 @@ export default function SelectDatesAndGuestsPage() {
                                         <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setInfants(infants + 1); }}><Plus className="h-4 w-4" /></Button>
                                     </div>
                                 </div>
-                                <Separator />
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-3">
-                                        <BedDouble className="h-5 w-5 text-muted-foreground" />
-                                        <p className="font-semibold">Rooms</p>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(Math.max(1, rooms - 1)); }}><Minus className="h-4 w-4" /></Button>
-                                        <span className="text-lg font-bold w-10 text-center">{rooms}</span>
-                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(rooms + 1); }}><Plus className="h-4 w-4" /></Button>
-                                    </div>
-                                </div>
                             </PopoverContent>
                         </Popover>
                         
