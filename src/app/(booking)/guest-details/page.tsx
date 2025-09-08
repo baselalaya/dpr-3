@@ -85,7 +85,7 @@ export default function GuestDetailsPage() {
                 <CardHeader className="flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <CardTitle className="font-headline text-lg">Have an AMAZING Login Account?</CardTitle>
-                        <CardDescription>Log in for a faster checkout experience.</CardDescription>
+                        <CardDescription>One login to access all our attractions.</CardDescription>
                     </div>
                     <Button variant="outline" className="w-full sm:w-auto"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
                 </CardHeader>
@@ -331,4 +331,5 @@ export default function GuestDetailsPage() {
   );
 }
 
+    
     
