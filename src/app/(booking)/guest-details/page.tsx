@@ -31,7 +31,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { CreditCard, LogIn, UserPlus } from "lucide-react";
+import { CreditCard, LogIn, UserPlus, Check } from "lucide-react";
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
 
@@ -99,16 +99,33 @@ export default function GuestDetailsPage() {
              <Card>
               <CardHeader>
                 <CardTitle className="font-headline text-lg md:text-xl">
-                    Create an Account
+                    Create Your Amazing Login Account
                 </CardTitle>
                 <CardDescription>
-                    Sign up for an AMAZING account to unlock extra perks and exclusive deals.
+                    Signing up is the key to unlocking extra perks and exclusive deals. Don't miss out!
                 </CardDescription>
               </CardHeader>
               <CardContent>
+                <div className="mb-6 space-y-4 text-sm text-muted-foreground bg-muted/50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-foreground">Key Benefits:</h4>
+                    <ul className="space-y-3">
+                        <li className="flex items-start gap-3">
+                            <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span>One login to access Dubai parks & Resorts, ROXY Cinemas, Ain Dubai, Wild Wadi, Inside Burj Al Arab, The Green Planet and Global Village and The View.</span>
+                        </li>
+                        <li className="flex items-start gap-3">
+                            <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span>Skip repetitive sign-ups and get straight to the fun.</span>
+                        </li>
+                         <li className="flex items-start gap-3">
+                            <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span>Your booking history is securely stored individually on each asset.</span>
+                        </li>
+                    </ul>
+                </div>
                  <Button className="w-full h-12 text-base md:text-lg" onClick={() => { /* Handle signup navigation */ }}>
                     <UserPlus className="mr-2 h-5 w-5" />
-                    Create Your Amazing Account
+                    Join Amazing Account
                 </Button>
               </CardContent>
             </Card>
