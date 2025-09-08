@@ -113,7 +113,7 @@ export default function HotelSummaryPage() {
                                     <div className="flex items-center gap-3">
                                         <User className="w-5 h-5 text-primary"/> 
                                         <div>
-                                            <p className="font-semibold text-foreground text-sm md:text-base">{totalGuests} Guest(s) in {rooms} {rooms > 1 ? 'Rooms' : 'Room'}</p>
+                                            <p className="font-semibold text-foreground text-sm md:text-base">{totalGuests} Guest(s)</p>
                                             <p className="text-xs md:text-sm">{adults} Adult(s), {children} Child(ren){infants > 0 && `, ${infants} Infant(s)`}</p>
                                         </div>
                                     </div>
