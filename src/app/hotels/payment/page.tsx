@@ -61,7 +61,7 @@ export default function HotelPaymentPage() {
                     <ul className="space-y-3">
                         <li className="flex items-start gap-3">
                             <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                            <span>One login for all Dubai Parks and Resorts attractions.</span>
+                            <span>One login to access Dubai parks & Resorts, ROXY Cinemas, Ain Dubai, Wild Wadi, Inside Burj Al Arab, The Green Planet and Global Village and The View.</span>
                         </li>
                         <li className="flex items-start gap-3">
                             <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
@@ -69,13 +69,12 @@ export default function HotelPaymentPage() {
                         </li>
                          <li className="flex items-start gap-3">
                             <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                            <span>Securely access your booking history.</span>
+                            <span>Your booking history is securely stored individually on each asset.</span>
                         </li>
                     </ul>
                 </div>
                  <Button className="w-full h-12 text-base md:text-lg" onClick={handleContinue}>
-                    <CreditCard className="mr-2 h-5 w-5" />
-                    Create Account & Continue
+                    Join Amazing Account
                 </Button>
               </CardContent>
             </Card>

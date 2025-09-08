@@ -31,7 +31,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { CreditCard, LogIn } from "lucide-react";
+import { CreditCard, LogIn, UserPlus } from "lucide-react";
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
 
@@ -85,10 +85,32 @@ export default function GuestDetailsPage() {
                 <CardHeader className="flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <CardTitle className="font-headline text-lg">Have an AMAZING Login Account?</CardTitle>
-                        <CardDescription>One login to access Dubai parks & Resorts, ROXY Cinemas, Ain Dubai, Wild Wadi, Inside Burj Al Arab, The Green Planet and Global Village and The View.</CardDescription>
+                        <CardDescription>Log in for a faster checkout experience.</CardDescription>
                     </div>
                     <Button variant="outline" className="w-full sm:w-auto"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
                 </CardHeader>
+            </Card>
+
+            <div className="relative">
+                <Separator />
+                <span className="absolute left-1/2 -translate-x-1/2 -top-3 bg-background px-2 text-muted-foreground text-sm">OR</span>
+            </div>
+            
+             <Card>
+              <CardHeader>
+                <CardTitle className="font-headline text-lg md:text-xl">
+                    Create an Account
+                </CardTitle>
+                <CardDescription>
+                    Sign up for an AMAZING account to unlock extra perks and exclusive deals.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                 <Button className="w-full h-12 text-base md:text-lg" onClick={() => { /* Handle signup navigation */ }}>
+                    <UserPlus className="mr-2 h-5 w-5" />
+                    Create Your Amazing Account
+                </Button>
+              </CardContent>
             </Card>
 
             <div className="relative">
@@ -99,8 +121,11 @@ export default function GuestDetailsPage() {
             <Card>
                 <CardHeader>
                 <CardTitle className="font-headline text-xl">
-                    Your Information
+                    Continue as a Guest
                 </CardTitle>
+                <CardDescription>
+                    Enter your information below to complete your booking without an account.
+                </CardDescription>
                 </CardHeader>
                 <CardContent>
                 <Form {...form}>
@@ -230,26 +255,6 @@ export default function GuestDetailsPage() {
                         )}
                     />
 
-                     <FormField
-                        control={form.control}
-                        name="createAccount"
-                        render={({ field }) => (
-                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
-                            <FormControl>
-                            <Checkbox
-                                checked={field.value ?? false}
-                                onCheckedChange={field.onChange}
-                            />
-                            </FormControl>
-                            <div className="space-y-1 leading-none">
-                            <FormLabel>
-                                Create an account with these details for faster checkout next time.
-                            </FormLabel>
-                            </div>
-                        </FormItem>
-                        )}
-                    />
-
                     <FormField
                         control={form.control}
                         name="receiveOffers"
@@ -308,3 +313,5 @@ export default function GuestDetailsPage() {
     </div>
   );
 }
+
+    
