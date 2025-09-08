@@ -14,7 +14,7 @@ import { Separator } from "@/components/ui/separator";
 
 export default function SelectDatesAndGuestsPage() {
     const router = useRouter();
-    const { dates, setDates, adults, setAdults, children, setChildren, infants, setInfants, rooms, setRooms } = useHotelBooking();
+    const { dates, setDates, adults, setAdults, children, setChildren, infants, setInfants } = useHotelBooking();
     const totalGuests = adults + children;
 
     const handleFindHotels = () => {
@@ -76,9 +76,9 @@ export default function SelectDatesAndGuestsPage() {
                                  <button className="lg:col-span-2 w-full text-left p-3 md:p-4 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3">
                                     <User className="h-5 w-5 md:h-6 md:w-6 text-primary" />
                                     <div className="flex-grow">
-                                        <p className="text-xs font-semibold text-muted-foreground">GUESTS & ROOMS</p>
+                                        <p className="text-xs font-semibold text-muted-foreground">GUESTS</p>
                                         <p className="font-bold text-sm md:text-base">
-                                            {totalGuests} Guest{totalGuests > 1 && 's'}{infants > 0 && `, ${infants} Infant${infants > 1 ? 's' : ''}`}, {rooms} Room{rooms > 1 && 's'}
+                                            {totalGuests} Guest{totalGuests > 1 && 's'}{infants > 0 && `, ${infants} Infant${infants > 1 ? 's' : ''}`}
                                         </p>
                                     </div>
                                      <ChevronDown className="h-5 w-5 text-muted-foreground" />
