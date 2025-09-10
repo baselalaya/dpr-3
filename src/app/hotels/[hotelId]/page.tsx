@@ -60,10 +60,10 @@ export default function SelectRoomPage() {
     return room.boardPrices[boardType];
   };
 
-  const boardOptions: { id: BoardType, name: string }[] = [
-      { id: 'halfBoard', name: 'Half Board' },
-      { id: 'fullBoard', name: 'Full Board' },
-      { id: 'allInclusive', name: 'All-Inclusive' }
+  const boardOptions: { id: BoardType, name: string, description: string }[] = [
+      { id: 'halfBoard', name: 'Half Board', description: 'Breakfast & dinner included' },
+      { id: 'fullBoard', name: 'Full Board', description: 'Breakfast, lunch & dinner' },
+      { id: 'allInclusive', name: 'All-Inclusive', description: 'All meals & drinks included' }
   ];
 
   return (
@@ -140,17 +140,20 @@ export default function SelectRoomPage() {
                                         key={board.id}
                                         onClick={() => setSelectedRoomBoard(room.id, board.id)}
                                         className={cn(
-                                            "w-full text-left p-3 rounded-md border text-sm flex justify-between items-center transition-colors",
+                                            "w-full text-left p-3 rounded-md border text-sm flex justify-between items-start transition-colors",
                                             (selectedRoomBoards[room.id] || 'halfBoard') === board.id 
-                                                ? 'bg-primary/10 border-primary font-semibold' 
+                                                ? 'bg-primary/10 border-primary' 
                                                 : 'hover:bg-muted'
                                         )}
                                     >
-                                      <div className="flex items-center gap-2">
-                                         {(selectedRoomBoards[room.id] || 'halfBoard') === board.id && <Check className="h-4 w-4 text-primary" />}
-                                         <span>{board.name}</span>
+                                      <div className="flex items-start gap-3">
+                                         {(selectedRoomBoards[room.id] || 'halfBoard') === board.id && <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />}
+                                         <div className="flex-grow">
+                                            <span className={cn("font-semibold", (selectedRoomBoards[room.id] || 'halfBoard') === board.id ? "text-primary" : "text-foreground")}>{board.name}</span>
+                                            <p className="text-xs text-muted-foreground">{board.description}</p>
+                                         </div>
                                       </div>
-                                      <span className="font-bold flex items-center gap-1.5">
+                                      <span className="font-bold flex items-center gap-1.5 flex-shrink-0">
                                         <Image src="/images/currency.svg" alt="AED" width={12} height={12} />
                                         {room.boardPrices[board.id].toFixed(2)}
                                       </span>
