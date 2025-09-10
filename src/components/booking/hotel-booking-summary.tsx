@@ -16,8 +16,9 @@ export default function HotelBookingSummary() {
   const isMobile = useIsMobile();
 
 
-  const isHotelSelectionPage = pathname.endsWith('/hotels');
-  const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment');
+  const isHotelSelectionPage = pathname === '/hotels';
+  const isSelectHotelPage = pathname === '/hotels/select-hotel';
+  const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment') && !pathname.endsWith('/confirmation');
   const isSummaryPage = pathname.endsWith('/hotel-summary');
   const isPaymentPage = pathname.endsWith('/payment');
   
@@ -32,12 +33,12 @@ export default function HotelBookingSummary() {
 
   if (isHotelSelectionPage) {
     buttonConfig = {
-        text: "Select a Hotel",
+        text: "Find Hotels",
         icon: <Hotel className="ml-2 h-4 w-4" />,
-        disabled: true,
+        disabled: false,
         action: () => router.push('/hotels/select-hotel')
     }
-  } else if (pathname.endsWith('/select-hotel')) {
+  } else if (isSelectHotelPage) {
     buttonConfig = {
         text: "Select a Hotel",
         icon: <Hotel className="ml-2 h-4 w-4" />,
@@ -168,7 +169,7 @@ export default function HotelBookingSummary() {
                         </p>
                     </div>
                     <div className="col-span-1 flex justify-end">
-                       {!isPaymentPage && !isHotelSelectionPage &&(
+                       {!isPaymentPage && !isSelectHotelPage && (
                          <Button size="lg" className="h-12 text-base font-bold px-6" onClick={buttonConfig.action} disabled={buttonConfig.disabled}>
                             {buttonConfig.text}
                             {buttonConfig.icon}

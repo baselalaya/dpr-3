@@ -14,7 +14,7 @@ import { Separator } from "@/components/ui/separator";
 
 export default function SelectDatesAndGuestsPage() {
     const router = useRouter();
-    const { dates, setDates, adults, setAdults, children, setChildren, infants, setInfants } = useHotelBooking();
+    const { dates, setDates, adults, setAdults, children, setChildren, infants, setInfants, rooms, setRooms } = useHotelBooking();
     const totalGuests = adults + children;
 
     const handleFindHotels = () => {
@@ -76,9 +76,9 @@ export default function SelectDatesAndGuestsPage() {
                                  <button className="lg:col-span-2 w-full text-left p-3 md:p-4 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3">
                                     <User className="h-5 w-5 md:h-6 md:w-6 text-primary" />
                                     <div className="flex-grow">
-                                        <p className="text-xs font-semibold text-muted-foreground">GUESTS</p>
+                                        <p className="text-xs font-semibold text-muted-foreground">GUESTS & ROOMS</p>
                                         <p className="font-bold text-sm md:text-base">
-                                            {totalGuests} Guest{totalGuests > 1 && 's'}{infants > 0 && `, ${infants} Infant${infants > 1 ? 's' : ''}`}
+                                            {totalGuests} Guest{totalGuests > 1 && 's'} in {rooms} Room{rooms > 1 && 's'}
                                         </p>
                                     </div>
                                      <ChevronDown className="h-5 w-5 text-muted-foreground" />
@@ -127,6 +127,20 @@ export default function SelectDatesAndGuestsPage() {
                                         <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setInfants(Math.max(0, infants - 1)); }}><Minus className="h-4 w-4" /></Button>
                                         <span className="text-lg font-bold w-10 text-center">{infants}</span>
                                         <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setInfants(infants + 1); }}><Plus className="h-4 w-4" /></Button>
+                                    </div>
+                                </div>
+                                <Separator />
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
+                                        <BedDouble className="h-5 w-5 text-muted-foreground" />
+                                        <div>
+                                            <p className="font-semibold">Rooms</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(Math.max(1, rooms - 1)); }}><Minus className="h-4 w-4" /></Button>
+                                        <span className="text-lg font-bold w-10 text-center">{rooms}</span>
+                                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(rooms + 1); }}><Plus className="h-4 w-4" /></Button>
                                     </div>
                                 </div>
                             </PopoverContent>
