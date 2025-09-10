@@ -11,6 +11,7 @@ import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { Separator } from "@/components/ui/separator";
+import HotelBenefits from "@/components/hotel/hotel-benefits";
 
 export default function SelectDatesAndGuestsPage() {
     const router = useRouter();
@@ -22,8 +23,8 @@ export default function SelectDatesAndGuestsPage() {
     };
 
     return (
-        <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8 md:mb-12">
+        <div className="max-w-4xl mx-auto space-y-12">
+            <div className="text-center">
                 <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold">
                   Your Awesome Stay Awaits
                 </h1>
@@ -150,6 +151,8 @@ export default function SelectDatesAndGuestsPage() {
                     </div>
                 </CardContent>
             </Card>
+
+            <HotelBenefits />
         </div>
     );
 }
