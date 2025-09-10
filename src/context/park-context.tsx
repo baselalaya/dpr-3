@@ -56,8 +56,8 @@ const PARKS_DATA = [
   {
     id: 'trex-glamping',
     name: 'T-REX Glamping',
-    logo: '/images/trex-logo.svg',
-    logoColor: '/images/trex-1.png',
+    logo: '/images/tt-rex.png',
+    logoColor: '/images/tt-rex.png',
   },
 ];
 
