@@ -7,11 +7,9 @@ import { useHotelBooking } from '@/context/hotel-booking-context';
 import { hotels } from '@/lib/hotel-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
-import { Plus, Minus, User, BedSingle, ArrowLeft, Sparkles } from 'lucide-react';
+import { Plus, Minus, User, ChevronDown, Check } from 'lucide-react';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
-import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import {
   Carousel,
@@ -20,33 +18,53 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Separator } from '@/components/ui/separator';
+
+type BoardType = 'halfBoard' | 'fullBoard' | 'allInclusive';
 
 export default function SelectRoomPage() {
   const router = useRouter();
   const params = useParams();
   const hotelId = params.hotelId as string;
-  const { selectedRooms, updateRoomQuantity, selectedHotel, selectHotel, addOns, selectedHotelAddOns, updateHotelAddOnQuantity } = useHotelBooking();
+  const { 
+      selectedRooms, 
+      updateRoomQuantity, 
+      selectedHotel, 
+      selectHotel,
+      selectedRoomBoards,
+      setSelectedRoomBoard
+  } = useHotelBooking();
   
   React.useEffect(() => {
-    // If the hotel in context doesn't match the URL, update it.
-    // This handles direct navigation or refreshes on this page.
     if (!selectedHotel || selectedHotel.id !== hotelId) {
         const hotelExists = hotels.some(h => h.id === hotelId);
         if (hotelExists) {
             selectHotel(hotelId);
         } else {
-            // Handle case where hotelId is invalid, maybe redirect
             router.push('/hotels/select-hotel');
         }
     }
   }, [hotelId, selectedHotel, selectHotel, router]);
-
 
   const hotel = selectedHotel;
 
    if (!hotel || hotel.id !== hotelId) {
      return <div className="text-center py-20">Loading hotel details...</div>;
   }
+
+  const getRoomPrice = (roomId: string) => {
+    const room = hotel.rooms.find(r => r.id === roomId);
+    if (!room) return 0;
+    const boardType = selectedRoomBoards[roomId] || 'halfBoard';
+    return room.boardPrices[boardType];
+  };
+
+  const boardOptions: { id: BoardType, name: string }[] = [
+      { id: 'halfBoard', name: 'Half Board' },
+      { id: 'fullBoard', name: 'Full Board' },
+      { id: 'allInclusive', name: 'All-Inclusive' }
+  ];
 
   return (
     <>
@@ -98,7 +116,7 @@ export default function SelectRoomPage() {
                                   <p className="text-sm text-muted-foreground">From</p>
                                   <p className="text-xl md:text-2xl font-bold text-primary flex items-center gap-1.5">
                                     <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
-                                    {room.price.toFixed(2)}
+                                    {getRoomPrice(room.id).toFixed(2)}
                                     <span className="text-sm font-normal"> / night</span>
                                   </p>
                               </div>
@@ -108,6 +126,38 @@ export default function SelectRoomPage() {
                                   <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
                               </div>
                           </div>
+                          <Separator className="bg-border/50"/>
+                          <Collapsible className="w-full">
+                            <CollapsibleTrigger asChild>
+                                <Button variant="link" className="p-0 h-auto text-primary text-sm w-full justify-start">
+                                    More Options
+                                    <ChevronDown className="h-4 w-4 ml-1 transition-transform data-[state=open]:rotate-180" />
+                                </Button>
+                            </CollapsibleTrigger>
+                            <CollapsibleContent className="space-y-2 mt-2">
+                                {boardOptions.map(board => (
+                                    <button 
+                                        key={board.id}
+                                        onClick={() => setSelectedRoomBoard(room.id, board.id)}
+                                        className={cn(
+                                            "w-full text-left p-3 rounded-md border text-sm flex justify-between items-center transition-colors",
+                                            (selectedRoomBoards[room.id] || 'halfBoard') === board.id 
+                                                ? 'bg-primary/10 border-primary font-semibold' 
+                                                : 'hover:bg-muted'
+                                        )}
+                                    >
+                                      <div className="flex items-center gap-2">
+                                         {(selectedRoomBoards[room.id] || 'halfBoard') === board.id && <Check className="h-4 w-4 text-primary" />}
+                                         <span>{board.name}</span>
+                                      </div>
+                                      <span className="font-bold flex items-center gap-1.5">
+                                        <Image src="/images/currency.svg" alt="AED" width={12} height={12} />
+                                        {room.boardPrices[board.id].toFixed(2)}
+                                      </span>
+                                    </button>
+                                ))}
+                            </CollapsibleContent>
+                           </Collapsible>
                       </CardFooter>
                   </Card>
                 </div>

@@ -40,6 +40,8 @@ const HOTEL_ADDON_DATA = [
 
 // --- Types ---
 
+type BoardType = 'halfBoard' | 'fullBoard' | 'allInclusive';
+
 interface HotelAddOn {
     id: string;
     title: string;
@@ -68,6 +70,7 @@ interface HotelBookingContextType {
     rooms: number;
     selectedHotel: Hotel | null;
     selectedRooms: Record<string, SelectedRoom>;
+    selectedRoomBoards: Record<string, BoardType>;
     addOns: HotelAddOn[];
     selectedHotelAddOns: Record<string, SelectedHotelAddOn>;
 
@@ -90,6 +93,7 @@ interface HotelBookingContextType {
     setRooms: (rooms: number) => void;
     selectHotel: (hotelId: string) => void;
     updateRoomQuantity: (roomId: string, quantity: number) => void;
+    setSelectedRoomBoard: (roomId: string, boardType: BoardType) => void;
     updateHotelAddOnQuantity: (id: string, quantity: number) => void;
     resetBooking: () => void;
 }
@@ -108,14 +112,15 @@ export function HotelBookingProvider({ children: componentChildren }: { children
     const [rooms, setRooms] = useState(1);
     const [selectedHotel, setSelectedHotel] = useState<Hotel | null>(null);
     const [selectedRooms, setSelectedRooms] = useState<Record<string, SelectedRoom>>({});
+    const [selectedRoomBoards, setSelectedRoomBoards] = useState<Record<string, BoardType>>({});
     const [selectedHotelAddOns, setSelectedHotelAddOns] = useState<Record<string, SelectedHotelAddOn>>({});
 
    
     const selectHotel = useCallback((hotelId: string) => {
         const hotel = hotels.find(h => h.id === hotelId) || null;
         setSelectedHotel(hotel);
-        // Reset rooms and add-ons when a new hotel is selected
         setSelectedRooms({});
+        setSelectedRoomBoards({});
         setSelectedHotelAddOns({});
     }, []);
 
@@ -137,6 +142,13 @@ export function HotelBookingProvider({ children: componentChildren }: { children
             return newRooms;
         });
     }, [selectedHotel]);
+    
+    const setSelectedRoomBoard = useCallback((roomId: string, boardType: BoardType) => {
+        setSelectedRoomBoards(prev => ({
+            ...prev,
+            [roomId]: boardType
+        }));
+    }, []);
 
     const updateHotelAddOnQuantity = useCallback((id: string, quantity: number) => {
         const addOn = HOTEL_ADDON_DATA.find(a => a.id === id);
@@ -174,9 +186,11 @@ export function HotelBookingProvider({ children: componentChildren }: { children
 
     const roomTotal = useMemo(() => {
         return roomEntries.reduce((acc, room) => {
-            return acc + (room.price * room.quantity);
+            const boardType = selectedRoomBoards[room.id] || 'halfBoard';
+            const price = room.boardPrices[boardType];
+            return acc + (price * room.quantity);
         }, 0) * numberOfNights;
-    }, [roomEntries, numberOfNights]);
+    }, [roomEntries, numberOfNights, selectedRoomBoards]);
     
     const hotelAddOnsTotal = useMemo(() => {
         return hotelAddOnEntries.reduce((acc, addOn) => {
@@ -197,6 +211,7 @@ export function HotelBookingProvider({ children: componentChildren }: { children
         setRooms(1);
         setSelectedHotel(null);
         setSelectedRooms({});
+        setSelectedRoomBoards({});
         setSelectedHotelAddOns({});
     }, []);
 
@@ -208,6 +223,7 @@ export function HotelBookingProvider({ children: componentChildren }: { children
         rooms,
         selectedHotel,
         selectedRooms,
+        selectedRoomBoards,
         addOns: HOTEL_ADDON_DATA,
         selectedHotelAddOns,
         roomEntries,
@@ -226,6 +242,7 @@ export function HotelBookingProvider({ children: componentChildren }: { children
         setRooms,
         selectHotel,
         updateRoomQuantity,
+        setSelectedRoomBoard,
         updateHotelAddOnQuantity: updateHotelAddOnQuantity,
         resetBooking,
     };

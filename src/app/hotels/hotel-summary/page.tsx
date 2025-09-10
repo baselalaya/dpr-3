@@ -37,6 +37,14 @@ const ParkBenefits = () => {
     )
 }
 
+type BoardType = 'halfBoard' | 'fullBoard' | 'allInclusive';
+
+const boardNames: Record<BoardType, string> = {
+    halfBoard: 'Half Board',
+    fullBoard: 'Full Board',
+    allInclusive: 'All-Inclusive',
+};
+
 export default function HotelSummaryPage() {
     const router = useRouter();
     const { 
@@ -53,7 +61,8 @@ export default function HotelSummaryPage() {
         hotelAddOnsTotal,
         subTotal,
         vat,
-        total
+        total,
+        selectedRoomBoards
     } = useHotelBooking();
 
     if (!selectedHotel) {
@@ -77,6 +86,10 @@ export default function HotelSummaryPage() {
     
     const totalGuests = adults + children;
 
+    const getRoomPrice = (room: (typeof roomEntries)[0]) => {
+        const boardType = selectedRoomBoards[room.id] || 'halfBoard';
+        return room.boardPrices[boardType];
+    }
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -118,11 +131,13 @@ export default function HotelSummaryPage() {
                                         <div key={room.id} className="flex justify-between items-start">
                                             <div>
                                                 <p className="font-semibold">{room.quantity}x {room.name}</p>
-                                                <p className="text-sm text-muted-foreground">{numberOfNights} {numberOfNights > 1 ? 'nights' : 'night'}</p>
+                                                <p className="text-sm text-muted-foreground">
+                                                  {boardNames[selectedRoomBoards[room.id] || 'halfBoard']} &bull; {numberOfNights} {numberOfNights > 1 ? 'nights' : 'night'}
+                                                </p>
                                             </div>
                                             <p className="font-semibold text-right flex items-center gap-1.5">
                                                 <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
-                                                {(room.price * room.quantity * numberOfNights).toFixed(2)}
+                                                {(getRoomPrice(room) * room.quantity * numberOfNights).toFixed(2)}
                                             </p>
                                         </div>
                                     )) : <p className="text-muted-foreground text-sm">No rooms selected.</p>}
