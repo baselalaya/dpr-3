@@ -6,6 +6,13 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { hotels } from '@/lib/hotel-data';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 export default function HotelsTeaser() {
   return (
@@ -16,41 +23,50 @@ export default function HotelsTeaser() {
           Extend your adventure with a stay at one of our amazing family-friendly hotels.
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {hotels.map((hotel, index) => (
-          <Card 
-            key={hotel.name} 
-            className={cn(
-              "overflow-hidden border-none shadow-xl group",
-              index === 2 && "md:col-span-2"
-            )}
-          >
-            <CardContent className="p-0 relative">
-              <div className={cn("w-full h-96", index === 2 && "md:h-[450px]")}>
-                <Image
-                  src={hotel.image}
-                  alt={hotel.name}
-                  fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  data-ai-hint={hotel.aiHint}
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
-              <div className="absolute bottom-0 left-0 p-8 text-white w-full flex flex-col md:flex-row md:items-end md:justify-between">
-                <div>
-                    <h3 className="text-2xl font-headline font-bold mb-2">{hotel.name}</h3>
-                    <p className="max-w-md text-lg mb-6 md:mb-0">{hotel.description}</p>
-                </div>
-                <Button asChild variant="secondary" size="lg" className="flex-shrink-0">
-                    <Link href="/hotels">
-                        Explore Stays <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <Carousel
+        opts={{
+          align: "start",
+          loop: true,
+        }}
+        className="w-full"
+      >
+        <CarouselContent className="-ml-4">
+          {hotels.map((hotel) => (
+            <CarouselItem key={hotel.name} className="md:basis-1/2 pl-4">
+               <Card 
+                key={hotel.name} 
+                className="overflow-hidden border-none shadow-xl group h-full"
+              >
+                <CardContent className="p-0 relative h-full">
+                  <div className="w-full h-96 md:h-[450px]">
+                    <Image
+                      src={hotel.image}
+                      alt={hotel.name}
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      data-ai-hint={hotel.aiHint}
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
+                  <div className="absolute bottom-0 left-0 p-8 text-white w-full flex flex-col md:flex-row md:items-end md:justify-between">
+                    <div>
+                        <h3 className="text-2xl font-headline font-bold mb-2">{hotel.name}</h3>
+                        <p className="max-w-md text-lg mb-6 md:mb-0">{hotel.description}</p>
+                    </div>
+                    <Button asChild variant="secondary" size="lg" className="flex-shrink-0">
+                        <Link href="/hotels">
+                            Explore Stays <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </Carousel>
     </section>
   );
 }
