@@ -89,12 +89,11 @@ export default function AddOnsPage() {
         </div>
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {addOns.map(addOn => (
-            <Card key={addOn.id} className={cn("overflow-hidden transition-all flex flex-col", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
-              <div className="flex flex-col md:flex-row flex-grow">
-                 <div className="md:w-1/3 relative h-48 md:h-auto">
+            <Card key={addOn.id} className={cn("overflow-hidden transition-all flex flex-col md:flex-row", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
+                <div className="md:w-1/3 relative h-48 md:h-auto flex-shrink-0">
                     <Image src={addOn.image} alt={addOn.title} fill className="object-cover" data-ai-hint={addOn.aiHint} />
-                 </div>
-                 <div className="md:w-2/3 flex flex-col">
+                </div>
+                <div className="md:w-2/3 flex flex-col flex-grow">
                     <CardHeader>
                         <CardTitle className="font-headline text-lg md:text-xl">{addOn.title}</CardTitle>
                         <CardDescription className="text-sm">{addOn.description}</CardDescription>
@@ -116,8 +115,7 @@ export default function AddOnsPage() {
                         </div>
                         </div>
                     </div>
-                 </div>
-              </div>
+                </div>
             </Card>
           ))}
         </div>
