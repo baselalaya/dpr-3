@@ -10,7 +10,7 @@ import Image from "next/image";
 import HotelStepper from "./hotel-stepper";
 
 export default function HotelBookingSummary() {
-  const { total, totalSelectedRooms, numberOfNights, adults, children, rooms, selectedHotel } = useHotelBooking();
+  const { total, totalSelectedRooms, numberOfNights, adults, children, rooms, selectedHotel, agreedToTerms } = useHotelBooking();
   const router = useRouter();
   const pathname = usePathname();
   const isMobile = useIsMobile();
@@ -56,7 +56,7 @@ export default function HotelBookingSummary() {
      buttonConfig = {
       text: "Proceed to Checkout",
       icon: <CreditCard className="ml-2 h-4 w-4" />,
-      disabled: false,
+      disabled: !agreedToTerms,
       action: () => router.push('/hotels/payment')
     };
   }

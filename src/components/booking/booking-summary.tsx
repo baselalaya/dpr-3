@@ -11,7 +11,7 @@ import Stepper from "./stepper";
 import { cn } from "@/lib/utils";
 
 export default function BookingSummary() {
-  const { total, ticketTotal, setShowHotelPrompt, selectedTickets, selectedAddOns } = useBooking();
+  const { total, ticketTotal, setShowHotelPrompt, selectedTickets, selectedAddOns, agreedToTerms } = useBooking();
   const router = useRouter();
   const pathname = usePathname();
   const isMobile = useIsMobile();
@@ -48,7 +48,7 @@ export default function BookingSummary() {
       return { 
         text: "Guest Details", 
         icon: <Users className="ml-2 h-4 w-4" />,
-        disabled: false,
+        disabled: !agreedToTerms,
         action: handleCheckout
       };
     }

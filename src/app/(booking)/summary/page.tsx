@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useBooking } from "@/context/booking-context";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,8 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, Ticket, PlusCircle } from "lucide-react";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import Link from "next/link";
 
 export default function SummaryPage() {
   const router = useRouter();
@@ -29,6 +32,7 @@ export default function SummaryPage() {
     total,
     totalGuests,
   } = useBooking();
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   const ticketEntries = Object.values(selectedTickets);
   const addOnEntries = Object.values(selectedAddOns);
@@ -148,10 +152,23 @@ export default function SummaryPage() {
             </div>
           </CardContent>
           <CardFooter className="bg-muted/30 p-4 mt-6">
-            <p className="text-xs text-muted-foreground text-center w-full">
-              By proceeding, you agree to our Terms of Service and Privacy
-              Policy.
-            </p>
+            <div className="flex items-center space-x-2">
+              <Checkbox id="terms" checked={agreedToTerms} onCheckedChange={(checked) => setAgreedToTerms(checked as boolean)} />
+              <label
+                htmlFor="terms"
+                className="text-xs text-muted-foreground"
+              >
+                By proceeding, you agree to our{' '}
+                <Link href="#" className="underline hover:text-primary">
+                  Terms of Service
+                </Link>{' '}
+                and{' '}
+                <Link href="#" className="underline hover:text-primary">
+                  Privacy Policy
+                </Link>
+                .
+              </label>
+            </div>
           </CardFooter>
         </Card>
       </div>

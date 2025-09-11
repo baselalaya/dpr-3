@@ -73,6 +73,7 @@ interface HotelBookingContextType {
     selectedRoomBoards: Record<string, BoardType>;
     addOns: HotelAddOn[];
     selectedHotelAddOns: Record<string, SelectedHotelAddOn>;
+    agreedToTerms: boolean;
 
     // Derived State
     roomEntries: SelectedRoom[];
@@ -96,6 +97,7 @@ interface HotelBookingContextType {
     setSelectedRoomBoard: (roomId: string, boardType: BoardType) => void;
     updateHotelAddOnQuantity: (id: string, quantity: number) => void;
     resetBooking: () => void;
+    setAgreedToTerms: (agreed: boolean) => void;
 }
 
 // --- Context ---
@@ -114,6 +116,7 @@ export function HotelBookingProvider({ children: componentChildren }: { children
     const [selectedRooms, setSelectedRooms] = useState<Record<string, SelectedRoom>>({});
     const [selectedRoomBoards, setSelectedRoomBoards] = useState<Record<string, BoardType>>({});
     const [selectedHotelAddOns, setSelectedHotelAddOns] = useState<Record<string, SelectedHotelAddOn>>({});
+    const [agreedToTerms, setAgreedToTerms] = useState(false);
 
    
     const selectHotel = useCallback((hotelId: string) => {
@@ -213,6 +216,7 @@ export function HotelBookingProvider({ children: componentChildren }: { children
         setSelectedRooms({});
         setSelectedRoomBoards({});
         setSelectedHotelAddOns({});
+        setAgreedToTerms(false);
     }, []);
 
     const value = {
@@ -226,6 +230,7 @@ export function HotelBookingProvider({ children: componentChildren }: { children
         selectedRoomBoards,
         addOns: HOTEL_ADDON_DATA,
         selectedHotelAddOns,
+        agreedToTerms,
         roomEntries,
         hotelAddOnEntries,
         numberOfNights,
@@ -245,6 +250,7 @@ export function HotelBookingProvider({ children: componentChildren }: { children
         setSelectedRoomBoard,
         updateHotelAddOnQuantity: updateHotelAddOnQuantity,
         resetBooking,
+        setAgreedToTerms,
     };
 
     return (

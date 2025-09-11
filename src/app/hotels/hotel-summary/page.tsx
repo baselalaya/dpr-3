@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,9 @@ import { ArrowLeft, Calendar, User, BedDouble, PlusCircle, Building, Ticket } fr
 import { format } from "date-fns";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import Link from "next/link";
+
 
 const ParkBenefits = () => {
     const { numberOfNights } = useHotelBooking();
@@ -62,7 +66,9 @@ export default function HotelSummaryPage() {
         subTotal,
         vat,
         total,
-        selectedRoomBoards
+        selectedRoomBoards,
+        agreedToTerms,
+        setAgreedToTerms
     } = useHotelBooking();
 
     if (!selectedHotel) {
@@ -163,9 +169,23 @@ export default function HotelSummaryPage() {
                         </div>
                     </CardContent>
                     <CardFooter className="bg-muted/30 p-4 mt-6">
-                        <p className="text-xs text-muted-foreground text-center w-full">
-                            By proceeding, you agree to our Terms of Service and Privacy Policy. Cancellation policies may apply.
-                        </p>
+                       <div className="flex items-center space-x-2">
+                          <Checkbox id="terms-hotel" checked={agreedToTerms} onCheckedChange={(checked) => setAgreedToTerms(checked as boolean)} />
+                          <label
+                            htmlFor="terms-hotel"
+                            className="text-xs text-muted-foreground"
+                          >
+                            By proceeding, you agree to our{' '}
+                            <Link href="#" className="underline hover:text-primary">
+                              Terms of Service
+                            </Link>{' '}
+                            and{' '}
+                            <Link href="#" className="underline hover:text-primary">
+                              Privacy Policy
+                            </Link>
+                            . Cancellation policies may apply.
+                          </label>
+                        </div>
                     </CardFooter>
                 </Card>
             </div>
