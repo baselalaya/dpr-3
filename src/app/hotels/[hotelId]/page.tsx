@@ -99,59 +99,55 @@ export default function SelectRoomPage() {
                 
                 return (
                  <CarouselItem key={room.id} className="md:basis-1/2 lg:basis-1/1 pl-4">
-                    <Card className={cn('overflow-hidden transition-all', isOpen && 'ring-2 ring-primary')}>
-                        <div className='p-4'>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <div className="md:col-span-1 relative h-48 md:h-full w-full rounded-lg overflow-hidden">
-                                    <Image src={room.image} alt={room.name} fill className="object-cover" data-ai-hint={room.aiHint} />
+                    <Card className={cn('overflow-hidden transition-all flex flex-col', isOpen && 'ring-2 ring-primary')}>
+                         <div className="relative h-64 w-full">
+                            <Image src={room.image} alt={room.name} fill className="object-cover" data-ai-hint={room.aiHint} />
+                        </div>
+                        <div className='p-4 flex-grow'>
+                            <h3 className="text-xl font-headline font-bold flex items-center gap-3">
+                                <BedDouble className="w-6 h-6 text-primary"/>
+                                {room.name}
+                            </h3>
+                            <p className="text-muted-foreground mt-1">{room.description}</p>
+                            <div className="flex items-center gap-4 text-sm text-muted-foreground mt-3">
+                                <div className="flex items-center gap-2">
+                                    <User className="h-4 w-4" />
+                                    <span>Sleeps up to {room.maxGuests}</span>
                                 </div>
-                                <div className="md:col-span-2">
-                                    <h3 className="text-xl font-headline font-bold flex items-center gap-3">
-                                        <BedDouble className="w-6 h-6 text-primary"/>
-                                        {room.name}
-                                    </h3>
-                                    <p className="text-muted-foreground mt-1">{room.description}</p>
-                                    <div className="flex items-center gap-4 text-sm text-muted-foreground mt-3">
-                                        <div className="flex items-center gap-2">
-                                            <User className="h-4 w-4" />
-                                            <span>Sleeps up to {room.maxGuests}</span>
-                                        </div>
-                                    </div>
+                            </div>
 
-                                    <Separator className="my-4"/>
+                            <Separator className="my-4"/>
 
-                                    <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4">
-                                         <div>
-                                            <Collapsible>
-                                                <CollapsibleTrigger asChild>
-                                                    <Button variant="link" className="p-0 h-auto text-primary text-sm">
-                                                        Key Benefits <ChevronDown className="h-4 w-4 ml-1 transition-transform data-[state=open]:rotate-180" />
-                                                    </Button>
-                                                </CollapsibleTrigger>
-                                                <CollapsibleContent>
-                                                    <ul className="list-disc list-inside text-sm text-muted-foreground mt-2">
-                                                        <li>Free WiFi</li>
-                                                        <li>Breakfast included</li>
-                                                        <li>Park Access</li>
-                                                    </ul>
-                                                </CollapsibleContent>
-                                            </Collapsible>
-                                        </div>
-                                        <div className="text-left sm:text-right">
-                                            <p className="text-sm text-muted-foreground">Starting from</p>
-                                            <p className="text-2xl font-bold text-primary flex items-center sm:justify-end gap-1.5">
-                                                <Image src="/images/currency.svg" alt="AED" width={22} height={22} />
-                                                <span>
-                                                    {room.boardPrices.halfBoard.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                                    <span className="text-sm font-normal text-muted-foreground"> / night</span>
-                                                </span>
-                                            </p>
-                                        </div>
-                                    </div>
+                            <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4">
+                                 <div>
+                                    <Collapsible>
+                                        <CollapsibleTrigger asChild>
+                                            <Button variant="link" className="p-0 h-auto text-primary text-sm">
+                                                Key Benefits <ChevronDown className="h-4 w-4 ml-1 transition-transform data-[state=open]:rotate-180" />
+                                            </Button>
+                                        </CollapsibleTrigger>
+                                        <CollapsibleContent>
+                                            <ul className="list-disc list-inside text-sm text-muted-foreground mt-2">
+                                                <li>Free WiFi</li>
+                                                <li>Breakfast included</li>
+                                                <li>Park Access</li>
+                                            </ul>
+                                        </CollapsibleContent>
+                                    </Collapsible>
+                                </div>
+                                <div className="text-left sm:text-right">
+                                    <p className="text-sm text-muted-foreground">Starting from</p>
+                                    <p className="text-2xl font-bold text-primary flex items-center sm:justify-end gap-1.5">
+                                        <Image src="/images/currency.svg" alt="AED" width={22} height={22} />
+                                        <span>
+                                            {room.boardPrices.halfBoard.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                            <span className="text-sm font-normal text-muted-foreground"> / night</span>
+                                        </span>
+                                    </p>
                                 </div>
                             </div>
                         </div>
-                         <CardFooter className="bg-muted/30 p-4 flex items-center justify-end">
+                         <CardFooter className="bg-muted/30 p-4 flex items-center justify-end mt-auto">
                              <Button onClick={() => handleToggleRoom(room.id)} className="w-32">
                                {isOpen ? 'Hide' : 'Select Room'}
                             </Button>
