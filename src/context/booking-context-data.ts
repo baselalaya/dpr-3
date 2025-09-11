@@ -46,7 +46,7 @@ export const TICKET_DATA = [
     popular: false,
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-05/legolandwaterpark.webp',
     aiHint: 'water park kids',
-    tag: 'Two Park',
+    tag: 'Two Parks',
   },
 ];
 
