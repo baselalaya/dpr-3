@@ -4,7 +4,7 @@
 import React, { createContext, useContext, useState, ReactNode, useCallback, useMemo } from 'react';
 import { DateRange } from 'react-day-picker';
 import { hotels, Hotel, Room } from '@/lib/hotel-data';
-import { differenceInDays, isValid } from 'date-fns';
+import { differenceInDays, isValid, addDays } from 'date-fns';
 
 // In a real app, this would come from a CMS or API
 const HOTEL_ADDON_DATA = [
@@ -107,7 +107,7 @@ const HotelBookingContext = createContext<HotelBookingContextType | undefined>(u
 // --- Provider ---
 
 export function HotelBookingProvider({ children: componentChildren }: { children: ReactNode }) {
-    const [dates, setDates] = useState<DateRange | undefined>(undefined);
+    const [dates, setDates] = useState<DateRange | undefined>({ from: new Date(), to: addDays(new Date(), 1) });
     const [adults, setAdults] = useState(2);
     const [children, setChildren] = useState(0);
     const [infants, setInfants] = useState(0);
