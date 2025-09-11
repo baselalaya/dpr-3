@@ -189,11 +189,11 @@ export default function HotelConfirmationPage() {
               <Download className="mr-2 h-4 w-4" />
               Download PDF
             </Button>
-             <Button size="lg" variant="secondary" className="w-full">
+             <Button size="lg" variant="default" className="w-full bg-black hover:bg-gray-800 text-white">
               <Wallet className="mr-2 h-4 w-4" />
               Add to Wallet
             </Button>
-            <Button size="lg" variant="secondary" className="w-full">
+            <Button size="lg" variant="default" className="w-full bg-black hover:bg-gray-800 text-white">
               <Mail className="mr-2 h-4 w-4" />
               Send to Email
             </Button>
