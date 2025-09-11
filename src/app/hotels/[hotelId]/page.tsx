@@ -86,7 +86,7 @@ export default function SelectRoomPage() {
                 const isOpen = openRoomId === room.id;
                 
                 return (
-                 <CarouselItem key={room.id} className="md:basis-1/2 lg:basis-1/3 px-2 h-full">
+                 <CarouselItem key={room.id} className="md:basis-1/2 lg:basis-1/3 px-2 h-full py-2">
                     <Card className={cn('overflow-hidden transition-all flex flex-col h-full', isOpen && 'ring-2 ring-primary')}>
                          <div className="relative h-64 w-full">
                             <Image src={room.image} alt={room.name} fill className="object-cover" data-ai-hint={room.aiHint} />
