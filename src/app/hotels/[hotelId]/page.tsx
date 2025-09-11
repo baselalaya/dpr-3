@@ -114,7 +114,7 @@ export default function SelectRoomPage() {
                           <div className="w-full flex items-center justify-between">
                               <div>
                                   <p className="text-sm text-muted-foreground">From</p>
-                                  <p className="text-xl md:text-2xl font-bold text-primary flex items-center gap-1.5">
+                                  <p className="text-xl font-bold text-primary flex items-center gap-1.5">
                                     <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
                                     {getRoomPrice(room.id).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                     <span className="text-sm font-normal"> / night</span>
