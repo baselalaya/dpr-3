@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React from 'react';
@@ -7,7 +8,7 @@ import { useHotelBooking } from '@/context/hotel-booking-context';
 import { hotels } from '@/lib/hotel-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Plus, Minus, User, ChevronDown, Check } from 'lucide-react';
+import { Plus, Minus, User, ChevronDown, Check, Info, BedDouble } from 'lucide-react';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -35,6 +36,8 @@ export default function SelectRoomPage() {
       selectedRoomBoards,
       setSelectedRoomBoard
   } = useHotelBooking();
+
+  const [openRoomId, setOpenRoomId] = React.useState<string | null>(null);
   
   React.useEffect(() => {
     if (!selectedHotel || selectedHotel.id !== hotelId) {
@@ -60,15 +63,19 @@ export default function SelectRoomPage() {
     return room.boardPrices[boardType];
   };
 
-  const boardOptions: { id: BoardType, name: string, description: string }[] = [
-      { id: 'halfBoard', name: 'Half Board', description: 'Breakfast & dinner included' },
-      { id: 'fullBoard', name: 'Full Board', description: 'Breakfast, lunch & dinner' },
-      { id: 'allInclusive', name: 'All-Inclusive', description: 'All meals & drinks included' }
+  const boardOptions: { id: BoardType, name: string, description: string, image: string, aiHint: string }[] = [
+      { id: 'halfBoard', name: 'Half Board', description: 'Includes Breakfast & dinner.', image: 'https://picsum.photos/seed/hb/200/150', aiHint: 'breakfast buffet' },
+      { id: 'fullBoard', name: 'Full Board', description: 'Includes Breakfast, lunch & dinner.', image: 'https://picsum.photos/seed/fb/200/150', aiHint: 'restaurant lunch' },
+      { id: 'allInclusive', name: 'All-Inclusive', description: 'Includes all meals & selected drinks.', image: 'https://picsum.photos/seed/ai/200/150', aiHint: 'resort cocktails' }
   ];
+
+  const handleToggleRoom = (roomId: string) => {
+    setOpenRoomId(prevId => (prevId === roomId ? null : roomId));
+  }
 
   return (
     <>
-    <div className="max-w-6xl mx-auto space-y-12">
+    <div className="max-w-5xl mx-auto space-y-12">
        <div>
         <div className="text-left mb-8">
             <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold">
@@ -79,101 +86,127 @@ export default function SelectRoomPage() {
             </p>
         </div>
 
-        <Carousel
-          opts={{
-            align: "start",
-          }}
-          className="w-full"
-        >
-          <CarouselContent className="-ml-2 md:-ml-4">
-            {hotel.rooms.map(room => (
-              <CarouselItem key={room.id} className="basis-11/12 md:basis-1/2 xl:basis-1/3 pl-2 md:pl-4">
-                <div className="h-full">
-                  <Card key={room.id} className="flex flex-col h-full">
-                      <CardHeader className="p-0">
-                      <div className="relative h-48 md:h-56 w-full">
-                          <Image src={room.image} alt={room.name} fill className="object-cover rounded-t-lg" data-ai-hint={room.aiHint} />
-                      </div>
-                      <div className="p-4 md:p-6">
-                          <CardTitle className="font-headline text-lg md:text-xl">{room.name}</CardTitle>
-                          <CardDescription className="mt-2 text-sm">{room.description}</CardDescription>
-                      </div>
-                      </CardHeader>
-                      <CardContent className="flex-grow space-y-4 px-4 md:px-6">
-                          <div className="flex items-center gap-2">
-                              <User className="h-4 w-4 text-muted-foreground" />
-                              <span className="text-sm text-muted-foreground">Sleeps up to {room.maxGuests}</span>
-                          </div>
-                          <div className="flex flex-wrap gap-2">
-                              <Badge variant="outline">Free WiFi</Badge>
-                              <Badge variant="outline">Breakfast included</Badge>
-                              <Badge variant="outline">Park Access</Badge>
-                          </div>
-                      </CardContent>
-                      <CardFooter className="flex-col items-start space-y-4 p-4 md:p-6 bg-muted/50 rounded-b-lg mt-auto">
-                          <div className="w-full flex items-center justify-between">
-                              <div>
-                                  <p className="text-sm text-muted-foreground">From</p>
-                                  <p className="text-xl font-bold text-primary flex items-center gap-1.5">
-                                    <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
-                                    <span>
-                                        {getRoomPrice(room.id).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                        <span className="text-sm font-normal"> / night</span>
-                                    </span>
-                                  </p>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                  <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
-                                  <span className="text-lg font-bold w-8 md:w-10 text-center">{selectedRooms[room.id]?.quantity || 0}</span>
-                                  <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
-                              </div>
-                          </div>
-                          <Separator className="bg-border/50"/>
-                          <Collapsible className="w-full">
-                            <CollapsibleTrigger asChild>
-                                <Button variant="link" className="p-0 h-auto text-primary text-sm w-full justify-start">
-                                    More Options
-                                    <ChevronDown className="h-4 w-4 ml-1 transition-transform data-[state=open]:rotate-180" />
-                                </Button>
-                            </CollapsibleTrigger>
-                            <CollapsibleContent className="space-y-2 mt-2">
+        <div className="space-y-6">
+            {hotel.rooms.map(room => {
+                const isOpen = openRoomId === room.id;
+                const quantity = selectedRooms[room.id]?.quantity || 0;
+                
+                return (
+                 <Card key={room.id} className={cn('overflow-hidden transition-all', isOpen && 'ring-2 ring-primary')}>
+                    <div className='p-4'>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div className="md:col-span-1 relative h-48 md:h-full w-full rounded-lg overflow-hidden">
+                                <Image src={room.image} alt={room.name} fill className="object-cover" data-ai-hint={room.aiHint} />
+                            </div>
+                            <div className="md:col-span-2">
+                                <h3 className="text-xl font-headline font-bold flex items-center gap-3">
+                                    <BedDouble className="w-6 h-6 text-primary"/>
+                                    {room.name}
+                                </h3>
+                                <p className="text-muted-foreground mt-1">{room.description}</p>
+                                <div className="flex items-center gap-4 text-sm text-muted-foreground mt-3">
+                                    <div className="flex items-center gap-2">
+                                        <User className="h-4 w-4" />
+                                        <span>Sleeps up to {room.maxGuests}</span>
+                                    </div>
+                                </div>
+
+                                <Separator className="my-4"/>
+
+                                <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4">
+                                     <div>
+                                        <Collapsible>
+                                            <CollapsibleTrigger asChild>
+                                                <Button variant="link" className="p-0 h-auto text-primary text-sm">
+                                                    Key Benefits <ChevronDown className="h-4 w-4 ml-1 transition-transform data-[state=open]:rotate-180" />
+                                                </Button>
+                                            </CollapsibleTrigger>
+                                            <CollapsibleContent>
+                                                <ul className="list-disc list-inside text-sm text-muted-foreground mt-2">
+                                                    <li>Free WiFi</li>
+                                                    <li>Breakfast included</li>
+                                                    <li>Park Access</li>
+                                                </ul>
+                                            </CollapsibleContent>
+                                        </Collapsible>
+                                    </div>
+                                    <div className="text-left sm:text-right">
+                                        <p className="text-sm text-muted-foreground">Starting from</p>
+                                        <p className="text-2xl font-bold text-primary flex items-center sm:justify-end gap-1.5">
+                                            <Image src="/images/currency.svg" alt="AED" width={22} height={22} />
+                                            <span>
+                                                {room.boardPrices.halfBoard.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                <span className="text-sm font-normal text-muted-foreground"> / night</span>
+                                            </span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <CardFooter className="bg-muted/30 p-4 flex items-center justify-between">
+                        <Button variant="outline"><Info className="mr-2 h-4 w-4"/>View Details</Button>
+                         <Button onClick={() => handleToggleRoom(room.id)} className="w-32">
+                           {isOpen ? 'Hide' : 'Add'}
+                        </Button>
+                    </CardFooter>
+                    <Collapsible open={isOpen} onOpenChange={(open) => setOpenRoomId(open ? room.id : null)}>
+                        <CollapsibleContent>
+                            <div className="p-4 border-t">
+                                <h4 className="font-headline font-bold mb-4">Select your package for {room.name}:</h4>
+                                <div className="space-y-4">
                                 {boardOptions.map(board => (
-                                    <button 
-                                        key={board.id}
-                                        onClick={() => setSelectedRoomBoard(room.id, board.id)}
-                                        className={cn(
-                                            "w-full text-left p-3 rounded-md border text-sm flex justify-between items-start transition-colors",
-                                            (selectedRoomBoards[room.id] || 'halfBoard') === board.id 
-                                                ? 'bg-primary/10 border-primary' 
-                                                : 'hover:bg-muted'
-                                        )}
-                                    >
-                                      <div className="flex items-start gap-3">
-                                         {(selectedRoomBoards[room.id] || 'halfBoard') === board.id && <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />}
-                                         <div className="flex-grow">
-                                            <span className={cn("font-semibold", (selectedRoomBoards[room.id] || 'halfBoard') === board.id ? "text-primary" : "text-foreground")}>{board.name}</span>
-                                            <p className="text-xs text-muted-foreground">{board.description}</p>
-                                         </div>
-                                      </div>
-                                      <span className="font-bold flex items-center gap-1.5 flex-shrink-0">
-                                        <Image src="/images/currency.svg" alt="AED" width={12} height={12} />
-                                        {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                      </span>
-                                    </button>
+                                    <div key={board.id} className="grid grid-cols-12 items-center gap-4 p-3 rounded-lg border bg-background hover:bg-muted/50 transition-colors">
+                                        <div className="col-span-12 sm:col-span-2">
+                                            <Image src={board.image} alt={board.name} width={100} height={75} className="rounded-md object-cover w-full aspect-[4/3]" data-ai-hint={board.aiHint}/>
+                                        </div>
+                                        <div className="col-span-12 sm:col-span-5">
+                                            <p className="font-semibold">{board.name}</p>
+                                            <p className="text-sm text-muted-foreground">{board.description}</p>
+                                        </div>
+                                        <div className="col-span-12 sm:col-span-2 text-left sm:text-center">
+                                            <p className="font-bold text-primary flex items-center gap-1.5">
+                                                <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
+                                                {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                <span className="text-xs font-normal text-muted-foreground">/night</span>
+                                            </p>
+                                        </div>
+                                        <div className="col-span-12 sm:col-span-3 flex items-center justify-start sm:justify-end gap-2">
+                                            <Button 
+                                                variant="outline" 
+                                                size="icon" 
+                                                className="h-8 w-8 rounded-full" 
+                                                onClick={() => updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) - 1)}
+                                            >
+                                                <Minus className="h-4 w-4" />
+                                            </Button>
+                                            <span className="text-lg font-bold w-8 text-center">{quantity}</span>
+                                            <Button 
+                                                variant="outline" 
+                                                size="icon" 
+                                                className="h-8 w-8 rounded-full" 
+                                                onClick={() => {
+                                                    updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) + 1);
+                                                    setSelectedRoomBoard(room.id, board.id);
+                                                }}
+                                            >
+                                                <Plus className="h-4 w-4" />
+                                            </Button>
+                                        </div>
+                                    </div>
                                 ))}
-                            </CollapsibleContent>
-                           </Collapsible>
-                      </CardFooter>
-                  </Card>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
-        </Carousel>
+                                </div>
+                            </div>
+                        </CollapsibleContent>
+                    </Collapsible>
+                 </Card>
+                )
+            })}
+        </div>
       </div>
     </div>
     </>
   );
 }
+
+    
