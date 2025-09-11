@@ -4,7 +4,7 @@
 
 import React from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { useHotelBooking } from '@/context/hotel-booking-context';
+import { useHotelBooking, BoardType } from '@/context/hotel-booking-context';
 import { hotels } from '@/lib/hotel-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -22,7 +22,11 @@ import {
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Separator } from '@/components/ui/separator';
 
-type BoardType = 'halfBoard' | 'fullBoard' | 'allInclusive';
+const boardOptions: { id: BoardType, name: string, description: string, image: string, aiHint: string }[] = [
+    { id: 'halfBoard', name: 'Half Board', description: 'Includes Breakfast & dinner.', image: 'https://picsum.photos/seed/hb/200/150', aiHint: 'breakfast buffet' },
+    { id: 'fullBoard', name: 'Full Board', description: 'Includes Breakfast, lunch & dinner.', image: 'https://picsum.photos/seed/fb/200/150', aiHint: 'restaurant lunch' },
+    { id: 'allInclusive', name: 'All-Inclusive', description: 'Includes all meals & selected drinks.', image: 'https://picsum.photos/seed/ai/200/150', aiHint: 'resort cocktails' }
+];
 
 export default function SelectRoomPage() {
   const router = useRouter();
@@ -33,8 +37,6 @@ export default function SelectRoomPage() {
       updateRoomQuantity, 
       selectedHotel, 
       selectHotel,
-      selectedRoomBoards,
-      setSelectedRoomBoard
   } = useHotelBooking();
 
   const [openRoomId, setOpenRoomId] = React.useState<string | null>(null);
@@ -55,19 +57,6 @@ export default function SelectRoomPage() {
    if (!hotel || hotel.id !== hotelId) {
      return <div className="text-center py-20">Loading hotel details...</div>;
   }
-
-  const getRoomPrice = (roomId: string) => {
-    const room = hotel.rooms.find(r => r.id === roomId);
-    if (!room) return 0;
-    const boardType = selectedRoomBoards[roomId] || 'halfBoard';
-    return room.boardPrices[boardType];
-  };
-
-  const boardOptions: { id: BoardType, name: string, description: string, image: string, aiHint: string }[] = [
-      { id: 'halfBoard', name: 'Half Board', description: 'Includes Breakfast & dinner.', image: 'https://picsum.photos/seed/hb/200/150', aiHint: 'breakfast buffet' },
-      { id: 'fullBoard', name: 'Full Board', description: 'Includes Breakfast, lunch & dinner.', image: 'https://picsum.photos/seed/fb/200/150', aiHint: 'restaurant lunch' },
-      { id: 'allInclusive', name: 'All-Inclusive', description: 'Includes all meals & selected drinks.', image: 'https://picsum.photos/seed/ai/200/150', aiHint: 'resort cocktails' }
-  ];
 
   const handleToggleRoom = (roomId: string) => {
     setOpenRoomId(prevId => (prevId === roomId ? null : roomId));
@@ -92,10 +81,9 @@ export default function SelectRoomPage() {
           }}
           className="w-full"
         >
-          <CarouselContent>
+          <CarouselContent className="px-2">
             {hotel.rooms.map(room => {
                 const isOpen = openRoomId === room.id;
-                const quantity = selectedRooms[room.id]?.quantity || 0;
                 
                 return (
                  <CarouselItem key={room.id} className="md:basis-1/2 lg:basis-1/1 px-2">
@@ -157,7 +145,11 @@ export default function SelectRoomPage() {
                                 <div className="p-4 border-t">
                                     <h4 className="font-headline font-bold mb-4">Select your package for {room.name}:</h4>
                                     <div className="space-y-4">
-                                    {boardOptions.map((board, index) => (
+                                    {boardOptions.map((board, index) => {
+                                        const selectionId = `${room.id}_${board.id}`;
+                                        const quantity = selectedRooms[selectionId]?.quantity || 0;
+
+                                        return (
                                         <div key={board.id} className={cn("flex flex-col sm:flex-row items-center gap-4 py-4", index < boardOptions.length -1 && "border-b")}>
                                             <Image src={board.image} alt={board.name} width={120} height={90} className="rounded-lg object-cover w-full sm:w-32 aspect-[4/3] sm:aspect-auto" data-ai-hint={board.aiHint}/>
                                             <div className="flex-grow">
@@ -176,7 +168,7 @@ export default function SelectRoomPage() {
                                                     variant="outline" 
                                                     size="icon" 
                                                     className="h-8 w-8 rounded-full" 
-                                                    onClick={() => updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) - 1)}
+                                                    onClick={() => updateRoomQuantity(room.id, board.id, quantity - 1)}
                                                 >
                                                     <Minus className="h-4 w-4" />
                                                 </Button>
@@ -185,16 +177,13 @@ export default function SelectRoomPage() {
                                                     variant="outline" 
                                                     size="icon" 
                                                     className="h-8 w-8 rounded-full" 
-                                                    onClick={() => {
-                                                        updateRoomQuantity(room.id, (selectedRooms[room.id]?.quantity || 0) + 1);
-                                                        setSelectedRoomBoard(room.id, board.id);
-                                                    }}
+                                                    onClick={() => updateRoomQuantity(room.id, board.id, quantity + 1)}
                                                 >
                                                     <Plus className="h-4 w-4" />
                                                 </Button>
                                             </div>
                                         </div>
-                                    ))}
+                                    )})}
                                     </div>
                                 </div>
                             </CollapsibleContent>

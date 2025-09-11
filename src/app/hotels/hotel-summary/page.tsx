@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useHotelBooking } from "@/context/hotel-booking-context";
+import { useHotelBooking, BoardType } from "@/context/hotel-booking-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -41,8 +41,6 @@ const ParkBenefits = () => {
     )
 }
 
-type BoardType = 'halfBoard' | 'fullBoard' | 'allInclusive';
-
 const boardNames: Record<BoardType, string> = {
     halfBoard: 'Half Board',
     fullBoard: 'Full Board',
@@ -66,7 +64,6 @@ export default function HotelSummaryPage() {
         subTotal,
         vat,
         total,
-        selectedRoomBoards,
         agreedToTerms,
         setAgreedToTerms
     } = useHotelBooking();
@@ -93,8 +90,7 @@ export default function HotelSummaryPage() {
     const totalGuests = adults + children;
 
     const getRoomPrice = (room: (typeof roomEntries)[0]) => {
-        const boardType = selectedRoomBoards[room.id] || 'halfBoard';
-        return room.boardPrices[boardType];
+        return room.boardPrices[room.boardType];
     }
 
     return (
@@ -138,7 +134,7 @@ export default function HotelSummaryPage() {
                                             <div>
                                                 <p className="font-semibold">{room.quantity}x {room.name}</p>
                                                 <p className="text-sm text-muted-foreground">
-                                                  {boardNames[selectedRoomBoards[room.id] || 'halfBoard']} &bull; {numberOfNights} {numberOfNights > 1 ? 'nights' : 'night'}
+                                                  {boardNames[room.boardType]} &bull; {numberOfNights} {numberOfNights > 1 ? 'nights' : 'night'}
                                                 </p>
                                             </div>
                                             <p className="font-semibold text-right flex items-center gap-1.5">
