@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useBooking } from "@/context/booking-context";
 import { Button } from "@/components/ui/button";
@@ -31,8 +30,9 @@ export default function SummaryPage() {
     vat,
     total,
     totalGuests,
+    agreedToTerms,
+    setAgreedToTerms,
   } = useBooking();
-  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   const ticketEntries = Object.values(selectedTickets);
   const addOnEntries = Object.values(selectedAddOns);
