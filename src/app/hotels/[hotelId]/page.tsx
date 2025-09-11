@@ -82,7 +82,7 @@ export default function SelectRoomPage() {
           }}
           className="w-full"
         >
-          <CarouselContent className="-ml-4">
+          <CarouselContent className='flex'>
             {hotel.rooms.map(room => {
                 const isOpen = openRoomId === room.id;
                 
