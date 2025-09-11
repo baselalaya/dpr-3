@@ -91,7 +91,7 @@ export default function SelectRoomPage() {
                          <div className="relative h-64 w-full">
                             <Image src={room.image} alt={room.name} fill className="object-cover" data-ai-hint={room.aiHint} />
                         </div>
-                        <div className='p-4 flex-grow'>
+                        <div className='p-4 flex-grow flex flex-col'>
                             <h3 className="text-xl font-headline font-bold flex items-center gap-3">
                                 <BedDouble className="w-6 h-6 text-primary"/>
                                 {room.name}
@@ -103,6 +103,8 @@ export default function SelectRoomPage() {
                                     <span>Sleeps up to {room.maxGuests}</span>
                                 </div>
                             </div>
+                            
+                            <div className="flex-grow" />
 
                             <Separator className="my-4"/>
 

@@ -33,11 +33,12 @@ export default function HotelsTeaser() {
         <CarouselContent className="-ml-4">
           {hotels.map((hotel) => (
             <CarouselItem key={hotel.name} className="md:basis-1/2 pl-4">
+              <div className="h-full">
                <Card 
                 key={hotel.name} 
-                className="overflow-hidden border-none shadow-xl group h-full"
+                className="overflow-hidden border-none shadow-xl group h-full flex flex-col"
               >
-                <CardContent className="p-0 relative h-full">
+                <CardContent className="p-0 relative h-full flex-grow">
                   <div className="w-full h-96 md:h-[450px]">
                     <Image
                       src={hotel.image}
@@ -61,6 +62,7 @@ export default function HotelsTeaser() {
                   </div>
                 </CardContent>
               </Card>
+              </div>
             </CarouselItem>
           ))}
         </CarouselContent>
