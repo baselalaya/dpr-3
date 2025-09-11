@@ -22,13 +22,12 @@ const HotelBenefits = () => {
 
             <div className="border border-muted rounded-lg overflow-hidden">
                 {benefits.map((benefit, index) => {
-                    const isActive = (numberOfNights === benefit.nights) || (benefit.nights === 3 && numberOfNights >= 3);
                     return (
                         <div key={benefit.nights} className={`flex flex-col sm:flex-row ${index !== benefits.length - 1 ? 'border-b border-muted' : ''}`}>
-                            <div className={`p-4 bg-muted/50 sm:w-1/4 text-center flex items-center justify-center font-bold text-foreground ${isActive ? 'bg-primary/10' : ''}`}>
+                            <div className="p-4 bg-muted/50 sm:w-1/4 text-center flex items-center justify-center font-bold text-foreground">
                                 Stays {benefit.nights === 3 ? '≥ 3' : benefit.nights} night{benefit.nights > 1 && 's'}
                             </div>
-                            <div className={`p-4 sm:w-3/4 flex items-center gap-4 ${isActive ? 'bg-primary/5' : ''}`}>
+                            <div className="p-4 sm:w-3/4 flex items-center gap-4">
                                 <Ticket className="w-8 h-8 text-primary opacity-70 flex-shrink-0" />
                                 <p className="text-muted-foreground">{benefit.text}</p>
                             </div>

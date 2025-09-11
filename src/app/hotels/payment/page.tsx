@@ -24,7 +24,6 @@ export default function HotelPaymentPage() {
     <>
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-headline font-bold">Create Your Account</h2>
             <p className="text-muted-foreground mt-2 text-sm md:text-base">
             Log in or create an account to complete your booking.
             </p>
