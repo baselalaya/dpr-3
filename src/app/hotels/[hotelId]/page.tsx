@@ -157,23 +157,21 @@ export default function SelectRoomPage() {
                                 <div className="p-4 border-t">
                                     <h4 className="font-headline font-bold mb-4">Select your package for {room.name}:</h4>
                                     <div className="space-y-4">
-                                    {boardOptions.map(board => (
-                                        <div key={board.id} className="grid grid-cols-12 items-center gap-4 p-3 rounded-lg border bg-background hover:bg-muted/50 transition-colors">
-                                            <div className="col-span-12 sm:col-span-2">
-                                                <Image src={board.image} alt={board.name} width={100} height={75} className="rounded-md object-cover w-full aspect-[4/3]" data-ai-hint={board.aiHint}/>
-                                            </div>
-                                            <div className="col-span-12 sm:col-span-5">
-                                                <p className="font-semibold">{board.name}</p>
+                                    {boardOptions.map((board, index) => (
+                                        <div key={board.id} className={cn("flex flex-col sm:flex-row items-center gap-4 py-4", index < boardOptions.length -1 && "border-b")}>
+                                            <Image src={board.image} alt={board.name} width={120} height={90} className="rounded-lg object-cover w-full sm:w-32 aspect-[4/3] sm:aspect-auto" data-ai-hint={board.aiHint}/>
+                                            <div className="flex-grow">
+                                                <p className="font-semibold text-lg">{board.name}</p>
                                                 <p className="text-sm text-muted-foreground">{board.description}</p>
+                                                <div className="flex items-baseline gap-2 mt-2">
+                                                     <p className="font-bold text-primary text-xl flex items-center gap-1.5">
+                                                        <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
+                                                        {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                    </p>
+                                                    <span className="text-sm font-normal text-muted-foreground">/ night</span>
+                                                </div>
                                             </div>
-                                            <div className="col-span-12 sm:col-span-2 text-left sm:text-center">
-                                                <p className="font-bold text-primary flex items-center gap-1.5">
-                                                    <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
-                                                    {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                                    <span className="text-xs font-normal text-muted-foreground">/night</span>
-                                                </p>
-                                            </div>
-                                            <div className="col-span-12 sm:col-span-3 flex items-center justify-start sm:justify-end gap-2">
+                                            <div className="flex items-center justify-start sm:justify-end gap-2">
                                                 <Button 
                                                     variant="outline" 
                                                     size="icon" 
