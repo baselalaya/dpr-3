@@ -21,6 +21,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  CarouselDots,
 } from "@/components/ui/carousel";
 
 export default function SelectHotelPage() {
@@ -95,6 +96,7 @@ export default function SelectHotelPage() {
         </CarouselContent>
         <CarouselPrevious />
         <CarouselNext />
+        <CarouselDots />
       </Carousel>
     </div>
   );

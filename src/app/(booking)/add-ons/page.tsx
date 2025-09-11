@@ -18,6 +18,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  CarouselDots,
 } from "@/components/ui/carousel";
 
 
@@ -77,6 +78,7 @@ export default function AddOnsPage() {
                 </CarouselContent>
                 <CarouselPrevious />
                 <CarouselNext />
+                <CarouselDots />
             </Carousel>
         </div>
 

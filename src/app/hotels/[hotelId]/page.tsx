@@ -18,6 +18,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  CarouselDots,
 } from "@/components/ui/carousel";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Separator } from '@/components/ui/separator';
@@ -199,6 +200,7 @@ export default function SelectRoomPage() {
           </CarouselContent>
           <CarouselPrevious />
           <CarouselNext />
+          <CarouselDots />
         </Carousel>
       </div>
     </div>
