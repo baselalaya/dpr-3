@@ -54,7 +54,7 @@ export default function SelectTicketsPage() {
             <CarouselItem key={ticket.id} className="basis-11/12 md:basis-1/2 xl:basis-1/4 px-2">
               <div className="h-full py-3">
                 <div className="relative h-full">
-                  {ticket.popular && <Badge className="absolute -top-0 right-4 z-10">Most Popular</Badge>}
+                  {ticket.popular && <Badge className="absolute -top-2 right-3 z-10 text-base shadow-lg -rotate-[5deg]">Most Popular</Badge>}
                   {ticket.tag && <Badge variant="secondary" className="absolute -top-0 left-4 z-10">{ticket.tag}</Badge>}
                   <Card
                     key={ticket.id}
