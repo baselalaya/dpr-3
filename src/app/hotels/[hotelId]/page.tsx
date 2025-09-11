@@ -163,7 +163,7 @@ export default function SelectRoomPage() {
                                                     <span className="text-sm font-normal text-muted-foreground">/ night</span>
                                                 </div>
                                             </div>
-                                            <div className="flex items-center justify-start sm:justify-end gap-2">
+                                            <div className="flex items-center flex-grow sm:flex-grow-0 justify-start sm:justify-end gap-2">
                                                 <Button 
                                                     variant="outline" 
                                                     size="icon" 
