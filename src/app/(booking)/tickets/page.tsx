@@ -55,7 +55,7 @@ export default function SelectTicketsPage() {
               <div className="h-full py-3">
                 <div className="relative h-full">
                   {ticket.popular && <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg">Most Popular</Badge>}
-                  {ticket.tag && <Badge variant="secondary" className="absolute -top-0 left-4 z-10">{ticket.tag}</Badge>}
+                  {ticket.tag && <Badge variant="secondary" className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg">{ticket.tag}</Badge>}
                   <Card
                     key={ticket.id}
                     className={cn(
