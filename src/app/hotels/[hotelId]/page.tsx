@@ -155,12 +155,14 @@ export default function SelectRoomPage() {
                                             <div className="flex-grow w-full">
                                                 <p className="font-semibold text-lg">{board.name}</p>
                                                 <p className="text-sm text-muted-foreground">{board.description}</p>
-                                                <div className="flex items-baseline gap-2 mt-2">
-                                                     <p className="font-bold text-primary text-xl flex items-center gap-1.5">
-                                                        <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
-                                                        {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                <div className="mt-2">
+                                                    <p className="flex items-baseline gap-1.5">
+                                                        <span className="font-bold text-primary text-xl flex items-center gap-1.5">
+                                                            <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
+                                                            {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                        </span>
+                                                        <span className="text-sm font-normal text-muted-foreground">/ night</span>
                                                     </p>
-                                                    <span className="text-sm font-normal text-muted-foreground">/ night</span>
                                                 </div>
                                             </div>
                                             <div className="flex items-center flex-shrink-0 justify-end gap-2">
