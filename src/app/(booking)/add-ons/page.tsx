@@ -46,7 +46,7 @@ export default function AddOnsPage() {
                 }}
                 className="w-full"
             >
-                <CarouselContent>
+                <CarouselContent className="gap-4">
                 {hotels.map((hotel) => (
                     <CarouselItem key={hotel.id} className="basis-11/12 md:basis-1/2 xl:basis-1/4">
                         <div className="h-full">

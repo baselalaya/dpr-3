@@ -66,7 +66,7 @@ export default function DiningCarousel() {
         }}
         className="w-full"
       >
-        <CarouselContent>
+        <CarouselContent className="gap-4">
           {diningOptions.map((option, index) => (
             <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
               <div className="p-1">

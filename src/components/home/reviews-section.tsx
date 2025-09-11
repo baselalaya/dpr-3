@@ -90,9 +90,9 @@ export default function ReviewsSection() {
             }}
             className="w-full"
         >
-            <CarouselContent className="-ml-4">
+            <CarouselContent className="gap-4">
             {reviews.map((review, index) => (
-                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 pl-4">
+                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                     <div className="p-1 h-full">
                         <Card className="bg-background shadow-lg rounded-xl flex flex-col justify-between h-full p-8 relative overflow-hidden">
                              <Quote className="absolute -top-2 -left-2 w-20 h-20 text-primary/5" />
