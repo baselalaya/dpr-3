@@ -16,10 +16,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import MobileMenu from './mobile-menu';
+import { usePathname } from 'next/navigation';
 
 
 export default function Header() {
   const isMobile = useIsMobile();
+  const pathname = usePathname();
   const { parks, selectedPark, setSelectedParkById } = usePark();
   const displayParks = parks.filter(p => p.id !== 'dpr');
 
@@ -70,6 +73,8 @@ export default function Header() {
 
   const { bg, text, border, dropdown } = getHeaderColors();
 
+  const showMobileMenu = isMobile && pathname !== '/';
+
 
   return (
     <header className={cn("sticky top-0 z-50 w-full border-b transition-colors duration-300", bg, text, border)}>
@@ -119,6 +124,12 @@ export default function Header() {
                 العربية
             </Button>
         </div>
+
+        {showMobileMenu && (
+          <div className="md:hidden">
+            <MobileMenu />
+          </div>
+        )}
       </div>
     </header>
   );
