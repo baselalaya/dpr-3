@@ -86,7 +86,7 @@ export default function SelectRoomPage() {
                 const isOpen = openRoomId === room.id;
                 
                 return (
-                 <CarouselItem key={room.id} className="md:basis-1/2 lg:basis-1/3 px-2 h-full py-2">
+                 <CarouselItem key={room.id} className="md:basis-1/2 lg:basis-1/3 h-full py-2 px-2">
                     <Card className={cn('overflow-hidden transition-all flex flex-col h-full', isOpen && 'ring-2 ring-primary')}>
                          <div className="relative h-64 w-full">
                             <Image src={room.image} alt={room.name} fill className="object-cover" data-ai-hint={room.aiHint} />
@@ -150,9 +150,9 @@ export default function SelectRoomPage() {
                                         const quantity = selectedRooms[selectionId]?.quantity || 0;
 
                                         return (
-                                        <div key={board.id} className={cn("flex flex-row items-center gap-4 py-4", index < boardOptions.length -1 && "border-b")}>
-                                            <Image src={board.image} alt={board.name} width={100} height={75} className="rounded-lg object-cover w-28 aspect-[4/3] flex-shrink-0" data-ai-hint={board.aiHint}/>
-                                            <div className="flex-grow">
+                                        <div key={board.id} className={cn("flex flex-col sm:flex-row items-center gap-4 py-4", index < boardOptions.length -1 && "border-b")}>
+                                            <Image src={board.image} alt={board.name} width={100} height={75} className="rounded-lg object-cover w-full sm:w-28 aspect-video sm:aspect-[4/3] flex-shrink-0" data-ai-hint={board.aiHint}/>
+                                            <div className="flex-grow w-full">
                                                 <p className="font-semibold text-lg">{board.name}</p>
                                                 <p className="text-sm text-muted-foreground">{board.description}</p>
                                                 <div className="flex items-baseline gap-2 mt-2">
@@ -163,7 +163,7 @@ export default function SelectRoomPage() {
                                                     <span className="text-sm font-normal text-muted-foreground">/ night</span>
                                                 </div>
                                             </div>
-                                            <div className="flex items-center flex-shrink-0 justify-end gap-2 w-32">
+                                            <div className="flex items-center flex-shrink-0 justify-end gap-2">
                                                 <Button 
                                                     variant="outline" 
                                                     size="icon" 
