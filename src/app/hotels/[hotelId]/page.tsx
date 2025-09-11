@@ -92,13 +92,13 @@ export default function SelectRoomPage() {
           }}
           className="w-full"
         >
-          <CarouselContent className="-ml-4">
+          <CarouselContent>
             {hotel.rooms.map(room => {
                 const isOpen = openRoomId === room.id;
                 const quantity = selectedRooms[room.id]?.quantity || 0;
                 
                 return (
-                 <CarouselItem key={room.id} className="md:basis-1/2 lg:basis-1/1 pl-4">
+                 <CarouselItem key={room.id} className="md:basis-1/2 lg:basis-1/1 px-2">
                     <Card className={cn('overflow-hidden transition-all flex flex-col', isOpen && 'ring-2 ring-primary')}>
                          <div className="relative h-64 w-full">
                             <Image src={room.image} alt={room.name} fill className="object-cover" data-ai-hint={room.aiHint} />
