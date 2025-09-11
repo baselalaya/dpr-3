@@ -33,7 +33,7 @@ export default function HotelPaymentPage() {
             <Card>
                 <CardHeader className="flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
-                        <CardTitle className="font-headline text-lg">Have an AMAZING Login Account?</CardTitle>
+                        <CardTitle className="font-headline text-lg">One Login. Endless Experiences.</CardTitle>
                         <CardDescription>Use the same account you already have with ROXY Cinemas, The Green Planet, Dubai Parks & Resorts, or Global Village to log in here. One set of credentials works across all our attractions.</CardDescription>
                     </div>
                     <Button variant="outline" className="w-full sm:w-auto"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
