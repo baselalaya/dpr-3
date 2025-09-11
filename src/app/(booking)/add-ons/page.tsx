@@ -105,7 +105,7 @@ export default function AddOnsPage() {
                         <div className="flex items-center justify-between">
                         <p className="text-lg font-bold flex items-center gap-1.5">
                             <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
-                            {addOn.price.toFixed(2)}
+                            {addOn.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                         <div className="flex items-center gap-2">
                             <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateAddOnQuantity(addOn.id, (selectedAddOns[addOn.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>

@@ -137,7 +137,7 @@ export default function HotelSummaryPage() {
                                             </div>
                                             <p className="font-semibold text-right flex items-center gap-1.5">
                                                 <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
-                                                {(getRoomPrice(room) * room.quantity * numberOfNights).toFixed(2)}
+                                                {(getRoomPrice(room) * room.quantity * numberOfNights).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </p>
                                         </div>
                                     )) : <p className="text-muted-foreground text-sm">No rooms selected.</p>}
@@ -151,7 +151,7 @@ export default function HotelSummaryPage() {
                                             </div>
                                             <p className="font-semibold text-right flex items-center gap-1.5">
                                                 <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
-                                                {(addOn.price * addOn.quantity).toFixed(2)}
+                                                {(addOn.price * addOn.quantity).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </p>
                                         </div>
                                     ))}
@@ -191,14 +191,14 @@ export default function HotelSummaryPage() {
                                 <p className="text-muted-foreground">Hotel Subtotal</p>
                                 <p className="font-semibold text-foreground flex items-center gap-1.5">
                                     <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
-                                    {roomTotal.toFixed(2)}
+                                    {roomTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
                             <div className="flex justify-between text-sm md:text-base">
                                 <p className="text-muted-foreground">Hotel Add-ons</p>
                                 <p className="font-semibold text-foreground flex items-center gap-1.5">
                                     <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
-                                    {hotelAddOnsTotal.toFixed(2)}
+                                    {hotelAddOnsTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
                             <Separator className="my-2"/>
@@ -206,14 +206,14 @@ export default function HotelSummaryPage() {
                                 <p className="text-muted-foreground">Total Before Tax</p>
                                 <p className="font-semibold text-foreground flex items-center gap-1.5">
                                     <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
-                                    {subTotal.toFixed(2)}
+                                    {subTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
                             <div className="flex justify-between text-sm md:text-base">
                                 <p className="text-muted-foreground">VAT (5%)</p>
                                 <p className="font-semibold text-foreground flex items-center gap-1.5">
                                     <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
-                                    {vat.toFixed(2)}
+                                    {vat.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
                             <Separator className="my-2"/>
@@ -221,7 +221,7 @@ export default function HotelSummaryPage() {
                                 <p className="text-lg md:text-xl font-bold font-headline text-primary">Grand Total</p>
                                 <p className="text-lg md:text-xl font-bold font-headline text-primary flex items-center gap-1.5">
                                     <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
-                                    {total.toFixed(2)}
+                                    {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
                         </CardContent>

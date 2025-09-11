@@ -116,7 +116,7 @@ export default function SelectRoomPage() {
                                   <p className="text-sm text-muted-foreground">From</p>
                                   <p className="text-xl md:text-2xl font-bold text-primary flex items-center gap-1.5">
                                     <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
-                                    {getRoomPrice(room.id).toFixed(2)}
+                                    {getRoomPrice(room.id).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                     <span className="text-sm font-normal"> / night</span>
                                   </p>
                               </div>
@@ -155,7 +155,7 @@ export default function SelectRoomPage() {
                                       </div>
                                       <span className="font-bold flex items-center gap-1.5 flex-shrink-0">
                                         <Image src="/images/currency.svg" alt="AED" width={12} height={12} />
-                                        {room.boardPrices[board.id].toFixed(2)}
+                                        {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                       </span>
                                     </button>
                                 ))}

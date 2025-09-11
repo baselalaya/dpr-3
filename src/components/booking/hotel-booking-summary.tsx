@@ -119,7 +119,7 @@ export default function HotelBookingSummary() {
                        <p className="font-semibold">Total Amount (Incl. VAT)</p>
                        <p className="text-xl font-bold font-headline text-primary flex items-center gap-1.5">
                           <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
-                          {total.toFixed(2)}
+                          {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                        </p>
                    </div>
                    {!isPaymentPage && (
@@ -165,7 +165,7 @@ export default function HotelBookingSummary() {
                         <p className="text-xs text-muted-foreground">Incl. VAT</p>
                         <p className="text-xl font-bold font-headline text-primary flex items-center justify-center gap-1.5">
                             <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
-                            {total.toFixed(2)}
+                            {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                     </div>
                     <div className="col-span-1 flex justify-end">

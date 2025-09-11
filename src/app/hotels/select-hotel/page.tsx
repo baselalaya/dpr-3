@@ -73,7 +73,7 @@ export default function SelectHotelPage() {
                       <p className="text-sm text-muted-foreground">Rooms from</p>
                       <p className="text-2xl font-bold text-primary flex items-center gap-1.5">
                          <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
-                        {hotel.price.toFixed(2)}
+                        {hotel.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         <span className="text-sm font-normal text-muted-foreground">
                           {' '}
                           / night

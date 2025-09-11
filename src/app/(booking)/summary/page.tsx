@@ -87,7 +87,7 @@ export default function SummaryPage() {
                             width={12}
                             height={12}
                           />
-                          {ticket.price.toFixed(2)} each
+                          {ticket.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} each
                         </p>
                       </div>
                       <p className="font-semibold text-right flex items-center gap-1.5">
@@ -97,7 +97,7 @@ export default function SummaryPage() {
                           width={14}
                           height={14}
                         />
-                        {(ticket.price * ticket.quantity).toFixed(2)}
+                        {(ticket.price * ticket.quantity).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </p>
                     </div>
                   ))}
@@ -128,7 +128,7 @@ export default function SummaryPage() {
                               width={12}
                               height={12}
                             />
-                            {addOn.price.toFixed(2)} each
+                            {addOn.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} each
                           </p>
                         </div>
                         <p className="font-semibold text-right flex items-center gap-1.5">
@@ -138,7 +138,7 @@ export default function SummaryPage() {
                             width={14}
                             height={14}
                           />
-                          {(addOn.price * addOn.quantity).toFixed(2)}
+                          {(addOn.price * addOn.quantity).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                       </div>
                     ))}
@@ -183,7 +183,7 @@ export default function SummaryPage() {
                     width={14}
                     height={14}
                   />
-                  {ticketTotal.toFixed(2)}
+                  {ticketTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
               <div className="flex justify-between">
@@ -195,7 +195,7 @@ export default function SummaryPage() {
                     width={14}
                     height={14}
                   />
-                  {addOnsTotal.toFixed(2)}
+                  {addOnsTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
               <div className="flex justify-between">
@@ -207,7 +207,7 @@ export default function SummaryPage() {
                     width={14}
                     height={14}
                   />
-                  {subTotal.toFixed(2)}
+                  {subTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
               <div className="flex justify-between">
@@ -219,7 +219,7 @@ export default function SummaryPage() {
                     width={14}
                     height={14}
                   />
-                  {vat.toFixed(2)}
+                  {vat.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
               <Separator className="my-2" />
@@ -234,7 +234,7 @@ export default function SummaryPage() {
                     width={18}
                     height={18}
                   />
-                  {total.toFixed(2)}
+                  {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
             </CardContent>

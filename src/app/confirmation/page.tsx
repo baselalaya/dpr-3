@@ -54,7 +54,7 @@ export default function ConfirmationPage() {
                     </div>
                     <p className="font-semibold text-lg flex items-center gap-1.5">
                         <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
-                        {(ticket.price * ticket.quantity).toFixed(2)}
+                        {(ticket.price * ticket.quantity).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                   </div>
                 ))}
@@ -72,7 +72,7 @@ export default function ConfirmationPage() {
                     </div>
                     <p className="font-semibold text-lg flex items-center gap-1.5">
                         <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
-                        {(addOn.price * addOn.quantity).toFixed(2)}
+                        {(addOn.price * addOn.quantity).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                   </div>
                 ))}
@@ -82,17 +82,17 @@ export default function ConfirmationPage() {
                <div className="space-y-2 text-right">
                     <p className="text-muted-foreground flex items-center justify-end gap-2">Subtotal: 
                         <span className="w-24 inline-block text-right flex items-center gap-1.5">
-                           <Image src="/images/currency.svg" alt="AED" width={12} height={12} /> {subTotal.toFixed(2)}
+                           <Image src="/images/currency.svg" alt="AED" width={12} height={12} /> {subTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </p>
                     <p className="text-muted-foreground flex items-center justify-end gap-2">VAT (5%): 
                         <span className="w-24 inline-block text-right flex items-center gap-1.5">
-                           <Image src="/images/currency.svg" alt="AED" width={12} height={12} /> {vat.toFixed(2)}
+                           <Image src="/images/currency.svg" alt="AED" width={12} height={12} /> {vat.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </p>
                     <p className="text-xl font-bold font-headline text-primary flex items-center justify-end gap-2">Total: 
                         <span className="w-24 inline-block text-right flex items-center gap-1.5">
-                            <Image src="/images/currency.svg" alt="AED" width={16} height={16} /> {total.toFixed(2)}
+                            <Image src="/images/currency.svg" alt="AED" width={16} height={16} /> {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </p>
               </div>
