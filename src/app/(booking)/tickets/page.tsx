@@ -49,7 +49,7 @@ export default function SelectTicketsPage() {
         }}
         className="w-full"
       >
-        <CarouselContent className="flex -ml-4">
+        <CarouselContent className="flex">
           {tickets.map(ticket => (
             <CarouselItem key={ticket.id} className="basis-11/12 md:basis-1/2 lg:basis-2/5 pl-4">
               <div className="h-full py-3">

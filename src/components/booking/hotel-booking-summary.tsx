@@ -71,9 +71,9 @@ export default function HotelBookingSummary() {
   const renderSummaryBrief = () => (
     <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap">
         {selectedHotel === null ? (
-            <div className="flex items-center gap-2">
-                <Hotel className="h-5 w-5 text-primary"/>
-                <span className="font-semibold text-foreground">Select a hotel to continue</span>
+             <div className="flex items-center gap-2">
+                <User className="h-5 w-5 text-primary"/>
+                <span className="font-semibold text-foreground">{totalGuests}</span> {totalGuests > 1 ? 'Guests' : 'Guest'}
             </div>
         ) : (
             <>

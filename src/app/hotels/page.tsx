@@ -12,11 +12,13 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { Separator } from "@/components/ui/separator";
 import HotelBenefits from "@/components/hotel/hotel-benefits";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function SelectDatesAndGuestsPage() {
     const router = useRouter();
     const { dates, setDates, adults, setAdults, children, setChildren, infants, setInfants, rooms, setRooms } = useHotelBooking();
     const totalGuests = adults + children;
+    const isMobile = useIsMobile();
 
     const handleFindHotels = () => {
         router.push('/hotels/select-hotel');
@@ -147,7 +149,9 @@ export default function SelectDatesAndGuestsPage() {
                             </PopoverContent>
                         </Popover>
                         
-                        <Button size="lg" className="w-full h-auto text-base md:text-lg lg:col-span-1" onClick={handleFindHotels}>Find Hotels</Button>
+                        {!isMobile && (
+                            <Button size="lg" className="w-full h-auto text-base md:text-lg lg:col-span-1" onClick={handleFindHotels}>Find Hotels</Button>
+                        )}
                     </div>
                 </CardContent>
             </Card>
