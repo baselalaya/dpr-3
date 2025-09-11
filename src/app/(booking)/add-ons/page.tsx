@@ -11,7 +11,7 @@ import { Check, Plus, Minus, Sparkles, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { useBooking } from '@/context/booking-context';
-import { hotels } from '@/lib/hotel-data';
+import { hotels as hotelData } from '@/lib/hotel-data';
 import {
   Carousel,
   CarouselContent,
@@ -24,6 +24,8 @@ import {
 export default function AddOnsPage() {
   const router = useRouter();
   const { addOns, selectedAddOns, updateAddOnQuantity } = useBooking();
+
+  const hotels = [...hotelData].sort((a, b) => a.id.localeCompare(b.id));
 
   return (
     <>
