@@ -175,7 +175,7 @@ export default function HotelConfirmationPage() {
 
 
               <Separator />
-               <div className="flex justify-end">
+               <div className="flex justify-center sm:justify-end">
                     <p className="text-xl font-bold font-headline text-primary flex items-center justify-end gap-2">Total Paid: 
                         <span className="w-32 inline-block text-right flex items-center gap-1.5">
                             <Image src="/images/currency.svg" alt="AED" width={16} height={16} /> {displayTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
