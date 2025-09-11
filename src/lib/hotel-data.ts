@@ -38,18 +38,6 @@ export const hotels: Hotel[] = [
     ]
   },
   {
-    id: 'rove',
-    name: 'Rove At The Park',
-    description: 'A vibrant and modern hotel perfect for adventurous travelers looking for a convenient and fun place to stay.',
-    price: 450,
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-thumbnail.webp',
-    aiHint: 'modern hotel exterior',
-     rooms: [
-        { id: 'rove-rover', name: 'Rover Room', description: 'A comfortable and stylish room with all the essentials for a great stay.', price: 450, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-gallery-1.webp', aiHint: 'modern hotel bedroom', maxGuests: 2, boardPrices: { halfBoard: 450, fullBoard: 550, allInclusive: 650 } },
-        { id: 'rove-rover-family', name: 'Rover Family Room', description: 'Interconnecting rooms that offer more space and comfort for the family.', price: 850, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-gallery-5_1.webp', aiHint: 'hotel family room', maxGuests: 4, boardPrices: { halfBoard: 850, fullBoard: 1000, allInclusive: 1150 } },
-    ]
-  },
-  {
     id: 'legoland',
     name: 'LEGOLAND® Hotel',
     description: 'A fully LEGO-themed hotel for the ultimate family adventure. Choose from different themed rooms and enjoy exclusive benefits.',
@@ -73,6 +61,18 @@ export const hotels: Hotel[] = [
       { id: 'triassic-megapod', name: 'Triassic Megapod', description: 'Garden View with 2 Double Beds & 2 Single Beds. Features a dedicated BBQ area.', price: 1800, image: '/images/villa-02.jpg', aiHint: 'spacious family tent', maxGuests: 6, boardPrices: { halfBoard: 1800, fullBoard: 2050, allInclusive: 2300 } },
       { id: 't-rex-terahaven', name: 'T-Rex Terahaven', description: 'Lagoon View with 2 Double Beds. Includes a private Jacuzzi.', price: 2000, image: '/images/villa-03.jpg', aiHint: 'tent with jacuzzi', maxGuests: 4, boardPrices: { halfBoard: 2000, fullBoard: 2200, allInclusive: 2400 } },
       { id: 'permian-gigaden', name: 'Permian Gigaden', description: 'Garden View with 2 Double Beds & 2 Single Beds. Boasts a Private Pool, BBQ Area, and Parking Bay.', price: 2500, image: '/images/villa-04.jpg', aiHint: 'tent with private pool', maxGuests: 6, boardPrices: { halfBoard: 2500, fullBoard: 2750, allInclusive: 3000 } },
+    ]
+  },
+  {
+    id: 'rove',
+    name: 'Rove At The Park',
+    description: 'A vibrant and modern hotel perfect for adventurous travelers looking for a convenient and fun place to stay.',
+    price: 450,
+    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-thumbnail.webp',
+    aiHint: 'modern hotel exterior',
+     rooms: [
+        { id: 'rove-rover', name: 'Rover Room', description: 'A comfortable and stylish room with all the essentials for a great stay.', price: 450, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-gallery-1.webp', aiHint: 'modern hotel bedroom', maxGuests: 2, boardPrices: { halfBoard: 450, fullBoard: 550, allInclusive: 650 } },
+        { id: 'rove-rover-family', name: 'Rover Family Room', description: 'Interconnecting rooms that offer more space and comfort for the family.', price: 850, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-gallery-5_1.webp', aiHint: 'hotel family room', maxGuests: 4, boardPrices: { halfBoard: 850, fullBoard: 1000, allInclusive: 1150 } },
     ]
   }
 ];

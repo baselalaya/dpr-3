@@ -5,31 +5,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-
-const hotels = [
-  {
-    name: 'Lapita™, Dubai Parks and Resorts',
-    description: 'A Polynesian-themed family resort, offering a unique and immersive experience right at the heart of the action.',
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-thumbnail_1.webp',
-    logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/lapita/lapita-logo.svg',
-    aiHint: 'tropical resort pool',
-  },
-  {
-    name: 'Rove At The Park',
-    description: 'A vibrant and modern hotel perfect for adventurous travelers looking for a convenient and fun place to stay.',
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-thumbnail.webp',
-    logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/hotels/rove/logo/rove-logo-w.svg',
-    aiHint: 'modern hotel exterior',
-  },
-    {
-    name: 'LEGOLAND® Hotel',
-    description: 'The ultimate family adventure! Stay in a fully LEGO® themed room just steps away from LEGOLAND® Dubai.',
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-thumbnail.webp',
-    logo: 'https://www.dubaiparksandresorts.com/en/-/media/project/dpr/dpr/our-hotels/legoland-hotel-logo.svg',
-    aiHint: 'lego hotel exterior',
-    fullWidth: true,
-  },
-];
+import { hotels } from '@/lib/hotel-data';
 
 export default function HotelsTeaser() {
   return (
@@ -41,16 +17,16 @@ export default function HotelsTeaser() {
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {hotels.map((hotel) => (
+        {hotels.map((hotel, index) => (
           <Card 
             key={hotel.name} 
             className={cn(
               "overflow-hidden border-none shadow-xl group",
-              hotel.fullWidth && "md:col-span-2"
+              index === 2 && "md:col-span-2"
             )}
           >
             <CardContent className="p-0 relative">
-              <div className={cn("w-full h-96", hotel.fullWidth && "md:h-[450px]")}>
+              <div className={cn("w-full h-96", index === 2 && "md:h-[450px]")}>
                 <Image
                   src={hotel.image}
                   alt={hotel.name}

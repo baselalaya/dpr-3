@@ -168,7 +168,7 @@ export default function MobileBottomNav() {
                     </SheetHeader>
                     <div className="p-4">
                        <div className="grid grid-cols-1 gap-3">
-                         {[...hotelData].reverse().map((hotel) => (
+                         {hotelData.map((hotel) => (
                             <div
                                 key={hotel.id}
                                 className="flex items-center gap-4 rounded-lg transition-all duration-200 cursor-pointer group p-2 bg-white/5 hover:bg-white/20"
