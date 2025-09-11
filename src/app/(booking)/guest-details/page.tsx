@@ -85,7 +85,7 @@ export default function GuestDetailsPage() {
                 <CardHeader className="flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <CardTitle className="font-headline text-lg">Already have an AMAZING Login?</CardTitle>
-                        <CardDescription>Your Amazing Login works across ROXY Cinemas, The Green Planet, TGP, Dubai Parks & Resorts, and more. Already registered? Simply log in below.</CardDescription>
+                        <CardDescription>Amazing Login is a single account that lets you access multiple attractions with one password. If you’ve signed up before with ROXY Cinemas, The Green Planet, Dubai Parks & Resorts, Ain Dubai, or Global Village, you can use those same details to log in now.</CardDescription>
                     </div>
                     <Button variant="outline" className="w-full sm:w-auto"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
                 </CardHeader>
@@ -330,3 +330,5 @@ export default function GuestDetailsPage() {
     </div>
   );
 }
+
+    
