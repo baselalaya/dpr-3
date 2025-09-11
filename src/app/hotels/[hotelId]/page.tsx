@@ -81,7 +81,7 @@ export default function SelectRoomPage() {
           }}
           className="w-full"
         >
-          <CarouselContent className="px-2">
+          <CarouselContent className="">
             {hotel.rooms.map(room => {
                 const isOpen = openRoomId === room.id;
                 
@@ -150,8 +150,8 @@ export default function SelectRoomPage() {
                                         const quantity = selectedRooms[selectionId]?.quantity || 0;
 
                                         return (
-                                        <div key={board.id} className={cn("flex flex-col sm:flex-row items-center gap-4 py-4", index < boardOptions.length -1 && "border-b")}>
-                                            <Image src={board.image} alt={board.name} width={120} height={90} className="rounded-lg object-cover w-full sm:w-32 aspect-[4/3] sm:aspect-auto" data-ai-hint={board.aiHint}/>
+                                        <div key={board.id} className={cn("flex flex-row items-center gap-4 py-4", index < boardOptions.length -1 && "border-b")}>
+                                            <Image src={board.image} alt={board.name} width={100} height={75} className="rounded-lg object-cover w-28 aspect-[4/3] flex-shrink-0" data-ai-hint={board.aiHint}/>
                                             <div className="flex-grow">
                                                 <p className="font-semibold text-lg">{board.name}</p>
                                                 <p className="text-sm text-muted-foreground">{board.description}</p>
@@ -163,7 +163,7 @@ export default function SelectRoomPage() {
                                                     <span className="text-sm font-normal text-muted-foreground">/ night</span>
                                                 </div>
                                             </div>
-                                            <div className="flex items-center flex-grow sm:flex-grow-0 justify-start sm:justify-end gap-2">
+                                            <div className="flex items-center flex-shrink-0 justify-end gap-2 w-32">
                                                 <Button 
                                                     variant="outline" 
                                                     size="icon" 
