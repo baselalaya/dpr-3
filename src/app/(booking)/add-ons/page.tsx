@@ -25,7 +25,7 @@ export default function AddOnsPage() {
   const router = useRouter();
   const { addOns, selectedAddOns, updateAddOnQuantity } = useBooking();
 
-  const hotels = [...hotelData].sort((a, b) => a.id.localeCompare(b.id));
+  const hotels = hotelData;
 
   return (
     <>
@@ -87,21 +87,21 @@ export default function AddOnsPage() {
                 Add these optional extras to make your day even more memorable.
             </p>
         </div>
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-x-8">
           {addOns.map(addOn => (
-            <Card key={addOn.id} className={cn("overflow-hidden transition-all flex flex-col md:flex-row", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
+            <Card key={addOn.id} className={cn("overflow-hidden transition-all flex flex-col md:flex-row shadow-lg", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
                 <div className="md:w-1/3 relative h-48 md:h-auto flex-shrink-0">
                     <Image src={addOn.image} alt={addOn.title} fill className="object-cover" data-ai-hint={addOn.aiHint} />
                 </div>
-                <div className="md:w-2/3 flex flex-col flex-grow">
-                    <CardHeader>
+                <div className="md:w-2/3 flex flex-col flex-grow p-6">
+                    <CardHeader className="p-0">
                         <CardTitle className="font-headline text-lg md:text-xl">{addOn.title}</CardTitle>
                         <CardDescription className="text-sm">{addOn.description}</CardDescription>
                     </CardHeader>
-                    <CardContent className="flex-grow">
+                    <CardContent className="p-0 flex-grow pt-4">
                         <p className="text-sm text-muted-foreground mb-4">{addOn.details}</p>
                     </CardContent>
-                    <div className="p-6 pt-0 mt-auto">
+                    <div className="pt-0 mt-auto">
                         <Separator className="my-4"/>
                         <div className="flex items-center justify-between">
                         <p className="text-lg font-bold flex items-center gap-1.5">
