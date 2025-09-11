@@ -4,7 +4,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle, Download, Home, BedDouble, Calendar, User, Wifi, Shield, MapPin, Utensils, Tv, Coffee, HandPlatter, Sparkles, ConciergeBell, ShowerHead } from "lucide-react";
+import { CheckCircle, Download, Home, BedDouble, Calendar, User, Wifi, Shield, MapPin, Utensils, Tv, Coffee, HandPlatter, Sparkles, ConciergeBell, ShowerHead, Wallet, Mail } from "lucide-react";
 import Link from 'next/link';
 import Image from "next/image";
 import { useHotelBooking } from "@/context/hotel-booking-context";
@@ -184,12 +184,20 @@ export default function HotelConfirmationPage() {
               </div>
             </div>
           </CardContent>
-          <CardFooter className="bg-muted/50 p-6 flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="w-full sm:w-auto flex-grow">
+          <CardFooter className="bg-muted/50 p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+            <Button size="lg" className="w-full">
               <Download className="mr-2 h-4 w-4" />
-              Download Voucher (PDF)
+              Download PDF
             </Button>
-             <Button size="lg" variant="outline" className="w-full sm:w-auto flex-grow" asChild>
+             <Button size="lg" variant="secondary" className="w-full">
+              <Wallet className="mr-2 h-4 w-4" />
+              Add to Wallet
+            </Button>
+            <Button size="lg" variant="secondary" className="w-full">
+              <Mail className="mr-2 h-4 w-4" />
+              Send to Email
+            </Button>
+             <Button size="lg" variant="outline" className="w-full" asChild>
                 <Link href="/">
                     <Home className="mr-2 h-4 w-4" />
                     Back to Home
