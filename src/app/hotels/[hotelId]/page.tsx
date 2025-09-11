@@ -82,12 +82,12 @@ export default function SelectRoomPage() {
           }}
           className="w-full"
         >
-          <CarouselContent className="">
+          <CarouselContent className="-ml-4">
             {hotel.rooms.map(room => {
                 const isOpen = openRoomId === room.id;
                 
                 return (
-                 <CarouselItem key={room.id} className="basis-11/12 md:basis-1/2 lg:basis-2/5 h-full py-2 px-2">
+                 <CarouselItem key={room.id} className="basis-11/12 md:basis-1/2 lg:basis-2/5 pl-4">
                     <Card className={cn('overflow-hidden transition-all flex flex-col h-full', isOpen && 'ring-2 ring-primary')}>
                          <div className="relative h-64 w-full">
                             <Image src={room.image} alt={room.name} fill className="object-cover" data-ai-hint={room.aiHint} />
@@ -138,8 +138,8 @@ export default function SelectRoomPage() {
                                 </div>
                             </div>
                         </div>
-                         <CardFooter className="bg-muted/30 p-4 flex items-center justify-end mt-auto">
-                             <Button onClick={() => handleToggleRoom(room.id)} className="w-32">
+                         <CardFooter className="bg-muted/30 p-4 flex items-center justify-center sm:justify-end mt-auto">
+                             <Button onClick={() => handleToggleRoom(room.id)} className="w-full sm:w-auto sm:min-w-[8rem]">
                                {isOpen ? 'Hide' : 'Select Room'}
                             </Button>
                         </CardFooter>
