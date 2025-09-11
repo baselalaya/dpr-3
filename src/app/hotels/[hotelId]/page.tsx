@@ -153,7 +153,7 @@ export default function SelectRoomPage() {
                         </div>
                          <CardFooter className="bg-muted/30 p-4 flex items-center justify-end">
                              <Button onClick={() => handleToggleRoom(room.id)} className="w-32">
-                               {isOpen ? 'Hide' : 'Add'}
+                               {isOpen ? 'Hide' : 'Select Room'}
                             </Button>
                         </CardFooter>
                         <Collapsible open={isOpen} onOpenChange={(open) => setOpenRoomId(open ? room.id : null)}>
