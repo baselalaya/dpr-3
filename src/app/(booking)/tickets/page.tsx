@@ -49,9 +49,9 @@ export default function SelectTicketsPage() {
         }}
         className="w-full"
       >
-        <CarouselContent className="flex gap-2">
+        <CarouselContent className="flex -ml-4">
           {tickets.map(ticket => (
-            <CarouselItem key={ticket.id} className="basis-11/12 md:basis-1/2 xl:basis-1/4 px-2">
+            <CarouselItem key={ticket.id} className="basis-11/12 md:basis-1/2 lg:basis-2/5 pl-4">
               <div className="h-full py-3">
                 <div className="relative h-full">
                   {ticket.popular && <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg">Most Popular</Badge>}
