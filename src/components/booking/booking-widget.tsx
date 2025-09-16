@@ -124,18 +124,38 @@ export default function BookingWidget() {
 
   return (
       <Card className="w-full max-w-4xl mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
-        <CardContent className="p-4 md:p-0">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
-            
-            <div className="md:col-span-3">
-                <label className="text-sm font-semibold mb-2 block px-6 pt-6">Choose Theme Parks</label>
-                <div className="px-6 pb-6 md:p-0">
-                    {isMobile ? renderMobileParkSelector() : renderDesktopParkSelector()}
+        <CardContent className="p-0">
+          <div className="md:p-0">
+            {isMobile ? (
+              <div className="p-4">
+                {renderMobileParkSelector()}
+              </div>
+            ) : (
+              renderDesktopParkSelector()
+            )}
+          </div>
+          
+          <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
+            <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="w-full">
+                    <label className="text-sm font-semibold mb-2 block">Choose Theme Parks</label>
+                    <div className="relative">
+                         <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                             <Image src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/all-parks-icon.svg" width={20} height={20} alt="All Parks"/>
+                         </div>
+                         <Button
+                            variant={"outline"}
+                            className={cn(
+                                "w-full justify-start text-left font-normal h-14 text-base rounded-lg bg-muted border-none text-foreground hover:bg-muted/80 hover:text-foreground pl-10",
+                            )}
+                            >
+                           All Parks
+                           <ChevronDown className="h-5 w-5 text-muted-foreground ml-auto" />
+                        </Button>
+                    </div>
                 </div>
-            </div>
 
-            <div className="md:col-span-2 px-6 pb-6 md:p-6 flex flex-col justify-between h-full">
-                 <div className="w-full">
+                <div className="w-full">
                     <label className="text-sm font-semibold mb-2 block">Date of Visit</label>
                     <Popover>
                         <PopoverTrigger asChild>
@@ -161,14 +181,13 @@ export default function BookingWidget() {
                         </PopoverContent>
                     </Popover>
                 </div>
-                
-                <div className="w-full mt-4">
-                    <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleBooking}>
-                        Book Now
-                    </Button>
-                </div>
             </div>
-
+                
+            <div className="w-full">
+                <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleBooking}>
+                    Book Now
+                </Button>
+            </div>
           </div>
         </CardContent>
       </Card>
