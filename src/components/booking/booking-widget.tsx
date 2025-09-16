@@ -174,20 +174,7 @@ export default function BookingWidget() {
   );
 
   const renderDesktopControls = () => (
-     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
-        <div className="md:col-span-1">
-            <Select value={selectedPark.id === 'dpr' ? 'placeholder' : selectedPark.id} onValueChange={handleParkSelection}>
-                <SelectTrigger className="w-full h-full text-base rounded-md bg-muted/50 border-none text-foreground hover:bg-muted/80">
-                    <SelectValue placeholder="Choose your Experience" />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="placeholder" disabled>Choose your Experience</SelectItem>
-                    {selectableParks.map((park) => (
-                        <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
-        </div>
+     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
          <div className="md:col-span-1">
             <Popover>
                 <PopoverTrigger asChild>
@@ -265,11 +252,7 @@ export default function BookingWidget() {
         </div>
         <CardContent className="p-4 md:p-6">
           <div className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2">
-                <label className="font-semibold text-foreground">Choose Theme Parks</label>
-                <label className="font-semibold text-foreground">Date of Visit</label>
-            </div>
-             { isMobile ? renderMobileParkSelector() : null }
+             { isMobile ? renderMobileParkSelector() : renderDesktopParkSelector() }
 
               <div className="items-center flex h-14">
                  { isMobile ? renderMobileControls() : renderDesktopControls() }
