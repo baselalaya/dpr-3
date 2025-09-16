@@ -137,7 +137,7 @@ export default function BookingWidget() {
   const renderMobileParkSelector = () => (
      <Collapsible open={isParkSelectorOpen} onOpenChange={setIsParkSelectorOpen}>
         <CollapsibleTrigger asChild>
-             <button className="w-full text-left p-4 rounded-lg border border-white/60 bg-white/70 hover:bg-white/90 transition-colors flex items-center gap-3" onClick={handleMobileParkSelectorClick}>
+             <button className="w-full text-left p-4 rounded-lg border border-border bg-muted/50 hover:bg-muted/80 transition-colors flex items-center gap-3" onClick={handleMobileParkSelectorClick}>
                 <Image src={selectedPark.id === 'dpr' ? '/images/main-logo.svg' : selectedPark.logoColor} alt={selectedPark.name} width={100} height={40} className="h-8 w-auto object-contain" />
                 <div className="flex-grow">
                     <p className="text-xs font-semibold text-muted-foreground">SELECTED PARK</p>
@@ -148,14 +148,14 @@ export default function BookingWidget() {
                 <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform", isParkSelectorOpen && "rotate-180")} />
             </button>
         </CollapsibleTrigger>
-        <CollapsibleContent ref={collapsibleContentRef} className="mt-2 p-2 rounded-lg border border-white/60 bg-white/50">
+        <CollapsibleContent ref={collapsibleContentRef} className="mt-2 p-2 rounded-lg border border-border bg-muted/30">
              <div className="grid grid-cols-2 gap-2">
                  {selectableParks.map((park) => (
                     <div
                         key={park.id}
                         className={cn(
                         "flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full p-2",
-                        isParkSelected(park.id) ? "bg-white/80" : "hover:bg-white/40"
+                        isParkSelected(park.id) ? "bg-white ring-2 ring-primary" : "bg-white/70 hover:bg-white/90"
                         )}
                         onClick={() => handleParkSelection(park.id)}
                     >
@@ -177,7 +177,7 @@ export default function BookingWidget() {
      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
         <div className="md:col-span-1">
             <Select value={selectedPark.id === 'dpr' ? 'placeholder' : selectedPark.id} onValueChange={handleParkSelection}>
-                <SelectTrigger className="w-full h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90">
+                <SelectTrigger className="w-full h-full text-base rounded-md bg-muted/50 border-none text-foreground hover:bg-muted/80">
                     <SelectValue placeholder="Choose your Experience" />
                 </SelectTrigger>
                 <SelectContent>
@@ -194,7 +194,7 @@ export default function BookingWidget() {
                     <Button
                     variant={"outline"}
                     className={cn(
-                        "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90 hover:text-foreground",
+                        "w-full justify-start text-left font-normal h-full text-base rounded-md bg-muted/50 border-none text-foreground hover:bg-muted/80 hover:text-foreground",
                         !date && "text-foreground/80"
                     )}
                     >
@@ -214,13 +214,8 @@ export default function BookingWidget() {
             </Popover>
         </div>
         <div className="md:col-span-1 flex items-center gap-2">
-            <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
+            <Button size="lg" className="h-full text-lg font-bold rounded-md w-full" onClick={handleBooking}>
                 Book Now
-            </Button>
-            <Button asChild variant="outline" size="lg" className="h-14 text-lg font-bold rounded-full w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                <Link href="#">
-                    Annual Pass
-                </Link>
             </Button>
         </div>
      </div>
@@ -233,7 +228,7 @@ export default function BookingWidget() {
                 <Button
                 variant={"outline"}
                 className={cn(
-                    "w-full justify-start text-left font-normal h-14 text-base rounded-full bg-white/70 border-white/60 text-foreground hover:bg-white/90 hover:text-foreground",
+                    "w-full justify-start text-left font-normal h-14 text-base rounded-md bg-muted/50 border-none text-foreground hover:bg-muted/80 hover:text-foreground",
                     !date && "text-foreground/80"
                 )}
                 >
@@ -251,14 +246,9 @@ export default function BookingWidget() {
                 />
             </PopoverContent>
         </Popover>
-        <div className="grid grid-cols-2 gap-2">
-            <Button size="lg" className="h-14 text-lg font-bold rounded-full w-full" onClick={handleBooking}>
+        <div className="grid grid-cols-1 gap-2">
+            <Button size="lg" className="h-14 text-lg font-bold rounded-md w-full" onClick={handleBooking}>
                 Book Now
-            </Button>
-            <Button asChild variant="outline" size="lg" className="h-14 text-lg font-bold rounded-full w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                <Link href="#">
-                    Annual Pass
-                </Link>
             </Button>
         </div>
     </div>
@@ -266,27 +256,24 @@ export default function BookingWidget() {
 
 
   return (
-      <Card className="w-full max-w-6xl mx-auto rounded-2xl shadow-2xl z-10 relative border border-white/20 bg-white/70 backdrop-blur-md">
-        <CardContent className="p-4">
+      <Card className="w-full max-w-4xl mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
+        <div className="bg-primary rounded-t-lg text-primary-foreground font-semibold">
+            <div className="flex items-center">
+                <div className="px-4 py-2 border-r border-primary-foreground/30">Purchase Options:</div>
+                <div className="px-4 py-2">Buy Tickets</div>
+            </div>
+        </div>
+        <CardContent className="p-4 md:p-6">
           <div className="space-y-4">
-              { isMobile ? renderMobileParkSelector() : renderDesktopParkSelector() }
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2">
+                <label className="font-semibold text-foreground">Choose Theme Parks</label>
+                <label className="font-semibold text-foreground">Date of Visit</label>
+            </div>
+             { isMobile ? renderMobileParkSelector() : null }
 
-              <div className="items-center flex">
+              <div className="items-center flex h-14">
                  { isMobile ? renderMobileControls() : renderDesktopControls() }
               </div>
-             <Separator className="bg-white/20"/>
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-foreground">
-              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-                  {moreOptions.map((option, index) => (
-                      <React.Fragment key={option.name}>
-                         <Link href={option.href} className="hover:underline transition-colors hover:text-primary">
-                            {option.name}
-                        </Link>
-                         {index < moreOptions.length -1 && <Separator orientation="vertical" className="h-4 w-px bg-foreground/30" />}
-                      </React.Fragment>
-                  ))}
-              </div>
-            </div>
           </div>
         </CardContent>
       </Card>
