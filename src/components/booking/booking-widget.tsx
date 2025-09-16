@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
+import { Calendar as CalendarIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { usePark } from "@/context/park-context";
@@ -16,19 +16,16 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select"
 import { Card, CardContent } from "@/components/ui/card";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
+import { ChevronDown } from "lucide-react";
 
 
 export default function BookingWidget() {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const { parks, selectedPark, setSelectedParkById } = usePark();
+  const isMobile = useIsMobile();
   
   const displayParks = parks.filter(p => p.id !== 'dpr');
   const allParksOption = parks.find(p => p.id === 'all');
@@ -41,8 +38,6 @@ export default function BookingWidget() {
   const router = useRouter();
 
   useEffect(() => {
-    // Set date on client side to avoid hydration mismatch
-    // In a real app, you might want to default to today or not have a default.
     // For this example, let's not set a default date to match the placeholder.
   }, []);
 
@@ -57,62 +52,121 @@ export default function BookingWidget() {
 
   const selectedParkId = selectedPark.id === 'dpr' ? 'all' : selectedPark.id;
 
+  const isParkSelected = (parkId: string) => {
+    return selectedParkId === parkId;
+  }
+  
+  const renderDesktopParkSelector = () => (
+    <div className="bg-black/90 rounded-t-lg p-3">
+        <div className="grid grid-cols-5 gap-2">
+        {selectableParks.map(park => (
+            <div 
+                key={park.id}
+                onClick={() => handleParkSelection(park.id)}
+                className={cn(
+                    "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24",
+                    isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
+                )}
+            >
+                <Image 
+                    src={isParkSelected(park.id) ? park.logoColor : park.logo}
+                    alt={park.name}
+                    width={80}
+                    height={40}
+                    className="h-14 w-auto object-contain"
+                />
+            </div>
+        ))}
+        </div>
+    </div>
+  );
+
+  const renderMobileParkSelector = () => (
+    <Collapsible>
+        <CollapsibleTrigger className="w-full">
+            <div className="flex items-center justify-between rounded-lg bg-muted p-3">
+                <div className="flex items-center gap-3">
+                    <Image 
+                        src={selectedPark.logoColor}
+                        alt={selectedPark.name}
+                        width={100}
+                        height={40}
+                        className="h-10 w-auto object-contain"
+                    />
+                </div>
+                <ChevronDown className="h-5 w-5 text-muted-foreground transition-transform data-[state=open]:rotate-180" />
+            </div>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+             <div className="grid grid-cols-2 gap-2 mt-2">
+                {selectableParks.map(park => (
+                    <div 
+                        key={park.id}
+                        onClick={() => handleParkSelection(park.id)}
+                        className={cn(
+                            "flex flex-col items-center justify-center rounded-lg p-2 cursor-pointer transition-all duration-200 h-24",
+                             isParkSelected(park.id) ? "bg-white ring-2 ring-primary" : "bg-muted"
+                        )}
+                    >
+                        <Image 
+                            src={park.logoColor}
+                            alt={park.name}
+                            width={80}
+                            height={40}
+                            className="h-14 w-auto object-contain"
+                        />
+                    </div>
+                ))}
+            </div>
+        </CollapsibleContent>
+    </Collapsible>
+  )
+
   return (
       <Card className="w-full max-w-4xl mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
-        <CardContent className="p-4 md:p-6">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+        <CardContent className="p-4 md:p-0">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
             
-            <div className="md:col-span-2">
-                <label className="text-sm font-semibold mb-2 block">Choose Theme Parks</label>
-                <Select value={selectedParkId} onValueChange={handleParkSelection}>
-                    <SelectTrigger className="h-14 text-base rounded-lg bg-muted border-none text-foreground justify-start">
-                        <Image src="/images/all-parks-icon.svg" width={24} height={24} alt="All Parks" className="mr-3"/>
-                        <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {selectableParks.map(park => (
-                            <SelectItem key={park.id} value={park.id}>
-                                <div className="flex items-center gap-3">
-                                    {park.id === 'all' && <Image src="/images/all-parks-icon.svg" width={20} height={20} alt="All Parks"/>}
-                                    <span>{park.name}</span>
-                                </div>
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
+            <div className="md:col-span-3">
+                <label className="text-sm font-semibold mb-2 block px-6 pt-6">Choose Theme Parks</label>
+                <div className="px-6 pb-6 md:p-0">
+                    {isMobile ? renderMobileParkSelector() : renderDesktopParkSelector()}
+                </div>
             </div>
 
-            <div className="md:col-span-2">
-                <label className="text-sm font-semibold mb-2 block">Date of Visit</label>
-                <Popover>
-                    <PopoverTrigger asChild>
-                        <Button
-                        variant={"outline"}
-                        className={cn(
-                            "w-full justify-start text-left font-normal h-14 text-base rounded-lg bg-muted border-none text-foreground hover:bg-muted/80 hover:text-foreground",
-                            !date && "text-muted-foreground"
-                        )}
-                        >
-                        <CalendarIcon className="mr-3 ml-1 h-5 w-5 text-primary" />
-                        {date ? format(date, "dd/MM/yyyy") : <span>DD/MM/YYYY</span>}
-                        </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0 rounded-xl">
-                        <Calendar
-                        mode="single"
-                        selected={date}
-                        onSelect={setDate}
-                        disabled={(d) => d < new Date(new Date().setDate(new Date().getDate()))}
-                        initialFocus
-                        />
-                    </PopoverContent>
-                </Popover>
-            </div>
-            
-            <div className="md:col-span-1">
-                 <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleBooking}>
-                    Book Now
-                </Button>
+            <div className="md:col-span-2 px-6 pb-6 md:p-6 flex flex-col justify-between h-full">
+                 <div className="w-full">
+                    <label className="text-sm font-semibold mb-2 block">Date of Visit</label>
+                    <Popover>
+                        <PopoverTrigger asChild>
+                            <Button
+                            variant={"outline"}
+                            className={cn(
+                                "w-full justify-start text-left font-normal h-14 text-base rounded-lg bg-muted border-none text-foreground hover:bg-muted/80 hover:text-foreground",
+                                !date && "text-muted-foreground"
+                            )}
+                            >
+                            <CalendarIcon className="mr-3 ml-1 h-5 w-5 text-primary" />
+                            {date ? format(date, "dd/MM/yyyy") : <span>DD/MM/YYYY</span>}
+                            </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0 rounded-xl">
+                            <Calendar
+                            mode="single"
+                            selected={date}
+                            onSelect={setDate}
+                            disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
+                            initialFocus
+                            />
+                        </PopoverContent>
+                    </Popover>
+                </div>
+                
+                <div className="w-full mt-4">
+                    <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleBooking}>
+                        Book Now
+                    </Button>
+                </div>
             </div>
 
           </div>
