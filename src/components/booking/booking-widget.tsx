@@ -1,14 +1,12 @@
 
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, ChevronDown, Ticket } from "lucide-react";
+import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
 import { usePark } from "@/context/park-context";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -26,28 +24,12 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { Badge } from "@/components/ui/badge";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
-
-const moreOptions = [
-    { name: "Hotel Booking", href: "/hotels" },
-    { name: "Groups", href: "#" },
-    { name: "School Trips", href: "#" },
-    { name: "Birthdays", href: "#" },
-    { name: "Book A Venue", href: "#" },
-    { name: "Sponsorships", href: "#" },
-];
 
 export default function BookingWidget() {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const { parks, selectedPark, setSelectedParkById } = usePark();
-  const isMobile = useIsMobile();
-  const [isParkSelectorOpen, setIsParkSelectorOpen] = useState(false);
-  const collapsibleContentRef = useRef<HTMLDivElement>(null);
-
-
+  
   const displayParks = parks.filter(p => p.id !== 'dpr');
   const allParksOption = parks.find(p => p.id === 'all');
   
@@ -56,12 +38,12 @@ export default function BookingWidget() {
       ...displayParks.filter(p => p.id !== 'all')
   ];
 
-
   const router = useRouter();
 
   useEffect(() => {
     // Set date on client side to avoid hydration mismatch
-    setDate(new Date());
+    // In a real app, you might want to default to today or not have a default.
+    // For this example, let's not set a default date to match the placeholder.
   }, []);
 
   const handleBooking = () => {
@@ -71,195 +53,70 @@ export default function BookingWidget() {
   const handleParkSelection = (parkId: string) => {
     if (parkId === 'placeholder') return;
     setSelectedParkById(parkId);
-    if(isMobile) {
-        setIsParkSelectorOpen(false);
-    }
   }
 
-  const isParkSelected = (parkId: string) => {
-      // 'dpr' is the default state representing 'all parks'
-      if (selectedPark.id === 'dpr' && parkId === 'all') return true;
-      return selectedPark.id === parkId;
-  }
-
-   const handleMobileParkSelectorClick = () => {
-    if (!isParkSelectorOpen) {
-      setTimeout(() => {
-        collapsibleContentRef.current?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'nearest',
-        });
-      }, 100);
-    }
-  };
-
-  const renderDesktopParkSelector = () => (
-    <div className="bg-black/90 p-2 rounded-lg">
-        <div className="grid grid-cols-9 w-full gap-1">
-            {selectableParks.slice(0,8).map((park) => (
-                <div
-                    key={park.id}
-                    className={cn(
-                    "flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full",
-                    isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
-                    )}
-                    onClick={() => handleParkSelection(park.id)}
-                >
-                    <div className={cn("h-32 w-full flex items-center justify-center rounded-md transition-colors")}>
-                        <Image
-                            src={isParkSelected(park.id) ? park.logoColor : park.logo}
-                            alt={park.name}
-                            width={120}
-                            height={60}
-                            className={cn(
-                                "h-auto w-32 object-contain transition-all duration-300",
-                            )}
-                        />
-                    </div>
-                </div>
-            ))}
-            <div className="flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full hover:bg-white/20">
-                <div className="h-32 w-full flex items-center justify-center rounded-md transition-colors">
-                    <Image
-                        src="/images/alogo-1.png"
-                        alt="Annual Pass"
-                        width={120}
-                        height={60}
-                        className="h-auto w-32 object-contain"
-                    />
-                </div>
-            </div>
-        </div>
-    </div>
-  );
-
-  const renderMobileParkSelector = () => (
-     <Collapsible open={isParkSelectorOpen} onOpenChange={setIsParkSelectorOpen}>
-        <CollapsibleTrigger asChild>
-             <button className="w-full text-left p-4 rounded-lg border border-border bg-muted/50 hover:bg-muted/80 transition-colors flex items-center gap-3" onClick={handleMobileParkSelectorClick}>
-                <Image src={selectedPark.id === 'dpr' ? '/images/main-logo.svg' : selectedPark.logoColor} alt={selectedPark.name} width={100} height={40} className="h-8 w-auto object-contain" />
-                <div className="flex-grow">
-                    <p className="text-xs font-semibold text-muted-foreground">SELECTED PARK</p>
-                    <p className="font-bold text-base text-foreground">
-                       {selectedPark.id === 'dpr' ? 'All Parks' : selectedPark.name}
-                    </p>
-                </div>
-                <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform", isParkSelectorOpen && "rotate-180")} />
-            </button>
-        </CollapsibleTrigger>
-        <CollapsibleContent ref={collapsibleContentRef} className="mt-2 p-2 rounded-lg border border-border bg-muted/30">
-             <div className="grid grid-cols-2 gap-2">
-                 {selectableParks.map((park) => (
-                    <div
-                        key={park.id}
-                        className={cn(
-                        "flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full p-2",
-                        isParkSelected(park.id) ? "bg-white ring-2 ring-primary" : "bg-white/70 hover:bg-white/90"
-                        )}
-                        onClick={() => handleParkSelection(park.id)}
-                    >
-                         <Image
-                            src={park.logoColor}
-                            alt={park.name}
-                            width={120}
-                            height={60}
-                            className="h-20 w-auto object-contain"
-                        />
-                    </div>
-                ))}
-             </div>
-        </CollapsibleContent>
-    </Collapsible>
-  );
-
-  const renderDesktopControls = () => (
-     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-         <div className="md:col-span-1">
-            <Popover>
-                <PopoverTrigger asChild>
-                    <Button
-                    variant={"outline"}
-                    className={cn(
-                        "w-full justify-start text-left font-normal h-full text-base rounded-md bg-muted/50 border-none text-foreground hover:bg-muted/80 hover:text-foreground",
-                        !date && "text-foreground/80"
-                    )}
-                    >
-                    <CalendarIcon className="mr-3 ml-1 h-5 w-5" />
-                    {date ? format(date, "MMM dd, yyyy") : <span>Pick a date</span>}
-                    </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0 rounded-xl">
-                    <Calendar
-                    mode="single"
-                    selected={date}
-                    onSelect={setDate}
-                    disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
-                    initialFocus
-                    />
-                </PopoverContent>
-            </Popover>
-        </div>
-        <div className="md:col-span-1 flex items-center gap-2">
-            <Button size="lg" className="h-full text-lg font-bold rounded-md w-full" onClick={handleBooking}>
-                Book Now
-            </Button>
-        </div>
-     </div>
-  );
-
-  const renderMobileControls = () => (
-    <div className="w-full flex flex-col gap-4">
-       <Popover>
-            <PopoverTrigger asChild>
-                <Button
-                variant={"outline"}
-                className={cn(
-                    "w-full justify-start text-left font-normal h-14 text-base rounded-md bg-muted/50 border-none text-foreground hover:bg-muted/80 hover:text-foreground",
-                    !date && "text-foreground/80"
-                )}
-                >
-                <CalendarIcon className="mr-3 ml-1 h-5 w-5" />
-                {date ? format(date, "MMM dd, yyyy") : <span>Pick a date</span>}
-                </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0 rounded-xl">
-                <Calendar
-                mode="single"
-                selected={date}
-                onSelect={setDate}
-                disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
-                initialFocus
-                />
-            </PopoverContent>
-        </Popover>
-        <div className="grid grid-cols-1 gap-2">
-            <Button size="lg" className="h-14 text-lg font-bold rounded-md w-full" onClick={handleBooking}>
-                Book Now
-            </Button>
-        </div>
-    </div>
-  );
-
+  const selectedParkId = selectedPark.id === 'dpr' ? 'all' : selectedPark.id;
 
   return (
       <Card className="w-full max-w-4xl mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
-        <div className="bg-primary rounded-t-lg text-primary-foreground font-semibold">
-            <div className="flex items-center">
-                <div className="px-4 py-2 border-r border-primary-foreground/30">Purchase Options:</div>
-                <div className="px-4 py-2">Buy Tickets</div>
-            </div>
-        </div>
         <CardContent className="p-4 md:p-6">
-          <div className="space-y-4">
-             { isMobile ? renderMobileParkSelector() : renderDesktopParkSelector() }
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+            
+            <div className="md:col-span-2">
+                <label className="text-sm font-semibold mb-2 block">Choose Theme Parks</label>
+                <Select value={selectedParkId} onValueChange={handleParkSelection}>
+                    <SelectTrigger className="h-14 text-base rounded-lg bg-muted border-none text-foreground justify-start">
+                        <Image src="/images/all-parks-icon.svg" width={24} height={24} alt="All Parks" className="mr-3"/>
+                        <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {selectableParks.map(park => (
+                            <SelectItem key={park.id} value={park.id}>
+                                <div className="flex items-center gap-3">
+                                    {park.id === 'all' && <Image src="/images/all-parks-icon.svg" width={20} height={20} alt="All Parks"/>}
+                                    <span>{park.name}</span>
+                                </div>
+                            </SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+            </div>
 
-              <div className="items-center flex h-14">
-                 { isMobile ? renderMobileControls() : renderDesktopControls() }
-              </div>
+            <div className="md:col-span-2">
+                <label className="text-sm font-semibold mb-2 block">Date of Visit</label>
+                <Popover>
+                    <PopoverTrigger asChild>
+                        <Button
+                        variant={"outline"}
+                        className={cn(
+                            "w-full justify-start text-left font-normal h-14 text-base rounded-lg bg-muted border-none text-foreground hover:bg-muted/80 hover:text-foreground",
+                            !date && "text-muted-foreground"
+                        )}
+                        >
+                        <CalendarIcon className="mr-3 ml-1 h-5 w-5 text-primary" />
+                        {date ? format(date, "dd/MM/yyyy") : <span>DD/MM/YYYY</span>}
+                        </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0 rounded-xl">
+                        <Calendar
+                        mode="single"
+                        selected={date}
+                        onSelect={setDate}
+                        disabled={(d) => d < new Date(new Date().setDate(new Date().getDate()))}
+                        initialFocus
+                        />
+                    </PopoverContent>
+                </Popover>
+            </div>
+            
+            <div className="md:col-span-1">
+                 <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleBooking}>
+                    Book Now
+                </Button>
+            </div>
+
           </div>
         </CardContent>
       </Card>
   );
 }
-
-    
