@@ -94,41 +94,40 @@ export default function BookingWidget() {
   };
 
   const renderDesktopParkSelector = () => (
-    <div className="grid grid-cols-9 w-full gap-1">
-        {selectableParks.slice(0,8).map((park) => (
-            <div
-                key={park.id}
-                className={cn(
-                "flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full",
-                isParkSelected(park.id) ? "bg-white/80" : "hover:bg-white/40"
-                )}
-                onClick={() => handleParkSelection(park.id)}
-            >
-                <div className={cn("h-32 w-full flex items-center justify-center rounded-md transition-colors", isParkSelected(park.id) ? 'bg-white/50' : 'bg-transparent group-hover:bg-white/10')}>
+    <div className="bg-black/90 p-2 rounded-lg">
+        <div className="grid grid-cols-9 w-full gap-1">
+            {selectableParks.slice(0,8).map((park) => (
+                <div
+                    key={park.id}
+                    className={cn(
+                    "flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full",
+                    isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
+                    )}
+                    onClick={() => handleParkSelection(park.id)}
+                >
+                    <div className={cn("h-32 w-full flex items-center justify-center rounded-md transition-colors")}>
+                        <Image
+                            src={isParkSelected(park.id) ? park.logoColor : park.logo}
+                            alt={park.name}
+                            width={120}
+                            height={60}
+                            className={cn(
+                                "h-auto w-32 object-contain transition-all duration-300",
+                            )}
+                        />
+                    </div>
+                </div>
+            ))}
+            <div className="flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full hover:bg-white/20">
+                <div className="h-32 w-full flex items-center justify-center rounded-md transition-colors">
                     <Image
-                        src={park.logoColor}
-                        alt={park.name}
+                        src="/images/alogo-1.png"
+                        alt="Annual Pass"
                         width={120}
                         height={60}
-                        className={cn(
-                            "h-auto w-32 object-contain transition-all duration-300",
-                            isParkSelected(park.id)
-                            ? "opacity-100"
-                            : "opacity-80 saturate-50 group-hover:opacity-100 group-hover:saturate-100"
-                        )}
+                        className="h-auto w-32 object-contain"
                     />
                 </div>
-            </div>
-        ))}
-         <div className="flex flex-col items-center justify-center rounded-lg transition-all duration-200 cursor-pointer group h-full">
-            <div className="h-32 w-full flex items-center justify-center rounded-md transition-colors bg-transparent">
-                <Image
-                    src="/images/alogo-1.png"
-                    alt="Annual Pass"
-                    width={120}
-                    height={60}
-                    className="h-auto w-32 object-contain opacity-80 group-hover:opacity-100"
-                />
             </div>
         </div>
     </div>
