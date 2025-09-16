@@ -42,12 +42,6 @@ const PARKS_DATA = [
     logoColor: "/images/legoland-water.png",
   },
     {
-    id: "neongalaxy",
-    name: "Neon Galaxy",
-    logo: "/images/galaxy-white.svg",
-    logoColor: "/images/neo-galaxy.png",
-  },
-    {
     id: "riverland",
     name: "Riverland™ Dubai",
     logo: "/images/riverland-white.svg",
