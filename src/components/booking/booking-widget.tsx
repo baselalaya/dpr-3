@@ -16,6 +16,13 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
@@ -140,18 +147,21 @@ export default function BookingWidget() {
                 <div className="w-full">
                     <label className="text-sm font-semibold mb-2 block">Choose Theme Parks</label>
                     <div className="relative">
-                         <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                             <Image src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/all-parks-icon.svg" width={20} height={20} alt="All Parks"/>
-                         </div>
-                         <Button
-                            variant={"outline"}
-                            className={cn(
+                        <Select value={selectedParkId} onValueChange={handleParkSelection}>
+                            <SelectTrigger className={cn(
                                 "w-full justify-start text-left font-normal h-14 text-base rounded-lg bg-muted border-none text-foreground hover:bg-muted/80 hover:text-foreground pl-10",
-                            )}
-                            >
-                           All Parks
-                           <ChevronDown className="h-5 w-5 text-muted-foreground ml-auto" />
-                        </Button>
+                            )}>
+                                <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                    <Image src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/all-parks-icon.svg" width={20} height={20} alt="All Parks"/>
+                                </div>
+                                <SelectValue placeholder="Choose your experience" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {selectableParks.map(park => (
+                                    <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                     </div>
                 </div>
 
