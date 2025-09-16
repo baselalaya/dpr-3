@@ -123,7 +123,7 @@ export default function BookingWidget() {
   )
 
   return (
-      <Card className="w-full max-w-4xl mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
+      <Card className="w-full max-w-5xl mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
         <CardContent className="p-0">
           <div className="md:p-0">
             {isMobile ? (
