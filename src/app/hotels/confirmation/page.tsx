@@ -185,20 +185,16 @@ export default function HotelConfirmationPage() {
             </div>
           </CardContent>
           <CardFooter className="bg-muted/50 p-6">
-             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
                 <Button size="lg" className="w-full">
                 <Download className="mr-2 h-4 w-4" />
                 Download PDF
                 </Button>
                 <Button size="lg" variant="default" className="w-full bg-black hover:bg-gray-800 text-white">
-                <Wallet className="mr-2 h-4 w-4" />
-                Add to Wallet
-                </Button>
-                <Button size="lg" variant="default" className="w-full bg-black hover:bg-gray-800 text-white">
                 <Mail className="mr-2 h-4 w-4" />
                 Send to Email
                 </Button>
-                <Button size="lg" variant="outline" className="w-full sm:col-span-3" asChild>
+                <Button size="lg" variant="outline" className="w-full sm:col-span-2" asChild>
                     <Link href="/">
                         <Home className="mr-2 h-4 w-4" />
                         Back to Home
