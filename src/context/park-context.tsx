@@ -47,12 +47,6 @@ const PARKS_DATA = [
     logo: "/images/riverland-white.svg",
     logoColor: "/images/riverland.png",
   },
-  {
-    id: 'trex-glamping',
-    name: 'T-REX Glamping',
-    logo: '/images/tt-rex.png',
-    logoColor: '/images/tt-rex.png',
-  },
 ];
 
 interface Park {
