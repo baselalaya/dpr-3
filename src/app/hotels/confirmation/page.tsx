@@ -4,7 +4,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle, Download, Home, BedDouble, Calendar, User, Wifi, Shield, MapPin, Utensils, Tv, Coffee, HandPlatter, Sparkles, ConciergeBell, ShowerHead, Wallet, Mail } from "lucide-react";
+import { CheckCircle, Download, Home, BedDouble, Calendar, User, Wifi, Shield, MapPin, Utensils, Tv, Coffee, HandPlatter, Sparkles, ConciergeBell, ShowerHead, Mail } from "lucide-react";
 import Link from 'next/link';
 import Image from "next/image";
 import { useHotelBooking } from "@/context/hotel-booking-context";
@@ -54,11 +54,11 @@ export default function HotelConfirmationPage() {
   return (
     <div className="bg-background py-12 sm:py-16">
       <div className="container mx-auto px-4">
-        <Card className="max-w-4xl mx-auto overflow-hidden shadow-lg border-2 border-green-500">
-          <CardHeader className="bg-green-50 text-center p-6">
-            <CheckCircle className="w-16 h-16 text-green-600 mx-auto mb-4" />
-            <CardTitle className="text-3xl font-headline text-green-800">Booking Confirmed!</CardTitle>
-            <CardDescription className="text-green-700">
+        <Card className="max-w-4xl mx-auto overflow-hidden shadow-lg border-2 border-primary">
+          <CardHeader className="bg-primary/10 text-center p-6">
+            <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
+            <CardTitle className="text-3xl font-headline text-primary">Booking Confirmed!</CardTitle>
+            <CardDescription className="text-primary/90">
               Your hotel booking details have been sent to your email address.
             </CardDescription>
           </CardHeader>
