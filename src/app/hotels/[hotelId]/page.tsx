@@ -8,7 +8,7 @@ import { useHotelBooking, BoardType } from '@/context/hotel-booking-context';
 import { hotels } from '@/lib/hotel-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Plus, Minus, User, ChevronDown, Check, Info, BedDouble } from 'lucide-react';
+import { Plus, Minus, User, ChevronDown, Check, Info, BedDouble, Ruler } from 'lucide-react';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -104,6 +104,10 @@ export default function SelectRoomPage() {
                                             <div className="flex items-center gap-2">
                                                 <User className="h-4 w-4" />
                                                 <span>Sleeps up to {room.maxGuests}</span>
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <Ruler className="h-4 w-4" />
+                                                <span>{room.sqft} sqft</span>
                                             </div>
                                         </div>
                                         

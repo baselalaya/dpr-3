@@ -7,6 +7,7 @@ export interface Room {
   image: string;
   aiHint: string;
   maxGuests: number;
+  sqft: number;
   boardPrices: {
     halfBoard: number;
     fullBoard: number;
@@ -33,10 +34,10 @@ export const hotels: Hotel[] = [
     image: 'https://dpruat.prod.acquia-sites.com/sites/default/files/2025-08/Gate.jpg',
     aiHint: 'dinosaur glamping tent',
     rooms: [
-      { id: 'jurassic-signature', name: 'Jurassic Signature Tent', description: 'Garden View with 2 Double Beds. Features a dedicated BBQ area.', price: 1500, image: '/images/villa-01.jpg', aiHint: 'luxury glamping tent', maxGuests: 4, boardPrices: { halfBoard: 1500, fullBoard: 1700, allInclusive: 1900 } },
-      { id: 'triassic-megapod', name: 'Triassic Megapod', description: 'Garden View with 2 Double Beds & 2 Single Beds. Features a dedicated BBQ area.', price: 1800, image: '/images/villa-02.jpg', aiHint: 'spacious family tent', maxGuests: 6, boardPrices: { halfBoard: 1800, fullBoard: 2050, allInclusive: 2300 } },
-      { id: 't-rex-terahaven', name: 'T-Rex Terahaven', description: 'Lagoon View with 2 Double Beds. Includes a private Jacuzzi.', price: 2000, image: '/images/villa-03.jpg', aiHint: 'tent with jacuzzi', maxGuests: 4, boardPrices: { halfBoard: 2000, fullBoard: 2200, allInclusive: 2400 } },
-      { id: 'permian-gigaden', name: 'Permian Gigaden', description: 'Garden View with 2 Double Beds & 2 Single Beds. Boasts a Private Pool, BBQ Area, and Parking Bay.', price: 2500, image: '/images/villa-04.jpg', aiHint: 'tent with private pool', maxGuests: 6, boardPrices: { halfBoard: 2500, fullBoard: 2750, allInclusive: 3000 } },
+      { id: 'jurassic-signature', name: 'Jurassic Signature Tent', description: 'Garden View with 2 Double Beds. Features a dedicated BBQ area.', price: 1500, image: '/images/villa-01.jpg', aiHint: 'luxury glamping tent', maxGuests: 4, sqft: 450, boardPrices: { halfBoard: 1500, fullBoard: 1700, allInclusive: 1900 } },
+      { id: 'triassic-megapod', name: 'Triassic Megapod', description: 'Garden View with 2 Double Beds & 2 Single Beds. Features a dedicated BBQ area.', price: 1800, image: '/images/villa-02.jpg', aiHint: 'spacious family tent', maxGuests: 6, sqft: 600, boardPrices: { halfBoard: 1800, fullBoard: 2050, allInclusive: 2300 } },
+      { id: 't-rex-terahaven', name: 'T-Rex Terahaven', description: 'Lagoon View with 2 Double Beds. Includes a private Jacuzzi.', price: 2000, image: '/images/villa-03.jpg', aiHint: 'tent with jacuzzi', maxGuests: 4, sqft: 500, boardPrices: { halfBoard: 2000, fullBoard: 2200, allInclusive: 2400 } },
+      { id: 'permian-gigaden', name: 'Permian Gigaden', description: 'Garden View with 2 Double Beds & 2 Single Beds. Boasts a Private Pool, BBQ Area, and Parking Bay.', price: 2500, image: '/images/villa-04.jpg', aiHint: 'tent with private pool', maxGuests: 6, sqft: 800, boardPrices: { halfBoard: 2500, fullBoard: 2750, allInclusive: 3000 } },
     ]
   },
   {
@@ -47,8 +48,8 @@ export const hotels: Hotel[] = [
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-thumbnail.webp',
     aiHint: 'lego hotel room',
     rooms: [
-        { id: 'lego-themed', name: 'Themed Room', description: 'Choose your adventure! Fully themed rooms - Pirate, Adventure, or Kingdom.', price: 1100, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-themed-room-gallery-1.webp', aiHint: 'kids themed bedroom', maxGuests: 5, boardPrices: { halfBoard: 1100, fullBoard: 1300, allInclusive: 1500 } },
-        { id: 'lego-suite', name: 'Themed Suite', description: 'Spacious suite with separate sleeping areas for adults and kids.', price: 1800, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-themed-suite-gallery-1.webp', aiHint: 'colorful kids suite', maxGuests: 5, boardPrices: { halfBoard: 1800, fullBoard: 2050, allInclusive: 2300 } },
+        { id: 'lego-themed', name: 'Themed Room', description: 'Choose your adventure! Fully themed rooms - Pirate, Adventure, or Kingdom.', price: 1100, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-themed-room-gallery-1.webp', aiHint: 'kids themed bedroom', maxGuests: 5, sqft: 320, boardPrices: { halfBoard: 1100, fullBoard: 1300, allInclusive: 1500 } },
+        { id: 'lego-suite', name: 'Themed Suite', description: 'Spacious suite with separate sleeping areas for adults and kids.', price: 1800, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/legoland-hotel-themed-suite-gallery-1.webp', aiHint: 'colorful kids suite', maxGuests: 5, sqft: 550, boardPrices: { halfBoard: 1800, fullBoard: 2050, allInclusive: 2300 } },
     ]
   },
     {
@@ -59,8 +60,8 @@ export const hotels: Hotel[] = [
     image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-thumbnail_1.webp',
     aiHint: 'tropical resort pool',
     rooms: [
-        { id: 'lapita-deluxe', name: 'Deluxe King Room', description: 'Spacious room with 1 King Bed, garden views, and Polynesian decor.', price: 800, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-gallery-1.webp', aiHint: 'hotel room interior', maxGuests: 2, boardPrices: { halfBoard: 800, fullBoard: 950, allInclusive: 1100 } },
-        { id: 'lapita-family', name: 'Family Suite', description: 'Two connecting rooms, perfect for families, with private balconies.', price: 1200, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-gallery-5_1.webp', aiHint: 'hotel suite living', maxGuests: 4, boardPrices: { halfBoard: 1200, fullBoard: 1400, allInclusive: 1600 } },
+        { id: 'lapita-deluxe', name: 'Deluxe King Room', description: 'Spacious room with 1 King Bed, garden views, and Polynesian decor.', price: 800, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-gallery-1.webp', aiHint: 'hotel room interior', maxGuests: 2, sqft: 300, boardPrices: { halfBoard: 800, fullBoard: 950, allInclusive: 1100 } },
+        { id: 'lapita-family', name: 'Family Suite', description: 'Two connecting rooms, perfect for families, with private balconies.', price: 1200, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-gallery-5_1.webp', aiHint: 'hotel suite living', maxGuests: 4, sqft: 650, boardPrices: { halfBoard: 1200, fullBoard: 1400, allInclusive: 1600 } },
     ]
   }
 ];
