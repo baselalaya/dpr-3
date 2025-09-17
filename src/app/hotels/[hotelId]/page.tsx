@@ -180,10 +180,12 @@ export default function SelectRoomPage() {
                                                         </Button>
                                                     </div>
                                                 </div>
-                                                <div className="flex-grow w-full">
-                                                    <p className="font-semibold text-lg">{board.name}</p>
-                                                    <p className="text-sm text-muted-foreground">{board.description}</p>
-                                                    <div className="flex justify-between items-center mt-2">
+                                                <div className="flex-grow w-full space-y-3">
+                                                    <div>
+                                                        <p className="font-semibold text-lg">{board.name}</p>
+                                                        <p className="text-sm text-muted-foreground">{board.description}</p>
+                                                    </div>
+                                                    <div className="flex justify-between items-center">
                                                         <p className="flex items-baseline gap-1.5">
                                                             <span className="font-bold text-primary text-xl flex items-center gap-1.5">
                                                                 <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
@@ -233,4 +235,3 @@ export default function SelectRoomPage() {
     </>
   );
 }
-
