@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { format } from "date-fns";
 import { Calendar as CalendarIcon, User, Plus, Minus, BedDouble, ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -50,6 +50,8 @@ export default function BookingWidget() {
   } = useHotelBooking();
   const totalGuests = adults + children;
 
+  const [isDatePickerOpen, setDatePickerOpen] = useState(false);
+
   const isMobile = useIsMobile();
   
   const displayParks = parks.filter(p => p.id !== 'dpr');
@@ -67,12 +69,16 @@ export default function BookingWidget() {
   };
 
   const handleHotelBooking = () => {
-    router.push("/hotels/select-hotel");
+    if (currentlySelectedHotel) {
+        router.push(`/hotels/${currentlySelectedHotel.id}`);
+    } else {
+        router.push("/hotels/select-hotel");
+    }
   };
 
   const handleHotelSelection = (hotelId: string) => {
     selectHotel(hotelId);
-    router.push(`/hotels/${hotelId}`);
+    setDatePickerOpen(true);
   };
 
   const handleParkSelection = (parkId: string) => {
@@ -94,7 +100,7 @@ export default function BookingWidget() {
   }
   
   const renderDesktopParkSelector = () => (
-    <div className="bg-black/90 rounded-t-lg p-3">
+    <div className="bg-black/90 p-3">
         <div className="flex flex-nowrap gap-2">
         {selectableParks.map(park => (
             <div 
@@ -119,32 +125,31 @@ export default function BookingWidget() {
   );
 
   const renderHotelSelector = () => {
-    const hotelLogos: { [key: string]: string } = {
-        'trex-glamping': 'https://dpruat.prod.acquia-sites.com/sites/default/files/trex-img.png',
-        'lapita': '/images/lapita-logo-color.png',
-        'legoland': '/images/legoland.png',
+    const hotelLogos: { [key: string]: {color: string, white: string} } = {
+        'trex-glamping': { color: '/images/trex-logo.svg', white: '/images/trex-logo.svg' },
+        'lapita': { color: '/images/lapita-logo-color.png', white: '/images/lapita-logo.png'},
+        'legoland': { color: '/images/legoland.png', white: '/images/legoland-white.svg' },
     };
 
     return (
-     <div className="bg-black/90 rounded-t-lg p-3">
+     <div className="bg-black/90 p-3">
         <div className="flex flex-nowrap gap-2">
         {hotelsToShow.map(hotel => (
             <div 
                 key={hotel.id}
                 onClick={() => handleHotelSelection(hotel.id)}
                 className={cn(
-                    "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24 flex-1",
+                    "flex flex-col items-center justify-center rounded-md p-4 cursor-pointer transition-all duration-200 h-24 flex-1",
                     isHotelSelected(hotel.id) ? "bg-white" : "hover:bg-white/20"
                 )}
             >
                 <Image 
-                    src={hotelLogos[hotel.id]}
+                    src={isHotelSelected(hotel.id) ? hotelLogos[hotel.id].color : hotelLogos[hotel.id].white}
                     alt={hotel.name}
                     width={100}
                     height={50}
                     className={cn(
-                        "h-16 w-auto object-contain",
-                         !isHotelSelected(hotel.id) && hotel.id !== 'trex-glamping' && 'brightness-0 invert'
+                        "h-24 w-auto object-contain",
                     )}
                     data-ai-hint={hotel.aiHint}
                 />
@@ -171,7 +176,7 @@ export default function BookingWidget() {
             </div>
         </CollapsibleTrigger>
         <CollapsibleContent>
-             <div className="grid grid-cols-2 gap-2 mt-2">
+             <div className="grid grid-cols-2 gap-2 mt-0">
                 {selectableParks.map(park => (
                     <div 
                         key={park.id}
@@ -274,7 +279,7 @@ export default function BookingWidget() {
         <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
             <div className="md:col-span-2">
                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <Popover>
+                    <Popover open={isDatePickerOpen} onOpenChange={setDatePickerOpen}>
                         <PopoverTrigger asChild>
                             <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-auto">
                                 <CalendarIcon className="h-5 w-5 text-primary" />
@@ -387,7 +392,7 @@ export default function BookingWidget() {
                  </div>
             </div>
              <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleHotelBooking}>
-                Explore All Stays
+                Book Now
             </Button>
         </div>
      </>
@@ -397,7 +402,7 @@ export default function BookingWidget() {
   return (
       <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
         <Tabs value={bookingType} onValueChange={(value) => setBookingType(value as 'tickets' | 'hotels')} className="w-full">
-            <div className="p-4 pb-0 rounded-t-xl bg-gradient-to-r from-secondary to-primary">
+            <div className="p-2  rounded-t-xl bg-gradient-to-r from-secondary to-primary">
                 <TabsList className="grid w-full grid-cols-2 h-12 p-1">
                     <TabsTrigger value="tickets" className="text-base h-full rounded-md">Tickets</TabsTrigger>
                     <TabsTrigger value="hotels" className="text-base h-full rounded-md">Hotels</TabsTrigger>
