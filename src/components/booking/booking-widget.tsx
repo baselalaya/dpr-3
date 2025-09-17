@@ -29,6 +29,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
+import { hotels as allHotels } from "@/lib/hotel-data";
 
 
 export default function BookingWidget() {
@@ -43,7 +44,9 @@ export default function BookingWidget() {
     adults, setAdults, 
     children, setChildren, 
     infants, setInfants, 
-    rooms, setRooms 
+    rooms, setRooms,
+    selectHotel,
+    selectedHotel: currentlySelectedHotel
   } = useHotelBooking();
   const totalGuests = adults + children;
 
@@ -67,6 +70,11 @@ export default function BookingWidget() {
     router.push("/hotels/select-hotel");
   };
 
+  const handleHotelSelection = (hotelId: string) => {
+    selectHotel(hotelId);
+    router.push(`/hotels/${hotelId}`);
+  };
+
   const handleParkSelection = (parkId: string) => {
     if (parkId === 'placeholder') return;
     setSelectedParkById(parkId);
@@ -76,6 +84,12 @@ export default function BookingWidget() {
 
   const isParkSelected = (parkId: string) => {
     return selectedParkId === parkId;
+  }
+
+  const hotelsToShow = allHotels.filter(hotel => ['trex-glamping', 'lapita', 'legoland'].includes(hotel.id));
+
+  const isHotelSelected = (hotelId: string) => {
+    return currentlySelectedHotel?.id === hotelId;
   }
   
   const renderDesktopParkSelector = () => (
@@ -96,6 +110,34 @@ export default function BookingWidget() {
                     width={80}
                     height={40}
                     className="h-14 w-auto object-contain"
+                />
+            </div>
+        ))}
+        </div>
+    </div>
+  );
+
+  const renderHotelSelector = () => (
+     <div className="bg-black/90 rounded-t-lg p-3">
+        <div className="flex flex-nowrap gap-2">
+        {hotelsToShow.map(hotel => (
+            <div 
+                key={hotel.id}
+                onClick={() => handleHotelSelection(hotel.id)}
+                className={cn(
+                    "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24 flex-1 hover:bg-white/20",
+                    isHotelSelected(hotel.id) && "bg-white"
+                )}
+            >
+                <Image 
+                    src={hotel.image}
+                    alt={hotel.name}
+                    width={80}
+                    height={40}
+                    className={cn(
+                        "h-14 w-auto object-contain rounded",
+                         !isHotelSelected(hotel.id) && hotel.id === 'lapita' && "brightness-0 invert"
+                    )}
                 />
             </div>
         ))}
@@ -217,122 +259,25 @@ export default function BookingWidget() {
   );
 
   const hotelsWidget = (
-     <div className="p-4 md:p-6">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-            <Popover>
-                <PopoverTrigger asChild>
-                    <button className="lg:col-span-2 w-full text-left p-3 md:p-4 rounded-lg border bg-muted hover:bg-muted/80 transition-colors flex items-center gap-3">
-                        <CalendarIcon className="h-5 w-5 md:h-6 md:w-6 text-primary" />
-                        <div className="flex-grow">
-                            <p className="text-xs font-semibold text-muted-foreground">CHECK-IN / CHECK-OUT</p>
-                            <p className="font-bold text-sm md:text-base">
-                                {hotelDates?.from ? (
-                                    hotelDates.to ? (
-                                    <>
-                                        {format(hotelDates.from, "dd MMM yyyy")} -{" "}
-                                        {format(hotelDates.to, "dd MMM yyyy")}
-                                    </>
-                                    ) : (
-                                    format(hotelDates.from, "dd MMM yyyy")
-                                    )
-                                ) : (
-                                    <span>Select your dates</span>
-                                )}
-                            </p>
-                        </div>
-                        <ChevronDown className="h-5 w-5 text-muted-foreground" />
-                    </button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                    mode="range"
-                    defaultMonth={hotelDates?.from}
-                    selected={hotelDates}
-                    onSelect={setHotelDates}
-                    numberOfMonths={isMobile ? 1 : 2}
-                    disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
-                    />
-                </PopoverContent>
-            </Popover>
-
-            <Popover>
-                <PopoverTrigger asChild>
-                        <button className="lg:col-span-2 w-full text-left p-3 md:p-4 rounded-lg border bg-muted hover:bg-muted/80 transition-colors flex items-center gap-3">
-                        <User className="h-5 w-5 md:h-6 md:w-6 text-primary" />
-                        <div className="flex-grow">
-                            <p className="text-xs font-semibold text-muted-foreground">GUESTS & ROOMS</p>
-                            <p className="font-bold text-sm md:text-base">
-                                {totalGuests} Guest{totalGuests > 1 && 's'} in {rooms} Room{rooms > 1 && 's'}
-                            </p>
-                        </div>
-                            <ChevronDown className="h-5 w-5 text-muted-foreground" />
-                    </button>
-                </PopoverTrigger>
-                <PopoverContent className="w-80 p-4 space-y-4" align="center">
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                            <User className="h-5 w-5 text-muted-foreground" />
-                            <div>
-                                <p className="font-semibold">Adults</p>
-                                <p className="text-xs text-muted-foreground">Age 13+</p>
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setAdults(Math.max(1, adults - 1)); }}><Minus className="h-4 w-4" /></Button>
-                            <span className="text-lg font-bold w-10 text-center">{adults}</span>
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setAdults(adults + 1); }}><Plus className="h-4 w-4" /></Button>
-                        </div>
-                    </div>
-                    <Separator />
-                        <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                            <User className="h-5 w-5 text-muted-foreground" />
-                            <div>
-                                <p className="font-semibold">Children</p>
-                                <p className="text-xs text-muted-foreground">Age 3-12</p>
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setChildren(Math.max(0, children - 1)); }}><Minus className="h-4 w-4" /></Button>
-                            <span className="text-lg font-bold w-10 text-center">{children}</span>
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setChildren(children + 1); }}><Plus className="h-4 w-4" /></Button>
-                        </div>
-                    </div>
-                    <Separator />
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                            <User className="h-5 w-5 text-muted-foreground" />
-                            <div>
-                                <p className="font-semibold">Infants</p>
-                                <p className="text-xs text-muted-foreground">Below 3</p>
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setInfants(Math.max(0, infants - 1)); }}><Minus className="h-4 w-4" /></Button>
-                            <span className="text-lg font-bold w-10 text-center">{infants}</span>
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setInfants(infants + 1); }}><Plus className="h-4 w-4" /></Button>
-                        </div>
-                    </div>
-                    <Separator />
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                            <BedDouble className="h-5 w-5 text-muted-foreground" />
-                            <div>
-                                <p className="font-semibold">Rooms</p>
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(Math.max(1, rooms - 1)); }}><Minus className="h-4 w-4" /></Button>
-                            <span className="text-lg font-bold w-10 text-center">{rooms}</span>
-                            <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(rooms + 1); }}><Plus className="h-4 w-4" /></Button>
-                        </div>
-                    </div>
-                </PopoverContent>
-            </Popover>
-            
-            <Button size="lg" className="w-full h-auto text-base md:text-lg lg:col-span-1 py-4 lg:h-full" onClick={handleHotelBooking}>Find Hotels</Button>
+     <>
+        <div className="md:p-0">
+            {isMobile ? (
+                 <div className="p-4">
+                    {/* Add mobile hotel selector if needed */}
+                 </div>
+            ) : (
+                renderHotelSelector()
+            )}
         </div>
-    </div>
+        <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
+            <div className="md:col-span-2">
+                <p className="text-center text-muted-foreground">Select a hotel above to start your booking or</p>
+            </div>
+             <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleHotelBooking}>
+                Explore All Stays
+            </Button>
+        </div>
+     </>
   );
 
 
@@ -356,5 +301,4 @@ export default function BookingWidget() {
   );
 }
 
-    
     
