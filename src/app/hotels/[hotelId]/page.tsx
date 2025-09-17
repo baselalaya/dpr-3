@@ -158,21 +158,14 @@ export default function SelectRoomPage() {
                                             const quantity = selectedRooms[selectionId]?.quantity || 0;
 
                                             return (
-                                            <div key={board.id} className={cn("flex flex-col sm:flex-row items-start sm:items-center gap-4 py-4", index < boardOptions.length - 1 && "border-b")}>
-                                                <Image src={board.image} alt={board.name} width={100} height={75} className="rounded-lg object-cover w-full sm:w-28 aspect-video sm:aspect-[4/3] flex-shrink-0" data-ai-hint={board.aiHint}/>
-                                                <div className="flex-grow w-full space-y-3">
-                                                    <div>
-                                                        <p className="font-semibold text-lg">{board.name}</p>
-                                                        <p className="text-sm text-muted-foreground">{board.description}</p>
-                                                    </div>
-                                                    <div className="flex justify-between items-center w-full">
-                                                        <p className="flex items-baseline gap-1.5">
-                                                            <span className="font-bold text-primary text-xl flex items-center gap-1.5">
-                                                                <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
-                                                                {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                                            </span>
-                                                            <span className="text-sm font-normal text-muted-foreground">/ night</span>
-                                                        </p>
+                                            <div key={board.id} className={cn("flex items-start gap-4 py-4", index < boardOptions.length - 1 && "border-b")}>
+                                                <Image src={board.image} alt={board.name} width={100} height={75} className="rounded-lg object-cover w-28 aspect-[4/3] flex-shrink-0 hidden sm:block" data-ai-hint={board.aiHint}/>
+                                                <div className="flex-grow w-full">
+                                                    <div className="flex justify-between">
+                                                        <div>
+                                                            <p className="font-semibold text-lg">{board.name}</p>
+                                                            <p className="text-sm text-muted-foreground">{board.description}</p>
+                                                        </div>
                                                         <div className="flex items-center flex-shrink-0 justify-end gap-2">
                                                             <Button 
                                                                 variant="outline" 
@@ -193,6 +186,13 @@ export default function SelectRoomPage() {
                                                             </Button>
                                                         </div>
                                                     </div>
+                                                    <p className="flex items-baseline gap-1.5 mt-2">
+                                                        <span className="font-bold text-primary text-xl flex items-center gap-1.5">
+                                                            <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
+                                                            {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                        </span>
+                                                        <span className="text-sm font-normal text-muted-foreground">/ night</span>
+                                                    </p>
                                                 </div>
                                             </div>
                                         )})}
