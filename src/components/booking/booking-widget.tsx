@@ -30,6 +30,7 @@ import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/component
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { hotels as allHotels } from "@/lib/hotel-data";
+import Link from "next/link";
 
 
 export default function BookingWidget() {
@@ -140,7 +141,7 @@ export default function BookingWidget() {
                 onClick={() => handleHotelSelection(hotel.id)}
                 className={cn(
                     "flex flex-col items-center justify-center rounded-md p-4 cursor-pointer transition-all duration-200 h-24 flex-1",
-                    isHotelSelected(hotel.id) ? "bg-white" : "hover:bg-white/20"
+                     isHotelSelected(hotel.id) ? "bg-white" : "hover:bg-white/20"
                 )}
             >
                 <Image 
@@ -150,6 +151,7 @@ export default function BookingWidget() {
                     height={50}
                     className={cn(
                         "h-24 w-auto object-contain",
+                        !isHotelSelected(hotel.id) && hotel.id === 'lapita' && 'brightness-0 invert'
                     )}
                     data-ai-hint={hotel.aiHint}
                 />
@@ -256,9 +258,12 @@ export default function BookingWidget() {
             </Popover>
         </div>
             
-        <div className="w-full">
+        <div className="w-full flex items-center gap-2">
             <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleTicketBooking}>
                 Book Now
+            </Button>
+            <Button size="lg" variant="secondary" className="h-14 text-lg font-bold rounded-lg w-full" asChild>
+                <Link href="#">Annual Pass</Link>
             </Button>
         </div>
       </div>
@@ -418,3 +423,5 @@ export default function BookingWidget() {
       </Card>
   );
 }
+
+    
