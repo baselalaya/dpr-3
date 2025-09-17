@@ -153,22 +153,22 @@ export default function SelectRoomPage() {
                                             const quantity = selectedRooms[selectionId]?.quantity || 0;
 
                                             return (
-                                            <div key={board.id} className={cn("grid grid-cols-1 sm:grid-cols-3 gap-4 py-4", index < boardOptions.length - 1 && "border-b")}>
-                                                <div className="sm:col-span-1">
-                                                    <Image src={board.image} alt={board.name} width={100} height={75} className="rounded-lg object-cover w-full aspect-[4/3]" data-ai-hint={board.aiHint}/>
+                                            <div key={board.id} className={cn("grid grid-cols-3 sm:grid-cols-4 gap-4 py-4", index < boardOptions.length - 1 && "border-b")}>
+                                                <div className="col-span-1">
+                                                    <Image src={board.image} alt={board.name} width={100} height={75} className="rounded-lg object-cover w-full aspect-square sm:aspect-[4/3]" data-ai-hint={board.aiHint}/>
                                                 </div>
-                                                <div className="sm:col-span-2 flex flex-col">
-                                                    <div className="flex-grow">
+                                                <div className="col-span-2 sm:col-span-3 flex flex-col justify-center">
+                                                    <div>
                                                         <p className="font-semibold text-lg">{board.name}</p>
                                                         <p className="text-sm text-muted-foreground">{board.description}</p>
                                                     </div>
                                                     <div className="flex justify-between items-center mt-3">
                                                         <p className="flex items-baseline gap-1.5">
-                                                            <span className="font-bold text-primary text-xl flex items-center gap-1.5">
-                                                                <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
+                                                            <span className="font-bold text-primary text-lg flex items-center gap-1.5">
+                                                                <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
                                                                 {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                             </span>
-                                                            <span className="text-sm font-normal text-muted-foreground">/ night</span>
+                                                            <span className="text-xs font-normal text-muted-foreground">/ night</span>
                                                         </p>
                                                         <div className="flex items-center flex-shrink-0 justify-end gap-2">
                                                             <Button 
