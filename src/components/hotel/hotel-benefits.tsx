@@ -1,40 +1,44 @@
 
 "use client";
 
-import { useHotelBooking } from "@/context/hotel-booking-context";
-import { Ticket } from "lucide-react";
+import { Ticket, Zap, Award } from "lucide-react";
 
 const HotelBenefits = () => {
-    const { numberOfNights } = useHotelBooking();
-
-    const benefits = [
-        { nights: 1, text: 'Complimentary Pick a Park Ticket per guest (choose from 4 parks)' },
-        { nights: 2, text: 'Complimentary Access to Any Two Parks for each guest throughout their stay (choose from 4 parks)' },
-        { nights: 3, text: 'Complimentary Multi-Park Access for each guest throughout their stay (choose from 4 parks)' },
-    ]
-
     return (
-        <div className="bg-card border border-border rounded-xl p-6">
-            <ul className="space-y-2 list-disc pl-5 mb-6 text-muted-foreground">
-                <li>Stay includes complimentary access to four theme parks at Dubai Parks™ and Resorts</li>
-                <li>Complimentary access to Riverland and selected Riverland activities.</li>
-            </ul>
-
-            <div className="border border-muted rounded-lg overflow-hidden">
-                {benefits.map((benefit, index) => {
-                    return (
-                        <div key={benefit.nights} className={`flex flex-col sm:flex-row ${index !== benefits.length - 1 ? 'border-b border-muted' : ''}`}>
-                            <div className="p-4 bg-muted/50 sm:w-1/4 text-center flex items-center justify-center font-bold text-foreground">
-                                Stays {benefit.nights === 3 ? '≥ 3' : benefit.nights} night{benefit.nights > 1 && 's'}
-                            </div>
-                            <div className="p-4 sm:w-3/4 flex items-center gap-4">
-                                <Ticket className="w-8 h-8 text-primary opacity-70 flex-shrink-0" />
-                                <p className="text-muted-foreground">{benefit.text}</p>
-                            </div>
-                        </div>
-                    )
-                })}
+        <div className="bg-card border border-border rounded-xl p-6 md:p-8">
+            <div className="text-center mb-6">
+                <h2 className="text-2xl font-headline font-bold text-foreground">Every Stay is a Park Adventure!</h2>
+                <p className="text-muted-foreground mt-2">All our hotel stays include complimentary access to our theme parks. The longer you stay, the more parks you get to play in!</p>
             </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div className="flex flex-col items-center p-4">
+                    <div className="flex items-center justify-center h-16 w-16 bg-primary/10 text-primary rounded-full mb-4">
+                        <Ticket className="h-8 w-8" />
+                    </div>
+                    <h3 className="font-headline font-semibold text-lg">Stay 1 Night</h3>
+                    <p className="text-muted-foreground text-sm">Get a 1-Park Pass per guest</p>
+                </div>
+                
+                <div className="flex flex-col items-center p-4">
+                    <div className="flex items-center justify-center h-16 w-16 bg-secondary/10 text-secondary rounded-full mb-4">
+                        <Zap className="h-8 w-8" />
+                    </div>
+                    <h3 className="font-headline font-semibold text-lg">Stay 2 Nights</h3>
+                    <p className="text-muted-foreground text-sm">Get a 2-Park Pass per guest</p>
+                </div>
+                
+                <div className="flex flex-col items-center p-4">
+                    <div className="flex items-center justify-center h-16 w-16 bg-accent/10 text-accent rounded-full mb-4">
+                        <Award className="h-8 w-8" />
+                    </div>
+                    <h3 className="font-headline font-semibold text-lg">Stay 3+ Nights</h3>
+                    <p className="text-muted-foreground text-sm">Get a Multi-Park Pass per guest</p>
+                </div>
+            </div>
+             <p className="text-xs text-muted-foreground text-center mt-6">
+                Terms and conditions apply. Park access is valid for the duration of your stay.
+            </p>
         </div>
     )
 }
