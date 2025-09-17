@@ -76,19 +76,19 @@ export default function SelectRoomPage() {
             </p>
         </div>
 
-        <div>
+        <div className="relative">
             <Carousel
                 opts={{
                     align: "start",
                 }}
                 className="w-full"
             >
-                <CarouselContent className="gap-0">
+                <CarouselContent className="gap-0 -ml-4">
                     {hotel.rooms.map(room => {
                         const isOpen = openRoomId === room.id;
                         
                         return (
-                        <CarouselItem key={room.id} className="basis-11/12 md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+                        <CarouselItem key={room.id} className="pl-4 basis-11/12 md:basis-1/3 lg:basis-1/3">
                             <div className="h-full py-2 px-2">
                                 <Card className={cn('overflow-hidden transition-all flex flex-col h-full', isOpen && 'ring-2 ring-primary')}>
                                     <div className="relative h-64 w-full">
@@ -157,12 +157,12 @@ export default function SelectRoomPage() {
                                                         <div key={board.id} className={cn("py-4", index < boardOptions.length - 1 && "border-b")}>
                                                             <div className="flex flex-col sm:flex-row items-start gap-4">
                                                                 <Image src={board.image} alt={board.name} width={80} height={80} className="rounded-lg object-cover w-20 h-20 self-center sm:self-start" data-ai-hint={board.aiHint} />
-                                                                <div className="flex-grow w-full space-y-3">
+                                                                <div className="flex-grow space-y-3">
                                                                     <div>
                                                                         <p className="font-semibold text-lg">{board.name}</p>
                                                                         <p className="text-sm text-muted-foreground">{board.description}</p>
                                                                     </div>
-                                                                    <div className="flex justify-between items-center mt-2">
+                                                                    <div className="flex justify-between items-center w-full">
                                                                         <p className="flex items-baseline gap-1.5">
                                                                             <span className="font-bold text-primary text-base flex items-center gap-1.5">
                                                                                 <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
