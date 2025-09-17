@@ -66,66 +66,7 @@ export function HotelGuestSelectorPanel() {
                 </PopoverContent>
             </Popover>
 
-            <div className="p-4 space-y-4 rounded-lg border">
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <User className="h-5 w-5 text-muted-foreground" />
-                        <div>
-                            <p className="font-semibold">Adults</p>
-                            <p className="text-xs text-muted-foreground">Age 13+</p>
-                        </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setAdults(Math.max(1, adults - 1)); }}><Minus className="h-4 w-4" /></Button>
-                        <span className="text-lg font-bold w-10 text-center">{adults}</span>
-                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setAdults(adults + 1); }}><Plus className="h-4 w-4" /></Button>
-                    </div>
-                </div>
-                <Separator />
-                    <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <User className="h-5 w-5 text-muted-foreground" />
-                        <div>
-                            <p className="font-semibold">Children</p>
-                            <p className="text-xs text-muted-foreground">Age 3-12</p>
-                        </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setChildren(Math.max(0, children - 1)); }}><Minus className="h-4 w-4" /></Button>
-                        <span className="text-lg font-bold w-10 text-center">{children}</span>
-                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setChildren(children + 1); }}><Plus className="h-4 w-4" /></Button>
-                    </div>
-                </div>
-                <Separator />
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <User className="h-5 w-5 text-muted-foreground" />
-                        <div>
-                            <p className="font-semibold">Infants</p>
-                            <p className="text-xs text-muted-foreground">Below 3</p>
-                        </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setInfants(Math.max(0, infants - 1)); }}><Minus className="h-4 w-4" /></Button>
-                        <span className="text-lg font-bold w-10 text-center">{infants}</span>
-                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setInfants(infants + 1); }}><Plus className="h-4 w-4" /></Button>
-                    </div>
-                </div>
-                <Separator />
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <BedDouble className="h-5 w-5 text-muted-foreground" />
-                        <div>
-                            <p className="font-semibold">Rooms</p>
-                        </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(Math.max(1, rooms - 1)); }}><Minus className="h-4 w-4" /></Button>
-                        <span className="text-lg font-bold w-10 text-center">{rooms}</span>
-                        <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(rooms + 1); }}><Plus className="h-4 w-4" /></Button>
-                    </div>
-                </div>
-            </div>
+            
 
             {selectedHotel && (
                 <div className="p-4 space-y-4 rounded-lg border">
