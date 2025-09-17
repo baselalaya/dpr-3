@@ -138,6 +138,7 @@ export default function BookingWidget() {
                         "h-14 w-auto object-contain rounded",
                          !isHotelSelected(hotel.id) && hotel.id === 'lapita' && "brightness-0 invert"
                     )}
+                    data-ai-hint={hotel.aiHint}
                 />
             </div>
         ))}
@@ -208,7 +209,7 @@ export default function BookingWidget() {
                             "w-full justify-start text-left font-normal h-14 text-base rounded-lg bg-muted border-none text-foreground hover:bg-muted/80 hover:text-foreground pl-10",
                         )}>
                             <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                                <Image src="https://www.dubaiparksandresorts.com/sites/default/files/2024-02/all-parks-icon.svg" width={20} height={20} alt="All Parks"/>
+                                <Image src="/images/all-parks-icon.svg" width={20} height={20} alt="All Parks"/>
                             </div>
                             <SelectValue placeholder="Choose your experience" />
                         </SelectTrigger>
@@ -271,7 +272,118 @@ export default function BookingWidget() {
         </div>
         <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
             <div className="md:col-span-2">
-                <p className="text-center text-muted-foreground">Select a hotel above to start your booking or</p>
+                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <Popover>
+                        <PopoverTrigger asChild>
+                            <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
+                                <CalendarIcon className="h-5 w-5 text-primary" />
+                                <div className="flex-grow">
+                                    <p className="text-xs font-semibold text-muted-foreground">CHECK-IN / CHECK-OUT</p>
+                                    <p className="font-bold text-sm">
+                                        {hotelDates?.from ? (
+                                            hotelDates.to ? (
+                                            <>
+                                                {format(hotelDates.from, "dd MMM yyyy")} -{" "}
+                                                {format(hotelDates.to, "dd MMM yyyy")}
+                                            </>
+                                            ) : (
+                                            format(hotelDates.from, "dd MMM yyyy")
+                                            )
+                                        ) : (
+                                            <span>Select your dates</span>
+                                        )}
+                                    </p>
+                                </div>
+                                <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                            </button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                            <Calendar
+                            mode="range"
+                            defaultMonth={hotelDates?.from}
+                            selected={hotelDates}
+                            onSelect={setHotelDates}
+                            numberOfMonths={2}
+                            disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
+                            />
+                        </PopoverContent>
+                    </Popover>
+
+                    <Popover>
+                        <PopoverTrigger asChild>
+                                <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
+                                <User className="h-5 w-5 text-primary" />
+                                <div className="flex-grow">
+                                    <p className="text-xs font-semibold text-muted-foreground">GUESTS & ROOMS</p>
+                                    <p className="font-bold text-sm">
+                                        {totalGuests} Guest{totalGuests > 1 && 's'} in {rooms} Room{rooms > 1 && 's'}
+                                    </p>
+                                </div>
+                                    <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                            </button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-80 p-4 space-y-4" align="center">
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-3">
+                                    <User className="h-5 w-5 text-muted-foreground" />
+                                    <div>
+                                        <p className="font-semibold">Adults</p>
+                                        <p className="text-xs text-muted-foreground">Age 13+</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setAdults(Math.max(1, adults - 1)); }}><Minus className="h-4 w-4" /></Button>
+                                    <span className="text-lg font-bold w-10 text-center">{adults}</span>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setAdults(adults + 1); }}><Plus className="h-4 w-4" /></Button>
+                                </div>
+                            </div>
+                            <Separator />
+                                <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-3">
+                                    <User className="h-5 w-5 text-muted-foreground" />
+                                    <div>
+                                        <p className="font-semibold">Children</p>
+                                        <p className="text-xs text-muted-foreground">Age 3-12</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setChildren(Math.max(0, children - 1)); }}><Minus className="h-4 w-4" /></Button>
+                                    <span className="text-lg font-bold w-10 text-center">{children}</span>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setChildren(children + 1); }}><Plus className="h-4 w-4" /></Button>
+                                </div>
+                            </div>
+                            <Separator />
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-3">
+                                    <User className="h-5 w-5 text-muted-foreground" />
+                                    <div>
+                                        <p className="font-semibold">Infants</p>
+                                        <p className="text-xs text-muted-foreground">Below 3</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setInfants(Math.max(0, infants - 1)); }}><Minus className="h-4 w-4" /></Button>
+                                    <span className="text-lg font-bold w-10 text-center">{infants}</span>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setInfants(infants + 1); }}><Plus className="h-4 w-4" /></Button>
+                                </div>
+                            </div>
+                            <Separator />
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-3">
+                                    <BedDouble className="h-5 w-5 text-muted-foreground" />
+                                    <div>
+                                        <p className="font-semibold">Rooms</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(Math.max(1, rooms - 1)); }}><Minus className="h-4 w-4" /></Button>
+                                    <span className="text-lg font-bold w-10 text-center">{rooms}</span>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => { e.preventDefault(); setRooms(rooms + 1); }}><Plus className="h-4 w-4" /></Button>
+                                </div>
+                            </div>
+                        </PopoverContent>
+                    </Popover>
+                 </div>
             </div>
              <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleHotelBooking}>
                 Explore All Stays
@@ -301,4 +413,3 @@ export default function BookingWidget() {
   );
 }
 
-    
