@@ -217,8 +217,8 @@ export default function BookingWidget() {
       <div className="p-4 md:px-4 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
          <div className="md:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
             <Select value={selectedParkId} onValueChange={handleParkSelection}>
-                <SelectTrigger className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-auto">
-                    <Image src="/images/all-parks-icon.svg" width={24} height={24} alt="All Parks" className="h-6 w-6 text-primary"/>
+                <SelectTrigger className="w-full text-left px-3 py-2 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
+                    <Image src="/images/all-parks-icon.svg" width={20} height={20} alt="All Parks" className="h-5 w-5 text-primary"/>
                     <div className="flex-grow">
                         <p className="text-xs font-semibold text-muted-foreground">CHOOSE THEME PARKS</p>
                         <p className="font-bold text-sm">
@@ -235,7 +235,7 @@ export default function BookingWidget() {
 
             <Popover>
                 <PopoverTrigger asChild>
-                    <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-auto">
+                    <button className="w-full text-left px-3 py-2 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
                         <CalendarIcon className="h-5 w-5 text-primary" />
                         <div className="flex-grow">
                             <p className="text-xs font-semibold text-muted-foreground">DATE OF VISIT</p>
@@ -243,7 +243,7 @@ export default function BookingWidget() {
                                 {ticketDate ? format(ticketDate, "dd MMM yyyy") : <span>DD/MM/YYYY</span>}
                             </p>
                         </div>
-                        <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                        <ChevronDown className="h-4 w-4 text-muted-foreground" />
                     </button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0 rounded-xl">
@@ -286,7 +286,7 @@ export default function BookingWidget() {
                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <Popover open={isDatePickerOpen} onOpenChange={setDatePickerOpen}>
                         <PopoverTrigger asChild>
-                            <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-auto">
+                            <button className="w-full text-left px-3 py-2 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
                                 <CalendarIcon className="h-5 w-5 text-primary" />
                                 <div className="flex-grow">
                                     <p className="text-xs font-semibold text-muted-foreground">CHECK-IN / CHECK-OUT</p>
@@ -305,7 +305,7 @@ export default function BookingWidget() {
                                         )}
                                     </p>
                                 </div>
-                                <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                                <ChevronDown className="h-4 w-4 text-muted-foreground" />
                             </button>
                         </PopoverTrigger>
                         <PopoverContent className="w-auto p-0" align="start">
@@ -322,7 +322,7 @@ export default function BookingWidget() {
 
                     <Popover>
                         <PopoverTrigger asChild>
-                                <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-auto">
+                                <button className="w-full text-left px-3 py-2 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
                                 <User className="h-5 w-5 text-primary" />
                                 <div className="flex-grow">
                                     <p className="text-xs font-semibold text-muted-foreground">GUESTS & ROOMS</p>
@@ -330,7 +330,7 @@ export default function BookingWidget() {
                                         {totalGuests} Guest{totalGuests > 1 && 's'} in {rooms} Room{rooms > 1 && 's'}
                                     </p>
                                 </div>
-                                    <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
                             </button>
                         </PopoverTrigger>
                         <PopoverContent className="w-80 p-4 space-y-4" align="center">
