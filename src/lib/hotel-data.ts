@@ -62,17 +62,5 @@ export const hotels: Hotel[] = [
         { id: 'lapita-deluxe', name: 'Deluxe King Room', description: 'Spacious room with 1 King Bed, garden views, and Polynesian decor.', price: 800, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-gallery-1.webp', aiHint: 'hotel room interior', maxGuests: 2, boardPrices: { halfBoard: 800, fullBoard: 950, allInclusive: 1100 } },
         { id: 'lapita-family', name: 'Family Suite', description: 'Two connecting rooms, perfect for families, with private balconies.', price: 1200, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-gallery-5_1.webp', aiHint: 'hotel suite living', maxGuests: 4, boardPrices: { halfBoard: 1200, fullBoard: 1400, allInclusive: 1600 } },
     ]
-  },
-  {
-    id: 'rove',
-    name: 'Rove At The Park',
-    description: 'A vibrant and modern hotel perfect for adventurous travelers looking for a convenient and fun place to stay.',
-    price: 450,
-    image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-thumbnail.webp',
-    aiHint: 'modern hotel exterior',
-     rooms: [
-        { id: 'rove-rover', name: 'Rover Room', description: 'A comfortable and stylish room with all the essentials for a great stay.', price: 450, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/rove-at-the-park-gallery-1.webp', aiHint: 'modern hotel bedroom', maxGuests: 2, boardPrices: { halfBoard: 450, fullBoard: 550, allInclusive: 650 } },
-        { id: 'rove-rover-family', name: 'Rover Family Room', description: 'Interconnecting rooms that offer more space and comfort for the family.', price: 850, image: 'https://www.dubaiparksandresorts.com/sites/default/files/2024-03/lapita-hotel-gallery-5_1.webp', aiHint: 'hotel family room', maxGuests: 4, boardPrices: { halfBoard: 850, fullBoard: 1000, allInclusive: 1150 } },
-    ]
   }
 ];
