@@ -124,22 +124,6 @@ export default function HotelConfirmationPage() {
             {isTrex && (
                 <div className="space-y-6 pt-4 bg-white p-6 rounded-lg -m-6 mt-6">
                     <div>
-                        <h3 className="font-headline text-xl font-bold text-center mb-6 text-foreground">In-room Amenities</h3>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 text-center">
-                            {amenities.map(amenity => (
-                                <div key={amenity.text} className="flex flex-col items-center gap-2">
-                                    <div className="w-16 h-16 rounded-full bg-black/5 border flex items-center justify-center text-foreground">
-                                        <amenity.icon className="w-8 h-8" />
-                                    </div>
-                                    <p className="text-sm font-semibold text-foreground">{amenity.text}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    <Separator className="bg-border"/>
-
-                    <div>
                         <h3 className="font-headline text-xl font-bold text-center mb-6 text-foreground">Transportation &amp; Accessibility</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                             {transportAndAccess.map(item => (
@@ -153,6 +137,22 @@ export default function HotelConfirmationPage() {
                                             {item.details.map(detail => <li key={detail}>{detail}</li>)}
                                         </ul>
                                     </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <Separator className="bg-border"/>
+
+                    <div>
+                        <h3 className="font-headline text-xl font-bold text-center mb-6 text-foreground">In-room Amenities</h3>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 text-center">
+                            {amenities.map(amenity => (
+                                <div key={amenity.text} className="flex flex-col items-center gap-2">
+                                    <div className="w-16 h-16 rounded-full bg-black/5 border flex items-center justify-center text-foreground">
+                                        <amenity.icon className="w-8 h-8" />
+                                    </div>
+                                    <p className="text-sm font-semibold text-foreground">{amenity.text}</p>
                                 </div>
                             ))}
                         </div>
