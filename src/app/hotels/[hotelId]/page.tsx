@@ -76,7 +76,7 @@ export default function SelectRoomPage() {
             </p>
         </div>
 
-        <div className="relative px-12">
+        <div>
             <Carousel
             opts={{
                 align: "start",
@@ -155,9 +155,9 @@ export default function SelectRoomPage() {
 
                                                 return (
                                                 <div key={board.id} className={cn("flex flex-col gap-4 py-4", index < boardOptions.length - 1 && "border-b")}>
-                                                    <div className="flex items-start gap-4">
-                                                        <Image src={board.image} alt={board.name} width={80} height={80} className="rounded-lg object-cover w-20 h-20" data-ai-hint={board.aiHint}/>
-                                                        <div className="flex-grow">
+                                                    <div className="flex flex-col sm:flex-row items-start gap-4">
+                                                        <Image src={board.image} alt={board.name} width={80} height={80} className="rounded-lg object-cover w-full h-24 sm:w-20 sm:h-20" data-ai-hint={board.aiHint}/>
+                                                        <div className="flex-grow w-full">
                                                             <p className="font-semibold text-lg">{board.name}</p>
                                                             <p className="text-sm text-muted-foreground">{board.description}</p>
                                                         </div>
@@ -212,4 +212,3 @@ export default function SelectRoomPage() {
     </>
   );
 }
-
