@@ -145,12 +145,13 @@ export default function BookingWidget() {
                 )}
             >
                 <Image 
-                    src={isHotelSelected(hotel.id) ? hotelLogos[hotel.id].color : hotelLogos[hotel.id].color}
+                    src={hotelLogos[hotel.id as keyof typeof hotelLogos].color}
                     alt={hotel.name}
                     width={100}
                     height={50}
                     className={cn(
                         "h-24 w-auto object-contain",
+                        !isHotelSelected(hotel.id) && "brightness-0 invert"
                     )}
                     data-ai-hint={hotel.aiHint}
                 />
@@ -402,9 +403,6 @@ export default function BookingWidget() {
      </>
   );
 
-  const footerLinks = ["Dining", "Add-Ons", "Birthdays", "School Trips", "Book a Venue", "Groups", "Sponsorship"];
-
-
   return (
       <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
         <div className="p-2 pb-0">
@@ -420,14 +418,6 @@ export default function BookingWidget() {
                     {hotelsWidget}
                 </TabsContent>
             </Tabs>
-        </div>
-        <Separator />
-        <div className="p-4 flex items-center justify-center gap-x-6 gap-y-2 flex-wrap">
-          {footerLinks.map(link => (
-            <Link key={link} href="#" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-              {link}
-            </Link>
-          ))}
         </div>
       </Card>
   );
