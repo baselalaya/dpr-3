@@ -109,33 +109,38 @@ export default function SelectRoomPage() {
 
                                 <Separator className="my-4"/>
 
-                                <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4">
-                                    <div>
-                                        <Collapsible>
-                                            <CollapsibleTrigger asChild>
-                                                <Button variant="link" className="p-0 h-auto text-primary text-sm">
-                                                    Key Benefits <ChevronDown className="h-4 w-4 ml-1 transition-transform data-[state=open]:rotate-180" />
-                                                </Button>
-                                            </CollapsibleTrigger>
-                                            <CollapsibleContent>
-                                                <ul className="list-disc list-inside text-sm text-muted-foreground mt-2">
-                                                    <li>Free WiFi</li>
-                                                    <li>Breakfast included</li>
-                                                    <li>Park Access</li>
-                                                </ul>
-                                            </CollapsibleContent>
-                                        </Collapsible>
-                                    </div>
-                                    <div className="text-left sm:text-right">
-                                        <p className="text-sm text-muted-foreground">Starting from</p>
-                                        <p className="text-xl font-bold text-primary flex items-center sm:justify-end gap-1.5">
-                                            <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
-                                            <span>
-                                                {room.boardPrices.halfBoard.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                                <span className="text-sm font-normal text-muted-foreground"> / night</span>
-                                            </span>
-                                        </p>
-                                    </div>
+                                <div className="space-y-4">
+                                  <div>
+                                      <Collapsible>
+                                          <CollapsibleTrigger asChild>
+                                              <Button variant="link" className="p-0 h-auto text-primary text-sm">
+                                                  Key Benefits <ChevronDown className="h-4 w-4 ml-1 transition-transform data-[state=open]:rotate-180" />
+                                              </Button>
+                                          </CollapsibleTrigger>
+                                          <CollapsibleContent>
+                                              <ul className="list-disc list-inside text-sm text-muted-foreground mt-2">
+                                                  <li>Free WiFi</li>
+                                                  <li>Breakfast included</li>
+                                                  <li>Park Access</li>
+                                              </ul>
+                                          </CollapsibleContent>
+                                      </Collapsible>
+                                  </div>
+                                  <Separator />
+                                  <div className="flex justify-between items-center">
+                                      <div>
+                                          <p className="text-sm text-muted-foreground">Starting from</p>
+                                      </div>
+                                      <div className="text-right">
+                                          <p className="text-xl font-bold text-primary flex items-center justify-end gap-1.5">
+                                              <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
+                                              <span>
+                                                  {room.boardPrices.halfBoard.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                  <span className="text-sm font-normal text-muted-foreground"> / night</span>
+                                              </span>
+                                          </p>
+                                      </div>
+                                  </div>
                                 </div>
                             </div>
                             <CardFooter className="bg-muted/30 p-4 flex items-center justify-center sm:justify-end mt-auto">
