@@ -214,8 +214,8 @@ export default function BookingWidget() {
         )}
       </div>
       
-      <div className="p-4 md:px-4 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
-         <div className="md:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="p-4 md:px-4 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-12 items-end gap-4">
+         <div className="md:col-span-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
             <Select value={selectedParkId} onValueChange={handleParkSelection}>
                 <SelectTrigger className="w-full text-left px-3 py-2 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
                     <Image src="/images/all-parks-icon.svg" width={20} height={20} alt="All Parks" className="h-5 w-5 text-primary"/>
@@ -258,11 +258,11 @@ export default function BookingWidget() {
             </Popover>
         </div>
             
-        <div className="w-full flex items-center gap-2">
-            <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleTicketBooking}>
+        <div className="md:col-span-4 grid grid-cols-2 items-center gap-2">
+            <Button size="lg" className="h-14 text-base font-bold rounded-lg w-full" onClick={handleTicketBooking}>
                 Book Now
             </Button>
-            <Button size="lg" variant="outline" className="h-14 text-lg font-bold rounded-lg w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground" asChild>
+            <Button size="lg" variant="outline" className="h-14 text-base font-bold rounded-lg w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground" asChild>
                 <Link href="#">Annual Pass</Link>
             </Button>
         </div>
@@ -281,8 +281,8 @@ export default function BookingWidget() {
                 renderHotelSelector()
             )}
         </div>
-        <div className="p-4 md:px-4 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
-            <div className="md:col-span-2">
+        <div className="p-4 md:px-4 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-12 items-end gap-4">
+            <div className="md:col-span-8">
                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <Popover open={isDatePickerOpen} onOpenChange={setDatePickerOpen}>
                         <PopoverTrigger asChild>
@@ -396,9 +396,11 @@ export default function BookingWidget() {
                     </Popover>
                  </div>
             </div>
-             <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleHotelBooking}>
-                Book Now
-            </Button>
+             <div className="md:col-span-4">
+                <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleHotelBooking}>
+                    Book Now
+                </Button>
+            </div>
         </div>
      </>
   );
