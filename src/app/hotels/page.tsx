@@ -155,6 +155,10 @@ export default function SelectDatesAndGuestsPage() {
                 </CardContent>
             </Card>
 
+            <p className="text-center text-muted-foreground mt-6 px-6">
+                All our hotel stays include complimentary access to our theme parks. The longer you stay, the more parks you get to play in!
+            </p>
+
         </div>
     );
 }
