@@ -214,7 +214,7 @@ export default function BookingWidget() {
         )}
       </div>
       
-      <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
+      <div className="p-4 md:px-0 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
          <div className="md:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
             <Select value={selectedParkId} onValueChange={handleParkSelection}>
                 <SelectTrigger className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-auto">
@@ -281,7 +281,7 @@ export default function BookingWidget() {
                 renderHotelSelector()
             )}
         </div>
-        <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
+        <div className="p-4 md:px-0 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
             <div className="md:col-span-2">
                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <Popover open={isDatePickerOpen} onOpenChange={setDatePickerOpen}>
@@ -404,8 +404,8 @@ export default function BookingWidget() {
   );
 
   return (
-      <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
-        <div className="p-2 pb-0 bg-gradient-to-r from-secondary to-primary rounded-t-xl">
+      <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background overflow-hidden">
+        <div className="p-0 pb-0 bg-gradient-to-r from-secondary to-primary rounded-t-xl">
             <Tabs value={bookingType} onValueChange={(value) => setBookingType(value as 'tickets' | 'hotels')} className="w-full">
                 <TabsList className="grid w-full grid-cols-2 h-12 p-1">
                     <TabsTrigger value="tickets" className="text-base h-full rounded-md">Tickets</TabsTrigger>
@@ -422,5 +422,3 @@ export default function BookingWidget() {
       </Card>
   );
 }
-
-    
