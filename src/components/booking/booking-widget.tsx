@@ -52,7 +52,7 @@ export default function BookingWidget() {
 
   const isMobile = useIsMobile();
   
-  const displayParks = parks.filter(p => p.id !== 'dpr');
+  const displayParks = parks.filter(p => p.id !== 'dpr' && p.id !== 'trex-glamping');
   const allParksOption = parks.find(p => p.id === 'all');
   
   const selectableParks = [
@@ -122,7 +122,7 @@ export default function BookingWidget() {
     const hotelLogos: { [key: string]: string } = {
         'trex-glamping': 'https://dpruat.prod.acquia-sites.com/sites/default/files/trex-img.png',
         'lapita': '/images/lapita-logo.png',
-        'legoland': '/images/legoland-hotel-logo.svg',
+        'legoland': '/images/legoland-white.svg',
     };
 
     return (
