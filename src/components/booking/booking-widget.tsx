@@ -144,7 +144,7 @@ export default function BookingWidget() {
                     height={50}
                     className={cn(
                         "h-16 w-auto object-contain",
-                         isHotelSelected(hotel.id) && 'brightness-100'
+                         !isHotelSelected(hotel.id) && hotel.id !== 'trex-glamping' && 'brightness-0 invert'
                     )}
                     data-ai-hint={hotel.aiHint}
                 />
@@ -397,7 +397,7 @@ export default function BookingWidget() {
   return (
       <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
         <Tabs value={bookingType} onValueChange={(value) => setBookingType(value as 'tickets' | 'hotels')} className="w-full">
-            <div className="p-4 pb-0">
+            <div className="p-4 pb-0 rounded-t-xl bg-gradient-to-r from-secondary to-primary">
                 <TabsList className="grid w-full grid-cols-2 h-12 p-1">
                     <TabsTrigger value="tickets" className="text-base h-full rounded-md">Tickets</TabsTrigger>
                     <TabsTrigger value="hotels" className="text-base h-full rounded-md">Hotels</TabsTrigger>
@@ -413,5 +413,3 @@ export default function BookingWidget() {
       </Card>
   );
 }
-
-    
