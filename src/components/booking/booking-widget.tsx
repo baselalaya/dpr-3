@@ -145,7 +145,7 @@ export default function BookingWidget() {
                 )}
             >
                 <Image 
-                    src={isHotelSelected(hotel.id) ? hotelLogos[hotel.id].color : hotelLogos[hotel.id].white}
+                    src={isHotelSelected(hotel.id) ? hotelLogos[hotel.id].color : hotelLogos[hotel.id].color}
                     alt={hotel.name}
                     width={100}
                     height={50}
@@ -407,7 +407,7 @@ export default function BookingWidget() {
 
   return (
       <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
-        <div className="p-2 bg-gradient-to-r from-secondary to-primary rounded-t-xl">
+        <div className="p-2 pb-0">
             <Tabs value={bookingType} onValueChange={(value) => setBookingType(value as 'tickets' | 'hotels')} className="w-full">
                 <TabsList className="grid w-full grid-cols-2 h-12 p-1">
                     <TabsTrigger value="tickets" className="text-base h-full rounded-md">Tickets</TabsTrigger>
