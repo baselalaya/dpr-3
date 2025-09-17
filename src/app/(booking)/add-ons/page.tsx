@@ -48,7 +48,7 @@ export default function AddOnsPage() {
             >
                 <CarouselContent className="-ml-4">
                 {hotels.map((hotel) => (
-                    <CarouselItem key={hotel.id} className="pl-4 basis-11/12 md:basis-1/2 xl:basis-1/4">
+                    <CarouselItem key={hotel.id} className="basis-11/12 md:basis-1/2 xl:basis-1/4">
                         <div className="h-full">
                             <Card className="overflow-hidden group relative flex flex-col justify-end h-[400px] border-none shadow-xl rounded-xl">
                                 <Image
@@ -89,7 +89,7 @@ export default function AddOnsPage() {
                 Add these optional extras to make your day even more memorable.
             </p>
         </div>
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-x-8">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
           {addOns.map(addOn => (
             <Card key={addOn.id} className={cn("overflow-hidden transition-all flex flex-col md:flex-row shadow-lg", selectedAddOns[addOn.id]?.quantity > 0 ? "border-primary ring-2 ring-primary" : "")}>
                 <div className="md:w-1/3 relative h-48 md:h-auto flex-shrink-0">
