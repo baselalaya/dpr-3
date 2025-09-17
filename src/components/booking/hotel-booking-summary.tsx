@@ -4,10 +4,12 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "../ui/button";
-import { FileText, CreditCard, User, BedDouble, Calendar, Hotel, ArrowLeft } from "lucide-react";
+import { FileText, CreditCard, User, BedDouble, Calendar, Hotel, ArrowLeft, ChevronDown } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
 import HotelStepper from "./hotel-stepper";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { HotelGuestSelectorPanel } from "./hotel-guest-selector-panel";
 
 export default function HotelBookingSummary() {
   const { total, totalSelectedRooms, numberOfNights, adults, children, rooms, selectedHotel, agreedToTerms } = useHotelBooking();
@@ -69,116 +71,129 @@ export default function HotelBookingSummary() {
   const totalGuests = adults + children;
 
   const renderSummaryBrief = () => (
-    <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap">
-        {selectedHotel === null ? (
-             <div className="flex items-center gap-2">
-                <User className="h-5 w-5 text-primary"/>
-                <span className="font-semibold text-foreground">{totalGuests}</span> {totalGuests > 1 ? 'Guests' : 'Guest'}
-            </div>
-        ) : (
-            <>
-                <div className="flex items-center gap-2">
-                    <Calendar className="h-5 w-5 text-primary"/>
-                    <span className="font-semibold text-foreground">{numberOfNights}</span> {numberOfNights > 1 ? 'Nights' : 'Night'}
-                </div>
-                <div className="flex items-center gap-2">
-                    <User className="h-5 w-5 text-primary"/>
-                    <span className="font-semibold text-foreground">{totalGuests}</span> {totalGuests > 1 ? 'Guests' : 'Guest'}
-                </div>
-                 <div className="flex items-center gap-2">
-                    <BedDouble className="h-5 w-5 text-primary"/>
-                    <span className="font-semibold text-foreground">{rooms}</span> {rooms > 1 ? 'Rooms' : 'Room'}
-                </div>
-            </>
-        )}
-    </div>
+    <SheetTrigger asChild>
+      <button className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap hover:bg-muted p-2 rounded-lg transition-colors w-full text-left">
+          {selectedHotel === null ? (
+              <div className="flex items-center gap-2">
+                  <User className="h-5 w-5 text-primary"/>
+                  <span className="font-semibold text-foreground">{totalGuests}</span> {totalGuests > 1 ? 'Guests' : 'Guest'}
+              </div>
+          ) : (
+              <>
+                  <div className="flex items-center gap-2">
+                      <Calendar className="h-5 w-5 text-primary"/>
+                      <span className="font-semibold text-foreground">{numberOfNights}</span> {numberOfNights > 1 ? 'Nights' : 'Night'}
+                  </div>
+                  <div className="flex items-center gap-2">
+                      <User className="h-5 w-5 text-primary"/>
+                      <span className="font-semibold text-foreground">{totalGuests}</span> {totalGuests > 1 ? 'Guests' : 'Guest'}
+                  </div>
+                  <div className="flex items-center gap-2">
+                      <BedDouble className="h-5 w-5 text-primary"/>
+                      <span className="font-semibold text-foreground">{rooms}</span> {rooms > 1 ? 'Rooms' : 'Room'}
+                  </div>
+              </>
+          )}
+           <ChevronDown className="h-4 w-4 ml-auto text-muted-foreground"/>
+      </button>
+    </SheetTrigger>
   )
   
   if (isMobile) {
     return (
-        <div className="fixed bottom-0 left-0 right-0 z-50">
-          <div className="container mx-auto px-4 pb-4">
-              <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-3 space-y-3">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10">
-                      {showBackButton && (
-                          <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full">
-                              <ArrowLeft className="h-5 w-5" />
-                          </Button>
-                      )}
-                    </div>
-                    <div className="flex-grow">
-                      <HotelStepper />
-                    </div>
-                    <div className="w-10" />
-                  </div>
-                  <div className="px-1">
-                    {renderSummaryBrief()}
-                  </div>
-                   <div className="flex justify-between items-center text-sm">
-                       <p className="font-semibold">Total Amount (Incl. VAT)</p>
-                       <p className="text-xl font-bold font-headline text-primary flex items-center gap-1.5">
-                          <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
-                          {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                       </p>
-                   </div>
-                   {!isPaymentPage && (
-                    <Button 
-                        size="lg" 
-                        className="h-12 w-full text-base font-bold" 
-                        onClick={buttonConfig.action} 
-                        disabled={buttonConfig.disabled}
-                      >
-                          {buttonConfig.text}
-                          {buttonConfig.icon}
-                      </Button>
-                    )}
-              </div>
-          </div>
-      </div>
-    )
-  }
-
-  return (
-    <div className="fixed bottom-0 left-0 right-0 z-50">
-        <div className="container mx-auto px-4 pb-4">
-            <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-4 space-y-4">
-                 <div className="flex items-center gap-6">
-                    <div className="w-16">
-                      {showBackButton && (
-                          <Button variant="outline" size="icon" onClick={() => router.back()} className="rounded-full h-10 w-10">
-                              <ArrowLeft className="h-5 w-5" />
-                          </Button>
-                      )}
-                    </div>
-                    <div className="flex-grow">
+        <Sheet>
+            <div className="fixed bottom-0 left-0 right-0 z-50">
+            <div className="container mx-auto px-4 pb-4">
+                <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-3 space-y-3">
+                    <div className="flex items-center gap-4">
+                        <div className="w-10">
+                        {showBackButton && (
+                            <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full">
+                                <ArrowLeft className="h-5 w-5" />
+                            </Button>
+                        )}
+                        </div>
+                        <div className="flex-grow">
                         <HotelStepper />
+                        </div>
+                        <div className="w-10" />
                     </div>
-                    <div className="w-16" />
-                 </div>
-                 <div className="grid grid-cols-3 items-center gap-4">
-                    <div className="col-span-1">
+                    <div className="px-1">
                         {renderSummaryBrief()}
                     </div>
-                    <div className="col-span-1 text-center">
-                        <p className="text-sm font-semibold">Total Amount</p>
-                        <p className="text-xs text-muted-foreground">Incl. VAT</p>
-                        <p className="text-xl font-bold font-headline text-primary flex items-center justify-center gap-1.5">
+                    <div className="flex justify-between items-center text-sm">
+                        <p className="font-semibold">Total Amount (Incl. VAT)</p>
+                        <p className="text-xl font-bold font-headline text-primary flex items-center gap-1.5">
                             <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
                             {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                     </div>
-                    <div className="col-span-1 flex justify-end">
-                       {!isPaymentPage && !isSelectHotelPage && (
-                         <Button size="lg" className="h-12 text-base font-bold px-6" onClick={buttonConfig.action} disabled={buttonConfig.disabled}>
+                    {!isPaymentPage && (
+                        <Button 
+                            size="lg" 
+                            className="h-12 w-full text-base font-bold" 
+                            onClick={buttonConfig.action} 
+                            disabled={buttonConfig.disabled}
+                        >
                             {buttonConfig.text}
                             {buttonConfig.icon}
                         </Button>
-                       )}
+                    )}
+                </div>
+            </div>
+            </div>
+            <SheetContent>
+                <HotelGuestSelectorPanel />
+            </SheetContent>
+        </Sheet>
+    )
+  }
+
+  return (
+    <Sheet>
+        <div className="fixed bottom-0 left-0 right-0 z-50">
+            <div className="container mx-auto px-4 pb-4">
+                <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-4 space-y-4">
+                    <div className="flex items-center gap-6">
+                        <div className="w-16">
+                        {showBackButton && (
+                            <Button variant="outline" size="icon" onClick={() => router.back()} className="rounded-full h-10 w-10">
+                                <ArrowLeft className="h-5 w-5" />
+                            </Button>
+                        )}
+                        </div>
+                        <div className="flex-grow">
+                            <HotelStepper />
+                        </div>
+                        <div className="w-16" />
+                    </div>
+                    <div className="grid grid-cols-3 items-center gap-4">
+                        <div className="col-span-1">
+                            {renderSummaryBrief()}
+                        </div>
+                        <div className="col-span-1 text-center">
+                            <p className="text-sm font-semibold">Total Amount</p>
+                            <p className="text-xs text-muted-foreground">Incl. VAT</p>
+                            <p className="text-xl font-bold font-headline text-primary flex items-center justify-center gap-1.5">
+                                <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
+                                {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            </p>
+                        </div>
+                        <div className="col-span-1 flex justify-end">
+                        {!isPaymentPage && !isSelectHotelPage && (
+                            <Button size="lg" className="h-12 text-base font-bold px-6" onClick={buttonConfig.action} disabled={buttonConfig.disabled}>
+                                {buttonConfig.text}
+                                {buttonConfig.icon}
+                            </Button>
+                        )}
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+        <SheetContent>
+            <HotelGuestSelectorPanel />
+        </SheetContent>
+    </Sheet>
   );
 }
