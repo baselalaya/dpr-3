@@ -31,10 +31,10 @@ export default function HotelsTeaser() {
         }}
         className="w-full"
       >
-        <CarouselContent className="gap-4">
+        <CarouselContent className="gap-0">
           {hotels.map((hotel) => (
-            <CarouselItem key={hotel.name} className="md:basis-1/2 lg:basis-1/3">
-              <div className="h-full">
+            <CarouselItem key={hotel.name} className="md:basis-1/3">
+              <div className="h-full p-2">
                <Card 
                 key={hotel.name} 
                 className="overflow-hidden border-none shadow-xl group h-full flex flex-col"
