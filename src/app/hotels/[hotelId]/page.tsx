@@ -82,12 +82,12 @@ export default function SelectRoomPage() {
           }}
           className="w-full"
         >
-          <CarouselContent className='flex gap-4'>
+          <CarouselContent className="-ml-4">
             {hotel.rooms.map(room => {
                 const isOpen = openRoomId === room.id;
                 
                 return (
-                 <CarouselItem key={room.id} className="basis-11/12 md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+                 <CarouselItem key={room.id} className="pl-4 basis-11/12 md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
                     <div className="h-full py-3">
                         <Card className={cn('overflow-hidden transition-all flex flex-col h-full', isOpen && 'ring-2 ring-primary')}>
                             <div className="relative h-64 w-full">
