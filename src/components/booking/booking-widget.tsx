@@ -27,7 +27,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsContent, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { hotels as allHotels } from "@/lib/hotel-data";
 import Link from "next/link";
@@ -421,7 +421,7 @@ export default function BookingWidget() {
                     <TabsTrigger value="tickets" className="text-base h-full rounded-md">Tickets</TabsTrigger>
                     <TabsTrigger value="hotels" className="text-base h-full rounded-md">Hotels</TabsTrigger>
                 </TabsList>
-                <div className="px-4">
+                <div className="px-0">
                   <TabsContent value="tickets">
                       {ticketsWidget}
                   </TabsContent>
@@ -444,3 +444,5 @@ export default function BookingWidget() {
       </Card>
   );
 }
+
+    
