@@ -80,7 +80,7 @@ export default function BookingWidget() {
   
   const renderDesktopParkSelector = () => (
     <div className="bg-black/90 rounded-t-lg p-3">
-        <div className="grid grid-cols-7 gap-2">
+        <div className="grid grid-cols-5 gap-2">
         {selectableParks.map(park => (
             <div 
                 key={park.id}
@@ -355,3 +355,5 @@ export default function BookingWidget() {
       </Card>
   );
 }
+
+    
