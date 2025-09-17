@@ -145,7 +145,7 @@ export default function BookingWidget() {
                 )}
             >
                 <Image 
-                    src={hotelLogos[hotel.id as keyof typeof hotelLogos].color}
+                    src={isHotelSelected(hotel.id) ? hotelLogos[hotel.id as keyof typeof hotelLogos].color : hotelLogos[hotel.id as keyof typeof hotelLogos].white}
                     alt={hotel.name}
                     width={100}
                     height={50}
