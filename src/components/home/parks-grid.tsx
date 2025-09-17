@@ -53,9 +53,9 @@ export default function ParksGrid() {
         }}
         className="w-full"
       >
-        <CarouselContent className="gap-2 md:gap-4">
+        <CarouselContent className="-ml-1 gap-2">
           {parks.map((park) => (
-            <CarouselItem key={park.name} className="basis-3/4 sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+            <CarouselItem key={park.name} className="pl-1 basis-3/4 sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
                  <Card className="overflow-hidden group cursor-pointer transition-all duration-300 h-full">
                     <CardContent className="relative p-0 aspect-[3/4] flex flex-col justify-end items-center text-center text-white">
                     <Image
