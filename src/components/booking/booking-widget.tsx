@@ -125,13 +125,6 @@ export default function BookingWidget() {
         'legoland': '/images/legoland.png',
     };
 
-    const hotelSelectedLogos: { [key: string]: string } = {
-        'trex-glamping': 'https://dpruat.prod.acquia-sites.com/sites/default/files/trex-img.png',
-        'lapita': '/images/lapita-logo.png', // White logo for selected state
-        'legoland': '/images/legoland-white.svg', // White logo for selected state
-    }
-
-
     return (
      <div className="bg-black/90 rounded-t-lg p-3">
         <div className="flex flex-nowrap gap-2">
@@ -140,19 +133,18 @@ export default function BookingWidget() {
                 key={hotel.id}
                 onClick={() => handleHotelSelection(hotel.id)}
                 className={cn(
-                    "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24 flex-1 hover:bg-white/20",
-                    isHotelSelected(hotel.id) && "bg-white"
+                    "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24 flex-1",
+                    isHotelSelected(hotel.id) ? "bg-white" : "hover:bg-white/20"
                 )}
             >
                 <Image 
-                    src={isHotelSelected(hotel.id) ? hotelSelectedLogos[hotel.id] : hotelLogos[hotel.id]}
+                    src={hotelLogos[hotel.id]}
                     alt={hotel.name}
                     width={100}
                     height={50}
                     className={cn(
                         "h-16 w-auto object-contain",
-                        !isHotelSelected(hotel.id) && (hotel.id === 'lapita' || hotel.id === 'legoland') ? "" : "brightness-0 invert",
-                         isHotelSelected(hotel.id) && "brightness-0 invert-0"
+                        isHotelSelected(hotel.id) ? "" : ""
                     )}
                     data-ai-hint={hotel.aiHint}
                 />
@@ -406,9 +398,9 @@ export default function BookingWidget() {
       <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
         <Tabs value={bookingType} onValueChange={(value) => setBookingType(value as 'tickets' | 'hotels')} className="w-full">
             <div className="p-4 pb-0">
-                <TabsList className="grid w-full grid-cols-2 h-12">
-                    <TabsTrigger value="tickets" className="text-base h-full">Tickets</TabsTrigger>
-                    <TabsTrigger value="hotels" className="text-base h-full">Hotels</TabsTrigger>
+                <TabsList className="grid w-full grid-cols-2 h-12 bg-gradient-to-r from-secondary to-primary p-1">
+                    <TabsTrigger value="tickets" className="text-base h-full text-white data-[state=active]:bg-white/30 data-[state=active]:text-white rounded-md">Tickets</TabsTrigger>
+                    <TabsTrigger value="hotels" className="text-base h-full text-white data-[state=active]:bg-white/30 data-[state=active]:text-white rounded-md">Hotels</TabsTrigger>
                 </TabsList>
             </div>
             <TabsContent value="tickets">
@@ -421,7 +413,3 @@ export default function BookingWidget() {
       </Card>
   );
 }
-
-    
-
-    
