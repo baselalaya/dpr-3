@@ -405,7 +405,7 @@ export default function BookingWidget() {
 
   return (
       <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
-        <div className="p-2 pb-0">
+        <div className="p-2 pb-0 bg-gradient-to-r from-secondary to-primary rounded-t-xl">
             <Tabs value={bookingType} onValueChange={(value) => setBookingType(value as 'tickets' | 'hotels')} className="w-full">
                 <TabsList className="grid w-full grid-cols-2 h-12 p-1">
                     <TabsTrigger value="tickets" className="text-base h-full rounded-md">Tickets</TabsTrigger>
@@ -422,3 +422,5 @@ export default function BookingWidget() {
       </Card>
   );
 }
+
+    
