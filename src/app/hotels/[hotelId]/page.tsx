@@ -126,19 +126,15 @@ export default function SelectRoomPage() {
                                       </Collapsible>
                                   </div>
                                   <Separator />
-                                  <div className="flex justify-between items-center">
-                                      <div>
-                                          <p className="text-sm text-muted-foreground">Starting from</p>
-                                      </div>
-                                      <div className="text-right">
-                                          <p className="text-xl font-bold text-primary flex items-center justify-end gap-1.5">
-                                              <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
-                                              <span>
-                                                  {room.boardPrices.halfBoard.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                                  <span className="text-sm font-normal text-muted-foreground"> / night</span>
-                                              </span>
-                                          </p>
-                                      </div>
+                                  <div className="text-right">
+                                      <p className="text-sm text-muted-foreground">Starting from</p>
+                                      <p className="text-xl font-bold text-primary flex items-center justify-end gap-1.5">
+                                          <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
+                                          <span>
+                                              {room.boardPrices.halfBoard.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                              <span className="text-sm font-normal text-muted-foreground"> / night</span>
+                                          </span>
+                                      </p>
                                   </div>
                                 </div>
                             </div>
@@ -157,35 +153,16 @@ export default function SelectRoomPage() {
                                             const quantity = selectedRooms[selectionId]?.quantity || 0;
 
                                             return (
-                                            <div key={board.id} className={cn("flex flex-col sm:flex-row items-start gap-4 py-4", index < boardOptions.length - 1 && "border-b")}>
-                                                <div className="w-full sm:w-28 flex-shrink-0">
+                                            <div key={board.id} className={cn("grid grid-cols-1 sm:grid-cols-3 gap-4 py-4", index < boardOptions.length - 1 && "border-b")}>
+                                                <div className="sm:col-span-1">
                                                     <Image src={board.image} alt={board.name} width={100} height={75} className="rounded-lg object-cover w-full aspect-[4/3]" data-ai-hint={board.aiHint}/>
-                                                    <div className="flex items-center justify-center gap-2 mt-2 sm:hidden">
-                                                        <Button 
-                                                            variant="outline" 
-                                                            size="icon" 
-                                                            className="h-8 w-8 rounded-full" 
-                                                            onClick={() => updateRoomQuantity(room.id, board.id, quantity - 1)}
-                                                        >
-                                                            <Minus className="h-4 w-4" />
-                                                        </Button>
-                                                        <span className="text-lg font-bold w-8 text-center">{quantity}</span>
-                                                        <Button 
-                                                            variant="outline" 
-                                                            size="icon" 
-                                                            className="h-8 w-8 rounded-full" 
-                                                            onClick={() => updateRoomQuantity(room.id, board.id, quantity + 1)}
-                                                        >
-                                                            <Plus className="h-4 w-4" />
-                                                        </Button>
-                                                    </div>
                                                 </div>
-                                                <div className="flex-grow w-full space-y-3">
-                                                    <div>
+                                                <div className="sm:col-span-2 flex flex-col">
+                                                    <div className="flex-grow">
                                                         <p className="font-semibold text-lg">{board.name}</p>
                                                         <p className="text-sm text-muted-foreground">{board.description}</p>
                                                     </div>
-                                                    <div className="flex justify-between items-center">
+                                                    <div className="flex justify-between items-center mt-3">
                                                         <p className="flex items-baseline gap-1.5">
                                                             <span className="font-bold text-primary text-xl flex items-center gap-1.5">
                                                                 <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
@@ -193,7 +170,7 @@ export default function SelectRoomPage() {
                                                             </span>
                                                             <span className="text-sm font-normal text-muted-foreground">/ night</span>
                                                         </p>
-                                                        <div className="hidden sm:flex items-center flex-shrink-0 justify-end gap-2">
+                                                        <div className="flex items-center flex-shrink-0 justify-end gap-2">
                                                             <Button 
                                                                 variant="outline" 
                                                                 size="icon" 
