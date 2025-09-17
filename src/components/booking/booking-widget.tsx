@@ -125,13 +125,13 @@ export default function BookingWidget() {
     </div>
   );
 
-  const renderHotelSelector = () => {
-    const hotelLogos: { [key: string]: {color: string, white: string} } = {
+  const hotelLogos: { [key: string]: {color: string, white: string} } = {
         'trex-glamping': { color: '/images/trex-logo.svg', white: '/images/trex-logo.svg' },
         'lapita': { color: '/images/lapita-logo-color.png', white: '/images/lapita-logo.png'},
         'legoland': { color: '/images/legoland.png', white: '/images/legoland-white.svg' },
     };
 
+  const renderHotelSelector = () => {
     return (
      <div className="bg-black/90 p-3">
         <div className="flex flex-nowrap gap-2">
@@ -151,7 +151,7 @@ export default function BookingWidget() {
                     height={50}
                     className={cn(
                         "h-24 w-auto object-contain",
-                        !isHotelSelected(hotel.id) && "brightness-0 invert"
+                        !isHotelSelected(hotel.id) && hotel.id !== 'trex-glamping' && "brightness-0 invert"
                     )}
                     data-ai-hint={hotel.aiHint}
                 />
@@ -403,21 +403,43 @@ export default function BookingWidget() {
      </>
   );
 
+  const footerLinks = [
+    { name: "Dining", href: "#" },
+    { name: "Add-Ons", href: "/add-ons" },
+    { name: "Birthdays", href: "#" },
+    { name: "School Trips", href: "#" },
+    { name: "Book a Venue", href: "#" },
+    { name: "Groups", href: "#" },
+    { name: "Sponsorship", href: "#" },
+  ];
+
   return (
       <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background overflow-hidden">
-        <div className="p-0 pb-0 bg-gradient-to-r from-secondary to-primary rounded-t-xl">
+        <div className="bg-gradient-to-r from-secondary to-primary rounded-t-xl">
             <Tabs value={bookingType} onValueChange={(value) => setBookingType(value as 'tickets' | 'hotels')} className="w-full">
                 <TabsList className="grid w-full grid-cols-2 h-12 p-1">
                     <TabsTrigger value="tickets" className="text-base h-full rounded-md">Tickets</TabsTrigger>
                     <TabsTrigger value="hotels" className="text-base h-full rounded-md">Hotels</TabsTrigger>
                 </TabsList>
-                <TabsContent value="tickets">
-                    {ticketsWidget}
-                </TabsContent>
-                <TabsContent value="hotels">
-                    {hotelsWidget}
-                </TabsContent>
+                <div className="px-4">
+                  <TabsContent value="tickets">
+                      {ticketsWidget}
+                  </TabsContent>
+                  <TabsContent value="hotels">
+                      {hotelsWidget}
+                  </TabsContent>
+                </div>
             </Tabs>
+        </div>
+        <Separator />
+        <div className="p-4">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+                {footerLinks.map(link => (
+                    <Link key={link.name} href={link.href} className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+                        {link.name}
+                    </Link>
+                ))}
+            </div>
         </div>
       </Card>
   );
