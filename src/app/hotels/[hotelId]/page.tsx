@@ -181,18 +181,16 @@ export default function SelectRoomPage() {
                                                     </div>
                                                 </div>
                                                 <div className="flex-grow w-full">
-                                                    <div className="flex justify-between">
-                                                        <div>
-                                                            <p className="font-semibold text-lg">{board.name}</p>
-                                                            <p className="text-sm text-muted-foreground">{board.description}</p>
-                                                            <p className="flex items-baseline gap-1.5 mt-2">
-                                                                <span className="font-bold text-primary text-xl flex items-center gap-1.5">
-                                                                    <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
-                                                                    {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                                                </span>
-                                                                <span className="text-sm font-normal text-muted-foreground">/ night</span>
-                                                            </p>
-                                                        </div>
+                                                    <p className="font-semibold text-lg">{board.name}</p>
+                                                    <p className="text-sm text-muted-foreground">{board.description}</p>
+                                                    <div className="flex justify-between items-center mt-2">
+                                                        <p className="flex items-baseline gap-1.5">
+                                                            <span className="font-bold text-primary text-xl flex items-center gap-1.5">
+                                                                <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
+                                                                {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                            </span>
+                                                            <span className="text-sm font-normal text-muted-foreground">/ night</span>
+                                                        </p>
                                                         <div className="hidden sm:flex items-center flex-shrink-0 justify-end gap-2">
                                                             <Button 
                                                                 variant="outline" 
