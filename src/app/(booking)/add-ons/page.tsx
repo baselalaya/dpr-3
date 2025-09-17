@@ -46,9 +46,9 @@ export default function AddOnsPage() {
                 }}
                 className="w-full"
             >
-                <CarouselContent className="gap-4">
+                <CarouselContent className="-ml-4">
                 {hotels.map((hotel) => (
-                    <CarouselItem key={hotel.id} className="basis-11/12 md:basis-1/2 xl:basis-1/4">
+                    <CarouselItem key={hotel.id} className="pl-4 basis-11/12 md:basis-1/2 xl:basis-1/4">
                         <div className="h-full">
                             <Card className="overflow-hidden group relative flex flex-col justify-end h-[400px] border-none shadow-xl rounded-xl">
                                 <Image
