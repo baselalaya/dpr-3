@@ -145,7 +145,7 @@ export default function BookingWidget() {
                 )}
             >
                 <Image 
-                    src={hotelLogos[hotel.id].color}
+                    src={isHotelSelected(hotel.id) ? hotelLogos[hotel.id].color : hotelLogos[hotel.id].white}
                     alt={hotel.name}
                     width={100}
                     height={50}
@@ -407,20 +407,20 @@ export default function BookingWidget() {
 
   return (
       <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background">
-        <Tabs value={bookingType} onValueChange={(value) => setBookingType(value as 'tickets' | 'hotels')} className="w-full">
-            <div className="p-2  rounded-t-xl bg-gradient-to-r from-secondary to-primary">
+        <div className="p-2 bg-gradient-to-r from-secondary to-primary rounded-t-xl">
+            <Tabs value={bookingType} onValueChange={(value) => setBookingType(value as 'tickets' | 'hotels')} className="w-full">
                 <TabsList className="grid w-full grid-cols-2 h-12 p-1">
                     <TabsTrigger value="tickets" className="text-base h-full rounded-md">Tickets</TabsTrigger>
                     <TabsTrigger value="hotels" className="text-base h-full rounded-md">Hotels</TabsTrigger>
                 </TabsList>
-            </div>
-            <TabsContent value="tickets">
-                {ticketsWidget}
-            </TabsContent>
-            <TabsContent value="hotels">
-                {hotelsWidget}
-            </TabsContent>
-        </Tabs>
+                <TabsContent value="tickets">
+                    {ticketsWidget}
+                </TabsContent>
+                <TabsContent value="hotels">
+                    {hotelsWidget}
+                </TabsContent>
+            </Tabs>
+        </div>
         <Separator />
         <div className="p-4 flex items-center justify-center gap-x-6 gap-y-2 flex-wrap">
           {footerLinks.map(link => (
@@ -432,5 +432,3 @@ export default function BookingWidget() {
       </Card>
   );
 }
-
-    
