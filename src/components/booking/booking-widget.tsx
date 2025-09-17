@@ -52,7 +52,7 @@ export default function BookingWidget() {
 
   const isMobile = useIsMobile();
   
-  const displayParks = parks.filter(p => p.id !== 'dpr' && p.id !== 'trex-glamping');
+  const displayParks = parks.filter(p => p.id !== 'dpr' && p.id !== 'all');
   const allParksOption = parks.find(p => p.id === 'all');
   
   const selectableParks = [
