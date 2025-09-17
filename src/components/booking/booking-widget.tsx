@@ -52,7 +52,7 @@ export default function BookingWidget() {
 
   const isMobile = useIsMobile();
   
-  const displayParks = parks.filter(p => p.id !== 'dpr' && p.id !== 'all');
+  const displayParks = parks.filter(p => p.id !== 'dpr');
   const allParksOption = parks.find(p => p.id === 'all');
   
   const selectableParks = [
@@ -121,9 +121,16 @@ export default function BookingWidget() {
   const renderHotelSelector = () => {
     const hotelLogos: { [key: string]: string } = {
         'trex-glamping': 'https://dpruat.prod.acquia-sites.com/sites/default/files/trex-img.png',
-        'lapita': '/images/lapita-logo.png',
-        'legoland': '/images/legoland-white.svg',
+        'lapita': '/images/lapita-logo-color.png',
+        'legoland': '/images/legoland.png',
     };
+
+    const hotelSelectedLogos: { [key: string]: string } = {
+        'trex-glamping': 'https://dpruat.prod.acquia-sites.com/sites/default/files/trex-img.png',
+        'lapita': '/images/lapita-logo.png', // White logo for selected state
+        'legoland': '/images/legoland-white.svg', // White logo for selected state
+    }
+
 
     return (
      <div className="bg-black/90 rounded-t-lg p-3">
@@ -138,13 +145,14 @@ export default function BookingWidget() {
                 )}
             >
                 <Image 
-                    src={hotelLogos[hotel.id]}
+                    src={isHotelSelected(hotel.id) ? hotelSelectedLogos[hotel.id] : hotelLogos[hotel.id]}
                     alt={hotel.name}
                     width={100}
                     height={50}
                     className={cn(
                         "h-16 w-auto object-contain",
-                        !isHotelSelected(hotel.id) && "brightness-0 invert"
+                        !isHotelSelected(hotel.id) && (hotel.id === 'lapita' || hotel.id === 'legoland') ? "" : "brightness-0 invert",
+                         isHotelSelected(hotel.id) && "brightness-0 invert-0"
                     )}
                     data-ai-hint={hotel.aiHint}
                 />
