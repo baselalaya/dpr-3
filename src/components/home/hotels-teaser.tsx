@@ -1,6 +1,6 @@
 
 import Image from 'next/image';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
@@ -31,16 +31,16 @@ export default function HotelsTeaser() {
         }}
         className="w-full"
       >
-        <CarouselContent className="gap-0 -ml-4">
+        <CarouselContent className="-ml-4">
           {hotels.map((hotel) => (
             <CarouselItem key={hotel.name} className="pl-4 basis-full md:basis-1/2 lg:basis-1/3">
               <div className="h-full">
                <Card 
                 key={hotel.name} 
-                className="overflow-hidden border-none shadow-xl group h-full flex flex-col"
+                className="overflow-hidden shadow-xl group h-full flex flex-col"
               >
-                <CardContent className="p-0 relative h-full flex-grow">
-                  <div className="w-full h-96 md:h-[450px]">
+                <CardHeader className="p-0">
+                  <div className="relative w-full h-64">
                     <Image
                       src={hotel.image}
                       alt={hotel.name}
@@ -49,19 +49,18 @@ export default function HotelsTeaser() {
                       data-ai-hint={hotel.aiHint}
                     />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
-                  <div className="absolute bottom-0 left-0 p-8 text-white w-full flex flex-col md:flex-row md:items-end md:justify-between">
-                    <div>
-                        <h3 className="text-2xl font-headline font-bold mb-2">{hotel.name}</h3>
-                        <p className="max-w-md text-lg mb-6 md:mb-0">{hotel.description}</p>
-                    </div>
-                    <Button asChild variant="secondary" size="lg" className="flex-shrink-0">
+                </CardHeader>
+                <CardContent className="p-6 flex-grow flex flex-col">
+                    <CardTitle className="font-headline text-2xl mb-2">{hotel.name}</CardTitle>
+                    <CardDescription className="flex-grow">{hotel.description}</CardDescription>
+                </CardContent>
+                <CardFooter className="p-6 bg-muted/30 mt-auto">
+                    <Button asChild variant="secondary" size="lg" className="w-full">
                         <Link href="/hotels">
                             Explore Stays <ArrowRight className="ml-2 h-4 w-4" />
                         </Link>
                     </Button>
-                  </div>
-                </CardContent>
+                </CardFooter>
               </Card>
               </div>
             </CarouselItem>
