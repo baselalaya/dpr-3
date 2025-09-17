@@ -150,7 +150,7 @@ export default function SelectRoomPage() {
                                     </CardFooter>
                                     <Collapsible open={isOpen} onOpenChange={(open) => setOpenRoomId(open ? room.id : null)}>
                                         <CollapsibleContent>
-                                            <div className="p-4 border-t">
+                                            <div className="p-2 border-t">
                                                 <h4 className="font-headline font-bold mb-4">Select your package for {room.name}:</h4>
                                                 <div className="space-y-4">
                                                 {boardOptions.map((board, index) => {
