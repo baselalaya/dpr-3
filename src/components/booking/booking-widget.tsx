@@ -80,13 +80,13 @@ export default function BookingWidget() {
   
   const renderDesktopParkSelector = () => (
     <div className="bg-black/90 rounded-t-lg p-3">
-        <div className="grid grid-cols-5 gap-2">
+        <div className="flex flex-nowrap gap-2">
         {selectableParks.map(park => (
             <div 
                 key={park.id}
                 onClick={() => handleParkSelection(park.id)}
                 className={cn(
-                    "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24",
+                    "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24 flex-1",
                     isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
                 )}
             >
@@ -161,7 +161,7 @@ export default function BookingWidget() {
             <div className="w-full">
                 <label className="text-sm font-semibold mb-2 block">Choose Theme Parks</label>
                 <div className="relative">
-                    <Select value={selectedParkId} onValueChange={handleParkSelection}>
+                     <Select value={selectedParkId} onValueChange={handleParkSelection}>
                         <SelectTrigger className={cn(
                             "w-full justify-start text-left font-normal h-14 text-base rounded-lg bg-muted border-none text-foreground hover:bg-muted/80 hover:text-foreground pl-10",
                         )}>
@@ -356,4 +356,5 @@ export default function BookingWidget() {
   );
 }
 
+    
     
