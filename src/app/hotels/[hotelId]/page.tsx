@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import React from 'react';
@@ -129,8 +128,8 @@ export default function SelectRoomPage() {
                                     </div>
                                     <div className="text-left sm:text-right">
                                         <p className="text-sm text-muted-foreground">Starting from</p>
-                                        <p className="text-2xl font-bold text-primary flex items-center sm:justify-end gap-1.5">
-                                            <Image src="/images/currency.svg" alt="AED" width={22} height={22} />
+                                        <p className="text-xl font-bold text-primary flex items-center sm:justify-end gap-1.5">
+                                            <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
                                             <span>
                                                 {room.boardPrices.halfBoard.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                 <span className="text-sm font-normal text-muted-foreground"> / night</span>
