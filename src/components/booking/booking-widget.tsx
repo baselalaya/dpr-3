@@ -145,13 +145,13 @@ export default function BookingWidget() {
                 )}
             >
                 <Image 
-                    src={isHotelSelected(hotel.id) ? hotelLogos[hotel.id].color : hotelLogos[hotel.id].white}
+                    src={isHotelSelected(hotel.id) ? hotelLogos[hotel.id].color : hotelLogos[hotel.id].color}
                     alt={hotel.name}
                     width={100}
                     height={50}
                     className={cn(
                         "h-24 w-auto object-contain",
-                        !isHotelSelected(hotel.id) && hotel.id === 'lapita' && 'brightness-0 invert'
+                         !isHotelSelected(hotel.id) && "brightness-0 invert"
                     )}
                     data-ai-hint={hotel.aiHint}
                 />
@@ -262,7 +262,7 @@ export default function BookingWidget() {
             <Button size="lg" className="h-14 text-lg font-bold rounded-lg w-full" onClick={handleTicketBooking}>
                 Book Now
             </Button>
-            <Button size="lg" variant="secondary" className="h-14 text-lg font-bold rounded-lg w-full" asChild>
+            <Button size="lg" variant="outline" className="h-14 text-lg font-bold rounded-lg w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground" asChild>
                 <Link href="#">Annual Pass</Link>
             </Button>
         </div>
@@ -423,5 +423,7 @@ export default function BookingWidget() {
       </Card>
   );
 }
+
+    
 
     
