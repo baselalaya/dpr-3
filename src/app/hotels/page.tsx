@@ -11,7 +11,6 @@ import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { Separator } from "@/components/ui/separator";
-import HotelBenefits from "@/components/hotel/hotel-benefits";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function SelectDatesAndGuestsPage() {
@@ -156,7 +155,6 @@ export default function SelectDatesAndGuestsPage() {
                 </CardContent>
             </Card>
 
-            <HotelBenefits />
         </div>
     );
 }
