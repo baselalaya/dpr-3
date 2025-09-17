@@ -83,12 +83,12 @@ export default function SelectRoomPage() {
                 }}
                 className="w-full"
             >
-                <CarouselContent className="gap-0 -ml-4">
+                <CarouselContent className="-ml-2">
                     {hotel.rooms.map(room => {
                         const isOpen = openRoomId === room.id;
                         
                         return (
-                        <CarouselItem key={room.id} className="pl-4 basis-11/12 md:basis-1/3 lg:basis-1/3">
+                        <CarouselItem key={room.id} className="pl-2 basis-11/12 md:basis-1/3">
                             <div className="h-full py-2 px-2">
                                 <Card className={cn('overflow-hidden transition-all flex flex-col h-full', isOpen && 'ring-2 ring-primary')}>
                                     <div className="relative h-64 w-full">
@@ -162,7 +162,7 @@ export default function SelectRoomPage() {
                                                                         <p className="font-semibold text-lg">{board.name}</p>
                                                                         <p className="text-sm text-muted-foreground">{board.description}</p>
                                                                     </div>
-                                                                    <div className="flex justify-between items-center w-full">
+                                                                    <div className="flex justify-between items-center w-full mt-2">
                                                                         <p className="flex items-baseline gap-1.5">
                                                                             <span className="font-bold text-primary text-base flex items-center gap-1.5">
                                                                                 <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
