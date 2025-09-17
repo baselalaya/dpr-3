@@ -108,7 +108,7 @@ export default function BookingWidget() {
                 key={park.id}
                 onClick={() => handleParkSelection(park.id)}
                 className={cn(
-                    "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24 flex-1",
+                    "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-14 flex-1",
                     isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
                 )}
             >
@@ -117,7 +117,7 @@ export default function BookingWidget() {
                     alt={park.name}
                     width={80}
                     height={40}
-                    className="h-14 w-auto object-contain"
+                    className="h-20 w-auto object-contain"
                 />
             </div>
         ))}
@@ -126,9 +126,9 @@ export default function BookingWidget() {
   );
 
   const hotelLogos: { [key: string]: {color: string, white: string} } = {
-        'trex-glamping': { color: '/images/trex-logo.svg', white: '/images/trex-logo.svg' },
+        'trex-glamping': { color: '/images/t-rex-color.svg', white: '/images/trex-logo.svg' },
         'lapita': { color: '/images/lapita-logo-color.png', white: '/images/lapita-logo.png'},
-        'legoland': { color: '/images/legoland.png', white: '/images/legoland-white.svg' },
+        'legoland': { color: '/images/legoland-color.svg', white: '/images/legoland-white.svg' },
     };
 
   const renderHotelSelector = () => {
@@ -140,7 +140,7 @@ export default function BookingWidget() {
                 key={hotel.id}
                 onClick={() => handleHotelSelection(hotel.id)}
                 className={cn(
-                    "flex flex-col items-center justify-center rounded-md p-4 cursor-pointer transition-all duration-200 h-24 flex-1",
+                    "flex flex-col items-center justify-center rounded-md p-4 cursor-pointer transition-all duration-200 h-14 flex-1",
                      isHotelSelected(hotel.id) ? "bg-white" : "hover:bg-white/20"
                 )}
             >
@@ -150,8 +150,8 @@ export default function BookingWidget() {
                     width={100}
                     height={50}
                     className={cn(
-                        "h-24 w-auto object-contain",
-                        !isHotelSelected(hotel.id) && hotel.id !== 'trex-glamping' && "brightness-0 invert"
+                        "w-auto object-contain",
+                        !isHotelSelected(hotel.id) && hotel.id !== 'trex-glamping' ? "h-14" : "h-10"
                     )}
                     data-ai-hint={hotel.aiHint}
                 />
@@ -214,7 +214,7 @@ export default function BookingWidget() {
         )}
       </div>
       
-      <div className="p-4 md:px-0 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
+      <div className="p-4 md:px-4 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
          <div className="md:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
             <Select value={selectedParkId} onValueChange={handleParkSelection}>
                 <SelectTrigger className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-auto">
@@ -281,7 +281,7 @@ export default function BookingWidget() {
                 renderHotelSelector()
             )}
         </div>
-        <div className="p-4 md:px-0 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
+        <div className="p-4 md:px-4 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
             <div className="md:col-span-2">
                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <Popover open={isDatePickerOpen} onOpenChange={setDatePickerOpen}>
