@@ -118,7 +118,14 @@ export default function BookingWidget() {
     </div>
   );
 
-  const renderHotelSelector = () => (
+  const renderHotelSelector = () => {
+    const hotelLogos: { [key: string]: string } = {
+        'trex-glamping': 'https://dpruat.prod.acquia-sites.com/sites/default/files/trex-img.png',
+        'lapita': '/images/lapita-logo.png',
+        'legoland': '/images/legoland-hotel-logo.svg',
+    };
+
+    return (
      <div className="bg-black/90 rounded-t-lg p-3">
         <div className="flex flex-nowrap gap-2">
         {hotelsToShow.map(hotel => (
@@ -131,13 +138,13 @@ export default function BookingWidget() {
                 )}
             >
                 <Image 
-                    src={hotel.image}
+                    src={hotelLogos[hotel.id]}
                     alt={hotel.name}
-                    width={80}
-                    height={40}
+                    width={100}
+                    height={50}
                     className={cn(
-                        "h-14 w-auto object-contain rounded",
-                         !isHotelSelected(hotel.id) && hotel.id === 'lapita' && "brightness-0 invert"
+                        "h-16 w-auto object-contain",
+                        !isHotelSelected(hotel.id) && "brightness-0 invert"
                     )}
                     data-ai-hint={hotel.aiHint}
                 />
@@ -145,7 +152,7 @@ export default function BookingWidget() {
         ))}
         </div>
     </div>
-  );
+  )};
 
   const renderMobileParkSelector = () => (
     <Collapsible>
@@ -203,7 +210,7 @@ export default function BookingWidget() {
       <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
          <div className="md:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
             <Select value={selectedParkId} onValueChange={handleParkSelection}>
-                <SelectTrigger className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
+                <SelectTrigger className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-auto">
                     <Image src="/images/all-parks-icon.svg" width={24} height={24} alt="All Parks" className="h-6 w-6 text-primary"/>
                     <div className="flex-grow">
                         <p className="text-xs font-semibold text-muted-foreground">CHOOSE THEME PARKS</p>
@@ -221,7 +228,7 @@ export default function BookingWidget() {
 
             <Popover>
                 <PopoverTrigger asChild>
-                    <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
+                    <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-auto">
                         <CalendarIcon className="h-5 w-5 text-primary" />
                         <div className="flex-grow">
                             <p className="text-xs font-semibold text-muted-foreground">DATE OF VISIT</p>
@@ -269,7 +276,7 @@ export default function BookingWidget() {
                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <Popover>
                         <PopoverTrigger asChild>
-                            <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
+                            <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-auto">
                                 <CalendarIcon className="h-5 w-5 text-primary" />
                                 <div className="flex-grow">
                                     <p className="text-xs font-semibold text-muted-foreground">CHECK-IN / CHECK-OUT</p>
@@ -305,7 +312,7 @@ export default function BookingWidget() {
 
                     <Popover>
                         <PopoverTrigger asChild>
-                                <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
+                                <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-auto">
                                 <User className="h-5 w-5 text-primary" />
                                 <div className="flex-grow">
                                     <p className="text-xs font-semibold text-muted-foreground">GUESTS & ROOMS</p>
@@ -406,5 +413,7 @@ export default function BookingWidget() {
       </Card>
   );
 }
+
+    
 
     
