@@ -35,7 +35,7 @@ import { hotels as allHotels } from "@/lib/hotel-data";
 export default function BookingWidget() {
   const [bookingType, setBookingType] = useState<'tickets' | 'hotels'>('tickets');
 
-  const [ticketDate, setTicketDate] = useState<Date | undefined>(undefined);
+  const [ticketDate, setTicketDate] = useState<Date | undefined>(new Date());
   const { parks, selectedPark, setSelectedParkById } = usePark();
 
   const { 
@@ -81,6 +81,7 @@ export default function BookingWidget() {
   }
 
   const selectedParkId = selectedPark.id === 'dpr' ? 'all' : selectedPark.id;
+  const currentParkSelection = selectableParks.find(p => p.id === selectedParkId);
 
   const isParkSelected = (parkId: string) => {
     return selectedParkId === parkId;
@@ -200,54 +201,47 @@ export default function BookingWidget() {
       </div>
       
       <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 items-end gap-4">
-        <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="w-full">
-                <label className="text-sm font-semibold mb-2 block">Choose Theme Parks</label>
-                <div className="relative">
-                     <Select value={selectedParkId} onValueChange={handleParkSelection}>
-                        <SelectTrigger className={cn(
-                            "w-full justify-start text-left font-normal h-14 text-base rounded-lg bg-muted border-none text-foreground hover:bg-muted/80 hover:text-foreground pl-10",
-                        )}>
-                            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                                <Image src="/images/all-parks-icon.svg" width={20} height={20} alt="All Parks"/>
-                            </div>
+         <div className="md:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <Select value={selectedParkId} onValueChange={handleParkSelection}>
+                <SelectTrigger className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
+                    <Image src="/images/all-parks-icon.svg" width={24} height={24} alt="All Parks" className="h-6 w-6 text-primary"/>
+                    <div className="flex-grow">
+                        <p className="text-xs font-semibold text-muted-foreground">CHOOSE THEME PARKS</p>
+                        <p className="font-bold text-sm">
                             <SelectValue placeholder="Choose your experience" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {selectableParks.map(park => (
-                                <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
-                </div>
-            </div>
+                        </p>
+                    </div>
+                </SelectTrigger>
+                <SelectContent>
+                    {selectableParks.map(park => (
+                        <SelectItem key={park.id} value={park.id}>{park.name}</SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
 
-            <div className="w-full">
-                <label className="text-sm font-semibold mb-2 block">Date of Visit</label>
-                <Popover>
-                    <PopoverTrigger asChild>
-                        <Button
-                        variant={"outline"}
-                        className={cn(
-                            "w-full justify-start text-left font-normal h-14 text-base rounded-lg bg-muted border-none text-foreground hover:bg-muted/80 hover:text-foreground",
-                            !ticketDate && "text-muted-foreground"
-                        )}
-                        >
-                        <CalendarIcon className="mr-3 ml-1 h-5 w-5 text-primary" />
-                        {ticketDate ? format(ticketDate, "dd/MM/yyyy") : <span>DD/MM/YYYY</span>}
-                        </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0 rounded-xl">
-                        <Calendar
-                        mode="single"
-                        selected={ticketDate}
-                        onSelect={setTicketDate}
-                        disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
-                        initialFocus
-                        />
-                    </PopoverContent>
-                </Popover>
-            </div>
+            <Popover>
+                <PopoverTrigger asChild>
+                    <button className="w-full text-left p-3 rounded-lg border hover:bg-muted transition-colors flex items-center gap-3 h-14">
+                        <CalendarIcon className="h-5 w-5 text-primary" />
+                        <div className="flex-grow">
+                            <p className="text-xs font-semibold text-muted-foreground">DATE OF VISIT</p>
+                            <p className="font-bold text-sm">
+                                {ticketDate ? format(ticketDate, "dd MMM yyyy") : <span>DD/MM/YYYY</span>}
+                            </p>
+                        </div>
+                        <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                    </button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0 rounded-xl">
+                    <Calendar
+                    mode="single"
+                    selected={ticketDate}
+                    onSelect={setTicketDate}
+                    disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
+                    initialFocus
+                    />
+                </PopoverContent>
+            </Popover>
         </div>
             
         <div className="w-full">
@@ -413,3 +407,4 @@ export default function BookingWidget() {
   );
 }
 
+    
