@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -13,6 +14,7 @@ import ReviewsSection from '@/components/home/reviews-section';
 import FaqSection from '@/components/home/faq-section';
 import StickyBookingWidget from '@/components/booking/sticky-booking-widget';
 import TrexGlamping from '@/components/home/trex-glamping';
+import { HotelBookingProvider } from '@/context/hotel-booking-context';
 
 export default function Home() {
   const [showStickyWidget, setShowStickyWidget] = useState(false);
@@ -40,7 +42,9 @@ export default function Home() {
     <div className="flex flex-col">
       <HeroSection />
       <div id="hero-section-end" className="container -mt-48 z-10 px-4 mx-auto">
-        <BookingWidget />
+        <HotelBookingProvider>
+            <BookingWidget />
+        </HotelBookingProvider>
       </div>
       <div className="container mx-auto px-4 space-y-16 md:space-y-24 my-16 md:my-24">
         <ParksGrid />
