@@ -9,6 +9,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
 import HotelStepper from "./hotel-stepper";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { HotelGuestSelectorPanel } from "./hotel-guest-selector-panel";
 
 export default function HotelBookingSummary() {
@@ -70,9 +71,10 @@ export default function HotelBookingSummary() {
 
   const totalGuests = adults + children;
 
-  const renderSummaryBrief = () => (
-    <SheetTrigger asChild>
-      <button className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap hover:bg-muted p-2 rounded-lg transition-colors w-full text-left">
+  const renderSummaryBrief = (as: 'button' | 'div' = 'button') => {
+    const Component = as;
+    return (
+      <Component className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap hover:bg-muted p-2 rounded-lg transition-colors w-full text-left">
           {selectedHotel === null ? (
               <div className="flex items-center gap-2">
                   <User className="h-5 w-5 text-primary"/>
@@ -95,9 +97,9 @@ export default function HotelBookingSummary() {
               </>
           )}
            <ChevronDown className="h-4 w-4 ml-auto text-muted-foreground"/>
-      </button>
-    </SheetTrigger>
-  )
+      </Component>
+    )
+  }
   
   if (isMobile) {
     return (
@@ -119,7 +121,9 @@ export default function HotelBookingSummary() {
                         <div className="w-10" />
                     </div>
                     <div className="px-1">
-                        {renderSummaryBrief()}
+                        <SheetTrigger asChild>
+                            {renderSummaryBrief()}
+                        </SheetTrigger>
                     </div>
                     <div className="flex justify-between items-center text-sm">
                         <p className="font-semibold">Total Amount (Incl. VAT)</p>
@@ -142,7 +146,7 @@ export default function HotelBookingSummary() {
                 </div>
             </div>
             </div>
-            <SheetContent>
+            <SheetContent side="bottom" className="rounded-t-2xl">
                 <HotelGuestSelectorPanel />
             </SheetContent>
         </Sheet>
@@ -150,7 +154,7 @@ export default function HotelBookingSummary() {
   }
 
   return (
-    <Sheet>
+    <Popover>
         <div className="fixed bottom-0 left-0 right-0 z-50">
             <div className="container mx-auto px-4 pb-4">
                 <div className="bg-background/90 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-4 space-y-4">
@@ -169,7 +173,9 @@ export default function HotelBookingSummary() {
                     </div>
                     <div className="grid grid-cols-3 items-center gap-4">
                         <div className="col-span-1">
-                            {renderSummaryBrief()}
+                             <PopoverTrigger asChild>
+                                {renderSummaryBrief()}
+                            </PopoverTrigger>
                         </div>
                         <div className="col-span-1 text-center">
                             <p className="text-sm font-semibold">Total Amount</p>
@@ -191,9 +197,9 @@ export default function HotelBookingSummary() {
                 </div>
             </div>
         </div>
-        <SheetContent>
+        <PopoverContent className="w-auto p-0" align="start">
             <HotelGuestSelectorPanel />
-        </SheetContent>
-    </Sheet>
+        </PopoverContent>
+    </Popover>
   );
 }
