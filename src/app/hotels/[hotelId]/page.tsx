@@ -158,12 +158,14 @@ export default function SelectRoomPage() {
                                             const quantity = selectedRooms[selectionId]?.quantity || 0;
 
                                             return (
-                                            <div key={board.id} className={cn("flex flex-col sm:flex-row items-center gap-4 py-4", index < boardOptions.length -1 && "border-b")}>
+                                            <div key={board.id} className={cn("flex flex-col sm:flex-row items-start sm:items-center gap-4 py-4", index < boardOptions.length - 1 && "border-b")}>
                                                 <Image src={board.image} alt={board.name} width={100} height={75} className="rounded-lg object-cover w-full sm:w-28 aspect-video sm:aspect-[4/3] flex-shrink-0" data-ai-hint={board.aiHint}/>
-                                                <div className="flex-grow w-full">
-                                                    <p className="font-semibold text-lg">{board.name}</p>
-                                                    <p className="text-sm text-muted-foreground">{board.description}</p>
-                                                    <div className="mt-2">
+                                                <div className="flex-grow w-full space-y-3">
+                                                    <div>
+                                                        <p className="font-semibold text-lg">{board.name}</p>
+                                                        <p className="text-sm text-muted-foreground">{board.description}</p>
+                                                    </div>
+                                                    <div className="flex justify-between items-center w-full">
                                                         <p className="flex items-baseline gap-1.5">
                                                             <span className="font-bold text-primary text-xl flex items-center gap-1.5">
                                                                 <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
@@ -171,26 +173,26 @@ export default function SelectRoomPage() {
                                                             </span>
                                                             <span className="text-sm font-normal text-muted-foreground">/ night</span>
                                                         </p>
+                                                        <div className="flex items-center flex-shrink-0 justify-end gap-2">
+                                                            <Button 
+                                                                variant="outline" 
+                                                                size="icon" 
+                                                                className="h-8 w-8 rounded-full" 
+                                                                onClick={() => updateRoomQuantity(room.id, board.id, quantity - 1)}
+                                                            >
+                                                                <Minus className="h-4 w-4" />
+                                                            </Button>
+                                                            <span className="text-lg font-bold w-8 text-center">{quantity}</span>
+                                                            <Button 
+                                                                variant="outline" 
+                                                                size="icon" 
+                                                                className="h-8 w-8 rounded-full" 
+                                                                onClick={() => updateRoomQuantity(room.id, board.id, quantity + 1)}
+                                                            >
+                                                                <Plus className="h-4 w-4" />
+                                                            </Button>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                <div className="flex items-center flex-shrink-0 justify-end gap-2">
-                                                    <Button 
-                                                        variant="outline" 
-                                                        size="icon" 
-                                                        className="h-8 w-8 rounded-full" 
-                                                        onClick={() => updateRoomQuantity(room.id, board.id, quantity - 1)}
-                                                    >
-                                                        <Minus className="h-4 w-4" />
-                                                    </Button>
-                                                    <span className="text-lg font-bold w-8 text-center">{quantity}</span>
-                                                    <Button 
-                                                        variant="outline" 
-                                                        size="icon" 
-                                                        className="h-8 w-8 rounded-full" 
-                                                        onClick={() => updateRoomQuantity(room.id, board.id, quantity + 1)}
-                                                    >
-                                                        <Plus className="h-4 w-4" />
-                                                    </Button>
                                                 </div>
                                             </div>
                                         )})}
