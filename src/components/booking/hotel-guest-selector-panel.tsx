@@ -82,11 +82,11 @@ export function HotelGuestSelectorPanel() {
                                 const [originalRoomId, boardType] = room.id.split('_');
                                 return (
                                     <div key={room.id} className="flex justify-between items-center text-sm">
-                                        <div className="flex-grow">
+                                        <div className="flex-grow mr-4">
                                             <p className="font-medium">{room.name}</p>
                                             <p className="text-xs text-muted-foreground">{boardNames[room.boardType as BoardType]}</p>
                                         </div>
-                                        <div className="flex items-center gap-2">
+                                        <div className="flex items-center gap-2 flex-shrink-0">
                                             <Button 
                                                 variant="outline" 
                                                 size="icon" 
