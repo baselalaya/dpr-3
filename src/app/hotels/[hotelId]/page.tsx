@@ -83,7 +83,7 @@ export default function SelectRoomPage() {
                 }}
                 className="w-full"
             >
-                <CarouselContent className="px-1 py-2 gap-4">
+                <CarouselContent className="px-1 py-2 gap-2">
                     {hotel.rooms.map(room => {
                         const isOpen = openRoomId === room.id;
                         
@@ -110,33 +110,31 @@ export default function SelectRoomPage() {
                                         <div className="flex-grow" />
 
                                         <div className="space-y-4 mt-4">
-                                            <div>
-                                                <Collapsible>
-                                                    <CollapsibleTrigger asChild>
-                                                        <Button variant="link" className="p-0 h-auto text-primary text-sm">
-                                                            Key Benefits <ChevronDown className="h-4 w-4 ml-1 transition-transform data-[state=open]:rotate-180" />
-                                                        </Button>
-                                                    </CollapsibleTrigger>
-                                                    <CollapsibleContent>
-                                                        <ul className="list-disc list-inside text-sm text-muted-foreground mt-2">
-                                                            <li>Free WiFi</li>
-                                                            <li>Breakfast included</li>
-                                                            <li>Park Access</li>
-                                                        </ul>
-                                                    </CollapsibleContent>
-                                                </Collapsible>
+                                            <Collapsible>
+                                                <CollapsibleTrigger asChild>
+                                                    <Button variant="link" className="p-0 h-auto text-primary text-sm">
+                                                        Key Benefits <ChevronDown className="h-4 w-4 ml-1 transition-transform data-[state=open]:rotate-180" />
+                                                    </Button>
+                                                </CollapsibleTrigger>
+                                                <CollapsibleContent>
+                                                    <ul className="list-disc list-inside text-sm text-muted-foreground mt-2">
+                                                        <li>Free WiFi</li>
+                                                        <li>Breakfast included</li>
+                                                        <li>Park Access</li>
+                                                    </ul>
+                                                </CollapsibleContent>
+                                            </Collapsible>
+                                            <Separator />
+                                            <div className="text-right">
+                                                <p className="text-sm text-muted-foreground">Starting from</p>
+                                                <p className="text-xl font-bold text-primary flex items-center justify-end gap-1.5">
+                                                    <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
+                                                    <span>
+                                                        {room.boardPrices.halfBoard.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                        <span className="text-sm font-normal text-muted-foreground"> / night</span>
+                                                    </span>
+                                                </p>
                                             </div>
-                                        <Separator />
-                                        <div className="text-right">
-                                            <p className="text-sm text-muted-foreground">Starting from</p>
-                                            <p className="text-xl font-bold text-primary flex items-center justify-end gap-1.5">
-                                                <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
-                                                <span>
-                                                    {room.boardPrices.halfBoard.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                                    <span className="text-sm font-normal text-muted-foreground"> / night</span>
-                                                </span>
-                                            </p>
-                                        </div>
                                         </div>
                                     </div>
                                     <CardFooter className="bg-muted/30 p-4 flex items-center justify-center sm:justify-end mt-auto">
@@ -155,39 +153,43 @@ export default function SelectRoomPage() {
 
                                                     return (
                                                         <div key={board.id} className={cn("py-4", index < boardOptions.length - 1 && "border-b")}>
-                                                            <div className="flex items-start gap-4">
+                                                            <div className="flex flex-col sm:flex-row items-start gap-4">
                                                                 <Image src={board.image} alt={board.name} width={80} height={80} className="rounded-lg object-cover w-full h-24 sm:w-20 sm:h-20" data-ai-hint={board.aiHint} />
-                                                                <div className="flex-grow w-full">
-                                                                    <p className="font-semibold text-lg">{board.name}</p>
-                                                                    <p className="text-sm text-muted-foreground">{board.description}</p>
-                                                                </div>
-                                                            </div>
-                                                            <div className="flex justify-between items-center mt-2">
-                                                                <p className="flex items-baseline gap-1.5">
-                                                                    <span className="font-bold text-primary text-lg flex items-center gap-1.5">
-                                                                        <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
-                                                                        {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                                                    </span>
-                                                                    <span className="text-xs font-normal text-muted-foreground">/ night</span>
-                                                                </p>
-                                                                <div className="flex items-center flex-shrink-0 justify-end gap-2">
-                                                                    <Button 
-                                                                        variant="outline" 
-                                                                        size="icon" 
-                                                                        className="h-8 w-8 rounded-full" 
-                                                                        onClick={() => updateRoomQuantity(room.id, board.id, quantity - 1)}
-                                                                    >
-                                                                        <Minus className="h-4 w-4" />
-                                                                    </Button>
-                                                                    <span className="text-lg font-bold w-8 text-center">{quantity}</span>
-                                                                    <Button 
-                                                                        variant="outline" 
-                                                                        size="icon" 
-                                                                        className="h-8 w-8 rounded-full" 
-                                                                        onClick={() => updateRoomQuantity(room.id, board.id, quantity + 1)}
-                                                                    >
-                                                                        <Plus className="h-4 w-4" />
-                                                                    </Button>
+                                                                <div className="flex-grow w-full space-y-3">
+                                                                    <div className="flex items-start justify-between gap-4">
+                                                                        <div>
+                                                                            <p className="font-semibold text-lg">{board.name}</p>
+                                                                            <p className="text-sm text-muted-foreground">{board.description}</p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div className="flex justify-between items-center mt-2">
+                                                                        <p className="flex items-baseline gap-1.5">
+                                                                            <span className="font-bold text-primary text-lg flex items-center gap-1.5">
+                                                                                <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
+                                                                                {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                                            </span>
+                                                                            <span className="text-xs font-normal text-muted-foreground">/ night</span>
+                                                                        </p>
+                                                                        <div className="flex items-center flex-shrink-0 justify-end gap-2">
+                                                                            <Button 
+                                                                                variant="outline" 
+                                                                                size="icon" 
+                                                                                className="h-8 w-8 rounded-full" 
+                                                                                onClick={() => updateRoomQuantity(room.id, board.id, quantity - 1)}
+                                                                            >
+                                                                                <Minus className="h-4 w-4" />
+                                                                            </Button>
+                                                                            <span className="text-lg font-bold w-8 text-center">{quantity}</span>
+                                                                            <Button 
+                                                                                variant="outline" 
+                                                                                size="icon" 
+                                                                                className="h-8 w-8 rounded-full" 
+                                                                                onClick={() => updateRoomQuantity(room.id, board.id, quantity + 1)}
+                                                                            >
+                                                                                <Plus className="h-4 w-4" />
+                                                                            </Button>
+                                                                        </div>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
