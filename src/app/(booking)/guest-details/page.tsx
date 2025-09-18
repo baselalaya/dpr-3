@@ -58,17 +58,6 @@ const benefits = [
     }
 ];
 
-const partnerLogos = [
-    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/dpr-logo.svg",
-    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/roxy-logo.svg",
-    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/ain-logo.svg",
-    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/wild-wadi-logo.svg",
-    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/inside-burj-logo.svg",
-    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/green-planet-logo.svg",
-    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/global-village-logo.svg",
-    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/the-view-logo.svg",
-];
-
 export default function GuestDetailsPage() {
   const router = useRouter();
 
@@ -121,11 +110,14 @@ export default function GuestDetailsPage() {
             </div>
 
             <div className="bg-white p-4 rounded-lg mb-8">
-                <div className="grid grid-cols-4 gap-4 items-center justify-center">
-                    {partnerLogos.map(logo => (
-                        <Image key={logo} src={logo} alt="Partner logo" width={100} height={40} className="w-full h-auto object-contain" />
-                    ))}
-                </div>
+                <Image 
+                    src="https://www.dubaiparksandresorts.com/sites/default/files/2024-03/partners%20logos%20desktop.svg" 
+                    alt="Partner logos" 
+                    width={1200} 
+                    height={120}
+                    className="w-full h-auto"
+                    data-ai-hint="brand logos"
+                />
             </div>
 
             <div className="space-y-3">
