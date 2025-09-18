@@ -114,7 +114,7 @@ export default function GuestDetailsPage() {
                     src="https://www.dubaiparksandresorts.com/sites/default/files/2024-03/partners%20logos%20desktop.svg" 
                     alt="Partner logos" 
                     width={1200} 
-                    height={120}
+                    height={60}
                     className="w-full h-auto"
                     data-ai-hint="brand logos"
                 />
