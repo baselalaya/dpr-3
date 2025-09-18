@@ -31,7 +31,8 @@ export default function HotelBookingSummary() {
     text: "Continue",
     icon: <CreditCard className="ml-2 h-4 w-4" />,
     disabled: true,
-    action: () => {}
+    action: () => {},
+    form: undefined,
   };
 
   if (isHotelSelectionPage) {
@@ -39,28 +40,40 @@ export default function HotelBookingSummary() {
         text: "Find Hotels",
         icon: <Hotel className="ml-2 h-4 w-4" />,
         disabled: false,
-        action: () => router.push('/hotels/select-hotel')
+        action: () => router.push('/hotels/select-hotel'),
+        form: undefined,
     }
   } else if (isSelectHotelPage) {
     buttonConfig = {
         text: "Select a Hotel",
         icon: <Hotel className="ml-2 h-4 w-4" />,
         disabled: true,
-        action: () => {}
+        action: () => {},
+        form: undefined,
     }
   } else if (isRoomSelectionPage) {
     buttonConfig = {
       text: "Review Summary",
       icon: <FileText className="ml-2 h-4 w-4" />,
       disabled: totalSelectedRooms === 0,
-      action: () => router.push('/hotels/hotel-summary')
+      action: () => router.push('/hotels/hotel-summary'),
+      form: undefined,
     };
   } else if (isSummaryPage) {
      buttonConfig = {
       text: "Proceed to Checkout",
       icon: <CreditCard className="ml-2 h-4 w-4" />,
       disabled: !agreedToTerms,
-      action: () => router.push('/hotels/payment')
+      action: () => router.push('/hotels/payment'),
+      form: undefined,
+    };
+  } else if (isPaymentPage) {
+    buttonConfig = {
+      text: "Pay Now",
+      icon: <CreditCard className="ml-2 h-4 w-4" />,
+      disabled: !agreedToTerms,
+      action: () => {},
+      form: "guest-details-form-hotel",
     };
   }
 
@@ -132,12 +145,14 @@ export default function HotelBookingSummary() {
                             {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                     </div>
-                    {!isPaymentPage && (
+                    {!isSelectHotelPage && (
                         <Button 
                             size="lg" 
                             className="h-12 w-full text-base font-bold" 
                             onClick={buttonConfig.action} 
                             disabled={buttonConfig.disabled}
+                            type={buttonConfig.form ? 'submit' : 'button'}
+                            form={buttonConfig.form}
                         >
                             {buttonConfig.text}
                             {buttonConfig.icon}
@@ -186,8 +201,15 @@ export default function HotelBookingSummary() {
                             </p>
                         </div>
                         <div className="col-span-1 flex justify-end">
-                        {!isPaymentPage && !isSelectHotelPage && (
-                            <Button size="lg" className="h-12 text-base font-bold px-6" onClick={buttonConfig.action} disabled={buttonConfig.disabled}>
+                        {!isSelectHotelPage && (
+                            <Button 
+                                size="lg" 
+                                className="h-12 text-base font-bold px-6" 
+                                onClick={buttonConfig.action} 
+                                disabled={buttonConfig.disabled}
+                                type={buttonConfig.form ? 'submit' : 'button'}
+                                form={buttonConfig.form}
+                            >
                                 {buttonConfig.text}
                                 {buttonConfig.icon}
                             </Button>

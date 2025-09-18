@@ -42,6 +42,7 @@ export default function BookingSummary() {
         icon: <FileText className="ml-2 h-4 w-4" />,
         disabled: false,
         action: handleNextStep,
+        form: undefined,
       };
     }
     if (pathname.includes('/summary')) {
@@ -49,8 +50,18 @@ export default function BookingSummary() {
         text: "Guest Details", 
         icon: <Users className="ml-2 h-4 w-4" />,
         disabled: !agreedToTerms,
-        action: handleCheckout
+        action: handleCheckout,
+        form: undefined,
       };
+    }
+    if (pathname.includes('/guest-details')) {
+        return {
+            text: "Pay Now",
+            icon: <CreditCard className="ml-2 h-4 w-4" />,
+            disabled: !agreedToTerms,
+            action: () => {}, // Action handled by form submission
+            form: "guest-details-form",
+        }
     }
     // Default/fallback (tickets page)
     return { 
@@ -58,6 +69,7 @@ export default function BookingSummary() {
         icon: <Sparkles className="ml-2 h-4 w-4" />,
         disabled: ticketTotal === 0,
         action: handleNextStep,
+        form: undefined,
     };
   }
 
@@ -66,7 +78,7 @@ export default function BookingSummary() {
   const isTicketsPage = pathname.includes('/tickets');
   const isGuestDetailsPage = pathname.includes('/guest-details');
   
-  const { text, icon, disabled, action } = getButtonConfig();
+  const { text, icon, disabled, action, form } = getButtonConfig();
 
   const renderSummaryBrief = () => (
     <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -137,17 +149,19 @@ export default function BookingSummary() {
                             <ChevronRight className="ml-2 h-4 w-4" />
                         </Button>
                     </>
-                ) : !isGuestDetailsPage ? (
+                ) : (
                      <Button 
                         size="lg" 
                         className="h-12 text-base font-bold px-6" 
                         onClick={action} 
                         disabled={disabled}
+                        type={form ? 'submit' : 'button'}
+                        form={form}
                         >
                         {text}
                         {icon}
                     </Button>
-                ) : null}
+                )}
             </div>
         </div>
     </div>
@@ -201,17 +215,19 @@ export default function BookingSummary() {
                           <ChevronRight className="ml-2 h-4 w-4" />
                       </Button>
                   </div>
-              ) : !isGuestDetailsPage ? (
+              ) : (
                    <Button 
                       size="lg" 
                       className="h-12 w-full text-base font-bold" 
                       onClick={action} 
                       disabled={disabled}
+                      type={form ? 'submit' : 'button'}
+                      form={form}
                     >
                         {text}
                         {icon}
                     </Button>
-              ) : null}
+              )}
         </div>
     </div>
   );
