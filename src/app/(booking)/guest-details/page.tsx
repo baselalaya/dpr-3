@@ -10,9 +10,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import {
   Form,
@@ -31,9 +28,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { CreditCard, LogIn, UserPlus, Check } from "lucide-react";
+import { LogIn, UserPlus, Check } from "lucide-react";
 import Image from "next/image";
-import { Separator } from "@/components/ui/separator";
 
 const guestDetailsSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -42,11 +38,36 @@ const guestDetailsSchema = z.object({
   countryCode: z.string().min(1, "Country code is required"),
   phoneNumber: z.string().min(1, "Phone number is required"),
   countryOfResidence: z.string().min(1, "Country of residence is required"),
-  createAccount: z.boolean().optional(),
   receiveOffers: z.boolean().optional(),
 });
 
 type GuestDetailsForm = z.infer<typeof guestDetailsSchema>;
+
+const benefits = [
+    {
+        title: "One account, endless perks",
+        description: "Skip repeated sign-ups and access all features instantly."
+    },
+    {
+        title: "Your bookings, always with you",
+        description: "View your history and manage reservations securely."
+    },
+    {
+        title: "Exclusive deals & rewards",
+        description: "Get offers only available to account holders."
+    }
+];
+
+const partnerLogos = [
+    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/dpr-logo.svg",
+    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/roxy-logo.svg",
+    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/ain-logo.svg",
+    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/wild-wadi-logo.svg",
+    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/inside-burj-logo.svg",
+    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/green-planet-logo.svg",
+    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/global-village-logo.svg",
+    "https://www.dubaiparksandresorts.com/sites/default/files/2024-03/the-view-logo.svg",
+];
 
 export default function GuestDetailsPage() {
   const router = useRouter();
@@ -60,7 +81,6 @@ export default function GuestDetailsPage() {
       countryCode: "+971",
       phoneNumber: "",
       countryOfResidence: "",
-      createAccount: false,
       receiveOffers: false,
     },
   });
@@ -72,79 +92,64 @@ export default function GuestDetailsPage() {
 
   return (
     <div className="max-w-6xl mx-auto">
-      <div>
-        <h2 className="text-xl md:text-2xl font-headline font-bold">Your Details</h2>
-        <p className="text-muted-foreground text-sm md:text-base mb-6">
-          Almost there! Just a few more details to complete your booking.
-        </p>
-      </div>
+       <div className="text-left mb-8">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold">
+                Your Details
+            </h1>
+            <p className="mt-2 text-muted-foreground text-sm md:text-base">
+                Almost there! Just a few more details to complete your booking.
+            </p>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="md:col-span-2 space-y-8">
-            <Card>
-                <CardHeader className="flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div>
-                        <CardTitle className="font-headline text-lg">Already have an AMAZING Login?</CardTitle>
-                        <CardDescription>Amazing Login is a single account that lets you access multiple attractions with one password. If you’ve signed up before with ROXY Cinemas, The Green Planet, Dubai Parks & Resorts, Ain Dubai, or Global Village, you can use those same details to log in now.</CardDescription>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        {/* Left Column: Create Account */}
+        <div className="bg-muted/50 rounded-xl p-8">
+            <h2 className="text-2xl font-headline font-bold mb-2">Create Your Amazing Account</h2>
+            <p className="text-muted-foreground mb-6">Why sign up?</p>
+
+            <div className="grid sm:grid-cols-3 gap-6 mb-8">
+                {benefits.map(benefit => (
+                    <div key={benefit.title} className="text-center">
+                        <div className="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <Check className="w-6 h-6" />
+                        </div>
+                        <h3 className="font-semibold text-sm mb-1">{benefit.title}</h3>
+                        <p className="text-xs text-muted-foreground">{benefit.description}</p>
                     </div>
-                    <Button variant="outline" className="w-full sm:w-auto"><LogIn className="mr-2 h-4 w-4"/>Log In</Button>
-                </CardHeader>
-            </Card>
-
-            <div className="relative">
-                <Separator />
-                <span className="absolute left-1/2 -translate-x-1/2 -top-3 bg-background px-2 text-muted-foreground text-sm">OR</span>
+                ))}
             </div>
-            
-             <Card>
-              <CardHeader>
-                <CardTitle className="font-headline text-lg md:text-xl">
-                    Create Your Amazing Login Account
-                </CardTitle>
-                <CardDescription>
-                    Signing up is the key to unlocking extra perks and exclusive deals. Don't miss out!
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="mb-6 space-y-4 text-sm text-muted-foreground bg-muted/50 p-4 rounded-lg">
-                    <h4 className="font-semibold text-foreground">Key Benefits:</h4>
-                    <ul className="space-y-3">
-                        <li className="flex items-start gap-3">
-                            <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                            <span>One login to access Dubai parks & Resorts, ROXY Cinemas, Ain Dubai, Wild Wadi, Inside Burj Al Arab, The Green Planet and Global Village and The View.</span>
-                        </li>
-                        <li className="flex items-start gap-3">
-                            <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                            <span>Skip repetitive sign-ups and get straight to the fun.</span>
-                        </li>
-                         <li className="flex items-start gap-3">
-                            <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                            <span>Your booking history is securely stored individually on each asset.</span>
-                        </li>
-                    </ul>
+
+            <div className="bg-white p-4 rounded-lg mb-8">
+                <div className="grid grid-cols-4 gap-4 items-center justify-center">
+                    {partnerLogos.map(logo => (
+                        <Image key={logo} src={logo} alt="Partner logo" width={100} height={40} className="w-full h-auto object-contain" />
+                    ))}
                 </div>
-                 <Button className="w-full h-12 text-base md:text-lg" onClick={() => { /* Handle signup navigation */ }}>
+            </div>
+
+            <div className="space-y-3">
+                <Button className="w-full h-12 text-lg">
                     <UserPlus className="mr-2 h-5 w-5" />
                     Join Amazing Account
                 </Button>
-              </CardContent>
-            </Card>
-
-            <div className="relative">
-                <Separator />
-                <span className="absolute left-1/2 -translate-x-1/2 -top-3 bg-background px-2 text-muted-foreground text-sm">OR</span>
+                 <Button variant="outline" className="w-full h-12 text-lg">
+                    <LogIn className="mr-2 h-5 w-5"/>
+                    Log In
+                </Button>
             </div>
+        </div>
 
-            <Card>
-                <CardHeader>
-                <CardTitle className="font-headline text-xl">
-                    Continue as a Guest
-                </CardTitle>
-                <CardDescription>
-                    Enter your information below to complete your booking without an account.
-                </CardDescription>
-                </CardHeader>
-                <CardContent>
+        {/* Right Column: Continue as Guest */}
+        <Card className="shadow-lg">
+            <CardContent className="p-8">
+                <div className="mb-6">
+                    <h2 className="text-2xl font-headline font-bold">Continue as a Guest</h2>
+                    <p className="text-muted-foreground">No problem! But remember, signing up is the key to unlocking extra perks and exclusive deals. Don't miss out!</p>
+                </div>
+
+                <h3 className="text-lg font-headline font-semibold mb-4">Personal Details</h3>
+
                 <Form {...form}>
                     <form
                     onSubmit={form.handleSubmit(onSubmit)}
@@ -157,11 +162,12 @@ export default function GuestDetailsPage() {
                         name="firstName"
                         render={({ field }) => (
                             <FormItem>
-                            <FormLabel>First Name *</FormLabel>
+                            <FormLabel>First Name</FormLabel>
                             <FormControl>
                                 <Input
                                 placeholder="Please enter your first name"
                                 {...field}
+                                className="h-12"
                                 />
                             </FormControl>
                             <FormMessage />
@@ -173,11 +179,12 @@ export default function GuestDetailsPage() {
                         name="lastName"
                         render={({ field }) => (
                             <FormItem>
-                            <FormLabel>Last Name *</FormLabel>
+                            <FormLabel>Last Name</FormLabel>
                             <FormControl>
                                 <Input
                                 placeholder="Please enter your last name"
                                 {...field}
+                                 className="h-12"
                                 />
                             </FormControl>
                             <FormMessage />
@@ -191,28 +198,28 @@ export default function GuestDetailsPage() {
                         name="email"
                         render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Email *</FormLabel>
+                            <FormLabel>Email</FormLabel>
                             <FormControl>
-                            <Input type="email" placeholder="Enter Email" {...field} />
+                            <Input type="email" placeholder="Enter Email" {...field} className="h-12" />
                             </FormControl>
                             <FormMessage />
                         </FormItem>
                         )}
                     />
 
-                    <div className="grid sm:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                         <FormField
                         control={form.control}
                         name="countryCode"
                         render={({ field }) => (
                             <FormItem className="sm:col-span-1">
-                            <FormLabel>Country Code*</FormLabel>
+                            <FormLabel>Country Code</FormLabel>
                             <Select
                                 onValueChange={field.onChange}
                                 value={field.value}
                             >
                                 <FormControl>
-                                <SelectTrigger>
+                                <SelectTrigger className="h-12">
                                     <SelectValue placeholder="Select" />
                                 </SelectTrigger>
                                 </FormControl>
@@ -232,11 +239,12 @@ export default function GuestDetailsPage() {
                         name="phoneNumber"
                         render={({ field }) => (
                             <FormItem className="sm:col-span-2">
-                            <FormLabel>Phone Number *</FormLabel>
+                            <FormLabel>Phone Number</FormLabel>
                             <FormControl>
                                 <Input
                                 placeholder="Enter your Phone Number"
                                 {...field}
+                                 className="h-12"
                                 />
                             </FormControl>
                             <FormMessage />
@@ -250,13 +258,13 @@ export default function GuestDetailsPage() {
                         name="countryOfResidence"
                         render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Country of Residence*</FormLabel>
+                            <FormLabel>Country of Residence</FormLabel>
                             <Select
                             onValueChange={field.onChange}
                             value={field.value}
                             >
                             <FormControl>
-                                <SelectTrigger>
+                                <SelectTrigger className="h-12">
                                 <SelectValue placeholder="Select" />
                                 </SelectTrigger>
                             </FormControl>
@@ -276,7 +284,7 @@ export default function GuestDetailsPage() {
                         control={form.control}
                         name="receiveOffers"
                         render={({ field }) => (
-                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md pt-2">
                             <FormControl>
                             <Checkbox
                                 checked={field.value ?? false}
@@ -284,7 +292,7 @@ export default function GuestDetailsPage() {
                             />
                             </FormControl>
                             <div className="space-y-1 leading-none">
-                            <FormLabel>
+                            <FormLabel className="text-xs">
                                 I would like to receive personalized offers, events, and
                                 promotions from Dubai Parks and Resorts attractions.
                             </FormLabel>
@@ -295,40 +303,9 @@ export default function GuestDetailsPage() {
                     
                     </form>
                 </Form>
-                </CardContent>
-            </Card>
-        </div>
-
-        <div className="md:col-span-1">
-          <div className="space-y-6 sticky top-24">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl">
-                        Secure Checkout
-                    </CardTitle>
-                </CardHeader>
-                <CardContent>
-                     <div className="flex items-center justify-center text-sm text-muted-foreground p-3 bg-muted/50 rounded-lg">
-                        <Image
-                        src="https://www.dubaiparksandresorts.com/modules/custom/dpr_vgs/images/tabby.svg"
-                        alt="Tabby"
-                        width={50}
-                        height={20}
-                        className="mr-2"
-                        />
-                        Pay in 4 interest-free payments.
-                    </div>
-                     <Button className="w-full h-12 text-base md:text-lg mt-4" type="submit" form="guest-details-form">
-                        <CreditCard className="mr-2 h-5 w-5" />
-                        Pay Now
-                    </Button>
-                </CardContent>
-            </Card>
-          </div>
-        </div>
+            </CardContent>
+        </Card>
       </div>
     </div>
   );
 }
-
-    
