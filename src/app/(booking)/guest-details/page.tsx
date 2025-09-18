@@ -111,7 +111,7 @@ export default function GuestDetailsPage() {
 
             <div className="bg-white p-4 rounded-lg mb-8">
                 <Image 
-                    src="https://www.dubaiparksandresorts.com/sites/default/files/2024-03/partners%20logos%20desktop.svg" 
+                    src="/images/DHE%20Footer%201.png" 
                     alt="Partner logos" 
                     width={1200} 
                     height={60}
