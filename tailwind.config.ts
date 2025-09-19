@@ -18,7 +18,7 @@ export default {
     },
     extend: {
        backgroundImage: {
-        'section-bg': "url('https://www.dubaiparksandresorts.com/sites/default/files/2024-03/dpr-section-bg.png')",
+        'section-bg': "url('/images/bg.jpg')",
       },
       fontFamily: {
         headline: ['Montserrat', 'sans-serif'],
