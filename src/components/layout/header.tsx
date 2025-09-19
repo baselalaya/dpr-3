@@ -83,8 +83,8 @@ export default function Header() {
             <Link href="/" className="flex items-center space-x-2" onClick={handleLogoClick}>
                 <Image
                     src={selectedPark.logo}
-                    width={180}
-                    height={40}
+                    width={200}
+                    height={45}
                     alt={selectedPark.name}
                     className="transition-all duration-300"
                 />
