@@ -54,10 +54,12 @@ export default function Home() {
       
       <TrexGlamping />
 
-      <div className="container mx-auto px-4 space-y-16 md:space-y-24 my-16 md:my-24">
-        <AttractionsHighlight />
-        <HotelsTeaser />
-        <DiningCarousel />
+      <div className="bg-section-bg bg-cover bg-center py-16 md:py-24">
+        <div className="container mx-auto px-4 space-y-16 md:space-y-24">
+            <AttractionsHighlight />
+            <HotelsTeaser />
+            <DiningCarousel />
+        </div>
       </div>
 
       <div className="bg-section-tan py-16 md:py-24">
