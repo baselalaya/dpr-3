@@ -4,7 +4,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { Button } from "../ui/button";
-import { FileText, CreditCard, User, BedDouble, Calendar, Hotel, ArrowLeft, ChevronDown } from "lucide-react";
+import { FileText, CreditCard, User, BedDouble, Calendar, Hotel, ArrowLeft, ChevronUp } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
 import HotelStepper from "./hotel-stepper";
@@ -111,7 +111,7 @@ export default function HotelBookingSummary() {
                   </>
               )}
             </div>
-           <ChevronDown className="h-4 w-4 text-primary flex-shrink-0"/>
+           <ChevronUp className="h-4 w-4 text-primary flex-shrink-0"/>
       </Component>
     )
   }
@@ -230,4 +230,5 @@ export default function HotelBookingSummary() {
 
     
 
+    
     
