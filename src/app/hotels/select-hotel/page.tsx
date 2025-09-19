@@ -31,7 +31,7 @@ export default function SelectHotelPage() {
   return (
     <div className="space-y-8">
       <div className="text-center">
-        <h1 className="text-3xl md:text-4xl font-headline font-bold">
+        <h1 className="text-3xl md:text-4xl font-headline font-bold text-foreground">
           Available Hotels
         </h1>
         <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">

@@ -68,7 +68,7 @@ export default function SelectRoomPage() {
     <div className="max-w-7xl mx-auto space-y-12">
        <div>
         <div className="text-left mb-8">
-            <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold text-foreground">
             Select Your Room at {hotel.name}
             </h1>
             <p className="mt-2 text-muted-foreground text-sm md:text-base">

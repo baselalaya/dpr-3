@@ -26,7 +26,7 @@ export default function SelectDatesAndGuestsPage() {
     return (
         <div className="max-w-4xl mx-auto space-y-12">
             <div className="text-center">
-                <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold">
+                <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold text-foreground">
                   Your Awesome Stay Awaits
                 </h1>
                 <p className="mt-2 text-muted-foreground text-sm md:text-base">
