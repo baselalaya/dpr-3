@@ -33,10 +33,10 @@ export default function AddOnsPage() {
       <div className="space-y-12">
         <div>
             <div className="text-left mb-8">
-                <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold text-white">
+                <h1 className="text-2xl md:text-3xl lg:text-4xl font-headline font-bold text-foreground">
                     Stay and Play?
                 </h1>
-                <p className="mt-2 text-white/80 text-sm md:text-base">
+                <p className="mt-2 text-muted-foreground text-sm md:text-base">
                     Enhance your visit with an unforgettable stay at one of our themed hotels.
                 </p>
             </div>
@@ -84,8 +84,8 @@ export default function AddOnsPage() {
 
 
         <div>
-            <h2 className="text-xl md:text-2xl font-headline font-bold text-white">Enhance Your Visit</h2>
-            <p className="text-white/80 text-sm md:text-base">
+            <h2 className="text-xl md:text-2xl font-headline font-bold text-foreground">Enhance Your Visit</h2>
+            <p className="text-muted-foreground text-sm md:text-base">
                 Add these optional extras to make your day even more memorable.
             </p>
         </div>
