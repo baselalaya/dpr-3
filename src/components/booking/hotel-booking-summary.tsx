@@ -88,28 +88,30 @@ export default function HotelBookingSummary() {
     const Component = as;
     return (
       <Component className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap bg-muted p-2 rounded-lg transition-colors w-full text-left border">
-          {selectedHotel === null ? (
-              <div className="flex items-center gap-2">
-                  <User className="h-5 w-5 text-primary"/>
-                  <span className="font-semibold text-foreground">{totalGuests}</span> {totalGuests > 1 ? 'Guests' : 'Guest'}
-              </div>
-          ) : (
-              <>
-                  <div className="flex items-center gap-2">
-                      <Calendar className="h-5 w-5 text-primary"/>
-                      <span className="font-semibold text-foreground">{numberOfNights}</span> {numberOfNights > 1 ? 'Nights' : 'Night'}
-                  </div>
+            <div className="flex items-center gap-4 flex-wrap flex-grow">
+              {selectedHotel === null ? (
                   <div className="flex items-center gap-2">
                       <User className="h-5 w-5 text-primary"/>
                       <span className="font-semibold text-foreground">{totalGuests}</span> {totalGuests > 1 ? 'Guests' : 'Guest'}
                   </div>
-                  <div className="flex items-center gap-2">
-                      <BedDouble className="h-5 w-5 text-primary"/>
-                      <span className="font-semibold text-foreground">{rooms}</span> {rooms > 1 ? 'Rooms' : 'Room'}
-                  </div>
-              </>
-          )}
-           <ArrowUp className="h-4 w-4 ml-auto text-muted-foreground"/>
+              ) : (
+                  <>
+                      <div className="flex items-center gap-2">
+                          <Calendar className="h-5 w-5 text-primary"/>
+                          <span className="font-semibold text-foreground">{numberOfNights}</span> {numberOfNights > 1 ? 'Nights' : 'Night'}
+                      </div>
+                      <div className="flex items-center gap-2">
+                          <User className="h-5 w-5 text-primary"/>
+                          <span className="font-semibold text-foreground">{totalGuests}</span> {totalGuests > 1 ? 'Guests' : 'Guest'}
+                      </div>
+                      <div className="flex items-center gap-2">
+                          <BedDouble className="h-5 w-5 text-primary"/>
+                          <span className="font-semibold text-foreground">{rooms}</span> {rooms > 1 ? 'Rooms' : 'Room'}
+                      </div>
+                  </>
+              )}
+            </div>
+           <ArrowUp className="h-4 w-4 text-muted-foreground"/>
       </Component>
     )
   }
