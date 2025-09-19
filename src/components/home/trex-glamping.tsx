@@ -8,7 +8,7 @@ import Link from 'next/link';
 
 export default function TrexGlamping() {
   return (
-    <section className="relative w-full bg-[#faf7f1] py-16 md:py-24 px-4 rounded-2xl">
+    <section className="relative w-full bg-[#faf7f1] py-16 md:py-24 px-4 rounded-2xl shadow-xl">
         <div className="container mx-auto px-4 relative">
             <div className="grid md:grid-cols-2 gap-12 items-center">
                 <div className="max-w-lg z-10">
@@ -44,7 +44,7 @@ export default function TrexGlamping() {
                         alt="T-Rex Glamping Tent Entrance"
                         width={800}
                         height={600}
-                        className="rounded-lg object-cover shadow-xl aspect-square md:aspect-[4/3] relative z-10"
+                        className="rounded-lg object-cover aspect-square md:aspect-[4/3] relative z-10"
                         data-ai-hint="dinosaur glamping tent"
                     />
                 </div>
