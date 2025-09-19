@@ -87,7 +87,7 @@ export default function HotelBookingSummary() {
   const renderSummaryBrief = (as: 'button' | 'div' = 'button') => {
     const Component = as;
     return (
-      <Component className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap hover:bg-muted p-2 rounded-lg transition-colors w-full text-left border">
+      <Component className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap bg-muted p-2 rounded-lg transition-colors w-full text-left border">
           {selectedHotel === null ? (
               <div className="flex items-center gap-2">
                   <User className="h-5 w-5 text-primary"/>
@@ -225,3 +225,5 @@ export default function HotelBookingSummary() {
     </Popover>
   );
 }
+
+    
