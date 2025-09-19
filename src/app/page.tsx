@@ -58,11 +58,22 @@ export default function Home() {
         <AttractionsHighlight />
         <HotelsTeaser />
         <DiningCarousel />
-        <EventsGrid />
-        <ReviewsSection />
-        <FaqSection />
-        <NewsletterSignup />
       </div>
+
+      <div className="bg-section-tan py-16 md:py-24">
+        <div className="container mx-auto px-4 space-y-16 md:space-y-24">
+            <EventsGrid />
+            <ReviewsSection />
+            <FaqSection />
+        </div>
+      </div>
+
+      <div className="py-16 md:py-24">
+        <div className="container mx-auto px-4">
+            <NewsletterSignup />
+        </div>
+      </div>
+
       <StickyBookingWidget 
         isVisible={showStickyWidget}
       />

@@ -23,6 +23,7 @@ export default {
       },
       colors: {
         trex: '#A34924',
+        'section-tan': '#faf7f2',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
