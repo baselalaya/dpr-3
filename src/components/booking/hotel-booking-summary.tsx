@@ -87,8 +87,8 @@ export default function HotelBookingSummary() {
   const renderSummaryBrief = (as: 'button' | 'div' = 'button') => {
     const Component = as;
     return (
-      <Component className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap bg-muted p-2 rounded-lg transition-colors w-full text-left border">
-            <div className="flex items-center gap-4 flex-wrap flex-grow">
+      <Component className="flex items-center justify-between gap-4 text-sm text-muted-foreground flex-nowrap bg-muted p-2 rounded-lg transition-colors w-full text-left border">
+            <div className="flex items-center gap-4 flex-wrap">
               {selectedHotel === null ? (
                   <div className="flex items-center gap-2">
                       <User className="h-5 w-5 text-primary"/>
@@ -111,7 +111,7 @@ export default function HotelBookingSummary() {
                   </>
               )}
             </div>
-           <ArrowUp className="h-4 w-4 text-muted-foreground"/>
+           <ArrowUp className="h-4 w-4 text-muted-foreground flex-shrink-0"/>
       </Component>
     )
   }
