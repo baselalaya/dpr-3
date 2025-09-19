@@ -33,14 +33,14 @@ export default function SelectTicketsPage() {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
         <div>
-            <h2 className="text-xl md:text-2xl font-headline font-bold">Please Select Your Tickets</h2>
-            <p className="text-muted-foreground text-sm md:text-base">
+            <h2 className="text-xl md:text-2xl font-headline font-bold text-white">Please Select Your Tickets</h2>
+            <p className="text-white/80 text-sm md:text-base">
                 Choose Your Park Pass And Embark On An Unforgettable Journey!
             </p>
         </div>
         <div className="flex items-center space-x-2 shrink-0">
             <Switch id="buy-as-gift" />
-            <Label htmlFor="buy-as-gift" className="text-sm md:text-base">Buy as a gift</Label>
+            <Label htmlFor="buy-as-gift" className="text-sm md:text-base text-white">Buy as a gift</Label>
         </div>
       </div>
 

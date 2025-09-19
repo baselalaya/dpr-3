@@ -7,17 +7,19 @@ import HotelPromptDialog from '@/components/booking/hotel-prompt-dialog';
 
 function BookingLayoutContent({ children }: { children: React.ReactNode }) {
     return (
-        <>
-            <div className="container mx-auto px-4 py-8 md:py-12">
-                <div className="pb-48">
-                    <div>
-                        {children}
+        <div className="bg-section-bg bg-cover bg-center bg-fixed">
+            <div className="bg-black/60">
+                <div className="container mx-auto px-4 py-8 md:py-12">
+                    <div className="pb-48">
+                        <div>
+                            {children}
+                        </div>
                     </div>
                 </div>
+                <BookingSummary />
+                <HotelPromptDialog />
             </div>
-            <BookingSummary />
-            <HotelPromptDialog />
-        </>
+        </div>
     )
 }
 
