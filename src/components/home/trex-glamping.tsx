@@ -8,7 +8,7 @@ import Link from 'next/link';
 
 export default function TrexGlamping() {
   return (
-    <section className="relative w-full bg-[#faf7f1] py-16 md:py-24 px-4 rounded-2xl shadow-lg">
+    <section className="relative w-full bg-[#faf7f1] py-16 md:py-24 px-4 rounded-2xl">
         <div className="container mx-auto px-4 relative">
             <div className="grid md:grid-cols-2 gap-12 items-center">
                 <div className="max-w-lg z-10">
