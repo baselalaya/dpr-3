@@ -10,9 +10,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import {
   Form,
@@ -97,44 +94,46 @@ export default function HotelPaymentPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
         {/* Left Column: Create Account */}
-        <div className="bg-muted/50 rounded-xl p-8">
-            <h2 className="text-2xl font-headline font-bold mb-2">Create Your Amazing Account</h2>
-            <p className="text-muted-foreground mb-6">Why sign up?</p>
+        <Card className="shadow-lg">
+            <CardContent className="p-8">
+                <h2 className="text-2xl font-headline font-bold mb-2">Create Your Amazing Account</h2>
+                <p className="text-muted-foreground mb-6">Why sign up?</p>
 
-            <div className="grid sm:grid-cols-3 gap-6 mb-8">
-                {benefits.map(benefit => (
-                    <div key={benefit.title} className="text-center">
-                        <div className="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
-                            <Check className="w-6 h-6" />
+                <div className="grid sm:grid-cols-3 gap-6 mb-8">
+                    {benefits.map(benefit => (
+                        <div key={benefit.title} className="text-center">
+                            <div className="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <Check className="w-6 h-6" />
+                            </div>
+                            <h3 className="font-semibold text-sm mb-1">{benefit.title}</h3>
+                            <p className="text-xs text-muted-foreground">{benefit.description}</p>
                         </div>
-                        <h3 className="font-semibold text-sm mb-1">{benefit.title}</h3>
-                        <p className="text-xs text-muted-foreground">{benefit.description}</p>
-                    </div>
-                ))}
-            </div>
+                    ))}
+                </div>
 
-            <div className="bg-white p-4 rounded-lg mb-8">
-                <Image 
-                    src="/images/DHE%20Footer%201.png" 
-                    alt="Partner logos" 
-                    width={1200} 
-                    height={60}
-                    className="w-full h-auto"
-                    data-ai-hint="brand logos"
-                />
-            </div>
+                <div className="bg-white p-4 rounded-lg mb-8">
+                    <Image 
+                        src="/images/DHE%20Footer%201.png" 
+                        alt="Partner logos" 
+                        width={1200} 
+                        height={60}
+                        className="w-full h-auto"
+                        data-ai-hint="brand logos"
+                    />
+                </div>
 
-            <div className="space-y-3">
-                <Button className="w-full h-12 text-lg">
-                    <UserPlus className="mr-2 h-5 w-5" />
-                    Join Amazing Account
-                </Button>
-                 <Button variant="outline" className="w-full h-12 text-lg">
-                    <LogIn className="mr-2 h-5 w-5"/>
-                    Log In
-                </Button>
-            </div>
-        </div>
+                <div className="space-y-3">
+                    <Button className="w-full h-12 text-lg">
+                        <UserPlus className="mr-2 h-5 w-5" />
+                        Join Amazing Account
+                    </Button>
+                    <Button variant="outline" className="w-full h-12 text-lg">
+                        <LogIn className="mr-2 h-5 w-5"/>
+                        Log In
+                    </Button>
+                </div>
+            </CardContent>
+        </Card>
 
         {/* Right Column: Continue as Guest */}
         <Card className="shadow-lg">
