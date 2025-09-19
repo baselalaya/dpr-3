@@ -22,7 +22,7 @@ export const TICKET_DATA = [
     price: 70.00,
     features: ['Interactive Experience', 'Instagrammable'],
     popular: false,
-    image: 'https://picsum.photos/600/400?random=11',
+    image: '/images/Family Pass + Product Image-dated.webp',
     aiHint: 'interactive museum',
     tag: null,
   },
