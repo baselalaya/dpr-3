@@ -79,6 +79,10 @@ export default function GuestDetailsPage() {
     router.push("/confirmation");
   };
 
+  const handleRedirect = () => {
+    router.push("/confirmation");
+  };
+
   return (
     <div className="max-w-6xl mx-auto">
        <div className="text-left mb-8">
@@ -122,11 +126,11 @@ export default function GuestDetailsPage() {
                 </div>
 
                 <div className="space-y-3">
-                    <Button className="w-full h-12 text-lg">
+                    <Button className="w-full h-12 text-lg" onClick={handleRedirect}>
                         <UserPlus className="mr-2 h-5 w-5" />
                         Join Amazing Account
                     </Button>
-                    <Button variant="outline" className="w-full h-12 text-lg hover:border-primary hover:bg-primary/5 hover:text-primary">
+                    <Button variant="outline" className="w-full h-12 text-lg hover:border-primary hover:bg-primary/5 hover:text-primary" onClick={handleRedirect}>
                         <LogIn className="mr-2 h-5 w-5"/>
                         Log In
                     </Button>
