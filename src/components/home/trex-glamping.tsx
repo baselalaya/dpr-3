@@ -8,8 +8,8 @@ import Link from 'next/link';
 
 export default function TrexGlamping() {
   return (
-    <section className="relative w-full border-t border-b border-t-trex border-b-trex bg-black/50 py-16 md:py-24 rounded-2xl overflow-hidden">
-        <div className="container mx-auto px-4">
+    <section className="relative w-full bg-[#faf7f1] py-16 md:py-24 rounded-2xl overflow-hidden">
+        <div className="container mx-auto px-4 relative">
             <div className="grid md:grid-cols-2 gap-12 items-center">
                 <div className="max-w-lg z-10">
                     <Image
@@ -19,10 +19,10 @@ export default function TrexGlamping() {
                         height={100}
                         className="h-16 w-auto mb-6"
                     />
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-headline font-bold mb-4 text-white">
+                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-headline font-bold mb-4 text-foreground">
                         Stay in the Age of Dinosaurs!
                     </h2>
-                    <p className="text-lg mb-8 text-white/80">
+                    <p className="text-lg mb-8 text-muted-foreground">
                     Unleash your inner explorer and spend a night with dinosaurs at the all-new T-Rex Glamping experience. A prehistoric adventure awaits!
                     </p>
                     <Button asChild variant="secondary" size="lg">
