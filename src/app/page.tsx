@@ -55,7 +55,7 @@ export default function Home() {
       <TrexGlamping />
 
       <div className="relative bg-section-bg bg-cover bg-center py-16 md:py-24">
-        <div className="absolute inset-0 bg-white/80"></div>
+        <div className="absolute inset-0 bg-white/50"></div>
         <div className="container mx-auto px-4 space-y-16 md:space-y-24 relative">
             <AttractionsHighlight />
             <HotelsTeaser />
