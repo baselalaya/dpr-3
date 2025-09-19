@@ -62,7 +62,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="bg-section-tan py-16 md:py-24">
+      <div className="bg-black text-white py-16 md:py-24">
         <div className="container mx-auto px-4 space-y-16 md:space-y-24">
             <EventsGrid />
             <ReviewsSection />

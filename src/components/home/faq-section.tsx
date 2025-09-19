@@ -37,23 +37,23 @@ export default function FaqSection() {
     <section>
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-headline font-bold">Frequently Asked Questions</h2>
-        <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">
+        <p className="mt-4 max-w-2xl mx-auto text-white/80">
           Have questions? We have answers. Find what you're looking for below.
         </p>
       </div>
 
       <div className="max-w-3xl mx-auto">
         <div className="relative mb-8">
-            <Input placeholder="Search for a question..." className="pl-10 h-12 text-base"/>
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground"/>
+            <Input placeholder="Search for a question..." className="pl-10 h-12 text-base bg-white/10 border-white/20 text-white placeholder:text-white/60"/>
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60"/>
         </div>
         <Accordion type="single" collapsible className="w-full">
           {faqs.map((faq, index) => (
-            <AccordionItem value={`item-${index}`} key={index}>
+            <AccordionItem value={`item-${index}`} key={index} className="border-b-white/20">
               <AccordionTrigger className="text-left font-semibold text-lg hover:no-underline">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-base text-muted-foreground">
+              <AccordionContent className="text-base text-white/80">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>

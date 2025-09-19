@@ -38,7 +38,7 @@ export default function EventsGrid() {
     <section>
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-headline font-bold">What's Happening</h2>
-        <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">
+        <p className="mt-4 max-w-2xl mx-auto text-white/80">
           There's always something new and exciting at Dubai Parks and Resorts.
         </p>
       </div>

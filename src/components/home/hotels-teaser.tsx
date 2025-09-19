@@ -19,8 +19,8 @@ export default function HotelsTeaser() {
   return (
     <section>
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-headline font-bold">Stay and Play</h2>
-        <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">
+        <h2 className="text-3xl md:text-4xl font-headline font-bold text-white">Stay and Play</h2>
+        <p className="mt-4 max-w-2xl mx-auto text-white/80">
           Extend your adventure with a stay at one of our amazing family-friendly hotels.
         </p>
       </div>
