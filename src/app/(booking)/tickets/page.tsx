@@ -76,7 +76,7 @@ export default function SelectTicketsPage() {
                     <CardContent className="flex-grow space-y-4 px-4 md:px-6">
                       <div className="flex flex-wrap gap-2">
                         {ticket.features.map((feature, i) => (
-                            <Badge key={i} variant="outline" className="font-normal">{feature}</Badge>
+                            <Badge key={i} variant="default" className="font-normal bg-[#89187B] text-white hover:bg-[#89187B]/80">{feature}</Badge>
                         ))}
                       </div>
                       <Button variant="link" className="p-0 h-auto text-muted-foreground text-sm">
