@@ -54,8 +54,8 @@ export default function DiningCarousel() {
   return (
     <section>
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-headline font-bold text-white">A Taste of Adventure</h2>
-        <p className="mt-4 max-w-2xl mx-auto text-white/80">
+        <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground">A Taste of Adventure</h2>
+        <p className="mt-4 max-w-2xl mx-auto text-foreground">
           From quick bites to family feasts, find delicious dining options across all our parks.
         </p>
       </div>

@@ -35,8 +35,8 @@ export default function AttractionsHighlight() {
   return (
     <section>
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-headline font-bold text-white">Unmissable Attractions</h2>
-        <p className="mt-4 max-w-2xl mx-auto text-white/80">
+        <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground">Unmissable Attractions</h2>
+        <p className="mt-4 max-w-2xl mx-auto text-foreground">
           Discover record-breaking roller coasters, thrilling water slides, and captivating live shows.
         </p>
       </div>
