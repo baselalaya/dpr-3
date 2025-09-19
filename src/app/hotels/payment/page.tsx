@@ -127,7 +127,7 @@ export default function HotelPaymentPage() {
                         <UserPlus className="mr-2 h-5 w-5" />
                         Join Amazing Account
                     </Button>
-                    <Button variant="outline" className="w-full h-12 text-lg">
+                    <Button variant="outline" className="w-full h-12 text-lg hover:border-primary hover:bg-primary/5 hover:text-primary">
                         <LogIn className="mr-2 h-5 w-5"/>
                         Log In
                     </Button>
