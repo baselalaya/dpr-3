@@ -111,7 +111,7 @@ export default function HotelBookingSummary() {
                   </>
               )}
             </div>
-           <ArrowUp className="h-4 w-4 text-muted-foreground flex-shrink-0"/>
+           <ArrowUp className="h-4 w-4 text-primary flex-shrink-0"/>
       </Component>
     )
   }
