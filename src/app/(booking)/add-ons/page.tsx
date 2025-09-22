@@ -20,6 +20,7 @@ import {
   CarouselPrevious,
   CarouselDots,
 } from "@/components/ui/carousel";
+import { CurrencyIcon } from '@/components/icons/currency-icon';
 
 
 export default function AddOnsPage() {
@@ -106,8 +107,8 @@ export default function AddOnsPage() {
                     <div className="pt-0 mt-auto">
                         <Separator className="my-4"/>
                         <div className="flex items-center justify-between">
-                        <p className="text-lg font-bold flex items-center gap-1.5">
-                            <Image src="/images/currency.svg" alt="AED" width={16} height={16} />
+                        <p className="text-lg font-bold flex items-center gap-1.5 text-primary">
+                            <CurrencyIcon className="h-4 w-4" />
                             {addOn.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                         <div className="flex items-center gap-2">

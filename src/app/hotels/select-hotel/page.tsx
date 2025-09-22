@@ -23,6 +23,7 @@ import {
   CarouselPrevious,
   CarouselDots,
 } from "@/components/ui/carousel";
+import { CurrencyIcon } from '@/components/icons/currency-icon';
 
 export default function SelectHotelPage() {
     const { selectHotel } = useHotelBooking();
@@ -73,7 +74,7 @@ export default function SelectHotelPage() {
                     <div>
                       <p className="text-sm text-muted-foreground">Rooms from</p>
                       <p className="text-xl font-bold text-primary flex items-center gap-1.5">
-                         <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
+                         <CurrencyIcon className="h-5 w-5" />
                          <span>
                             {hotel.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             <span className="text-sm font-normal text-muted-foreground">

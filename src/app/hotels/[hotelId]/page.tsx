@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/carousel";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Separator } from '@/components/ui/separator';
+import { CurrencyIcon } from '@/components/icons/currency-icon';
 
 const boardOptions: { id: BoardType, name: string, description: string, image: string, aiHint: string }[] = [
     { id: 'halfBoard', name: 'Half Board', description: 'Includes Breakfast & dinner.', image: 'https://picsum.photos/seed/hb/200/150', aiHint: 'breakfast buffet' },
@@ -134,7 +135,7 @@ export default function SelectRoomPage() {
                                             <div className="text-right">
                                                 <p className="text-sm text-muted-foreground">Starting from</p>
                                                 <p className="text-xl font-bold text-primary flex items-center justify-end gap-1.5">
-                                                    <Image src="/images/currency.svg" alt="AED" width={20} height={20} />
+                                                    <CurrencyIcon className="h-5 w-5" />
                                                     <span>
                                                         {room.boardPrices.halfBoard.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                         <span className="text-sm font-normal text-muted-foreground"> / night</span>
@@ -169,7 +170,7 @@ export default function SelectRoomPage() {
                                                                     <div className="flex justify-between items-center w-full mt-2">
                                                                         <p className="flex items-baseline gap-1.5">
                                                                             <span className="font-bold text-primary text-base flex items-center gap-1.5">
-                                                                                <Image src="/images/currency.svg" alt="AED" width={14} height={14} />
+                                                                                <CurrencyIcon className="h-4 w-4" />
                                                                                 {room.boardPrices[board.id].toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                                             </span>
                                                                             <span className="text-xs font-normal text-muted-foreground">/ night</span>

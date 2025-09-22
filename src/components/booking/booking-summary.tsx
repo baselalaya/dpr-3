@@ -9,6 +9,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
 import Stepper from "./stepper";
 import { cn } from "@/lib/utils";
+import { CurrencyIcon } from "@/components/icons/currency-icon";
 
 export default function BookingSummary() {
   const { total, ticketTotal, setShowHotelPrompt, selectedTickets, selectedAddOns, agreedToTerms } = useBooking();
@@ -121,7 +122,7 @@ export default function BookingSummary() {
                      <p className="text-sm font-semibold">Total Amount</p>
                      <p className="text-xs text-muted-foreground">Incl. VAT</p>
                      <p className="text-xl font-bold font-headline text-primary flex items-center justify-center gap-1.5">
-                        <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
+                        <CurrencyIcon className="h-5 w-5" />
                         {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                 </div>
@@ -189,7 +190,7 @@ export default function BookingSummary() {
              <div className="flex justify-between items-center text-sm">
                  <p className="font-semibold">Total Amount (Incl. VAT)</p>
                  <p className="text-xl font-bold font-headline text-primary flex items-center gap-1.5">
-                    <Image src="/images/currency.svg" alt="AED" width={18} height={18} />
+                    <CurrencyIcon className="h-5 w-5" />
                     {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                  </p>
              </div>

@@ -18,6 +18,7 @@ import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
+import { CurrencyIcon } from "@/components/icons/currency-icon";
 
 export default function SummaryPage() {
   const router = useRouter();
@@ -85,22 +86,12 @@ export default function SummaryPage() {
                           {ticket.quantity}x {ticket.title}
                         </p>
                         <p className="text-sm text-muted-foreground flex items-center gap-1.5">
-                          <Image
-                            src="/images/currency.svg"
-                            alt="USD"
-                            width={12}
-                            height={12}
-                          />
+                          <CurrencyIcon className="h-3 w-3 text-primary" />
                           {ticket.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} each
                         </p>
                       </div>
                       <p className="font-semibold text-right flex items-center gap-1.5">
-                        <Image
-                          src="/images/currency.svg"
-                          alt="USD"
-                          width={14}
-                          height={14}
-                        />
+                        <CurrencyIcon className="h-4 w-4 text-primary" />
                         {(ticket.price * ticket.quantity).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </p>
                     </div>
@@ -126,22 +117,12 @@ export default function SummaryPage() {
                             {addOn.quantity}x {addOn.title}
                           </p>
                           <p className="text-sm text-muted-foreground flex items-center gap-1.5">
-                            <Image
-                              src="/images/currency.svg"
-                              alt="USD"
-                              width={12}
-                              height={12}
-                            />
+                            <CurrencyIcon className="h-3 w-3 text-primary" />
                             {addOn.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} each
                           </p>
                         </div>
                         <p className="font-semibold text-right flex items-center gap-1.5">
-                          <Image
-                            src="/images/currency.svg"
-                            alt="USD"
-                            width={14}
-                            height={14}
-                          />
+                          <CurrencyIcon className="h-4 w-4 text-primary" />
                           {(addOn.price * addOn.quantity).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </p>
                       </div>
@@ -194,48 +175,28 @@ export default function SummaryPage() {
               <div className="flex justify-between">
                 <p className="text-muted-foreground">Ticket Total</p>
                 <p className="font-semibold text-foreground flex items-center gap-1.5">
-                  <Image
-                    src="/images/currency.svg"
-                    alt="USD"
-                    width={14}
-                    height={14}
-                  />
+                  <CurrencyIcon className="h-4 w-4 text-primary" />
                   {ticketTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
               <div className="flex justify-between">
                 <p className="text-muted-foreground">Enhancements Total</p>
                 <p className="font-semibold text-foreground flex items-center gap-1.5">
-                  <Image
-                    src="/images/currency.svg"
-                    alt="USD"
-                    width={14}
-                    height={14}
-                  />
+                  <CurrencyIcon className="h-4 w-4 text-primary" />
                   {addOnsTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
               <div className="flex justify-between">
                 <p className="text-muted-foreground">Subtotal</p>
                 <p className="font-semibold text-foreground flex items-center gap-1.5">
-                  <Image
-                    src="/images/currency.svg"
-                    alt="USD"
-                    width={14}
-                    height={14}
-                  />
+                  <CurrencyIcon className="h-4 w-4 text-primary" />
                   {subTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
               <div className="flex justify-between">
                 <p className="text-muted-foreground">VAT (5%)</p>
                 <p className="font-semibold text-foreground flex items-center gap-1.5">
-                  <Image
-                    src="/images/currency.svg"
-                    alt="USD"
-                    width={14}
-                    height={14}
-                  />
+                  <CurrencyIcon className="h-4 w-4 text-primary" />
                   {vat.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
@@ -245,12 +206,7 @@ export default function SummaryPage() {
                   Grand Total
                 </p>
                 <p className="text-xl font-bold font-headline text-primary flex items-center gap-1.5">
-                  <Image
-                    src="/images/currency.svg"
-                    alt="USD"
-                    width={18}
-                    height={18}
-                  />
+                  <CurrencyIcon className="h-5 w-5 text-primary" />
                   {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
