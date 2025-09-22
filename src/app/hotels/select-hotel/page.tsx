@@ -1,4 +1,5 @@
 
+
 "use client"
 import Image from 'next/image';
 import Link from 'next/link';
@@ -27,6 +28,11 @@ import {
 export default function SelectHotelPage() {
     const { selectHotel } = useHotelBooking();
     const router = useRouter();
+
+  const handleSelectHotel = (hotelId: string) => {
+    selectHotel(hotelId);
+    router.push(`/hotels/${hotelId}`);
+  };
 
   return (
     <div className="space-y-8">
@@ -84,7 +90,10 @@ export default function SelectHotelPage() {
                       </p>
                     </div>
                     <Button asChild size="lg">
-                      <Link href={`/hotels/${hotel.id}`} onClick={() => selectHotel(hotel.id)}>
+                      <Link href="#" onClick={(e) => {
+                          e.preventDefault();
+                          handleSelectHotel(hotel.id);
+                      }}>
                           Select Hotel <ArrowRight className="ml-2 h-5 w-5" />
                       </Link>
                     </Button>

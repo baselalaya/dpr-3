@@ -6,7 +6,7 @@ import { useParams, notFound } from 'next/navigation';
 import Image from 'next/image';
 import { hotels, Hotel, Room } from '@/lib/hotel-data';
 import { HotelBookingProvider } from '@/context/hotel-booking-context';
-import BookingWidgetV2 from '@/components/booking/booking-widget-v2';
+import HotelBookingWidget from '@/components/booking/hotel-booking-widget';
 
 import {
   Carousel,
@@ -54,7 +54,7 @@ function HotelInfoPage() {
             {/* Booking Widget */}
             <div className="relative -mt-[9.9rem] z-10 px-4">
                 <HotelBookingProvider>
-                    <BookingWidgetV2 />
+                    <HotelBookingWidget />
                 </HotelBookingProvider>
             </div>
       
@@ -111,7 +111,7 @@ function HotelInfoPage() {
                         </Carousel>
                          <div className="text-center mt-12">
                             <Button asChild size="lg">
-                                <Link href={`/hotels/${hotel.id}`}>
+                                <Link href={`/hotels/select-hotel`}>
                                     Check Rates & Availability
                                 </Link>
                             </Button>
@@ -125,5 +125,3 @@ function HotelInfoPage() {
 }
 
 export default HotelInfoPage;
-
-    

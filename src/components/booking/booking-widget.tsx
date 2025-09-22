@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
@@ -314,7 +315,7 @@ export default function BookingWidget() {
                             defaultMonth={hotelDates?.from}
                             selected={hotelDates}
                             onSelect={setHotelDates}
-                            numberOfMonths={2}
+                            numberOfMonths={isMobile ? 1 : 2}
                             disabled={(d) => d < new Date(new Date().setDate(new Date().getDate() - 1))}
                             />
                         </PopoverContent>
@@ -446,5 +447,3 @@ export default function BookingWidget() {
       </Card>
   );
 }
-
-    
