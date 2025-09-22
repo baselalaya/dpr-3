@@ -12,6 +12,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { Separator } from "@/components/ui/separator";
 import { useIsMobile } from "@/hooks/use-mobile";
+import Link from 'next/link';
 
 export default function HotelBookingWidget() {
     const router = useRouter();
@@ -139,7 +140,11 @@ export default function HotelBookingWidget() {
                         </PopoverContent>
                     </Popover>
                     
-                    <Button size="lg" className="w-full h-auto text-base md:text-lg lg:col-span-1 py-4" onClick={handleFindHotels}>Find Hotels</Button>
+                    <Button asChild size="lg" className="w-full h-auto text-base md:text-lg lg:col-span-1 py-4">
+                        <Link href="/hotels/select-hotel">
+                            Check Rates & Availability
+                        </Link>
+                    </Button>
                 </div>
             </CardContent>
         </Card>
