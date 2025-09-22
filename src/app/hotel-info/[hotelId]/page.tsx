@@ -43,16 +43,16 @@ function HotelInfoPage() {
                     className="object-cover"
                     data-ai-hint={hotel.aiHint}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/100 via-black/50 to-transparent"></div>
                 </div>
                 <div className="relative z-10 text-center px-4">
                     <h1 className="text-4xl md:text-6xl font-headline font-bold drop-shadow-2xl">{hotel.name}</h1>
-                    <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto drop-shadow-xl">{hotel.description}</p>
+                    <p className="mt-4 text-lg md:text-xl max-w-4xl mx-auto drop-shadow-xl">{hotel.description}</p>
                 </div>
             </section>
             
             {/* Booking Widget */}
-            <div className="relative -mt-[9.9rem] z-10 px-4">
+            <div className="relative -mt-12 z-10 px-4">
                 <HotelBookingProvider>
                     <HotelBookingWidget />
                 </HotelBookingProvider>

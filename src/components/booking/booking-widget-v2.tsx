@@ -94,12 +94,12 @@ export default function BookingWidgetV2() {
       <div className="container mx-auto">
         <div className="bg-gradient-to-r from-secondary to-primary pt-2.5 rounded-t-xl">
             <div className="mx-auto">
-                <div className="relative bg-black/90 rounded-t-lg flex flex-col md:flex-row items-center gap-0 py-4 px-2 shadow-inner">
+                <div className="relative bg-black/90 rounded-t-lg flex flex-col md:flex-row items-center py-4 shadow-inner">
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                 {/* Parks Section */}
                 <div className="flex-1 w-full">
                     <Label className="text-white/70 font-bold text-xs mb-1 block text-center md:text-left pl-2">EXPLORE OUR PARKS</Label>
-                    <div className="flex flex-wrap md:flex-nowrap">
+                    <div className="flex flex-wrap md:flex-nowrap px-2">
                     {selectableParks.map(park => (
                         <div 
                             key={park.id}
@@ -126,7 +126,7 @@ export default function BookingWidgetV2() {
                 {/* Hotels Section */}
                 <div className="flex-1 w-full">
                     <Label className="text-white/70 font-bold text-xs mb-1 block text-center md:text-left pl-2">STAY WITH US</Label>
-                    <div className="flex flex-wrap md:flex-nowrap">
+                    <div className="flex flex-wrap md:flex-nowrap px-2">
                     {hotelsToShow.map(hotel => (
                         <div 
                             key={hotel.id}
