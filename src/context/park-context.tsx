@@ -49,9 +49,9 @@ const PARKS_DATA = [
   },
   {
     id: "placeholder",
-    name: "Placeholder Park",
-    logo: "/images/placeholder-logo-white.svg",
-    logoColor: "/images/placeholder-logo-color.svg",
+    name: "Riverland™ Dubai",
+    logo: "/images/riverland-white.svg",
+    logoColor: "/images/riverland.png",
   }
 ];
 

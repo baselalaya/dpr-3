@@ -43,7 +43,7 @@ export default function BookingWidgetV2() {
   
   const selectableParks = [
       ...(allParksOption ? [allParksOption] : []),
-      ...displayParks.filter(p => p.id !== 'all' && p.id !== 'placeholder')
+      ...displayParks.filter(p => p.id !== 'all')
   ];
 
   const router = useRouter();
@@ -92,7 +92,7 @@ export default function BookingWidgetV2() {
 
   return (
     <div className="relative container mx-auto">
-      <div className="bg-gradient-to-r from-secondary to-primary pt-3 rounded-t-xl">
+      <div className="bg-gradient-to-r from-secondary to-primary p-2.5 rounded-t-xl">
         <div className="mx-auto">
             <div className="bg-black/90 rounded-lg flex flex-col md:flex-row items-center gap-0 py-4 px-2">
               {/* Parks Section */}
@@ -221,3 +221,5 @@ export default function BookingWidgetV2() {
     </div>
   );
 }
+
+    
