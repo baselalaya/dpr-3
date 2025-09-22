@@ -15,6 +15,7 @@ import FaqSection from '@/components/home/faq-section';
 import StickyBookingWidget from '@/components/booking/sticky-booking-widget';
 import TrexGlamping from '@/components/home/trex-glamping';
 import { BookingProvider } from '@/context/booking-context';
+import { HotelBookingProvider } from '@/context/hotel-booking-context';
 
 export default function V2Home() {
   const [showStickyWidget, setShowStickyWidget] = useState(false);
@@ -42,8 +43,10 @@ export default function V2Home() {
     <div className="flex flex-col">
       <HeroSection />
       <div id="hero-section-end" className="relative -mt-48 z-10 px-4">
-        <div className="max-w-6xl mx-auto">
-            <BookingWidgetV2 />
+        <div className="container mx-auto">
+            <HotelBookingProvider>
+                <BookingWidgetV2 />
+            </HotelBookingProvider>
         </div>
       </div>
       

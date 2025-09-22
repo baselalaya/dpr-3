@@ -80,62 +80,6 @@ export default function BookingWidgetV2() {
         'legoland': { color: '/images/legoland-color.svg', white: '/images/legoland-white.svg' },
   };
 
-  const renderDesktopSelector = () => (
-    <div className="bg-black/90 p-3 rounded-lg flex gap-4 items-center">
-        {/* Parks Section */}
-        <div className="flex-1">
-             <Label className="text-white/70 font-bold text-xs mb-1 block px-1">EXPLORE OUR PARKS</Label>
-            <div className="flex flex-nowrap gap-0">
-            {selectableParks.map(park => (
-                <div 
-                    key={park.id}
-                    onClick={() => handleParkSelection(park.id)}
-                    className={cn(
-                        "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24",
-                        isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
-                    )}
-                >
-                    <Image 
-                        src={isParkSelected(park.id) ? park.logoColor : park.logo}
-                        alt={park.name}
-                        width={110}
-                        height={50}
-                        className="h-full w-auto object-contain max-w-[110px]"
-                    />
-                </div>
-            ))}
-            </div>
-        </div>
-
-        <Separator orientation="vertical" className="h-24 bg-white/20" />
-
-        {/* Hotels Section */}
-        <div className="flex-1">
-             <Label className="text-white/70 font-bold text-xs mb-1 block px-1">STAY WITH US</Label>
-            <div className="flex flex-nowrap gap-0">
-            {hotelsToShow.map(hotel => (
-                <div 
-                    key={hotel.id}
-                    onClick={() => handleHotelSelection(hotel.id)}
-                    className={cn(
-                        "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24 hover:bg-white/20"
-                    )}
-                >
-                    <Image 
-                        src={hotelLogos[hotel.id as keyof typeof hotelLogos].white}
-                        alt={hotel.name}
-                        width={110}
-                        height={60}
-                        className="h-full w-auto object-contain max-w-[110px]"
-                        data-ai-hint={hotel.aiHint}
-                    />
-                </div>
-            ))}
-            </div>
-        </div>
-    </div>
-  );
-
   const footerLinks = [
     { name: "Dining", href: "#" },
     { name: "Add-Ons", href: "/add-ons" },
@@ -147,13 +91,64 @@ export default function BookingWidgetV2() {
   ];
 
   return (
-      <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background overflow-hidden">
-        <div className="bg-gradient-to-r from-secondary to-primary rounded-t-xl p-4 space-y-4">
-            <div>
-                {renderDesktopSelector()}
+    <div className="space-y-4">
+      <div className="bg-gradient-to-r from-secondary to-primary rounded-xl p-3">
+        <div className="bg-black/90 p-3 rounded-lg flex flex-col md:flex-row gap-4 items-center">
+            {/* Parks Section */}
+            <div className="flex-1 w-full">
+                <Label className="text-white/70 font-bold text-xs mb-1 block px-1 text-center md:text-left">EXPLORE OUR PARKS</Label>
+                <div className="flex flex-wrap md:flex-nowrap gap-0 justify-center">
+                {selectableParks.map(park => (
+                    <div 
+                        key={park.id}
+                        onClick={() => handleParkSelection(park.id)}
+                        className={cn(
+                            "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24",
+                            isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
+                        )}
+                    >
+                        <Image 
+                            src={isParkSelected(park.id) ? park.logoColor : park.logo}
+                            alt={park.name}
+                            width={110}
+                            height={50}
+                            className="h-full w-auto object-contain max-w-[110px]"
+                        />
+                    </div>
+                ))}
+                </div>
+            </div>
+
+            <Separator orientation={isMobile ? "horizontal" : "vertical"} className={cn("bg-white/20", isMobile ? "w-full h-px" : "h-24 w-px")} />
+
+            {/* Hotels Section */}
+            <div className="flex-1 w-full">
+                <Label className="text-white/70 font-bold text-xs mb-1 block px-1 text-center md:text-left">STAY WITH US</Label>
+                <div className="flex flex-wrap md:flex-nowrap gap-0 justify-center">
+                {hotelsToShow.map(hotel => (
+                    <div 
+                        key={hotel.id}
+                        onClick={() => handleHotelSelection(hotel.id)}
+                        className={cn(
+                            "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24 hover:bg-white/20"
+                        )}
+                    >
+                        <Image 
+                            src={hotelLogos[hotel.id as keyof typeof hotelLogos].white}
+                            alt={hotel.name}
+                            width={110}
+                            height={60}
+                            className="h-full w-auto object-contain max-w-[110px]"
+                            data-ai-hint={hotel.aiHint}
+                        />
+                    </div>
+                ))}
+                </div>
             </div>
         </div>
+      </div>
 
+      <Card className="w-full max-w-6xl mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background overflow-hidden">
         <div className="p-4 md:px-4 md:pt-6 md:pb-6 grid grid-cols-1 md:grid-cols-12 items-end gap-4">
             <div className="md:col-span-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
                  <Select value={selectedParkId} onValueChange={handleParkSelection}>
@@ -219,5 +214,6 @@ export default function BookingWidgetV2() {
             </div>
         </div>
       </Card>
+    </div>
   );
 }
