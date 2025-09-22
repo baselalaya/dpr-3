@@ -65,7 +65,7 @@ export default function SelectTicketsPage() {
                     className={cn(
                       'flex flex-col transition-all duration-200 ease-in-out h-full',
                       (selectedTickets[ticket.id]?.quantity || 0) > 0 ? 'border-primary ring-2 ring-primary' : 'border-border',
-                      isOffer && 'border-secondary/50 bg-gradient-to-br from-white to-orange-50'
+                      isOffer ? 'border-secondary/50 bg-gradient-to-br from-white to-orange-50' : ''
                     )}
                   >
                     <CardHeader className="p-0">
