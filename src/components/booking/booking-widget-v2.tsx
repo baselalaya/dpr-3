@@ -43,7 +43,7 @@ export default function BookingWidgetV2() {
   
   const selectableParks = [
       ...(allParksOption ? [allParksOption] : []),
-      ...displayParks.filter(p => p.id !== 'all' && p.id !== 'placeholder')
+      ...displayParks.filter(p => p.id !== 'all')
   ];
 
   const router = useRouter();
@@ -215,5 +215,3 @@ export default function BookingWidgetV2() {
     </div>
   );
 }
-
-    
