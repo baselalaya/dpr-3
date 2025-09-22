@@ -42,7 +42,7 @@ export default function V2Home() {
   return (
     <div className="flex flex-col">
       <HeroSection />
-      <div id="hero-section-end" className="relative -mt-12 z-10 px-4">
+      <div id="hero-section-end" className="relative -mt-[9.9rem] z-10 px-4">
         <HotelBookingProvider>
             <BookingWidgetV2 />
         </HotelBookingProvider>
