@@ -61,7 +61,7 @@ export default function BookingWidgetV2() {
 
   const handleHotelSelection = (hotelId: string) => {
     selectHotel(hotelId);
-    router.push(`/hotels/${hotelId}`);
+    router.push(`/hotel-info/${hotelId}`);
   };
 
   const selectedParkId = selectedPark.id === 'dpr' ? 'all' : selectedPark.id;
@@ -91,7 +91,7 @@ export default function BookingWidgetV2() {
   return (
     <div className="relative">
       <div className="container mx-auto">
-        <div className="bg-gradient-to-r from-secondary to-primary px-2.5 pt-2.5 rounded-t-xl">
+        <div className="bg-gradient-to-r from-secondary to-primary pt-2.5 rounded-t-xl">
             <div className="mx-auto">
                 <div className="bg-black/90 rounded-t-lg flex flex-col md:flex-row items-center gap-0 py-4 px-2 relative shadow-inner">
                 {/* Parks Section */}
@@ -221,3 +221,5 @@ export default function BookingWidgetV2() {
     </div>
   );
 }
+
+    
