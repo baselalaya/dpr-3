@@ -7,6 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import { CheckCircle, Download, Ticket, PlusCircle, Home, Mail, Wallet, MapPin, Clock, Utensils, Sun, Info, Calendar, Printer, Bed, Phone } from "lucide-react";
 import Link from 'next/link';
 import Image from "next/image";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 
 export default function ConfirmationPage() {
@@ -49,13 +50,23 @@ export default function ConfirmationPage() {
           <div>
             <div className="flex flex-col sm:flex-row justify-between sm:items-center mb-8">
               <h1 className="text-3xl font-headline font-bold text-foreground mb-4 sm:mb-0">Your Journey Begins Here:</h1>
-              <div className="flex items-center gap-4">
-                {quickActions.map(action => (
-                   <Link href={action.href} key={action.text} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
-                     <action.icon className="w-5 h-5" />
-                     <span>{action.text}</span>
-                   </Link>
-                ))}
+              <div className="flex items-center gap-2">
+                <TooltipProvider>
+                  {quickActions.map(action => (
+                    <Tooltip key={action.text}>
+                      <TooltipTrigger asChild>
+                        <Button asChild variant="outline" size="icon" className="rounded-full h-10 w-10">
+                           <Link href={action.href}>
+                              <action.icon className="w-5 h-5 text-muted-foreground" />
+                           </Link>
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>{action.text}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  ))}
+                </TooltipProvider>
               </div>
             </div>
             
