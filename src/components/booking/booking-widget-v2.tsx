@@ -94,7 +94,8 @@ export default function BookingWidgetV2() {
     <div className="relative container mx-auto">
       <div className="bg-gradient-to-r from-secondary to-primary px-0 pt-2.5 rounded-t-xl">
         <div className="mx-auto">
-            <div className="bg-black/90 rounded-t-lg shadow-inner flex flex-col md:flex-row items-center gap-0 py-4 px-2">
+            <div className="bg-black/90 rounded-t-lg shadow-inner flex flex-col md:flex-row items-center gap-0 py-4 px-2 relative">
+               <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
               {/* Parks Section */}
               <div className="flex-1 w-full px-2">
                   <Label className="text-white/70 font-bold text-xs mb-1 block text-center md:text-left">EXPLORE OUR PARKS</Label>
@@ -221,3 +222,5 @@ export default function BookingWidgetV2() {
     </div>
   );
 }
+
+    
