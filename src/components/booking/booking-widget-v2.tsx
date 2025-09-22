@@ -98,9 +98,9 @@ export default function BookingWidgetV2() {
                     <Image 
                         src={isParkSelected(park.id) ? park.logoColor : park.logo}
                         alt={park.name}
-                        width={100}
+                        width={90}
                         height={50}
-                        className="h-full w-auto object-contain"
+                        className="h-full w-auto object-contain max-w-[90px]"
                     />
                 </div>
             ))}
@@ -124,9 +124,9 @@ export default function BookingWidgetV2() {
                     <Image 
                         src={hotelLogos[hotel.id as keyof typeof hotelLogos].white}
                         alt={hotel.name}
-                        width={120}
+                        width={90}
                         height={60}
-                        className="h-full w-auto object-contain"
+                        className="h-full w-auto object-contain max-w-[90px]"
                         data-ai-hint={hotel.aiHint}
                     />
                 </div>
