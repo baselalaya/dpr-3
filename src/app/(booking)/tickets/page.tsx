@@ -89,7 +89,7 @@ export default function SelectTicketsPage() {
                       </Button>
                     </CardContent>
                     <CardFooter className="flex-col items-start space-y-4 p-4 md:p-6 bg-muted/50 rounded-b-lg mt-auto">
-                        <Separator />
+                        <Separator className={cn(isOffer ? 'bg-white/20' : '')} />
                         <div className="w-full">
                             <div className="flex items-center justify-between">
                                 <div className={cn(isOffer ? 'text-white' : '')}>
@@ -100,13 +100,13 @@ export default function SelectTicketsPage() {
                                     <p className={cn("text-xs pl-6", isOffer ? "text-white/80" : "text-muted-foreground")}>Kids under 3 enter free</p>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
+                                    <Button variant="outline" size="icon" className={cn("h-8 w-8 rounded-full", isOffer ? "bg-transparent border-white text-white hover:bg-white/20" : "")} onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
                                     <span className={cn("text-lg font-bold w-8 text-center", isOffer ? 'text-white' : '')}>{selectedTickets[ticket.id]?.quantity || 0}</span>
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
+                                    <Button variant="outline" size="icon" className={cn("h-8 w-8 rounded-full", isOffer ? "bg-transparent border-white text-white hover:bg-white/20" : "")} onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
                                 </div>
                             </div>
                         </div>
-                        <Separator />
+                        <Separator className={cn(isOffer ? 'bg-white/20' : '')} />
                         <div className={cn("w-full flex items-end justify-between", isOffer ? 'text-white' : '')}>
                             <div>
                                 <p className={cn("text-sm", isOffer ? "text-white/80" : "text-muted-foreground")}>Starting from</p>
