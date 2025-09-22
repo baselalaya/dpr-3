@@ -1,9 +1,9 @@
 
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, User, Plus, Minus, BedDouble, ChevronDown } from "lucide-react";
+import { Calendar as CalendarIcon, ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { usePark } from "@/context/park-context";
@@ -23,16 +23,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
 import { Label } from "@/components/ui/label";
+import { hotels as allHotels } from "@/lib/hotel-data";
 
 
 export default function BookingWidgetV2() {
   const [ticketDate, setTicketDate] = useState<Date | undefined>(new Date());
   const { parks, selectedPark, setSelectedParkById } = usePark();
+  const [selectedHotelId, setSelectedHotelId] = useState<string | null>(null);
 
   const isMobile = useIsMobile();
   
@@ -55,33 +57,84 @@ export default function BookingWidgetV2() {
     setSelectedParkById(parkId);
   }
 
+  const handleHotelSelection = (hotelId: string) => {
+    setSelectedHotelId(hotelId);
+    router.push(`/hotels/${hotelId}`);
+  };
+
   const selectedParkId = selectedPark.id === 'dpr' ? 'all' : selectedPark.id;
 
   const isParkSelected = (parkId: string) => {
     return selectedParkId === parkId;
   }
+
+  const isHotelSelected = (hotelId: string) => {
+    return selectedHotelId === hotelId;
+  };
   
-  const renderDesktopParkSelector = () => (
-    <div className="bg-black/90 p-3 rounded-lg">
-        <div className="flex flex-nowrap gap-2">
-        {selectableParks.map(park => (
-            <div 
-                key={park.id}
-                onClick={() => handleParkSelection(park.id)}
-                className={cn(
-                    "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-14 flex-1",
-                    isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
-                )}
-            >
-                <Image 
-                    src={isParkSelected(park.id) ? park.logoColor : park.logo}
-                    alt={park.name}
-                    width={80}
-                    height={40}
-                    className="h-20 w-auto object-contain"
-                />
+  const hotelsToShow = allHotels.filter(hotel => ['trex-glamping', 'lapita', 'legoland'].includes(hotel.id));
+
+  const hotelLogos: { [key: string]: {color: string, white: string} } = {
+        'trex-glamping': { color: '/images/t-rex-color.svg', white: '/images/trex-logo.svg' },
+        'lapita': { color: '/images/lapita-logo-color.png', white: '/images/lapita-logo.png'},
+        'legoland': { color: '/images/legoland-color.svg', white: '/images/legoland-white.svg' },
+  };
+
+  const renderDesktopSelector = () => (
+    <div className="bg-black/90 p-3 rounded-lg flex gap-4 items-center">
+        {/* Parks Section */}
+        <div className="flex-1">
+             <Label className="text-white/70 font-bold text-xs mb-1 block px-1">EXPLORE OUR PARKS</Label>
+            <div className="flex flex-nowrap gap-2">
+            {selectableParks.map(park => (
+                <div 
+                    key={park.id}
+                    onClick={() => handleParkSelection(park.id)}
+                    className={cn(
+                        "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-14 flex-1",
+                        isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
+                    )}
+                >
+                    <Image 
+                        src={isParkSelected(park.id) ? park.logoColor : park.logo}
+                        alt={park.name}
+                        width={80}
+                        height={40}
+                        className="h-20 w-auto object-contain"
+                    />
+                </div>
+            ))}
             </div>
-        ))}
+        </div>
+
+        <Separator orientation="vertical" className="h-16 bg-white/20" />
+
+        {/* Hotels Section */}
+        <div className="flex-1">
+             <Label className="text-white/70 font-bold text-xs mb-1 block px-1">STAY WITH US</Label>
+            <div className="flex flex-nowrap gap-2">
+            {hotelsToShow.map(hotel => (
+                <div 
+                    key={hotel.id}
+                    onClick={() => handleHotelSelection(hotel.id)}
+                    className={cn(
+                        "flex flex-col items-center justify-center rounded-md p-4 cursor-pointer transition-all duration-200 h-14 flex-1 hover:bg-white/20"
+                    )}
+                >
+                    <Image 
+                        src={hotelLogos[hotel.id as keyof typeof hotelLogos].white}
+                        alt={hotel.name}
+                        width={100}
+                        height={50}
+                        className={cn(
+                            "w-auto object-contain",
+                            hotel.id !== 'trex-glamping' ? "h-14" : "h-10"
+                        )}
+                        data-ai-hint={hotel.aiHint}
+                    />
+                </div>
+            ))}
+            </div>
         </div>
     </div>
   );
@@ -100,8 +153,7 @@ export default function BookingWidgetV2() {
       <Card className="w-full mx-auto rounded-xl shadow-2xl z-10 relative border-none bg-background overflow-hidden">
         <div className="bg-gradient-to-r from-secondary to-primary rounded-t-xl p-4 space-y-4">
             <div>
-                <Label className="text-white font-bold text-sm mb-2 block px-1">EXPLORE OUR PARKS</Label>
-                {renderDesktopParkSelector()}
+                {renderDesktopSelector()}
             </div>
         </div>
 
@@ -172,3 +224,5 @@ export default function BookingWidgetV2() {
       </Card>
   );
 }
+
+    
