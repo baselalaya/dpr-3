@@ -91,23 +91,23 @@ export default function BookingWidgetV2() {
                     key={park.id}
                     onClick={() => handleParkSelection(park.id)}
                     className={cn(
-                        "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-14 flex-1",
+                        "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-20 flex-1",
                         isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
                     )}
                 >
                     <Image 
                         src={isParkSelected(park.id) ? park.logoColor : park.logo}
                         alt={park.name}
-                        width={80}
-                        height={40}
-                        className="h-20 w-auto object-contain"
+                        width={100}
+                        height={50}
+                        className="h-full w-auto object-contain"
                     />
                 </div>
             ))}
             </div>
         </div>
 
-        <Separator orientation="vertical" className="h-16 bg-white/20" />
+        <Separator orientation="vertical" className="h-20 bg-white/20" />
 
         {/* Hotels Section */}
         <div className="flex-1">
@@ -118,17 +118,17 @@ export default function BookingWidgetV2() {
                     key={hotel.id}
                     onClick={() => handleHotelSelection(hotel.id)}
                     className={cn(
-                        "flex flex-col items-center justify-center rounded-md p-4 cursor-pointer transition-all duration-200 h-14 flex-1 hover:bg-white/20"
+                        "flex flex-col items-center justify-center rounded-md p-4 cursor-pointer transition-all duration-200 h-20 flex-1 hover:bg-white/20"
                     )}
                 >
                     <Image 
                         src={hotelLogos[hotel.id as keyof typeof hotelLogos].white}
                         alt={hotel.name}
-                        width={100}
-                        height={50}
+                        width={120}
+                        height={60}
                         className={cn(
                             "w-auto object-contain",
-                            hotel.id !== 'trex-glamping' ? "h-14" : "h-10"
+                            hotel.id !== 'trex-glamping' ? "h-16" : "h-12"
                         )}
                         data-ai-hint={hotel.aiHint}
                     />
@@ -224,5 +224,3 @@ export default function BookingWidgetV2() {
       </Card>
   );
 }
-
-    
