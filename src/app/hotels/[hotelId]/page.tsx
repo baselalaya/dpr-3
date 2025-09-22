@@ -122,22 +122,6 @@ export default function SelectRoomPage() {
                                         <div className="flex-grow" />
 
                                         <div className="space-y-4 mt-4">
-                                            <div className='space-y-2'>
-                                                <Collapsible>
-                                                    <CollapsibleTrigger asChild>
-                                                        <Button variant="link" className="p-0 h-auto text-primary text-sm">
-                                                            Key Benefits <ChevronDown className="h-4 w-4 ml-1 transition-transform data-[state=open]:rotate-180" />
-                                                        </Button>
-                                                    </CollapsibleTrigger>
-                                                    <CollapsibleContent>
-                                                        <ul className="list-disc list-inside text-sm text-muted-foreground mt-2">
-                                                            <li>Free WiFi</li>
-                                                            <li>Breakfast included</li>
-                                                            <li>Park Access</li>
-                                                        </ul>
-                                                    </CollapsibleContent>
-                                                </Collapsible>
-                                            </div>
                                             <Separator />
                                             <div className="text-right">
                                                 <p className="text-sm text-muted-foreground">Starting from</p>
