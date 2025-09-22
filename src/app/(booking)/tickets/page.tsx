@@ -92,25 +92,28 @@ export default function SelectTicketsPage() {
                         <Separator />
                         <div className="w-full">
                             <div className="flex items-center justify-between">
-                                <div className={cn(isOffer ? 'text-foreground' : '')}>
-                                    <p className="font-semibold text-sm md:text-base flex items-center gap-2"><User className="h-4 w-4 text-muted-foreground"/> No. of Guests</p>
-                                    <p className="text-xs text-muted-foreground pl-6">Kids under 3 enter free</p>
+                                <div className={cn(isOffer ? 'text-white' : '')}>
+                                    <p className="font-semibold text-sm md:text-base flex items-center gap-2">
+                                      <User className={cn("h-4 w-4", isOffer ? "text-white/80" : "text-muted-foreground")} />
+                                      No. of Guests
+                                    </p>
+                                    <p className={cn("text-xs pl-6", isOffer ? "text-white/80" : "text-muted-foreground")}>Kids under 3 enter free</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
-                                    <span className={cn("text-lg font-bold w-8 text-center", isOffer ? 'text-foreground' : '')}>{selectedTickets[ticket.id]?.quantity || 0}</span>
+                                    <span className={cn("text-lg font-bold w-8 text-center", isOffer ? 'text-white' : '')}>{selectedTickets[ticket.id]?.quantity || 0}</span>
                                     <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
                                 </div>
                             </div>
                         </div>
                         <Separator />
-                        <div className={cn("w-full flex items-end justify-between", isOffer ? 'text-foreground' : '')}>
+                        <div className={cn("w-full flex items-end justify-between", isOffer ? 'text-white' : '')}>
                             <div>
-                                <p className="text-sm text-muted-foreground">Starting from</p>
-                                <p className="text-xs text-muted-foreground">including tax</p>
+                                <p className={cn("text-sm", isOffer ? "text-white/80" : "text-muted-foreground")}>Starting from</p>
+                                <p className={cn("text-xs", isOffer ? "text-white/80" : "text-muted-foreground")}>including tax</p>
                             </div>
-                            <p className="text-xl md:text-2xl font-bold text-primary flex items-center gap-1.5">
-                                <Image src="/images/AED-currency.svg" alt="AED" width={20} height={20} />
+                            <p className={cn("text-xl md:text-2xl font-bold flex items-center gap-1.5", isOffer ? 'text-white' : 'text-primary')}>
+                                <Image src="/images/AED-currency.svg" alt="AED" width={20} height={20} className={cn(isOffer ? 'brightness-0 invert' : '')}/>
                                 {ticket.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </p>
                         </div>
