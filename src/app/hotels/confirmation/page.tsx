@@ -10,7 +10,6 @@ import Image from "next/image";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { format } from "date-fns";
 import { AirConditioning, Bbq, Buggy, Parking, Wheelchair } from "@/components/icons/trex-amenity-icons";
-import { CurrencyIcon } from "@/components/icons/currency-icon";
 
 const amenities = [
     { icon: AirConditioning, text: 'Air Conditioning' },
@@ -179,7 +178,7 @@ export default function HotelConfirmationPage() {
                <div className="flex justify-center sm:justify-end">
                     <p className="text-xl font-bold font-headline text-primary flex items-center justify-end gap-2">Total Paid: 
                         <span className="w-32 inline-block text-right flex items-center gap-1.5">
-                            <CurrencyIcon className="h-5 w-5" /> {displayTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            <Image src="/images/AED-currency.svg" alt="AED" width={20} height={20} /> {displayTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </p>
               </div>

@@ -13,7 +13,6 @@ import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
-import { CurrencyIcon } from "@/components/icons/currency-icon";
 
 
 const ParkBenefits = () => {
@@ -139,7 +138,7 @@ export default function HotelSummaryPage() {
                                                 </p>
                                             </div>
                                             <p className="font-semibold text-right flex items-center gap-1.5 text-primary">
-                                                <CurrencyIcon className="h-4 w-4" />
+                                                <Image src="/images/AED-currency.svg" alt="AED" width={16} height={16} />
                                                 {(getRoomPrice(room) * room.quantity * numberOfNights).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </p>
                                         </div>
@@ -153,7 +152,7 @@ export default function HotelSummaryPage() {
                                                 <p className="font-semibold">{addOn.quantity}x {addOn.title}</p>
                                             </div>
                                             <p className="font-semibold text-right flex items-center gap-1.5 text-primary">
-                                                <CurrencyIcon className="h-4 w-4" />
+                                                <Image src="/images/AED-currency.svg" alt="AED" width={16} height={16} />
                                                 {(addOn.price * addOn.quantity).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </p>
                                         </div>
@@ -207,14 +206,14 @@ export default function HotelSummaryPage() {
                             <div className="flex justify-between text-sm md:text-base">
                                 <p className="text-muted-foreground">Hotel Subtotal</p>
                                 <p className="font-semibold text-foreground flex items-center gap-1.5 text-primary">
-                                    <CurrencyIcon className="h-4 w-4" />
+                                    <Image src="/images/AED-currency.svg" alt="AED" width={16} height={16} />
                                     {roomTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
                             <div className="flex justify-between text-sm md:text-base">
                                 <p className="text-muted-foreground">Hotel Add-ons</p>
                                 <p className="font-semibold text-foreground flex items-center gap-1.5 text-primary">
-                                    <CurrencyIcon className="h-4 w-4" />
+                                    <Image src="/images/AED-currency.svg" alt="AED" width={16} height={16} />
                                     {hotelAddOnsTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
@@ -222,14 +221,14 @@ export default function HotelSummaryPage() {
                             <div className="flex justify-between text-sm md:text-base">
                                 <p className="text-muted-foreground">Total Before Tax</p>
                                 <p className="font-semibold text-foreground flex items-center gap-1.5 text-primary">
-                                    <CurrencyIcon className="h-4 w-4" />
+                                    <Image src="/images/AED-currency.svg" alt="AED" width={16} height={16} />
                                     {subTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
                             <div className="flex justify-between text-sm md:text-base">
                                 <p className="text-muted-foreground">VAT (5%)</p>
                                 <p className="font-semibold text-foreground flex items-center gap-1.5 text-primary">
-                                    <CurrencyIcon className="h-4 w-4" />
+                                    <Image src="/images/AED-currency.svg" alt="AED" width={16} height={16} />
                                     {vat.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>
@@ -237,7 +236,7 @@ export default function HotelSummaryPage() {
                             <div className="flex justify-between items-center pt-2">
                                 <p className="text-lg md:text-xl font-bold font-headline text-primary">Grand Total</p>
                                 <p className="text-lg md:text-xl font-bold font-headline text-primary flex items-center gap-1.5">
-                                    <CurrencyIcon className="h-5 w-5" />
+                                    <Image src="/images/AED-currency.svg" alt="AED" width={20} height={20} />
                                     {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </p>
                             </div>

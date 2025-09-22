@@ -20,7 +20,6 @@ import {
   CarouselPrevious,
   CarouselDots,
 } from "@/components/ui/carousel";
-import { CurrencyIcon } from '@/components/icons/currency-icon';
 
 export default function SelectTicketsPage() {
   const router = useRouter();
@@ -107,13 +106,13 @@ export default function SelectTicketsPage() {
                                 <p className="text-xs text-muted-foreground">including tax</p>
                             </div>
                             <p className="text-xl md:text-2xl font-bold text-primary flex items-center gap-1.5">
-                                <CurrencyIcon className="h-5 w-5" />
+                                <Image src="/images/AED-currency.svg" alt="AED" width={20} height={20} />
                                 {ticket.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </p>
                         </div>
                         <div className="flex items-center justify-center text-xs md:text-sm text-muted-foreground p-2 bg-white rounded-lg w-full">
                             <Image src="https://www.dubaiparksandresorts.com/modules/custom/dpr_vgs/images/tabby.svg" alt="Tabby" width={50} height={20} className="mr-2"/>
-                            Pay 4 interest-free payments of <CurrencyIcon className="h-3 w-3 text-primary mx-1" /> {(ticket.price / 4).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            Pay 4 interest-free payments of <Image src="/images/AED-currency.svg" alt="AED" width={12} height={12} className="mx-1" /> {(ticket.price / 4).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
                     </CardFooter>
                   </Card>

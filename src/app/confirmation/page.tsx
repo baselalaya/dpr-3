@@ -5,7 +5,6 @@ import { Separator } from "@/components/ui/separator";
 import { CheckCircle, Download, Ticket, PlusCircle, Home, Mail } from "lucide-react";
 import Link from 'next/link';
 import Image from "next/image";
-import { CurrencyIcon } from "@/components/icons/currency-icon";
 
 
 export default function ConfirmationPage() {
@@ -54,7 +53,7 @@ export default function ConfirmationPage() {
                       </div>
                     </div>
                     <p className="font-semibold text-lg flex items-center gap-1.5 text-primary">
-                        <CurrencyIcon className="h-4 w-4" />
+                        <Image src="/images/AED-currency.svg" alt="AED" width={16} height={16} />
                         {(ticket.price * ticket.quantity).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                   </div>
@@ -72,7 +71,7 @@ export default function ConfirmationPage() {
                       </div>
                     </div>
                     <p className="font-semibold text-lg flex items-center gap-1.5 text-primary">
-                        <CurrencyIcon className="h-4 w-4" />
+                        <Image src="/images/AED-currency.svg" alt="AED" width={16} height={16} />
                         {(addOn.price * addOn.quantity).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                   </div>
@@ -83,17 +82,17 @@ export default function ConfirmationPage() {
                <div className="space-y-2 text-right">
                     <p className="text-muted-foreground flex items-center justify-end gap-2">Subtotal: 
                         <span className="w-24 inline-block text-right flex items-center gap-1.5 text-primary">
-                           <CurrencyIcon className="h-3 w-3" /> {subTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                           <Image src="/images/AED-currency.svg" alt="AED" width={12} height={12} /> {subTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </p>
                     <p className="text-muted-foreground flex items-center justify-end gap-2">VAT (5%): 
                         <span className="w-24 inline-block text-right flex items-center gap-1.5 text-primary">
-                           <CurrencyIcon className="h-3 w-3" /> {vat.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                           <Image src="/images/AED-currency.svg" alt="AED" width={12} height={12} /> {vat.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </p>
                     <p className="text-xl font-bold font-headline text-primary flex items-center justify-end gap-2">Total: 
                         <span className="w-24 inline-block text-right flex items-center gap-1.5">
-                            <CurrencyIcon className="h-4 w-4" /> {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            <Image src="/images/AED-currency.svg" alt="AED" width={16} height={16} /> {total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     </p>
               </div>
