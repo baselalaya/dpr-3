@@ -85,7 +85,7 @@ export default function BookingWidgetV2() {
         {/* Parks Section */}
         <div className="flex-1">
              <Label className="text-white/70 font-bold text-xs mb-1 block px-1">EXPLORE OUR PARKS</Label>
-            <div className="flex flex-nowrap gap-2 justify-center">
+            <div className="flex flex-nowrap gap-0">
             {selectableParks.map(park => (
                 <div 
                     key={park.id}
@@ -112,7 +112,7 @@ export default function BookingWidgetV2() {
         {/* Hotels Section */}
         <div className="flex-1">
              <Label className="text-white/70 font-bold text-xs mb-1 block px-1">STAY WITH US</Label>
-            <div className="flex flex-nowrap gap-2 justify-center">
+            <div className="flex flex-nowrap gap-0">
             {hotelsToShow.map(hotel => (
                 <div 
                     key={hotel.id}
