@@ -51,17 +51,21 @@ export default function SelectTicketsPage() {
         className="w-full"
       >
         <CarouselContent>
-          {tickets.map(ticket => (
+          {tickets.map(ticket => {
+            const isOffer = ticket.title.toLowerCase().includes('offer');
+            return (
             <CarouselItem key={ticket.id} className="basis-11/12 md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
               <div className="h-full py-4 px-0">
                 <div className="relative h-full">
-                  {ticket.popular && <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg bg-[#89187B] text-white">Most Popular</Badge>}
+                  {isOffer && <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg bg-secondary text-white">Special Offer</Badge>}
+                  {ticket.popular && !isOffer && <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg bg-[#89187B] text-white">Most Popular</Badge>}
                   {ticket.tag && <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg bg-[#89187B] text-white">{ticket.tag}</Badge>}
                   <Card
                     key={ticket.id}
                     className={cn(
                       'flex flex-col transition-all duration-200 ease-in-out h-full',
-                      (selectedTickets[ticket.id]?.quantity || 0) > 0 ? 'border-primary ring-2 ring-primary' : 'border-border'
+                      (selectedTickets[ticket.id]?.quantity || 0) > 0 ? 'border-primary ring-2 ring-primary' : 'border-border',
+                      isOffer && 'border-secondary/50 bg-gradient-to-br from-white to-orange-50'
                     )}
                   >
                     <CardHeader className="p-0">
@@ -118,8 +122,8 @@ export default function SelectTicketsPage() {
                   </Card>
                 </div>
               </div>
-            </CarouselItem>
-          ))}
+            )
+          })}
         </CarouselContent>
         <CarouselPrevious />
         <CarouselNext />
