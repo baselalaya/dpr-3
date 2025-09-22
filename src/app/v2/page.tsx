@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -41,7 +42,7 @@ export default function V2Home() {
     <div className="flex flex-col">
       <HeroSection />
       <div id="hero-section-end" className="relative -mt-48 z-10 px-4">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
             <BookingWidgetV2 />
         </div>
       </div>
