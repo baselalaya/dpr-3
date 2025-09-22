@@ -81,17 +81,17 @@ export default function BookingWidgetV2() {
   };
 
   const renderDesktopSelector = () => (
-    <div className="bg-black/90 p-3 rounded-lg flex gap-4 items-center">
+    <div className="bg-black/90 p-3 rounded-lg flex gap-4 items-center justify-center">
         {/* Parks Section */}
         <div className="flex-1">
              <Label className="text-white/70 font-bold text-xs mb-1 block px-1">EXPLORE OUR PARKS</Label>
-            <div className="flex flex-nowrap gap-2">
+            <div className="flex flex-nowrap gap-2 justify-center">
             {selectableParks.map(park => (
                 <div 
                     key={park.id}
                     onClick={() => handleParkSelection(park.id)}
                     className={cn(
-                        "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-20 flex-1",
+                        "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-20",
                         isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
                     )}
                 >
@@ -112,13 +112,13 @@ export default function BookingWidgetV2() {
         {/* Hotels Section */}
         <div className="flex-1">
              <Label className="text-white/70 font-bold text-xs mb-1 block px-1">STAY WITH US</Label>
-            <div className="flex flex-nowrap gap-2">
+            <div className="flex flex-nowrap gap-2 justify-center">
             {hotelsToShow.map(hotel => (
                 <div 
                     key={hotel.id}
                     onClick={() => handleHotelSelection(hotel.id)}
                     className={cn(
-                        "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-20 flex-1 hover:bg-white/20"
+                        "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-20 hover:bg-white/20"
                     )}
                 >
                     <Image 
