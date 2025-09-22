@@ -47,6 +47,12 @@ const PARKS_DATA = [
     logo: "/images/riverland-white.svg",
     logoColor: "/images/riverland.png",
   },
+  {
+    id: "placeholder",
+    name: "Placeholder Park",
+    logo: "/images/placeholder-logo-white.svg",
+    logoColor: "/images/placeholder-logo-color.svg",
+  }
 ];
 
 interface Park {

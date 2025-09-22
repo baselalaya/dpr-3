@@ -81,7 +81,7 @@ export default function BookingWidgetV2() {
   };
 
   const renderDesktopSelector = () => (
-    <div className="bg-black/90 p-3 rounded-lg flex gap-4 items-center justify-center">
+    <div className="bg-black/90 p-3 rounded-lg flex gap-4 items-center">
         {/* Parks Section */}
         <div className="flex-1">
              <Label className="text-white/70 font-bold text-xs mb-1 block px-1">EXPLORE OUR PARKS</Label>
@@ -221,5 +221,3 @@ export default function BookingWidgetV2() {
       </Card>
   );
 }
-
-    
