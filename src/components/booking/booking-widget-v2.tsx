@@ -94,10 +94,10 @@ export default function BookingWidgetV2() {
     <div className="space-y-0">
       <div className="container mx-auto">
         <div className="bg-gradient-to-r from-secondary to-primary rounded-xl p-3">
-            <div className="bg-black/90 rounded-lg flex flex-col md:flex-row gap-4 items-center px-3">
+            <div className="bg-black/90 rounded-lg flex flex-col md:flex-row gap-4 items-center">
                 {/* Parks Section */}
-                <div className="flex-1 w-full">
-                    <Label className="text-white/70 font-bold text-xs mb-1 block px-1 text-center md:text-left">EXPLORE OUR PARKS</Label>
+                <div className="flex-1 w-full px-2">
+                    <Label className="text-white/70 font-bold text-xs mb-1 block text-center md:text-left">EXPLORE OUR PARKS</Label>
                     <div className="flex flex-wrap md:flex-nowrap gap-0">
                     {selectableParks.map(park => (
                         <div 
@@ -123,8 +123,8 @@ export default function BookingWidgetV2() {
                 <Separator orientation={isMobile ? "horizontal" : "vertical"} className={cn("bg-white/20", isMobile ? "w-full h-px" : "h-24 w-px")} />
 
                 {/* Hotels Section */}
-                <div className="flex-1 w-full">
-                    <Label className="text-white/70 font-bold text-xs mb-1 block px-1 text-center md:text-left">STAY WITH US</Label>
+                <div className="flex-1 w-full px-2">
+                    <Label className="text-white/70 font-bold text-xs mb-1 block text-center md:text-left">STAY WITH US</Label>
                     <div className="flex flex-wrap md:flex-nowrap gap-0">
                     {hotelsToShow.map(hotel => (
                         <div 
