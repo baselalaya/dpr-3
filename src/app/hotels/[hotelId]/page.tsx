@@ -160,7 +160,7 @@ export default function SelectRoomPage() {
                                                     return (
                                                         <div key={board.id} className={cn("py-4", index < boardOptions.length - 1 && "border-b")}>
                                                             <div className="flex flex-col sm:flex-row items-start gap-4">
-                                                                <Image src={board.image} alt={board.name} width={80} height={80} className="rounded-lg object-cover w-20 h-20 self-center sm:self-start" data-ai-hint={board.aiHint} />
+                                                                
                                                                 <div className="flex-grow space-y-3">
                                                                     <div>
                                                                         <p className="font-semibold text-lg">{board.name}</p>
