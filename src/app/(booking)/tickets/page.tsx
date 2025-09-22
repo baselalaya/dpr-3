@@ -112,7 +112,7 @@ export default function SelectTicketsPage() {
                         </div>
                         <div className="flex items-center justify-center text-xs md:text-sm text-muted-foreground p-2 bg-white rounded-lg w-full">
                             <Image src="https://www.dubaiparksandresorts.com/modules/custom/dpr_vgs/images/tabby.svg" alt="Tabby" width={50} height={20} className="mr-2"/>
-                            Pay 4 interest-free payments of <Image src="/images/AED-currency.svg" alt="AED" width={12} height={12} className="mx-1" /> {(ticket.price / 4).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            Pay 4 interest-free payments of <Image src="/images/AED-currency.svg" alt="AED" width={12} height={12} className="mx-1 grayscale" /> {(ticket.price / 4).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
                     </CardFooter>
                   </Card>
