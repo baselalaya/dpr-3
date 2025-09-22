@@ -13,7 +13,7 @@ import ReviewsSection from '@/components/home/reviews-section';
 import FaqSection from '@/components/home/faq-section';
 import StickyBookingWidget from '@/components/booking/sticky-booking-widget';
 import TrexGlamping from '@/components/home/trex-glamping';
-import { HotelBookingProvider } from '@/context/hotel-booking-context';
+import { BookingProvider } from '@/context/booking-context';
 
 export default function V2Home() {
   const [showStickyWidget, setShowStickyWidget] = useState(false);
@@ -42,9 +42,7 @@ export default function V2Home() {
       <HeroSection />
       <div id="hero-section-end" className="relative -mt-48 z-10 px-4">
         <div className="max-w-5xl mx-auto">
-            <HotelBookingProvider>
-                <BookingWidgetV2 />
-            </HotelBookingProvider>
+            <BookingWidgetV2 />
         </div>
       </div>
       
