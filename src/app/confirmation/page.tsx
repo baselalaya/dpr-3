@@ -159,12 +159,7 @@ export default function ConfirmationPage() {
                 <CardHeader>
                     <CardTitle className="font-headline text-xl">What's next?</CardTitle>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="flex flex-col items-center justify-center bg-gray-50 p-6 rounded-lg text-center">
-                        <Image src="/images/qr-code-placeholder.svg" alt="QR Code" width={120} height={120} />
-                        <h3 className="font-bold mt-4">This is your ticket</h3>
-                        <p className="text-sm text-muted-foreground">Present this QR code at the park entrance for seamless entry.</p>
-                    </div>
+                <CardContent className="grid grid-cols-1 md:grid-cols-1 gap-6">
                      <Card className="flex flex-col items-center justify-center p-6 text-center bg-secondary/10 border-secondary">
                         <Utensils className="w-10 h-10 text-secondary mb-3" />
                         <h3 className="font-headline font-bold text-secondary text-lg">Feeling Hungry?</h3>
@@ -194,4 +189,3 @@ export default function ConfirmationPage() {
     </div>
   );
 }
-
