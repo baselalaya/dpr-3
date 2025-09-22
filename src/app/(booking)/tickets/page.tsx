@@ -80,7 +80,7 @@ export default function SelectTicketsPage() {
                     <CardContent className="flex-grow space-y-4 px-4 md:px-6">
                       <div className="flex flex-wrap gap-2">
                         {ticket.features.map((feature, i) => (
-                            <Badge key={i} variant="default" className={cn("font-normal", isOffer ? "bg-[#89187B] text-white hover:bg-[#89187B]/80" : "bg-primary text-primary-foreground")}>{feature}</Badge>
+                            <Badge key={i} variant="default" className={cn("font-normal", isOffer ? "bg-primary text-white hover:bg-[#89187B]/80" : "bg-primary text-primary-foreground")}>{feature}</Badge>
                         ))}
                       </div>
                       <Button variant="link" className={cn("p-0 h-auto text-sm", isOffer ? 'text-white/80 hover:text-white' : 'text-muted-foreground')}>
