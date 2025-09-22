@@ -51,21 +51,21 @@ export default function SelectTicketsPage() {
         className="w-full"
       >
         <CarouselContent>
-          {tickets.map(ticket => {
+        {tickets.map(ticket => {
             const isOffer = ticket.title.toLowerCase().includes('offer');
             return (
             <CarouselItem key={ticket.id} className="basis-11/12 md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
               <div className="h-full py-4 px-0">
                 <div className="relative h-full">
-                  {isOffer && <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg bg-secondary text-white">Special Offer</Badge>}
+                  {isOffer && <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg bg-primary text-white">Special Offer</Badge>}
                   {ticket.popular && !isOffer && <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg bg-[#89187B] text-white">Most Popular</Badge>}
-                  {ticket.tag && <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg bg-[#89187B] text-white">{ticket.tag}</Badge>}
+                  {ticket.tag && !isOffer && <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 text-base shadow-lg bg-[#89187B] text-white">{ticket.tag}</Badge>}
                   <Card
                     key={ticket.id}
                     className={cn(
                       'flex flex-col transition-all duration-200 ease-in-out h-full',
                       (selectedTickets[ticket.id]?.quantity || 0) > 0 ? 'border-primary ring-2 ring-primary' : 'border-border',
-                      isOffer ? 'border-secondary/50 bg-gradient-to-br from-white to-orange-50' : ''
+                      isOffer ? 'border-primary/50 bg-primary text-white' : ''
                     )}
                   >
                     <CardHeader className="p-0">
@@ -74,7 +74,7 @@ export default function SelectTicketsPage() {
                         </div>
                         <div className="p-4 md:p-6">
                             <CardTitle className="font-headline text-lg md:text-xl">{ticket.title}</CardTitle>
-                            <CardDescription className="mt-1 md:mt-2 text-sm">{ticket.description}</CardDescription>
+                            <CardDescription className={cn("mt-1 md:mt-2 text-sm", isOffer ? 'text-white/90' : '')}>{ticket.description}</CardDescription>
                         </div>
                     </CardHeader>
                     <CardContent className="flex-grow space-y-4 px-4 md:px-6">
@@ -83,7 +83,7 @@ export default function SelectTicketsPage() {
                             <Badge key={i} variant="default" className="font-normal bg-[#89187B] text-white hover:bg-[#89187B]/80">{feature}</Badge>
                         ))}
                       </div>
-                      <Button variant="link" className="p-0 h-auto text-muted-foreground text-sm">
+                      <Button variant="link" className={cn("p-0 h-auto text-sm", isOffer ? 'text-white/80 hover:text-white' : 'text-muted-foreground')}>
                         <Info className="h-4 w-4 mr-1" />
                         Ticket T&Cs
                       </Button>
@@ -92,19 +92,19 @@ export default function SelectTicketsPage() {
                         <Separator />
                         <div className="w-full">
                             <div className="flex items-center justify-between">
-                                <div>
+                                <div className={cn(isOffer ? 'text-foreground' : '')}>
                                     <p className="font-semibold text-sm md:text-base flex items-center gap-2"><User className="h-4 w-4 text-muted-foreground"/> No. of Guests</p>
                                     <p className="text-xs text-muted-foreground pl-6">Kids under 3 enter free</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) - 1)}><Minus className="h-4 w-4" /></Button>
-                                    <span className="text-lg font-bold w-8 text-center">{selectedTickets[ticket.id]?.quantity || 0}</span>
+                                    <span className={cn("text-lg font-bold w-8 text-center", isOffer ? 'text-foreground' : '')}>{selectedTickets[ticket.id]?.quantity || 0}</span>
                                     <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateTicketQuantity(ticket.id, (selectedTickets[ticket.id]?.quantity || 0) + 1)}><Plus className="h-4 w-4" /></Button>
                                 </div>
                             </div>
                         </div>
                         <Separator />
-                        <div className="w-full flex items-end justify-between">
+                        <div className={cn("w-full flex items-end justify-between", isOffer ? 'text-foreground' : '')}>
                             <div>
                                 <p className="text-sm text-muted-foreground">Starting from</p>
                                 <p className="text-xs text-muted-foreground">including tax</p>
@@ -122,8 +122,8 @@ export default function SelectTicketsPage() {
                   </Card>
                 </div>
               </div>
-            )
-          })}
+            </CarouselItem>
+        )})}
         </CarouselContent>
         <CarouselPrevious />
         <CarouselNext />
