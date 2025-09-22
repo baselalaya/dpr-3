@@ -8,7 +8,7 @@ import { useHotelBooking, BoardType } from '@/context/hotel-booking-context';
 import { hotels } from '@/lib/hotel-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Plus, Minus, User, ChevronDown, Check, Info, BedDouble, Ruler } from 'lucide-react';
+import { Plus, Minus, User, ChevronDown, Check, Info, BedDouble, Ruler, Wifi, Tv2, Wind, Bath } from 'lucide-react';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -23,10 +23,10 @@ import {
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Separator } from '@/components/ui/separator';
 
-const boardOptions: { id: BoardType, name: string, description: string, image: string, aiHint: string }[] = [
-    { id: 'halfBoard', name: 'Half Board', description: 'Includes Breakfast & dinner.', image: 'https://picsum.photos/seed/hb/200/150', aiHint: 'breakfast buffet' },
-    { id: 'fullBoard', name: 'Full Board', description: 'Includes Breakfast, lunch & dinner.', image: 'https://picsum.photos/seed/fb/200/150', aiHint: 'restaurant lunch' },
-    { id: 'allInclusive', name: 'All-Inclusive', description: 'Includes all meals & selected drinks.', image: 'https://picsum.photos/seed/ai/200/150', aiHint: 'resort cocktails' }
+const boardOptions: { id: BoardType, name: string, description: string }[] = [
+    { id: 'halfBoard', name: 'Half Board', description: 'Includes Breakfast & dinner.' },
+    { id: 'fullBoard', name: 'Full Board', description: 'Includes Breakfast, lunch & dinner.' },
+    { id: 'allInclusive', name: 'All-Inclusive', description: 'Includes all meals & selected drinks.' }
 ];
 
 export default function SelectRoomPage() {
@@ -86,6 +86,15 @@ export default function SelectRoomPage() {
                 <CarouselContent className="-ml-2">
                     {hotel.rooms.map(room => {
                         const isOpen = openRoomId === room.id;
+
+                        const roomFeatures = [
+                            { icon: User, text: `Sleeps ${room.maxGuests}` },
+                            { icon: Ruler, text: `${room.sqft} sqft` },
+                            { icon: Wifi, text: 'Free WiFi' },
+                            { icon: Tv2, text: 'Flat-screen TV' },
+                            { icon: Wind, text: 'Air Conditioning' },
+                            { icon: Bath, text: 'Private Bathroom' }
+                        ];
                         
                         return (
                         <CarouselItem key={room.id} className="pl-2 basis-11/12 md:basis-1/3">
@@ -100,15 +109,14 @@ export default function SelectRoomPage() {
                                             {room.name}
                                         </h3>
                                         <p className="text-muted-foreground mt-1">{room.description}</p>
-                                        <div className="flex items-center gap-4 text-sm text-muted-foreground mt-3">
-                                            <div className="flex items-center gap-2">
-                                                <User className="h-4 w-4" />
-                                                <span>Sleeps up to {room.maxGuests}</span>
-                                            </div>
-                                            <div className="flex items-center gap-2">
-                                                <Ruler className="h-4 w-4" />
-                                                <span>{room.sqft} sqft</span>
-                                            </div>
+                                        
+                                        <div className="grid grid-cols-2 gap-x-4 gap-y-2 mt-4 text-sm text-muted-foreground">
+                                            {roomFeatures.map((feature, index) => (
+                                                <div key={index} className="flex items-center gap-2">
+                                                    <feature.icon className="h-4 w-4 text-primary" />
+                                                    <span>{feature.text}</span>
+                                                </div>
+                                            ))}
                                         </div>
                                         
                                         <div className="flex-grow" />
