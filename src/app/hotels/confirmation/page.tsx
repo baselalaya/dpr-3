@@ -7,7 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import { CheckCircle, Download, Home, BedDouble, Calendar, User, Wifi, Shield, MapPin, Utensils, Tv, Coffee, HandPlatter, Sparkles, ConciergeBell, ShowerHead, Mail } from "lucide-react";
 import Link from 'next/link';
 import Image from "next/image";
-import { useHotelBooking } from "@/context/hotel-booking-context";
+import { useHotelBooking, BoardType } from "@/context/hotel-booking-context";
 import { format } from "date-fns";
 import { AirConditioning, Bbq, Buggy, Parking, Wheelchair } from "@/components/icons/trex-amenity-icons";
 import ParkBenefits from "@/components/hotel/hotel-benefits";
@@ -31,6 +31,12 @@ const transportAndAccess = [
     { icon: Wheelchair, title: 'Wheelchair Accessible', details: ['Wheelchair access to tents and facilities'] },
 ];
 
+const boardNames: Record<BoardType, string> = {
+    halfBoard: 'Half Board',
+    fullBoard: 'Full Board',
+    allInclusive: 'All-Inclusive',
+};
+
 export default function HotelConfirmationPage() {
     const { 
         selectedHotel, 
@@ -49,7 +55,7 @@ export default function HotelConfirmationPage() {
 
   // Fallback data for when context might be empty (e.g., page refresh)
   const displayHotel = selectedHotel || { name: "Your Amazing Hotel", image: "https://picsum.photos/400/300", aiHint: "hotel room" };
-  const displayRoom = roomEntries[0] || { name: 'Your Comfortable Room', quantity: 1 };
+  const displayRoom = roomEntries[0] || { name: 'Your Comfortable Room', quantity: 1, boardType: 'halfBoard' };
   const displayTotal = total || 0;
 
   return (
@@ -108,17 +114,28 @@ export default function HotelConfirmationPage() {
               
               <div className="space-y-4">
                   <h3 className="font-headline text-lg font-semibold text-foreground">Your Accommodation</h3>
-                  <div className="rounded-lg border p-4">
-                     {roomEntries.map(room => (
-                      <div key={room.id} className="flex items-start justify-between">
-                        <div className="flex items-center gap-4">
-                          <BedDouble className="w-6 h-6 text-primary" />
+                  <div className="rounded-lg border p-4 space-y-2">
+                     {roomEntries.length > 0 ? roomEntries.map(room => (
+                      <div key={room.id} className="flex items-center justify-between">
+                        <div className="flex items-start gap-4">
+                          <BedDouble className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                           <div>
                             <p className="font-semibold">{room.quantity}x {room.name}</p>
+                            <p className="text-sm text-muted-foreground">{boardNames[room.boardType]}</p>
                           </div>
                         </div>
                       </div>
-                    ))}
+                    )) : (
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-start gap-4">
+                            <BedDouble className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+                            <div>
+                                <p className="font-semibold">{displayRoom.quantity}x {displayRoom.name}</p>
+                                <p className="text-sm text-muted-foreground">{boardNames[displayRoom.boardType]}</p>
+                            </div>
+                            </div>
+                        </div>
+                    )}
                   </div>
               </div>
 
