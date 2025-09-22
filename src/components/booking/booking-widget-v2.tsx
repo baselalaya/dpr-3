@@ -91,7 +91,7 @@ export default function BookingWidgetV2() {
                     key={park.id}
                     onClick={() => handleParkSelection(park.id)}
                     className={cn(
-                        "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-20",
+                        "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-20",
                         isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
                     )}
                 >
@@ -118,7 +118,7 @@ export default function BookingWidgetV2() {
                     key={hotel.id}
                     onClick={() => handleHotelSelection(hotel.id)}
                     className={cn(
-                        "flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-20 hover:bg-white/20"
+                        "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-20 hover:bg-white/20"
                     )}
                 >
                     <Image 
