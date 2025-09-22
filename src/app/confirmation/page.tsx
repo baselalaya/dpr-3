@@ -8,24 +8,26 @@ import { CheckCircle, Download, Ticket, PlusCircle, Home, Mail, Wallet, MapPin, 
 import Link from 'next/link';
 import Image from "next/image";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { useBooking } from "@/context/booking-context";
+import { format } from "date-fns";
 
 
 export default function ConfirmationPage() {
-  const ticketEntries = [
-    { id: '2_parks_1_offer', title: '2 Parks for 1 - Offer', quantity: 2, price: 330.00, ref: 'ABCED568', date: '24 June 2023' },
-    { id: 'nanny_pass', title: 'MOTIONGATE™ Dubai-1 Day Nanny Pass', quantity: 1, price: 50.00, ref: 'D9X56XW', date: '24 June 2023' },
-  ];
-  const addOnEntries = [
-    { id: 'qfast', title: 'Q-Fast', quantity: 2, price: 150.00, ref: 'QWERT123', date: '24 June 2023' },
-  ];
+  const { selectedTickets, selectedAddOns } = useBooking();
+
+  const ticketEntries = Object.values(selectedTickets).map(ticket => ({
+      ...ticket,
+      ref: `REF-${Math.random().toString(36).substr(2, 8).toUpperCase()}`,
+      date: format(new Date(), 'dd MMMM yyyy'),
+  }));
+
+  const addOnEntries = Object.values(selectedAddOns).map(addOn => ({
+      ...addOn,
+      ref: `REF-${Math.random().toString(36).substr(2, 8).toUpperCase()}`,
+      date: format(new Date(), 'dd MMMM yyyy'),
+  }));
 
   const allEntries = [...ticketEntries, ...addOnEntries];
-
-  const ticketTotal = ticketEntries.reduce((acc, ticket) => acc + (ticket.price * ticket.quantity), 0);
-  const addOnsTotal = addOnEntries.reduce((acc, addOn) => acc + (addOn.price * addOn.quantity), 0);
-  const subTotal = ticketTotal + addOnsTotal;
-  const vat = subTotal * 0.05;
-  const total = subTotal + vat;
 
   const quickActions = [
     { icon: Wallet, text: 'Add to Apple Wallet', href: '#' },
@@ -41,6 +43,26 @@ export default function ConfirmationPage() {
     { icon: Bed, title: 'Where to Stay', description: 'Explore our themed hotels.', href: '/hotels' },
     { icon: Utensils, title: 'Restaurants', description: 'Discover dining options.', href: '#' }
   ];
+
+  if (allEntries.length === 0) {
+    return (
+        <div className="bg-background py-12 sm:py-16">
+            <div className="container mx-auto px-4">
+                <Card className="max-w-md mx-auto text-center">
+                    <CardHeader>
+                        <CardTitle>Nothing to confirm</CardTitle>
+                        <CardDescription>Your cart is empty. Please book some tickets first.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Button asChild>
+                            <Link href="/tickets">Go to Tickets</Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+            </div>
+        </div>
+    )
+  }
 
   return (
     <div className="bg-background py-12 sm:py-16">
