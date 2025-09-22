@@ -91,7 +91,7 @@ export default function BookingWidgetV2() {
                     key={park.id}
                     onClick={() => handleParkSelection(park.id)}
                     className={cn(
-                        "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-20",
+                        "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24",
                         isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
                     )}
                 >
@@ -107,7 +107,7 @@ export default function BookingWidgetV2() {
             </div>
         </div>
 
-        <Separator orientation="vertical" className="h-20 bg-white/20" />
+        <Separator orientation="vertical" className="h-24 bg-white/20" />
 
         {/* Hotels Section */}
         <div className="flex-1">
@@ -118,7 +118,7 @@ export default function BookingWidgetV2() {
                     key={hotel.id}
                     onClick={() => handleHotelSelection(hotel.id)}
                     className={cn(
-                        "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-20 hover:bg-white/20"
+                        "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24 hover:bg-white/20"
                     )}
                 >
                     <Image 
@@ -221,3 +221,5 @@ export default function BookingWidgetV2() {
       </Card>
   );
 }
+
+    
