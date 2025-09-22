@@ -92,7 +92,7 @@ export default function BookingWidgetV2() {
 
   return (
     <div className="relative container mx-auto">
-      <div className="bg-gradient-to-r from-secondary to-primary p-2.5 rounded-t-xl">
+      <div className="bg-gradient-to-r from-secondary to-primary px-2.5 pt-2.5 rounded-t-xl">
         <div className="mx-auto">
             <div className="bg-black/90 rounded-lg flex flex-col md:flex-row items-center gap-0 py-4 px-2">
               {/* Parks Section */}
@@ -149,7 +149,7 @@ export default function BookingWidgetV2() {
             </div>
         </div>
       </div>
-      <div className="container mx-auto relative z-10 -mt-3">
+      <div className="container mx-auto relative z-10">
         <Card className="w-full max-w-6xl mx-auto rounded-b-2xl shadow-2xl z-10 relative border-none overflow-visible rounded-t-none">
             <div className="bg-background rounded-b-xl p-4 md:px-4 md:pt-6 md:pb-6">
                 <div className="grid grid-cols-1 md:grid-cols-12 items-end gap-4">
@@ -221,5 +221,3 @@ export default function BookingWidgetV2() {
     </div>
   );
 }
-
-    
