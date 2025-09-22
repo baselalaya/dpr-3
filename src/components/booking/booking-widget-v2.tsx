@@ -122,9 +122,9 @@ export default function BookingWidgetV2() {
                 <Separator orientation={isMobile ? "horizontal" : "vertical"} className={cn("bg-white/20", isMobile ? "w-full h-px my-2" : "h-24 w-px mx-2")} />
 
                 {/* Hotels Section */}
-                <div className="flex-1 w-full px-2">
+                <div className="flex-1 w-full">
                     <Label className="text-white/70 font-bold text-xs mb-1 block text-center md:text-left">STAY WITH US</Label>
-                    <div className="flex flex-wrap md:flex-nowrap gap-0">
+                    <div className="flex flex-wrap md:flex-nowrap">
                     {hotelsToShow.map(hotel => (
                         <div 
                             key={hotel.id}
@@ -221,4 +221,3 @@ export default function BookingWidgetV2() {
     </div>
   );
 }
-
