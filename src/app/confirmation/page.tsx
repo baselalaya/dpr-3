@@ -55,9 +55,9 @@ export default function ConfirmationPage() {
                   {quickActions.map(action => (
                     <Tooltip key={action.text}>
                       <TooltipTrigger asChild>
-                        <Button asChild variant="outline" size="icon" className="rounded-full h-10 w-10">
+                        <Button asChild variant="outline" size="icon" className="rounded-full h-10 w-10 group hover:bg-primary">
                            <Link href={action.href}>
-                              <action.icon className="w-5 h-5 text-muted-foreground" />
+                              <action.icon className="w-5 h-5 text-muted-foreground group-hover:text-white" />
                            </Link>
                         </Button>
                       </TooltipTrigger>
