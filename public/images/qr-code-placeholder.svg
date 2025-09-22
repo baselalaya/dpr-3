@@ -1,0 +1,33 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H40V40H0V0ZM10 10H30V30H10V10Z" fill="#333"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M80 0H120V40H80V0ZM90 10H110V30H90V10Z" fill="#333"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 80H40V120H0V80ZM10 90H30V110H10V90Z" fill="#333"/>
+<path d="M80 80H90V90H80V80Z" fill="#333"/>
+<path d="M100 80H110V90H100V80Z" fill="#333"/>
+<path d="M80 100H90V110H80V100Z" fill="#333"/>
+<path d="M100 100H110V110H100V100Z" fill="#333"/>
+<path d="M60 0H70V10H60V0Z" fill="#333"/>
+<path d="M60 20H70V30H60V20Z" fill="#333"/>
+<path d="M60 40H70V50H60V40Z" fill="#333"/>
+<path d="M60 60H70V70H60V60Z" fill="#333"/>
+<path d="M60 80H70V90H60V80Z" fill="#333"/>
+<path d="M60 100H70V110H60V100Z" fill="#333"/>
+<path d="M0 60H10V70H0V60Z" fill="#333"/>
+<path d="M20 60H30V70H20V60Z" fill="#333"/>
+<path d="M40 60H50V70H40V60Z" fill="#333"/>
+<path d="M80 60H90V70H80V60Z" fill="#333"/>
+<path d="M100 60H110V70H100V60Z" fill="#333"/>
+<path d="M120 60H110V70H120V60Z" fill="#333"/>
+<path d="M40 0V10H50V0H40Z" fill="#333"/>
+<path d="M40 20V30H50V20H40Z" fill="#333"/>
+<path d="M40 40V50H50V40H40Z" fill="#333"/>
+<path d="M80 40V50H90V40H80Z" fill="#333"/>
+<path d="M100 40V50H110V40H100Z" fill="#333"/>
+<path d="M120 40V50H110V40H120Z" fill="#333"/>
+<path d="M120 80V90H110V80H120Z" fill="#333"/>
+<path d="M120 100V110H110V100H120Z" fill="#333"/>
+<path d="M40 80V90H50V80H40Z" fill="#333"/>
+<path d="M40 100V110H50V100H40Z" fill="#333"/>
+<path d="M0 40V50H10V40H0Z" fill="#333"/>
+<path d="M20 40V50H30V40H20Z" fill="#333"/>
+</svg>
