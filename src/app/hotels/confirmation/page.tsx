@@ -10,6 +10,7 @@ import Image from "next/image";
 import { useHotelBooking } from "@/context/hotel-booking-context";
 import { format } from "date-fns";
 import { AirConditioning, Bbq, Buggy, Parking, Wheelchair } from "@/components/icons/trex-amenity-icons";
+import ParkBenefits from "@/components/hotel/hotel-benefits";
 
 const amenities = [
     { icon: AirConditioning, text: 'Air Conditioning' },
@@ -120,6 +121,8 @@ export default function HotelConfirmationPage() {
                     ))}
                   </div>
               </div>
+
+              <ParkBenefits />
 
             {isTrex && (
                 <div className="space-y-6 pt-4 bg-white p-6 rounded-lg -m-6 mt-6">

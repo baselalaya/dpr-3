@@ -1,17 +1,31 @@
 
 "use client";
 
-import { Ticket, Zap, Award } from "lucide-react";
+import { useHotelBooking } from "@/context/hotel-booking-context";
+import { Ticket } from "lucide-react";
 
-const HotelBenefits = () => {
+const ParkBenefits = () => {
+    const { numberOfNights } = useHotelBooking();
+
+    const getBenefitText = () => {
+        if (numberOfNights >= 3) {
+            return 'Your stay includes complimentary Multi-Park Access for each guest throughout their stay.';
+        }
+        if (numberOfNights === 2) {
+            return 'Your stay includes complimentary access to any Two Parks for each guest throughout their stay.';
+        }
+        return 'Your stay includes a complimentary Pick a Park Ticket for each guest.';
+    }
+
     return (
-        <div className="bg-card border border-border rounded-xl p-6 md:p-8">
-            <div className="text-center mb-6">
-                <h2 className="text-2xl font-headline font-bold text-foreground">Every Stay is a Park Adventure!</h2>
-                <p className="text-muted-foreground mt-2">All our hotel stays include complimentary access to our theme parks. The longer you stay, the more parks you get to play in!</p>
+        <div className="p-4 bg-green-50 border border-green-200 rounded-lg flex items-start gap-4">
+            <Ticket className="h-6 w-6 text-green-600 flex-shrink-0 mt-1" />
+            <div>
+                <p className="font-semibold text-green-800">Park Access Included!</p>
+                <p className="text-sm text-green-700">{getBenefitText()}</p>
             </div>
         </div>
     )
 }
 
-export default HotelBenefits;
+export default ParkBenefits;
