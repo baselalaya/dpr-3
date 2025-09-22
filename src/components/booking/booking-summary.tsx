@@ -30,7 +30,7 @@ export default function BookingSummary() {
   };
   
   const handleCheckout = () => {
-      router.push('/guest-details');
+      router.push('/payment');
   }
   
   const showBackButton = !pathname.includes('/tickets');
@@ -54,7 +54,7 @@ export default function BookingSummary() {
         form: undefined,
       };
     }
-    if (pathname.includes('/guest-details')) {
+    if (pathname.includes('/payment')) {
         return {
             text: "Pay Now",
             icon: <CreditCard className="ml-2 h-4 w-4" />,

@@ -3,14 +3,14 @@
 
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Ticket, Sparkles, User, CheckCircle, FileText } from 'lucide-react';
+import { Ticket, Sparkles, User, CheckCircle, FileText, CreditCard } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const steps = [
   { name: 'Select Tickets', href: '/tickets', icon: Ticket },
   { name: 'Enhance your visit', href: '/add-ons', icon: Sparkles },
   { name: 'Summary', href: '/summary', icon: FileText },
-  { name: 'Your Details', href: '/guest-details', icon: User },
+  { name: 'Payment', href: '/payment', icon: CreditCard },
 ];
 
 export default function Stepper() {
@@ -21,7 +21,7 @@ export default function Stepper() {
     const currentStepIndex = steps.findIndex(step => pathname.includes(step.href));
     const stepIndex = steps.findIndex(step => step.href === stepHref);
 
-    if (pathname === '/confirmation') return 'completed';
+    if (pathname.includes('/confirmation')) return 'completed';
 
     if (stepIndex < currentStepIndex) return 'completed';
     if (stepIndex === currentStepIndex) return 'current';
