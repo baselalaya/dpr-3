@@ -43,7 +43,7 @@ export default function BookingWidgetV2() {
   
   const selectableParks = [
       ...(allParksOption ? [allParksOption] : []),
-      ...displayParks.filter(p => p.id !== 'all')
+      ...displayParks.filter(p => p.id !== 'all' && p.id !== 'placeholder')
   ];
 
   const router = useRouter();
@@ -91,10 +91,10 @@ export default function BookingWidgetV2() {
   ];
 
   return (
-    <div className="relative">
-      <div className="bg-gradient-to-r from-secondary to-primary pt-3">
-        <div className="container mx-auto">
-            <div className="bg-black/90 rounded-lg flex flex-col md:flex-row items-center gap-0 py-4">
+    <div className="relative container mx-auto">
+      <div className="bg-gradient-to-r from-secondary to-primary pt-3 rounded-t-xl">
+        <div className="mx-auto">
+            <div className="bg-black/90 rounded-lg flex flex-col md:flex-row items-center gap-0 py-4 px-2">
               {/* Parks Section */}
               <div className="flex-1 w-full px-2">
                   <Label className="text-white/70 font-bold text-xs mb-1 block text-center md:text-left">EXPLORE OUR PARKS</Label>
@@ -150,8 +150,8 @@ export default function BookingWidgetV2() {
         </div>
       </div>
       <div className="container mx-auto relative z-10 -mt-3">
-        <Card className="w-full max-w-6xl mx-auto rounded-2xl shadow-2xl z-10 relative border-none overflow-visible">
-            <div className="bg-background rounded-xl p-4 md:px-4 md:pt-6 md:pb-6">
+        <Card className="w-full max-w-6xl mx-auto rounded-b-2xl shadow-2xl z-10 relative border-none overflow-visible rounded-t-none">
+            <div className="bg-background rounded-b-xl p-4 md:px-4 md:pt-6 md:pb-6">
                 <div className="grid grid-cols-1 md:grid-cols-12 items-end gap-4">
                     <div className="md:col-span-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
                         <Select value={selectedParkId} onValueChange={handleParkSelection}>
@@ -221,5 +221,3 @@ export default function BookingWidgetV2() {
     </div>
   );
 }
-
-    
