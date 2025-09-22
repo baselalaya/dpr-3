@@ -29,12 +29,13 @@ import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
 import { Label } from "@/components/ui/label";
 import { hotels as allHotels } from "@/lib/hotel-data";
+import { useHotelBooking } from "@/context/hotel-booking-context";
 
 
 export default function BookingWidgetV2() {
   const [ticketDate, setTicketDate] = useState<Date | undefined>(new Date());
   const { parks, selectedPark, setSelectedParkById } = usePark();
-  const [selectedHotelId, setSelectedHotelId] = useState<string | null>(null);
+  const { selectHotel } = useHotelBooking();
 
   const isMobile = useIsMobile();
   
@@ -43,8 +44,9 @@ export default function BookingWidgetV2() {
   
   const selectableParks = [
       ...(allParksOption ? [allParksOption] : []),
-      ...displayParks.filter(p => p.id !== 'all')
-  ];
+      ...displayParks.filter(p => p.id !== 'all' && p.id !== 'placeholder'),
+      parks.find(p => p.id === 'placeholder')
+  ].filter(Boolean) as (typeof parks[0])[];
 
   const router = useRouter();
 
@@ -58,7 +60,7 @@ export default function BookingWidgetV2() {
   }
 
   const handleHotelSelection = (hotelId: string) => {
-    setSelectedHotelId(hotelId);
+    selectHotel(hotelId);
     router.push(`/hotels/${hotelId}`);
   };
 
@@ -67,10 +69,6 @@ export default function BookingWidgetV2() {
   const isParkSelected = (parkId: string) => {
     return selectedParkId === parkId;
   }
-
-  const isHotelSelected = (hotelId: string) => {
-    return selectedHotelId === hotelId;
-  };
   
   const hotelsToShow = allHotels.filter(hotel => ['trex-glamping', 'lapita', 'legoland'].includes(hotel.id));
 
@@ -91,61 +89,63 @@ export default function BookingWidgetV2() {
   ];
 
   return (
-    <div className="relative container mx-auto">
-      <div className="bg-gradient-to-r from-secondary to-primary px-0 pt-2.5 rounded-t-xl">
-        <div className="mx-auto">
-            <div className="bg-black/90 rounded-t-lg flex flex-col md:flex-row items-center gap-0 py-4 px-2 relative">
-              {/* Parks Section */}
-              <div className="flex-1 w-full px-2">
-                  <Label className="text-white/70 font-bold text-xs mb-1 block text-center md:text-left">EXPLORE OUR PARKS</Label>
-                  <div className="flex flex-wrap md:flex-nowrap gap-0">
-                  {selectableParks.map(park => (
-                      <div 
-                          key={park.id}
-                          onClick={() => handleParkSelection(park.id)}
-                          className={cn(
-                              "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24",
-                              isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
-                          )}
-                      >
-                          <Image 
-                              src={isParkSelected(park.id) ? park.logoColor : park.logo}
-                              alt={park.name}
-                              width={110}
-                              height={50}
-                              className="h-full w-auto object-contain max-w-[110px]"
-                          />
-                      </div>
-                  ))}
-                  </div>
-              </div>
+    <div className="relative">
+      <div className="container mx-auto">
+        <div className="bg-gradient-to-r from-secondary to-primary px-2.5 pt-2.5 rounded-t-xl">
+            <div className="mx-auto">
+                <div className="bg-black/90 rounded-t-lg flex flex-col md:flex-row items-center gap-0 py-4 px-2 relative shadow-inner">
+                {/* Parks Section */}
+                <div className="flex-1 w-full px-2">
+                    <Label className="text-white/70 font-bold text-xs mb-1 block text-center md:text-left">EXPLORE OUR PARKS</Label>
+                    <div className="flex flex-wrap md:flex-nowrap gap-0">
+                    {selectableParks.map(park => (
+                        <div 
+                            key={park.id}
+                            onClick={() => handleParkSelection(park.id)}
+                            className={cn(
+                                "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24",
+                                isParkSelected(park.id) ? "bg-white" : "hover:bg-white/20"
+                            )}
+                        >
+                            <Image 
+                                src={isParkSelected(park.id) ? park.logoColor : park.logo}
+                                alt={park.name}
+                                width={110}
+                                height={50}
+                                className="h-full w-auto object-contain max-w-[110px]"
+                            />
+                        </div>
+                    ))}
+                    </div>
+                </div>
 
-              <Separator orientation={isMobile ? "horizontal" : "vertical"} className={cn("bg-white/20", isMobile ? "w-full h-px my-2" : "h-24 w-px mx-2")} />
+                <Separator orientation={isMobile ? "horizontal" : "vertical"} className={cn("bg-white/20", isMobile ? "w-full h-px my-2" : "h-24 w-px mx-2")} />
 
-              {/* Hotels Section */}
-              <div className="flex-1 w-full px-2">
-                  <Label className="text-white/70 font-bold text-xs mb-1 block text-center md:text-left">STAY WITH US</Label>
-                  <div className="flex flex-wrap md:flex-nowrap gap-0">
-                  {hotelsToShow.map(hotel => (
-                      <div 
-                          key={hotel.id}
-                          onClick={() => handleHotelSelection(hotel.id)}
-                          className={cn(
-                              "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24 hover:bg-white/20"
-                          )}
-                      >
-                          <Image 
-                              src={hotelLogos[hotel.id as keyof typeof hotelLogos].white}
-                              alt={hotel.name}
-                              width={110}
-                              height={60}
-                              className="h-full w-auto object-contain max-w-[110px]"
-                              data-ai-hint={hotel.aiHint}
-                          />
-                      </div>
-                  ))}
-                  </div>
-              </div>
+                {/* Hotels Section */}
+                <div className="flex-1 w-full px-2">
+                    <Label className="text-white/70 font-bold text-xs mb-1 block text-center md:text-left">STAY WITH US</Label>
+                    <div className="flex flex-wrap md:flex-nowrap gap-0">
+                    {hotelsToShow.map(hotel => (
+                        <div 
+                            key={hotel.id}
+                            onClick={() => handleHotelSelection(hotel.id)}
+                            className={cn(
+                                "flex-1 flex flex-col items-center justify-center rounded-md p-2 cursor-pointer transition-all duration-200 h-24 hover:bg-white/20"
+                            )}
+                        >
+                            <Image 
+                                src={hotelLogos[hotel.id as keyof typeof hotelLogos].white}
+                                alt={hotel.name}
+                                width={110}
+                                height={60}
+                                className="h-full w-auto object-contain max-w-[110px]"
+                                data-ai-hint={hotel.aiHint}
+                            />
+                        </div>
+                    ))}
+                    </div>
+                </div>
+                </div>
             </div>
         </div>
       </div>
@@ -221,3 +221,4 @@ export default function BookingWidgetV2() {
     </div>
   );
 }
+
