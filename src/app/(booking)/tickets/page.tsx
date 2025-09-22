@@ -65,7 +65,7 @@ export default function SelectTicketsPage() {
                     className={cn(
                       'flex flex-col transition-all duration-200 ease-in-out h-full',
                       (selectedTickets[ticket.id]?.quantity || 0) > 0 ? 'border-primary ring-2 ring-primary' : 'border-border',
-                      isOffer ? 'border-primary/50 bg-primary text-white' : ''
+                      isOffer ? 'border-primary/50 bg-[#89187B] text-white' : ''
                     )}
                   >
                     <CardHeader className="p-0">
@@ -80,7 +80,7 @@ export default function SelectTicketsPage() {
                     <CardContent className="flex-grow space-y-4 px-4 md:px-6">
                       <div className="flex flex-wrap gap-2">
                         {ticket.features.map((feature, i) => (
-                            <Badge key={i} variant="default" className="font-normal bg-[#89187B] text-white hover:bg-[#89187B]/80">{feature}</Badge>
+                            <Badge key={i} variant="default" className={cn("font-normal", isOffer ? "bg-[#89187B] text-white hover:bg-[#89187B]/80" : "bg-primary text-primary-foreground")}>{feature}</Badge>
                         ))}
                       </div>
                       <Button variant="link" className={cn("p-0 h-auto text-sm", isOffer ? 'text-white/80 hover:text-white' : 'text-muted-foreground')}>
@@ -88,7 +88,7 @@ export default function SelectTicketsPage() {
                         Ticket T&Cs
                       </Button>
                     </CardContent>
-                    <CardFooter className="flex-col items-start space-y-4 p-4 md:p-6 bg-muted/50 rounded-b-lg mt-auto">
+                    <CardFooter className="flex-col items-start space-y-4 p-4 md:p-6 bg-muted/10 rounded-b-lg mt-auto">
                         <Separator className={cn(isOffer ? 'bg-white/20' : '')} />
                         <div className="w-full">
                             <div className="flex items-center justify-between">
