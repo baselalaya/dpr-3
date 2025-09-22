@@ -43,11 +43,9 @@ export default function V2Home() {
     <div className="flex flex-col">
       <HeroSection />
       <div id="hero-section-end" className="relative -mt-12 z-10 px-4">
-        <div className="container mx-auto">
-            <HotelBookingProvider>
-                <BookingWidgetV2 />
-            </HotelBookingProvider>
-        </div>
+        <HotelBookingProvider>
+            <BookingWidgetV2 />
+        </HotelBookingProvider>
       </div>
       
       <div className="relative bg-section-bg bg-cover bg-center py-16 md:py-24">
@@ -81,3 +79,5 @@ export default function V2Home() {
     </div>
   );
 }
+
+    
