@@ -65,9 +65,9 @@ export default function ConfirmationPage() {
   }
 
   return (
-    <div className="bg-background py-12 sm:py-16">
+    <div className="bg-white/30 py-12 sm:py-16 rounded-lg">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto space-y-12">
+        <div className="max-w-5xl mx-auto space-y-12">
           
           <div>
             <div className="flex flex-col sm:flex-row justify-between sm:items-center mb-8">
@@ -102,7 +102,7 @@ export default function ConfirmationPage() {
                       <p className="text-xs text-muted-foreground">Date: {item.date}</p>
                     </CardContent>
                     <div className="bg-white p-4 flex items-center justify-center">
-                        <Image src="/images/barcode-placeholder.png" alt="Barcode" width={100} height={50} data-ai-hint="barcode" />
+                        <Image src="/images/barcode-placeholder.png" alt="Barcode" width={150} height={50} data-ai-hint="barcode" />
                     </div>
                   </Card>
                 ))
