@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { hotels } from '@/lib/hotel-data';
+import { hotels as hotelData } from '@/lib/hotel-data';
 import {
   Carousel,
   CarouselContent,
@@ -16,6 +16,9 @@ import {
 } from "@/components/ui/carousel";
 
 export default function HotelsTeaser() {
+  // Create a stable copy for rendering to avoid hydration issues from other components potentially modifying the imported array.
+  const hotels = [...hotelData];
+  
   return (
     <section>
       <div className="text-center mb-12">
