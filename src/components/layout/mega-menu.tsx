@@ -49,9 +49,9 @@ const parks = [
   },
 ]
 
-const hotels = [...hotelData].reverse().map(hotel => ({
+const hotels = hotelData.map(hotel => ({
     title: hotel.name,
-    href: `/hotels/${hotel.id}`,
+    href: `/hotel-info/${hotel.id}`,
     image: hotel.image,
     aiHint: hotel.aiHint,
     description: hotel.description,
@@ -310,3 +310,5 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
+
+    
