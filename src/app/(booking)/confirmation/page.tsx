@@ -102,7 +102,7 @@ export default function ConfirmationPage() {
                       <p className="text-xs text-muted-foreground">Date: {item.date}</p>
                     </CardContent>
                     <div className="bg-white p-4 flex items-center justify-center">
-                        <Image src="/images/barcode.svg" alt="Barcode" width={100} height={50} data-ai-hint="barcode" className="grayscale" />
+                        <Image src="/images/barcode-placeholder.png" alt="Barcode" width={100} height={50} data-ai-hint="barcode" />
                     </div>
                   </Card>
                 ))
@@ -165,3 +165,5 @@ export default function ConfirmationPage() {
     </div>
   );
 }
+
+    
