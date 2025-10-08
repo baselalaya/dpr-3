@@ -96,7 +96,7 @@ export default function MobileMenu() {
           </SheetHeader>
           <ScrollArea className="flex-grow">
             <div className="p-4">
-              <Accordion type="multiple" className="w-full" defaultValue={['item-0', 'item-1']}>
+              <Accordion type="multiple" className="w-full" defaultValue={['item-0']}>
                 {navLinks.map((link, index) => (
                   <div key={link.title}>
                     {link.items ? (
