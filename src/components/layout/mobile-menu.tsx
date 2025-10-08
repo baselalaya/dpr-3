@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { hotels as hotelData } from '@/lib/hotel-data';
 
 const navLinks = [
   {
@@ -34,6 +35,17 @@ const navLinks = [
     ]
   },
   {
+    title: 'Hotels',
+    items: [
+        ...hotelData.map(hotel => ({
+            title: hotel.name,
+            href: `/hotel-info/${hotel.id}`
+        })),
+        { isSeparator: true },
+        { title: 'View all hotels', href: '/hotels', highlighted: true }
+    ]
+  },
+  {
     title: 'Plan Your Visit',
     items: [
       { title: 'Park Hours & Calendar', href: '#' },
@@ -42,10 +54,6 @@ const navLinks = [
       { title: 'FAQs', href: '#' },
       { title: 'Contact Us', href: '#' },
     ]
-  },
-  {
-    title: 'Hotels',
-    href: '/hotels',
   },
   {
     title: 'More',
@@ -88,7 +96,7 @@ export default function MobileMenu() {
           </SheetHeader>
           <ScrollArea className="flex-grow">
             <div className="p-4">
-              <Accordion type="multiple" className="w-full" defaultValue={['item-0']}>
+              <Accordion type="multiple" className="w-full" defaultValue={['item-0', 'item-1']}>
                 {navLinks.map((link, index) => (
                   <div key={link.title}>
                     {link.items ? (
@@ -100,7 +108,7 @@ export default function MobileMenu() {
                               item.isSeparator ? <hr key={Math.random()} className="my-2 border-gray-700" /> :
                               <Link
                                 key={item.title}
-                                href={item.href}
+                                href={item.href || '#'}
                                 onClick={() => setIsOpen(false)}
                                 className={cn(
                                   "text-gray-300 hover:text-white text-base py-2 px-3 rounded-md",
