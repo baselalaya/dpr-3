@@ -43,7 +43,7 @@ function HotelInfoPage() {
                     className="object-cover"
                     data-ai-hint={hotel.aiHint}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/100 via-black/50 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                 </div>
                 <div className="relative z-10 text-center px-4">
                     <h1 className="text-4xl md:text-6xl font-headline font-bold drop-shadow-2xl">{hotel.name}</h1>
@@ -111,7 +111,7 @@ function HotelInfoPage() {
                         </Carousel>
                          <div className="text-center mt-12">
                             <Button asChild size="lg">
-                                <Link href={`/hotels/select-hotel`}>
+                                <Link href={`/hotels/${hotelId}`}>
                                     Check Rates & Availability
                                 </Link>
                             </Button>
