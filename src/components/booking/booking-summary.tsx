@@ -30,7 +30,7 @@ export default function BookingSummary() {
   };
   
   const handleCheckout = () => {
-      router.push('/payment');
+      router.push('/guest-details');
   }
   
   const showBackButton = !pathname.includes('/tickets');
@@ -47,7 +47,7 @@ export default function BookingSummary() {
     }
     if (pathname.includes('/summary')) {
       return { 
-        text: "Guest Details", 
+        text: "Proceed", 
         icon: <Users className="ml-2 h-4 w-4" />,
         disabled: !agreedToTerms,
         action: handleCheckout,
@@ -73,7 +73,7 @@ export default function BookingSummary() {
     };
   }
 
-  if (total === 0 || pathname === '/confirmation') return null;
+  if (total === 0 || pathname === '/confirmation' || pathname === '/guest-details') return null;
 
   const isTicketsPage = pathname.includes('/tickets');
   const isGuestDetailsPage = pathname.includes('/guest-details');

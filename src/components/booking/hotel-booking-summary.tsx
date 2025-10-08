@@ -24,7 +24,8 @@ export default function HotelBookingSummary() {
   const isRoomSelectionPage = /^\/hotels\/[^/]+$/.test(pathname) && !pathname.endsWith('/select-hotel') && !pathname.endsWith('/hotel-summary') && !pathname.endsWith('/payment') && !pathname.endsWith('/confirmation');
   const isSummaryPage = pathname.endsWith('/hotel-summary');
   const isPaymentPage = pathname.endsWith('/payment');
-  
+  const isGuestDetailsPage = pathname.endsWith('/hotel-guest-details');
+
   const showBackButton = !isHotelSelectionPage;
 
   let buttonConfig = {
@@ -61,7 +62,7 @@ export default function HotelBookingSummary() {
     };
   } else if (isSummaryPage) {
      buttonConfig = {
-      text: "Proceed to Checkout",
+      text: "Proceed",
       icon: <CreditCard className="ml-2 h-4 w-4" />,
       disabled: !agreedToTerms,
       action: () => router.push('/hotels/payment'),
@@ -78,7 +79,7 @@ export default function HotelBookingSummary() {
   }
 
 
-  if (pathname === '/hotels/confirmation') {
+  if (pathname === '/hotels/confirmation' || isGuestDetailsPage) {
       return null;
   }
 

@@ -28,7 +28,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { LogIn, UserPlus, Check } from "lucide-react";
+import { LogIn, UserPlus, Check, CreditCard } from "lucide-react";
 import Image from "next/image";
 
 const guestDetailsSchema = z.object({
@@ -76,11 +76,11 @@ export default function GuestDetailsPage() {
 
   const onSubmit = (data: GuestDetailsForm) => {
     console.log(data);
-    router.push("/confirmation");
+    router.push("/payment");
   };
 
   const handleRedirect = () => {
-    router.push("/confirmation");
+    router.push("/payment");
   };
 
   return (
@@ -298,6 +298,10 @@ export default function GuestDetailsPage() {
                         </FormItem>
                         )}
                     />
+
+                    <Button type="submit" size="lg" className="w-full h-12 text-lg">
+                        Proceed to Payment <CreditCard className="ml-2 h-5 w-5" />
+                    </Button>
                     
                     </form>
                 </Form>
