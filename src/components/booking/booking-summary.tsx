@@ -38,7 +38,7 @@ export default function BookingSummary() {
   const getButtonConfig = () => {
     if (pathname.includes('/add-ons')) {
       return { 
-        text: "Review Summary", 
+        text: "Proceed", 
         icon: <FileText className="ml-2 h-4 w-4" />,
         disabled: false,
         action: handleNextStep,

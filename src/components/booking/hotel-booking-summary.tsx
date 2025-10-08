@@ -53,7 +53,7 @@ export default function HotelBookingSummary() {
     }
   } else if (isRoomSelectionPage) {
     buttonConfig = {
-      text: "Review Summary",
+      text: "Proceed",
       icon: <FileText className="ml-2 h-4 w-4" />,
       disabled: totalSelectedRooms === 0,
       action: () => router.push('/hotels/hotel-summary'),
