@@ -104,8 +104,7 @@ export default function SelectRoomPage() {
                                         <Image src={room.image} alt={room.name} fill className="object-cover" data-ai-hint={room.aiHint} />
                                     </div>
                                     <div className='p-6 flex-grow flex flex-col'>
-                                        <h3 className="text-xl font-headline font-bold flex items-center gap-3">
-                                            <BedDouble className="w-6 h-6 text-primary"/>
+                                        <h3 className="text-xl font-headline font-bold">
                                             {room.name}
                                         </h3>
                                         <p className="text-muted-foreground mt-1">{room.description}</p>
