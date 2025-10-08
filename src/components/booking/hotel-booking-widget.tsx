@@ -14,14 +14,18 @@ import { Separator } from "@/components/ui/separator";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Link from 'next/link';
 
-export default function HotelBookingWidget() {
+export default function HotelBookingWidget({ hotelId }: { hotelId?: string }) {
     const router = useRouter();
-    const { dates, setDates, adults, setAdults, children, setChildren, infants, setInfants, rooms, setRooms } = useHotelBooking();
+    const { dates, setDates, adults, setAdults, children, setChildren, infants, setInfants, rooms, setRooms, selectHotel } = useHotelBooking();
     const totalGuests = adults + children;
     const isMobile = useIsMobile();
 
-    const handleFindHotels = () => {
-        router.push('/hotels/select-hotel');
+    const handleBooking = () => {
+        const destination = hotelId ? `/hotels/${hotelId}` : '/hotels/select-hotel';
+        if (hotelId) {
+            selectHotel(hotelId);
+        }
+        router.push(destination);
     };
 
     return (
@@ -140,10 +144,8 @@ export default function HotelBookingWidget() {
                         </PopoverContent>
                     </Popover>
                     
-                    <Button asChild size="lg" className="w-full h-auto text-base md:text-lg lg:col-span-1 py-4">
-                        <Link href="/hotels/select-hotel">
-                            Check Rates & Availability
-                        </Link>
+                    <Button onClick={handleBooking} size="lg" className="w-full h-auto text-base md:text-lg lg:col-span-1 py-4">
+                        Check Rates & Availability
                     </Button>
                 </div>
             </CardContent>

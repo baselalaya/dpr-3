@@ -43,9 +43,9 @@ export default function Home() {
       <HeroSection />
       <div id="hero-section-end" className="relative -mt-12 z-10 px-4">
         <div className="max-w-5xl mx-auto">
-            <HotelBookingProvider>
-                <BookingWidget />
-            </HotelBookingProvider>
+          <HotelBookingProvider>
+            <BookingWidget />
+          </HotelBookingProvider>
         </div>
       </div>
       

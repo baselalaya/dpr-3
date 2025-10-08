@@ -4,6 +4,7 @@
 
 import React from "react";
 import HotelBookingWidget from "@/components/booking/hotel-booking-widget";
+import { HotelBookingProvider } from "@/context/hotel-booking-context";
 
 export default function SelectDatesAndGuestsPage() {
     return (

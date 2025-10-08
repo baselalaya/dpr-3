@@ -5,7 +5,7 @@ import React from 'react';
 import { useParams, notFound } from 'next/navigation';
 import Image from 'next/image';
 import { hotels, Hotel, Room } from '@/lib/hotel-data';
-import { HotelBookingProvider } from '@/context/hotel-booking-context';
+import { HotelBookingProvider, useHotelBooking } from '@/context/hotel-booking-context';
 import HotelBookingWidget from '@/components/booking/hotel-booking-widget';
 
 import {
@@ -21,10 +21,17 @@ import { BedDouble, Ruler, User, Wifi } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
-function HotelInfoPage() {
+function HotelInfoPageContent() {
     const params = useParams();
     const hotelId = params.hotelId as string;
+    const { selectHotel } = useHotelBooking();
     const hotel = hotels.find(h => h.id === hotelId);
+
+    React.useEffect(() => {
+        if(hotelId){
+            selectHotel(hotelId);
+        }
+    }, [hotelId, selectHotel]);
 
     if (!hotel) {
         notFound();
@@ -53,9 +60,7 @@ function HotelInfoPage() {
             
             {/* Booking Widget */}
             <div className="relative -mt-12 z-10 px-4">
-                <HotelBookingProvider>
-                    <HotelBookingWidget />
-                </HotelBookingProvider>
+                <HotelBookingWidget hotelId={hotelId} />
             </div>
       
             <div className="relative bg-section-bg bg-cover bg-center py-16 md:py-24">
@@ -124,4 +129,10 @@ function HotelInfoPage() {
     );
 }
 
-export default HotelInfoPage;
+export default function HotelInfoPage() {
+    return (
+        <HotelBookingProvider>
+            <HotelInfoPageContent />
+        </HotelBookingProvider>
+    )
+}
